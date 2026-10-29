@@ -245,7 +245,7 @@
     {
      "id": "s1",
      "kind": "action",
-     "text": "GRANVOCE + BRUCIATUTTO (ERUZIONE appena possibile)"
+     "text": "GRANVOCE + BRUCIATUTTO (ERUZIONE se possibile)"
     }
    ],
    "branch": {
