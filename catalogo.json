@@ -454,7 +454,7 @@
       },
       {
        "nome": "Boreduopoli",
-       "ritratto": "drayden"
+       "ritratto": "iris"
       },
       {
        "nome": "Libecciopoli",
@@ -584,7 +584,7 @@
       },
       {
        "nome": "Boreduopoli",
-       "ritratto": "drayden"
+       "ritratto": "iris"
       },
       {
        "nome": "Mistralopoli",
@@ -756,7 +756,7 @@
       },
       {
        "nome": "Boreduopoli",
-       "ritratto": "drayden"
+       "ritratto": "iris"
       },
       {
        "nome": "Mistralopoli",
@@ -883,7 +883,7 @@
       },
       {
        "nome": "Boreduopoli",
-       "ritratto": "drayden"
+       "ritratto": "iris"
       }
      ]
     },
@@ -1055,7 +1055,7 @@
       },
       {
        "nome": "Boreduopoli",
-       "ritratto": "drayden"
+       "ritratto": "iris"
       }
      ]
     },
@@ -1257,8 +1257,8 @@
    "strategie": [
     {
      "id": "heatran_octillery",
-     "nome": "Strategia Octillery",
-     "det": "Gilda willØwisp · in italiano",
+     "nome": "Octillery",
+     "det": "Gilda willØwisp · 7 turni",
      "icona": "octillery",
      "autori": "Traduzione e adattamento di Masongod",
      "fonti": [
@@ -1268,7 +1268,7 @@
     {
      "id": "heatran_cloud_five",
      "nome": "Cloud Five",
-     "det": "The Council · v0.74 · 11 turni",
+     "det": "The Council · 11 turni",
      "icona": "kingdra",
      "autori": "Cadoiz (The Council)",
      "fonti": [
@@ -1287,7 +1287,7 @@
     {
      "id": "cresselia_three_musketeers",
      "nome": "The Three Musketeers",
-     "det": "The Council · v2.1 · 11 turni",
+     "det": "The Council · 11 turni",
      "icona": "bisharp",
      "autori": "Cadoiz (The Council)",
      "fonti": [
@@ -1305,8 +1305,8 @@
    "strategie": [
     {
      "id": "meloetta_starfall",
-     "nome": "Starfall (ottimizzata)",
-     "det": "Guida di iPhobos · 11 turni",
+     "nome": "Starfall",
+     "det": "iPhobos · 11 turni",
      "icona": "slowbro",
      "autori": "AYYA, MOVE, ASUS, iboki, gsboading · rivista da RogueMaster (Phoebe)",
      "fonti": [
@@ -1344,7 +1344,7 @@
     {
      "id": "terrakion_lucid_clay",
      "nome": "Lucid Clay",
-     "det": "The Council · 13 turni",
+     "det": "The Council · 14 turni",
      "icona": "claydol",
      "autori": "Jejgunz, Chaz, Veldmuus, Rainer (The Council)",
      "fonti": [
