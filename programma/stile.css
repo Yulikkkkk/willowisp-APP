@@ -32,35 +32,8 @@ body { color: var(--testo); background: var(--fondo); font: 16px/1.45 "Segoe UI"
 a { color: var(--accento); text-decoration: none; }
 button { font: inherit; color: inherit; }
 
-/* ---------- sfondo illustrato: tutto statico e a misura fissa, così si adatta a qualsiasi dimensione della finestra
-   (pareti ancorate ai lati e ripetute in verticale, roccia ripetuta in orizzontale, cristalli agli angoli) ---------- */
-.sfondo { position: fixed; inset: 0; z-index: -1; pointer-events: none; overflow: hidden; contain: strict;
-  background:
-    linear-gradient(104deg, transparent 30%, rgba(233, 226, 255, .075) 38%, transparent 50%),
-    linear-gradient(97deg, transparent 52%, rgba(233, 226, 255, .05) 58%, transparent 66%),
-    radial-gradient(120% 55% at 50% 0%, #2c1f63 0%, transparent 72%),
-    linear-gradient(180deg, #221852 0%, #1a1240 45%, #120c2c 100%); }
-.parete { position: absolute; top: 0; bottom: 0; width: 96px; background: url("img/parete.svg") 0 0 / 96px 420px repeat-y; }
-.parete.sx { left: 0; }
-.parete.dx { right: 0; transform: scaleX(-1); background-position: 0 -170px; }
-.stelle { position: absolute; inset: 0; background: url("img/stelle.svg") 0 0 / 260px 320px repeat; opacity: .5; }
-.stelle.b { background-position: 130px 150px; opacity: 0; animation: luccica 7s ease-in-out infinite; will-change: opacity; }
-@keyframes luccica { 0%, 100% { opacity: 0; } 50% { opacity: .65; } }
-.pavimento { position: absolute; left: 0; right: 0; bottom: 0; height: 170px;
-  background:
-    url("img/roccia-davanti.svg") left bottom / 460px 22px repeat-x,
-    url("img/cristalli-sx.svg") left bottom / 200px 164px no-repeat,
-    url("img/cristalli-dx.svg") right bottom / 200px 164px no-repeat,
-    url("img/cristalli-centro.svg") center bottom / 190px 104px no-repeat,
-    url("img/roccia-fondo.svg") left bottom / 460px 100px repeat-x; }
-.cr { position: absolute; width: 20px; height: 28px; opacity: .55; will-change: transform;
-  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='-2 -2 24 32'%3E%3Cpolygon points='10,0 20,9 15,28 5,28 0,9' fill='%23d81f48' stroke='%23140b2b' stroke-width='2' stroke-linejoin='round'/%3E%3Cpolygon points='10,0 20,9 10,12 0,9' fill='%23ff8aa0' stroke='%23140b2b' stroke-width='2' stroke-linejoin='round'/%3E%3Cpath d='M7 15 L6 22' stroke='%23fff' stroke-width='1.6' stroke-linecap='round' opacity='.6'/%3E%3C/svg%3E") center/contain no-repeat;
-  filter: drop-shadow(0 0 8px rgba(255, 60, 100, .55)); animation: galleggia 11s var(--molla) infinite; }
-.cr1 { top: 15%; right: 6%; --r: 14deg; }
-.cr2 { top: 44%; left: 4%; width: 14px; height: 20px; --r: -18deg; opacity: .4; animation-delay: -4s; }
-.cr3 { top: 66%; right: 8%; width: 12px; height: 17px; --r: 30deg; opacity: .35; animation-delay: -7s; }
-.cr4 { top: 7%; left: 36%; width: 10px; height: 14px; --r: -8deg; opacity: .3; animation-delay: -2s; }
-@keyframes galleggia { 0%, 100% { transform: translateY(0) rotate(var(--r)); } 50% { transform: translateY(-10px) rotate(calc(var(--r) + 4deg)); } }
+/* ---------- sfondo: fisso dietro a tutto (l'illustrazione della grotta è in ossidiana.css) ---------- */
+.sfondo { position: fixed; inset: 0; z-index: -1; pointer-events: none; overflow: hidden; contain: strict; }
 
 /* ---------- barra superiore ---------- */
 .barra { position: sticky; top: 0; z-index: 5; display: flex; align-items: center; justify-content: space-between;

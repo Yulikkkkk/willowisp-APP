@@ -151,7 +151,7 @@ if (ospite) {
   // nella finestra la scritta «willowisp» non porta alla home (c'è il pulsante in basso): serve per trascinare
   $('.logo-testo').removeAttribute('href');
   $('.barra').addEventListener('mousedown', e => {
-    if (e.button !== 0 || e.target.closest('a[href], button, input')) return;
+    if (e.button !== 0 || e.target.closest('a[href], button, input, .trasp-pannello')) return;
     e.preventDefault();
     ospite.postMessage('muovi:2');
   });
@@ -162,6 +162,26 @@ if (ospite) {
     d.addEventListener('mousedown', e => { if (e.button === 0) { e.preventDefault(); ospite.postMessage('muovi:' + ht); } });
     document.body.appendChild(d);
   }
+}
+
+/* trasparenza della finestra (come un overlay sopra il gioco): il cursore la regola, il launcher la applica e
+   l'app la ricorda. Il pulsante compare solo se il launcher dice di saperlo fare. */
+function trasparenza() {
+  const tr = $('#trasparenza'), pan = $('#trasp-pannello'), val = $('#trasp-valore'), perc = $('#trasp-perc');
+  if (!tr || !tr.hidden) return;
+  tr.hidden = false;
+  // un solo messaggio per fotogramma al launcher: il cursore scorre liscio anche trascinandolo veloce
+  let attesa = 0, daMandare = 100;
+  const manda = v => { daMandare = v; if (!attesa) attesa = requestAnimationFrame(() => { attesa = 0; ospite.postMessage(JSON.stringify({ t: 'opacita', v: daMandare / 100 })); }); };
+  const imposta = v => { v = Math.max(30, Math.min(100, Math.round(v))); val.value = v; perc.textContent = v + '%'; val.style.setProperty('--pieno', ((v - 30) / 70 * 100) + '%'); manda(v); };
+  imposta(+pref.leggi('opacita', 100));
+  val.addEventListener('input', () => imposta(+val.value));
+  val.addEventListener('change', () => pref.scrivi('opacita', +val.value));
+  const btn = $('#btn-trasparenza');
+  btn.onclick = e => { e.stopPropagation(); pan.hidden = !pan.hidden; };
+  // rotella sul logo (o sulla barra): la si regola senza aprire niente
+  [btn, pan].forEach(el => el.addEventListener('wheel', e => { e.preventDefault(); imposta(+val.value - Math.sign(e.deltaY) * 5); pref.scrivi('opacita', +val.value); }, { passive: false }));
+  document.addEventListener('mousedown', e => { if (!tr.contains(e.target)) pan.hidden = true; });
 }
 
 /* ---------- modalità modifica: i campi della vista vengono segnati solo quando è attiva ---------- */
@@ -315,18 +335,23 @@ function analizzaNodo(n, col, precedenti = [], iniziale = []) {
   if (!col || !col.rx) return ris;
   let campo = iniziale.filter(p => col.specie.has(p));   // in singolo (Lega, Red, Ho-Oh) si parte col primo Pokémon del team
   const ordine = [...col.specie.keys()], usciti = new Set();   // ordine del team (come nel Pokepaste) e chi ha già lasciato il campo
-  const pulisci = t => L(String(t)).replace(/\{@([^:}]+):([^}]*)\}/g, '$1: $2').replace(/\{[#\w][#\w ]*:([^}]*)\}/g, '$1');
+  // {@Heatran:LAVASBUFFO} diventa «Heatran LAVASBUFFO»: il nome vale solo per la sua mossa (con «Heatran: …» sembrerebbe
+  // l'intestazione di tutta la riga e anche la mossa dell'altro Pokémon finirebbe a lui)
+  const pulisci = t => L(String(t)).replace(/\{@([^:}]+):([^}]*)\}/g, '$1 $2').replace(/\{[#\w][#\w ]*:([^}]*)\}/g, '$1');
   const team = s => { const out = []; String(s).replace(col.rx, m => { const p = col.nomeDa(m); if (p && !out.includes(p)) out.push(p); return m; }); return out; };
   const conosce = (p, m) => !!(p && col.mosse.has(m) && col.mosse.get(m).has(p));
   const leggi = (grezzo, registra) => {
     const t = pulisci(grezzo);
     let m;
+    // «Se il lead porta la pioggia: scambia Heatran ➔ Torkoal»: vale solo in quel caso, non cambia chi resta in campo dopo
+    const condizionale = /^\s*(se|if|nel caso|in caso)\b/i.test(t);
+    const campoPrima = [...campo], uscitiPrima = new Set(usciti);
     // {@Pokémon:MOSSA}: chi la usa è scritto esplicitamente
     if (registra) for (const x of String(grezzo).matchAll(/\{@([^:}]+):/g)) team(x[1]).forEach(p => ris.utenti.add(p));
     // chi entra in campo
     if ((m = t.match(/\blead\b\s*:?\s*(.+)/i)) && team(m[1]).length) campo = team(m[1]);
     else if ((m = t.match(/\bentran[oa]\s+(.+?)(?::|$)/i)) && team(m[1]).length) campo = team(m[1]);
-    for (const c of t.matchAll(/\b(?:s?cambia|switch)\s+(entrambi[^:+]*?\s+)?(?:([^,;:+➔→]+?)\s*)?(?:\bcon\b|➔|->|→)\s*([^,;:+.→]+)/gi)) {
+    for (const c of t.matchAll(/\b(?:s?cambia|switch|swap)\s+(entrambi[^:+]*?\s+)?(?:([^,;:+➔→»]+?)\s*)?(?:\bcon\b|➔|->|→|»)\s*([^,;:+.→»]+)/gi)) {
       const da = c[2] ? team(c[2]) : [], a = team(c[3]);
       if (!a.length) continue;
       if (c[1] || a.length >= 2) { campo.forEach(p => usciti.add(p)); campo = a; }
@@ -370,6 +395,7 @@ function analizzaNodo(n, col, precedenti = [], iniziale = []) {
       return mm;
     });
     if (registra) ris.assegnate.set(grezzo, coda);
+    if (condizionale) { campo = campoPrima; usciti.clear(); uscitiPrima.forEach(p => usciti.add(p)); }
   };
   precedenti.forEach(p => testiNodo(p).forEach(t => leggi(t, false)));
   ris.citati = new Set();
@@ -794,7 +820,8 @@ function vistaGuida(id, g, gruppo) {
   if (g.lead || (MOD && D)) h += `<div class="lead"${ed(D, ['lead'])}>${g.lead ? markup(g.lead) : '<span class="ed-vuoto">＋ testo introduttivo</span>'}</div>`;
   if (g.warning) h += [].concat(g.warning).map((w, i) => `<div class="avviso"${ed(D, Array.isArray(g.warning) ? ['warning', i] : ['warning'])}>${markup(w)}</div>`).join('');
   else if (MOD && D) h += `<div class="avviso"${ed(D, ['warning'])}><span class="ed-vuoto">＋ avviso</span></div>`;
-  if (c.sez === 'raid') h += sezioniRaid(id, g);
+  // raid: le sezioni una alla volta (si aprono a esclusione e scorrono dentro): la pagina non si allunga
+  if (c.sez === 'raid') h += `<div class="raid-sezioni">${sezioniRaid(id, g).replace(/<details class="/g, '<details name="raid" class="')}</div>`;
   else {
     if (g.info) h += g.info.map((s, i) => sezioneInfo(s, D, i)).join('');
     if (MOD && D) h += piu(D, ['info'], 'Sezione informativa', 'info');
@@ -909,6 +936,21 @@ const SEZIONI_RAID = [
   ['crediti', 'Crediti', /credit/i],
   ['checklist', 'Checklist', /checklist|note/i]
 ];
+/* parti larghe (tabella delle mosse): col mouse si scorrono di lato trascinandole (sul touch scorrono già da sole) */
+const LARGHE = '.scroll-x';
+let trascino = null;
+document.addEventListener('mousedown', e => {
+  const el = e.button === 0 && e.target.closest(LARGHE);
+  if (!el || el.scrollWidth <= el.clientWidth + 2) return;
+  trascino = { el, x: e.clientX, sl: el.scrollLeft, mosso: false };
+});
+document.addEventListener('mousemove', e => {
+  if (!trascino) return;
+  const d = e.clientX - trascino.x;
+  if (Math.abs(d) > 4) { trascino.mosso = true; trascino.el.classList.add('trascina'); }
+  if (trascino.mosso) { trascino.el.scrollLeft = trascino.sl - d; e.preventDefault(); }
+});
+document.addEventListener('mouseup', () => { if (trascino) { const t = trascino; t.el.classList.remove('trascina'); trascino = null; if (t.mosso) document.addEventListener('click', ev => { ev.stopPropagation(); ev.preventDefault(); }, { capture: true, once: true }); } });
 function sezioniRaid(id, g) {
   const R = docGuida(id), sid = id.slice(5);
   const gruppi = { luogo: [], avversari: [], crediti: [], checklist: [], build: [], altro: [] };
@@ -1008,12 +1050,21 @@ function vistaNodo(id, g, percorso) {
     : `<h1${c.sez === 'raid' ? ' class="titolo-raid"' : ''}>${esc(L(g.title))}</h1>`;
   h += strisciaRegioni(id);
   if (MOD && !D0) h += `<button type="button" class="bottone ed-apri ed-grande" data-raid="${esc(id.slice(5))}">✎ Modifica questo raid (turni, giocatori, testi)</button>`;
-  if (percorso.length > 1 && etichette.some(Boolean)) {
+  // nei raid niente pastiglie del percorso (ripeterebbero solo «Turno 2 →, Turno 3 →…»): ci sono le frecce fra i turni
+  if (c.sez === 'raid') {
+    const b0 = n.branch, avanti = b0 && (b0.options || []).find(o => /^(Turno\s+\d+|Raid completato)/i.test(o.label));
+    const prima = percorso.length > 1 ? href('g', id, percorso.slice(0, -1).join('~')) : href('g', id);
+    h += `<div class="turni-nav"><a class="tn-b" href="${prima}" data-tasto="ArrowLeft" title="Turno prima (←)">‹</a>
+      <span class="tn-et">${esc(piano(n.title || ''))}</span>
+      ${avanti ? `<a class="tn-b" href="${href('g', id, percorso.join('~') + '~' + avanti.nodeId)}" data-tasto="ArrowRight" title="${esc(piano(avanti.label))} (→)">›</a>` : '<span class="tn-b spento">›</span>'}</div>`;
+  } else if (percorso.length > 1 && etichette.some(Boolean)) {
     h += `<div class="percorso">${etichette.map((t, i) => t ? `<a href="${href('g', id, percorso.slice(0, i + 1).join('~'))}">${piano(t)}</a>` : '').join('')}</div>`;
   }
   h += `<section class="nodo">`;
   if (n.title || (MOD && D)) h += `<p class="nodo-titolo"${ed(D, [...P, 'title'])}>${n.title ? markup(n.title) : '<span class="ed-vuoto">＋ titolo del passaggio</span>'}</p>`;
-  if (n.leadHint) h += `<p class="nodo-titolo">Lead: <span${ed(D, [...P, 'leadHint'])}>${markup(n.leadHint)}</span></p>`;
+  const lead = n.leadHint && c.sez === 'gym' && !MOD ? leadCon(n.leadHint) : '';
+  if (lead) h += lead;
+  else if (n.leadHint) h += `<p class="nodo-titolo">Lead: <span${ed(D, [...P, 'leadHint'])}>${markup(n.leadHint)}</span></p>`;
   h += `<ol class="passi">${renderPassi(n.steps || [], c, qui, g, D, [...P, 'steps'])}</ol>`;
   h += piu(D, [...P, 'steps'], 'Passo', 'passo');
   if ((n.notesAfter && n.notesAfter.length) || (MOD && D)) h += `<div class="note-dopo">${(n.notesAfter || []).map((s, i) => `<div class="passo note"><span class="t"${ed(D, [...P, 'notesAfter', i, 'text'])}>${testoPasso(s)}</span>${az(D, [...P, 'notesAfter', i], 'su giu del')}</div>`).join('')}${piu(D, [...P, 'notesAfter'], 'Nota finale', 'nota')}</div>`;
@@ -1036,13 +1087,21 @@ function vistaNodo(id, g, percorso) {
     const variante = l => situazione(l) || /^(vs|con|nessun[oa]?|senza)\b/i.test(pulito(l));
     const haStrategia = (n.steps || []).some(s => s.kind === 'action' || s.kind === 'fly');
     const facoltative = b.options.every(o => situazione(o.label)) || (c.sez === 'gym' && haStrategia && b.options.every(o => variante(o.label)));
-    const avanti = g.groups && !g.noNext && gi >= 0 && facoltative ? opzione(href('g', id, base + '~!fine'), 'Nessuna di queste → prosegui', b.options.length, null, 'prosegui') : '';
-    h += `<div class="opzioni${b.options.length > 4 ? ' griglia' : ''}">${b.options.map((o, i) => opzione(href('g', id, base + '~' + o.nodeId), o.label, i, o.portrait, '', D, [...P, 'branch', 'options', i])).join('')}</div>`;
+    const prosegue = g.groups && !g.noNext && gi >= 0 && facoltative;
+    // nelle Gym Rerun (come BattGuide): le varianti «vs …» sono schede con gli avversari, e al posto di «prosegui»
+    // c'è direttamente la palestra successiva
+    const schede = c.sez === 'gym' && !MOD ? b.options.map((o, i) => schedaVs(href('g', id, base + '~' + o.nodeId), o.label, i)) : [];
+    if (schede.some(Boolean)) {
+      h += `<div class="opzioni vs-griglia">${b.options.map((o, i) => schede[i] || opzione(href('g', id, base + '~' + o.nodeId), o.label, i, o.portrait)).join('')}</div>`;
+    } else {
+      h += `<div class="opzioni${b.options.length > 4 ? ' griglia' : ''}">${b.options.map((o, i) => opzione(href('g', id, base + '~' + o.nodeId), o.label, i, o.portrait, '', D, [...P, 'branch', 'options', i])).join('')}</div>`;
+    }
     h += piu(D, [...P, 'branch', 'options'], 'Situazione / scelta', 'opzione');
-    if (avanti) h += `<div class="opzioni">${avanti}</div>`;
+    if (prosegue && c.sez === 'gym') h += fineLinea(id, g, c, gi, qui, base, (n.steps || []).some(s => s.kind === 'fly'));
+    else if (prosegue) h += `<div class="opzioni">${opzione(href('g', id, base + '~!fine'), 'Nessuna di queste → prosegui', b.options.length, null, 'prosegui')}</div>`;
   } else {
     if (MOD && D) h += `<div class="ed-riga">${piu(D, [...P, 'branch', 'options'], 'Aggiungi una scelta dopo questo passaggio', 'opzione')}${piu(D, [...P, 'branch'], 'Collega a un passaggio esistente', 'collega')}</div>`;
-    h += fineLinea(id, g, c, gi, qui, base);
+    h += fineLinea(id, g, c, gi, qui, base, (n.steps || []).some(s => s.kind === 'fly'));
   }
   h += `<div class="azioni">${INDIETRO}`;
   if (n.restartNodeId) h += `<a class="bottone" href="${href('g', id, n.restartNodeId)}">↺ Ricomincia</a>`;
@@ -1052,14 +1111,15 @@ function vistaNodo(id, g, percorso) {
 }
 
 /* fine di una linea: prossima palestra / prossimo membro / prossima regione */
-function fineLinea(id, g, c, gi, qui, base) {
+function fineLinea(id, g, c, gi, qui, base, haVolo = false) {
   let h = '';
   const prossimo = !g.noNext && g.groups && gi >= 0 && gi < g.groups.length - 1 ? g.groups[gi + 1] : null;
   if (prossimo && c.sez === 'gym') {
     const dove = cittaGruppo(c.regione, prossimo);
     h += `<p class="domanda">Prossima palestra</p>`;
+    // se il passaggio dice già «VOLA A …» (con la sua mappa), qui non lo si ripete
     if (qui && dove && qui.chiave === dove.chiave) h += popupMappa(`⟳ Stessa palestra: ${esc(L(prossimo.name))}`, '');
-    else h += popupMappa(`✈ ${esc(L(prossimo.name))}`, mappaSVG(c.regione, [qui, dove], 'volo'), 'Passa col cursore per vedere dove volare.');
+    else if (!haVolo) h += popupMappa(`✈ ${esc(L(prossimo.name))}`, mappaSVG(c.regione, [qui, dove], 'volo'), 'Passa col cursore per vedere dove volare.');
     h += `<div class="opzioni">${prossimo.entries.map(e => `<a class="voce primaria" href="${href('g', id, base + '~' + e.nodeId)}">${imgRitratto(prossimo.portrait, 'ritratto grande')}
       <span class="corpo"><span class="titolo">${esc(L(prossimo.name))}</span><span class="det">Continua la Gym Rerun</span></span>${FRECCIA}</a>`).join('')}</div>`;
   } else if (prossimo) {
@@ -1078,6 +1138,39 @@ function fineLinea(id, g, c, gi, qui, base) {
   return h;
 }
 
+/* Gym Rerun come BattGuide: «Lead con» coi loro sprite, le varianti «vs …» come schede con gli avversari */
+const SPRITE_NOTI = new Set(WISP.elencoSprite || []);
+// «BRAVIARY/MANDIBUZZ», «TYRANITAR + PROBOPASS», «ARCANINE LV 85» → i Pokémon riconosciuti (hanno uno sprite) e il resto
+function pokemonDa(testo) {
+  const alternative = [], resto = [];
+  String(testo).split(/\s*\/\s*|\s+o\s+/i).forEach(alt => {
+    const coppia = [];
+    alt.split(/\s*\+\s*/).forEach(pezzo => {
+      const parole = pezzo.trim().split(/\s+/).filter(Boolean);
+      for (let k = Math.min(3, parole.length); k > 0; k--) {
+        const nome = parole.slice(0, k).join(' ');
+        if (SPRITE_NOTI.has(fileSprite(nome))) { coppia.push(nome); if (parole.length > k) resto.push(parole.slice(k).join(' ')); return; }
+      }
+      if (pezzo.trim()) resto.push(pezzo.trim());
+    });
+    if (coppia.length) alternative.push(coppia);
+  });
+  return { alternative, resto: resto.join(' ') };
+}
+const senzaColori = s => String(s).replace(/\{[#\w][#\w ]*:([^}]*)\}/g, '$1').replace(/\{@([^:}]+):([^}]*)\}/g, '$2').trim();
+function schedaVs(url, label, i) {
+  const m = senzaColori(label).match(/^vs\.?\s+(.+?)\s*:?\s*$/i);
+  if (!m) return null;
+  const { alternative, resto } = pokemonDa(m[1]);
+  if (!alternative.length) return null;
+  const poke = alternative.map(c => `<span class="vs-coppia">${c.map(p => `<span class="vs-p">${imgSprite(p, 'vs-sprite')}<b>${esc(L(p))}</b></span>`).join('<span class="vs-e">+</span>')}</span>`).join('<span class="vs-o">o</span>');
+  return `<a class="voce vs-carta" href="${url}"><span class="vs-et">VS</span><span class="vs-poke">${poke}</span>${resto ? `<span class="det">${esc(resto)}</span>` : ''}${i < 9 ? `<span class="tasto">${i + 1}</span>` : ''}</a>`;
+}
+function leadCon(leadHint) {
+  const nomi = pokemonDa(senzaColori(leadHint).replace(/\s+(e|and)\s+|\s*,\s*/gi, ' + ')).alternative.flat();
+  if (!nomi.length) return '';
+  return `<div class="lead-con"><span class="lc-et">Lead con</span>${nomi.map(p => `<span class="lc-p">${imgSprite(p, 'lc-sprite')}<b${colore(colAttivo, p) ? ` style="color:${colore(colAttivo, p)}"` : ''}>${esc(L(p))}</b></span>`).join('')}</div>`;
+}
 function opzione(url, label, i, ritratto, cls = '', D, p) {
   return `<a class="voce ${cls}" href="${url}">${ritratto ? imgRitratto(ritratto) : ''}<span class="corpo"><span class="titolo"${ed(D, p && [...p, 'label'])}>${piano(label)}</span></span>${p ? az(D, p, 'su giu dest del') : ''}${i < 9 && !MOD ? `<span class="tasto">${i + 1}</span>` : ''}</a>`;
 }
@@ -1107,6 +1200,14 @@ function renderPassi(passi, c, qui, g, D, P) {
       const gr = dest && (g.groups || []).find(x => { const t = cittaGruppo(c.regione, x); return t && t.chiave === dest.chiave; });
       if (dest) dest.nome = gr ? L(gr.name) : dest.chiave;
       return `<li class="passo action"><span class="n">✈</span><span class="t"${ed(D, p, 'passo')}>${popupMappa(markup(s.text), mappaSVG(c.regione, [qui, dest], 'volo'))}</span>${azioni}</li>`;
+    }
+    // il numero è il turno: solo le tue azioni lo prendono. «→ entra Mantine» è l'avversario (sotto il tuo turno, rientrato),
+    // «+ Att. Speciale X» è il seguito del turno prima: così i turni non sembrano accavallati
+    if (s.kind === 'action' && /^\s*(→|->|➔)\s*/.test(s.text || '')) {
+      return `<li class="passo avversario"><span class="n">↳</span><span class="t"${ed(D, p, 'passo')}><span class="chi-avv">avversario</span> ${testoPasso({ ...s, text: s.text.replace(/^\s*(→|->|➔)\s*/, '') })}</span>${azioni}</li>`;
+    }
+    if (s.kind === 'action' && n > 0 && /^\s*\+\s*/.test(s.text || '')) {
+      return `<li class="passo action seguito"><span class="n"></span><span class="t"${ed(D, p, 'passo')}>${testoPasso(s)}</span>${azioni}</li>`;
     }
     const segno = s.kind === 'action' || s.kind === 'mio' ? ++n : s.kind === 'warning' ? '!' : s.kind === 'setup' ? '•' : 'i';
     return `<li class="passo ${esc(s.kind)}"><span class="n">${segno}</span><span class="t"${ed(D, p, 'passo')}>${testoPasso(s)}</span>${azioni}</li>`;
@@ -1170,6 +1271,9 @@ document.addEventListener('keydown', e => {
   if (e.key >= '1' && e.key <= '9') {
     const scelte = [...vista.querySelectorAll('.opzioni > a.voce')].filter(el => el.style.display !== 'none');
     const el = scelte[+e.key - 1];
+    if (el) { e.preventDefault(); el.click(); }
+  } else if (e.key === 'ArrowLeft' || e.key === 'ArrowRight') {
+    const el = vista.querySelector(`[data-tasto="${e.key}"]`);
     if (el) { e.preventDefault(); el.click(); }
   } else if (e.key === 'Backspace') { e.preventDefault(); history.back(); }
   else if (e.key === 'Home') { salvaPosizione(); location.hash = '#/'; }
@@ -1244,12 +1348,34 @@ let launcherNuovo = false;
 if (ospite) setTimeout(() => {
   if (!launcherNuovo) avviso('La tua copia di willØwisp app è vecchia: scarica di nuovo il pacchetto da Discord ed estrailo al posto di quello vecchio, così si aggiorneranno da sole anche la finestra e il cristallo.', 15000);
 }, 8000);
+/* «Novità»: la prima volta che l'app parte con una versione nuova, l'elenco di cosa è cambiato (da novita.json).
+   Una volta sola per versione, e solo a chi aveva già l'app (chi la installa adesso non ha niente di «nuovo» da vedere). */
+async function novita(v) {
+  const vista = pref.leggi('novita', '');
+  if (vista === v) return;
+  pref.scrivi('novita', v);
+  if (!vista && !pref.leggi('ultima', '')) return;
+  let voci;
+  try { voci = (await (await fetch('novita.json', { cache: 'no-store' })).json())[v]; } catch { return; }
+  if (!voci || !voci.length) return;
+  const f = document.createElement('div');
+  f.className = 'finestrella-sfondo novita-sfondo';
+  f.innerHTML = `<div class="finestrella novita" role="dialog" aria-label="Novità"><div class="fs-testa"><span><span class="nv-et">Novità</span> versione ${esc(v)}</span></div>
+    <div class="fs-corpo"><ul>${voci.map(x => `<li>${esc(x)}</li>`).join('')}</ul></div>
+    <div class="fs-piede"><button type="button" class="bottone primario">Ho capito</button></div></div>`;
+  const chiudi = () => { f.remove(); document.removeEventListener('keydown', tasto, true); };
+  const tasto = e => { if (e.key === 'Escape' || e.key === 'Enter') { e.preventDefault(); e.stopPropagation(); chiudi(); } };
+  f.addEventListener('click', e => { if (e.target === f || e.target.closest('.fs-piede .bottone')) chiudi(); });
+  document.addEventListener('keydown', tasto, true);
+  document.body.appendChild(f);
+  marchia(f);
+}
 /* versione nuova dell'app scaricata dal launcher: si ricarica subito, se non si sta modificando qualcosa */
 if (ospite) ospite.addEventListener('message', e => {
   let m = {}; try { m = typeof e.data === 'string' ? JSON.parse(e.data) : e.data; } catch { return; }
   // chiusa nel cristallo la pagina resta viva: si fermano le animazioni, così non lavora per niente (nemmeno mentre si gioca)
   if (m.t === 'visibile') { document.documentElement.classList.toggle('in-pausa', !m.v); return; }
-  if (m.t === 'launcher') { launcherNuovo = true; return; }
+  if (m.t === 'launcher') { launcherNuovo = true; if (m.opacita) trasparenza(); return; }
   if (m.t !== 'app-aggiornata') return;
   if (MOD || document.querySelector('.finestrella-sfondo')) { avviso(`App aggiornata alla versione ${m.versione}: sarà attiva al prossimo avvio.`, 5000); return; }
   avviso(`App aggiornata alla versione ${m.versione} ✓`, 2000);
@@ -1265,6 +1391,8 @@ WISP.app = {
 };
 (async function avvio() {
   try { Object.assign(CONFIG, await (await fetch('config.json', { cache: 'no-store' })).json()); } catch { /* senza configurazione: niente GitHub */ }
+  // la versione in fondo, nei crediti: chi ha problemi con gli aggiornamenti può dire quale ha
+  try { const v = (await (await fetch('versione.json', { cache: 'no-store' })).json()).versione; $('#versione-app').textContent = 'v' + v; novita(v); } catch { /* niente */ }
   Dati.carica();
   Dati.inclusi['catalogo.json'] = { ...(WISP.catalogoBattGuide || {}), raid: WISP.catalogoRaid || [] };
   Dati.inclusi['paste.json'] = WISP.paste || {};

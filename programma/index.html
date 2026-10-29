@@ -34,6 +34,14 @@
     <a class="logo-testo" href="#/" title="Home"><span class="marchio">will<span class="o">Ø</span>wisp</span> <b>app</b></a>
   </div>
   <div class="barra-azioni">
+    <div class="trasparenza" id="trasparenza" hidden>
+      <button class="icona logo-trasp" id="btn-trasparenza" title="Trasparenza della finestra" aria-label="Trasparenza della finestra"><img src="img/icona-trasparenza.png" alt=""></button>
+      <div class="trasp-pannello" id="trasp-pannello" hidden>
+        <span class="trasp-et">Trasparenza</span>
+        <input type="range" id="trasp-valore" min="30" max="100" step="1" value="100" aria-label="Opacità della finestra">
+        <span class="trasp-perc" id="trasp-perc">100%</span>
+      </div>
+    </div>
     <button class="icona pennetta" id="btn-modifica" title="Modalità modifica (solo admin)" aria-label="Modalità modifica" hidden>
       <svg viewBox="0 0 24 24"><path d="M4 20l4.2-1 10.6-10.6a2.2 2.2 0 0 0-3.2-3.2L5 15.8 4 20z"/><path d="M14.2 6.6l3.2 3.2"/></svg>
     </button>
@@ -45,7 +53,11 @@
 </header>
 <nav class="briciole" id="briciole"></nav>
 <main id="vista" tabindex="-1"></main>
-<footer class="crediti">crediti app · <span class="neon">Yulikk</span> &amp; <span><span class="marchio">will<span class="o">Ø</span>wisp</span> team</span></footer>
+<footer class="crediti">
+  <p><span class="cr-et">crediti</span> · <span class="cr-et">app</span> <span class="cr-nome neon">Yulikk</span> &amp; <span class="cr-nome"><span class="marchio">will<span class="o">Ø</span>wisp</span> team</span>
+    · <span class="cr-et">icona</span> <span class="cr-nome neon">dietranch</span> · <span class="cr-et" id="versione-app"></span></p>
+  <p class="tasti"><kbd>1–9</kbd> scelte · <kbd>← →</kbd> turni · <kbd>Esc</kbd> cristallo · <kbd>⌫</kbd> indietro</p>
+</footer>
 <nav class="navi" id="navi">
   <a class="navi-b" id="btn-home" href="#/" title="Home" aria-label="Home"><svg viewBox="0 0 24 24"><path d="M4 11l8-7 8 7M6 9.5V20h4.5v-6h3v6H18V9.5"/></svg></a>
 </nav>

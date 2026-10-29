@@ -346,8 +346,9 @@ $img.Add_MouseLeave({
 $menu = New-Object Windows.Controls.ContextMenu
 $vApri = New-Object Windows.Controls.MenuItem; $vApri.Header = 'Apri willowisp app'
 $vAdmin = New-Object Windows.Controls.MenuItem; $vAdmin.Header = 'Accedi come admin…'
+$vAgg = New-Object Windows.Controls.MenuItem; $vAgg.Header = 'Cerca aggiornamenti'
 $vEsci = New-Object Windows.Controls.MenuItem; $vEsci.Header = 'Esci'
-[void]$menu.Items.Add($vApri); [void]$menu.Items.Add($vAdmin); [void]$menu.Items.Add((New-Object Windows.Controls.Separator)); [void]$menu.Items.Add($vEsci)
+[void]$menu.Items.Add($vApri); [void]$menu.Items.Add($vAgg); [void]$menu.Items.Add($vAdmin); [void]$menu.Items.Add((New-Object Windows.Controls.Separator)); [void]$menu.Items.Add($vEsci)
 $img.ContextMenu = $menu
 
 # posizione del cristallo (ricordata): Left/Top della finestra trasparente
@@ -408,6 +409,10 @@ $espandi = {
   if ($stato.visibile -or -not $stato.pronta) { return }
   $stato.visibile = $true
   & $manda @{ t = 'visibile'; v = $true }
+  # riaperta dal cristallo: se l'ultimo controllo degli aggiornamenti è di più di 5 minuti fa, se ne fa uno subito
+  if ($stato.ultimoControllo -and ((Get-Date) - $stato.ultimoControllo).TotalMinutes -ge 5 -and -not $nuovaCartella) {
+    $controlloApp.Stop(); $controlloApp.Interval = [TimeSpan]::FromSeconds(2); $controlloApp.Start()
+  }
   & $sistema
   # il cristallo si rimpicciolisce fino a diventare il logo dell'app, che intanto si apre attorno a lui
   $s = & $scalaLogo
@@ -474,6 +479,8 @@ $web.Add_WebMessageReceived({ param($s, $e)
         'logo' { $stato.logo = @{ x = [double]$j.x; y = [double]$j.y; w = [double]$j.w } }
         'esci' { & $esci }
         'errore-pagina' { Scrivi-Registro "pagina: $($j.msg)" }
+        # trasparenza della finestra (dal cursore nell'intestazione): dal 30% al 100%
+        'opacita' { $form.Opacity = [Math]::Max(0.3, [Math]::Min(1.0, [double]$j.v)) }
         'login' { & $avviaLogin }
         'logout' { Remove-Item $fileToken -ErrorAction SilentlyContinue }
         'apri' { if ($j.url -match '^https://') { Start-Process $j.url } }
@@ -522,7 +529,7 @@ $rispostaToken = { param($r)
 $versioneLauncher = [Wisp.Aggiorna]::Versione($cartellaApp)
 $web.Add_NavigationCompleted({
   # la pagina sa così che il launcher è di quelli che si aggiornano da soli (i pacchetti fino alla 1.1.0 non lo erano)
-  & $manda @{ t = 'launcher'; versione = $versioneLauncher }
+  & $manda @{ t = 'launcher'; versione = $versioneLauncher; opacita = $true }
   if (-not $stato.pronta) { $stato.pronta = $true; & $espandi; $controlloApp.Start() }
 })
 
@@ -533,13 +540,16 @@ $controlloApp.Interval = [TimeSpan]::FromSeconds(8)
 $controlloApp.Add_Tick({
   $controlloApp.Interval = [TimeSpan]::FromMinutes(30)
   if ($nuovaCartella) { return }
+  $stato.ultimoControllo = Get-Date
   $cfg = $null; try { $cfg = Get-Content (Join-Path $cartellaApp 'config.json') -Raw | ConvertFrom-Json } catch {}
   if (-not $cfg -or -not $cfg.repo) { return }
   [Wisp.Aggiorna]::Controlla($form, $cfg.repo, $(if ($cfg.ramo) { $cfg.ramo } else { 'main' }), $cartellaApp, $cartellaDati, [Action[string]] { param($r) & $aggiornamentoPronto $r })
 })
 $aggiornamentoPronto = { param($r)
-  if (-not $r) { return }
+  if (-not $r) { if ($stato.chiesto) { Scrivi-Registro "controllo aggiornamenti: già all'ultima versione ($([Wisp.Aggiorna]::Versione($cartellaApp)))" }; $stato.chiesto = $false; return }
+  $stato.chiesto = $false
   if ($r -like 'errore:*') { Scrivi-Registro "aggiornamento app: $r"; return }
+  Scrivi-Registro "aggiornamento scaricato: versione $([Wisp.Aggiorna]::Versione($r)) in $r"
   $script:nuovaCartella = $r
   Set-Content $filePunta $r
   & $manda @{ t = 'app-aggiornata'; versione = [Wisp.Aggiorna]::Versione($r) }
@@ -574,6 +584,8 @@ $img.Add_MouseLeftButtonDown({
   if ($mosso -lt 4) { & $espandi } else { & $salvaPos }
 })
 $vApri.Add_Click({ & $espandi })
+# controllo subito, senza aspettare i 30 minuti (il risultato finisce nel registro e, se c'è, la versione nuova si carica)
+$vAgg.Add_Click({ $stato.chiesto = $true; $controlloApp.Stop(); $controlloApp.Interval = [TimeSpan]::FromMilliseconds(200); $controlloApp.Start() })
 $vAdmin.Add_Click({ & $avviaLogin })
 $vEsci.Add_Click({ & $esci })
 
