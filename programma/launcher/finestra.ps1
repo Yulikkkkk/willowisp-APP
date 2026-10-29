@@ -219,16 +219,21 @@ namespace Wisp {
 }
 '@
 
-# al primo avvio su un PC: collegamento sul desktop con l'icona del cristallo (una volta sola)
+# collegamento sul desktop con l'icona del cristallo. Si crea al primo avvio e si rifà quando il pacchetto è nuovo
+# o è stato spostato (il segno ricorda per quale cartella è stato fatto): un'icona rimasta da un pacchetto vecchio
+# aprirebbe ancora quello. Se lo si cancella apposta, per la stessa cartella resta cancellato.
 $segnoCollegamento = Join-Path $cartellaDati 'collegamento.txt'
-if (-not (Test-Path $segnoCollegamento)) {
+$fattoPer = if (Test-Path $segnoCollegamento) { "$(Get-Content $segnoCollegamento -Raw -Encoding UTF8)".Trim() } else { '' }
+if ($fattoPer -ne $radice) {
   try {
     $sh = New-Object -ComObject WScript.Shell
     $l = $sh.CreateShortcut((Join-Path ([Environment]::GetFolderPath('Desktop')) 'willowisp app.lnk'))
-    $l.TargetPath = Join-Path $radice 'willowisp app.vbs'; $l.WorkingDirectory = $radice; $l.IconLocation = "$fileIco,0"; $l.Description = 'Guide della gilda willØwisp'
+    # l'icona viene dalla cartella del pacchetto: quelle scaricate negli aggiornamenti vengono cancellate col tempo
+    $l.TargetPath = Join-Path $radice 'willowisp app.vbs'; $l.WorkingDirectory = $radice; $l.IconLocation = "$(Join-Path $radice 'app\img\cristallo.ico'),0"; $l.Description = 'Guide della gilda willØwisp'
     $l.Save()
+    Scrivi-Registro "collegamento sul desktop per $radice"
   } catch { Scrivi-Registro "collegamento: $_" }
-  Set-Content $segnoCollegamento (Get-Date)
+  Set-Content $segnoCollegamento $radice -Encoding UTF8
 }
 
 $filePunta = Join-Path $cartellaDati 'app-attuale.txt'
