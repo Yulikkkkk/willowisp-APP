@@ -563,8 +563,10 @@ function piazzaMappa(g) {
   p.style.top = y + 'px';
   p.style.transformOrigin = `${Math.round(r.left - x + 30)}px ${giu ? 'top' : 'bottom'}`;
 }
-document.addEventListener('mouseover', e => { const g = e.target.closest('.vola > .grilletto'); if (g) piazzaMappa(g); });
-const ripiazzaMappa = () => { const g = document.querySelector('.vola > .grilletto:hover'); if (g) piazzaMappa(g); };
+// la mappa aperta (cursore sul pulsante): solo allora scorrere o ridimensionare la deve risistemare
+let mappaAperta = null;
+document.addEventListener('mouseover', e => { mappaAperta = e.target.closest('.vola > .grilletto'); if (mappaAperta) piazzaMappa(mappaAperta); });
+const ripiazzaMappa = () => { if (mappaAperta && mappaAperta.isConnected && mappaAperta.matches(':hover')) piazzaMappa(mappaAperta); };
 addEventListener('scroll', ripiazzaMappa, { passive: true });
 addEventListener('resize', ripiazzaMappa);
 /* città della palestra di un gruppo (dal nodeId della sua prima voce) */
@@ -577,6 +579,16 @@ function cittaGruppo(regione, gr) {
 const vista = $('#vista');
 const FRECCIA = '<span class="freccia"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></span>';
 let restaQui = false;   // ridisegno dopo una modifica: niente animazione né ritorno in cima
+/* dissolvenza morbida ma leggera: solo opacità (la fa la scheda grafica, niente copie della pagina vecchia).
+   Non si sfuma la pagina intera: un contenitore semitrasparente spegne la sfocatura dei riquadri di vetro
+   (backdrop-filter) e a fine dissolvenza il vetro «scatterebbe». Si sfumano i riquadri e il resto, ognuno per conto suo. */
+const VETRO = '.voce, .nodo, details.info, .team-attuale, .lead, .avviso, .bottone, .navi-b, .cerca';
+function dissolvi(el) {
+  [...el.children].forEach(x => {
+    if (!x.matches(VETRO) && x.querySelector(VETRO)) dissolvi(x);
+    else x.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 420, easing: 'cubic-bezier(.25, .1, .25, 1)' });
+  });
+}
 function mostra(html, briciole = [], casa = false) {
   const y = window.scrollY;
   vista.innerHTML = html;
@@ -592,8 +604,7 @@ function mostra(html, briciole = [], casa = false) {
     // tornando indietro si riparte da dove si era (la posizione è salvata nella cronologia), altrimenti dall'alto
     const prima = history.state && history.state.y;
     window.scrollTo(0, prima || 0);
-    // dissolvenza morbida ma leggera: solo opacità (la fa la scheda grafica, niente copie della pagina vecchia)
-    vista.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 420, easing: 'cubic-bezier(.25, .1, .25, 1)' });
+    dissolvi(vista);
   }
   const cerca = vista.querySelector('.cerca');
   if (cerca) cerca.addEventListener('input', () => filtra(cerca));
@@ -655,6 +666,8 @@ function vistaHome(cat) {
   if (cat === 'e4' || cat === 'gym') {
     const t = teamAttuale(cat), ti = listaTeam(cat).indexOf(t);
     corpo += cardTeam(cat, t);
+    // il Pokepaste del team scelto, da consultare prima di partire (colori come nelle sue guide)
+    if (t) { colAttivo = t.guide && t.guide[0] ? coloriPer(t.guide[0].guida) : null; corpo += pannelloPaste(t.id, t.pokepaste, 'Pokepaste del team', '', {}, t); }
     corpo += `<h2>Regioni</h2><div class="lista opzioni">`;
     corpo += (t ? t.guide : []).map((g, i) => {
       const gruppi = g.gruppi || [];
@@ -675,7 +688,7 @@ function vistaHome(cat) {
       <span class="det"><span${ed(CC, ['raid', ri, 'luogo'], 'riga')}>${esc(L(r.luogo || (MOD ? '＋ luogo' : '')))}</span> · ${r.strategie.length} ${r.strategie.length === 1 ? 'strategia' : 'strategie'}</span></span>${az(CC, ['raid', ri], 'su giu del')}${FRECCIA}</a>`).join('')}</div>`;
     corpo += piu(CC, ['raid'], 'Nuovo raid', 'raid');
   }
-  mostra(`<div class="schede">${schede}</div><div class="titolone"><h1${ed(CC, ['titoli', cat, 0], 'riga', { base: TITOLI[cat] })}>${esc(titoloCat(cat, 0))}</h1><p${ed(CC, ['titoli', cat, 1], 'riga', { base: TITOLI[cat] })}>${esc(titoloCat(cat, 1))}</p></div>${corpo}`, [], true);
+  mostra(`<div class="schede">${schede}</div><div class="titolone"><h1 style="--n:${titoloCat(cat, 0).length}"${ed(CC, ['titoli', cat, 0], 'riga', { base: TITOLI[cat] })}>${esc(titoloCat(cat, 0))}</h1><p${ed(CC, ['titoli', cat, 1], 'riga', { base: TITOLI[cat] })}>${esc(titoloCat(cat, 1))}</p></div>${corpo}`, [], true);
 }
 /* scelta del team per la categoria: viene ricordato */
 function vistaSceltaTeam(cat) {
@@ -696,11 +709,16 @@ function vistaRaid(id) {
     <h2>Strategie</h2><div class="lista opzioni">${voci}</div>${piu(CC, ['raid', ri, 'strategie'], 'Strategia', 'strategia')}<div class="azioni">${INDIETRO}</div>`, [['Raid', '#/c/raid'], [r.boss]]);
 }
 
-/* pannello con i Pokepaste ricreati dentro l'app */
-function pannelloPaste(chiave, url, titolo = 'Pokepaste del team', extra = '', extraSet = {}) {
+/* pannello con i Pokepaste ricreati dentro l'app.
+   Con «team» il pannello è quello del team scelto: in evidenza, con il nome del team e i suoi Pokémon già nel titolo. */
+function pannelloPaste(chiave, url, titolo = 'Pokepaste del team', extra = '', extraSet = {}, team = null) {
   const testo = testoPaste(chiave);
   const modifica = MOD ? `<button type="button" class="bottone ed-apri"${ed('paste.json', [chiave], 'paste')}>✎ Modifica il Pokepaste</button>` : '';
-  if (!testo) return MOD || extra ? `<details class="info"${MOD ? ' open' : ''}><summary>${esc(titolo)}</summary><div class="contenuto">${extra}${modifica ? `<div class="paste-azioni">${modifica}</div>` : ''}</div></details>` : '';
+  const classe = team ? 'info paste-team' : 'info';
+  const sommario = team
+    ? `<summary><span class="pt-testo"><span class="pt-etichetta">${esc(titolo)}</span><b>${esc(team.nome)}</b></span><span class="sprites-team">${(team.pokemon || []).map(p => imgSprite(p, '')).join('')}</span><span class="pt-apri">Apri</span></summary>`
+    : `<summary>${esc(titolo)}</summary>`;
+  if (!testo) return MOD || extra ? `<details class="${classe}"${MOD ? ' open' : ''}>${sommario}<div class="contenuto">${extra}${modifica ? `<div class="paste-azioni">${modifica}</div>` : ''}</div></details>` : '';
   const set = leggiPaste(testo);
   const col = colAttivo;
   const schede = set.map(s => {
@@ -710,7 +728,7 @@ function pannelloPaste(chiave, url, titolo = 'Pokepaste del team', extra = '', e
       <span class="str">${esc(NOMI_TIPO[tipoDi(s.specie)] || '')}${s.strumento ? ' · @ ' + esc(s.strumento) : ''}</span></div></div>${righe}
       ${s.mosse.length ? `<ul>${s.mosse.map(m => `<li>${colora(m, col, col && col.specie.has(s.specie) ? s.specie : null)}</li>`).join('')}</ul>` : ''}${extraSet[slug(s.specie)] || ''}</div>`;
   }).join('');
-  return `<details class="info"${MOD ? ' open' : ''}><summary>${esc(titolo)}</summary><div class="contenuto">
+  return `<details class="${classe}"${MOD ? ' open' : ''}>${sommario}<div class="contenuto">
     <div class="paste">${schede}</div>${extra}
     <div class="paste-azioni"><button class="bottone" data-copia="${esc(chiave)}">Copia il testo</button>${modifica}
     ${url ? `<a class="chip" href="${esc(url)}" target="_blank" rel="noopener">originale su pokepast.es</a>` : ''}</div></div></details>`;
@@ -741,13 +759,14 @@ function vistaGuida(id, g, gruppo) {
   const bric = briciolaGuida(id, g);
   let h = `<h1${ed(D, ['title'], 'riga')}>${esc(L(g.title))}</h1>`;
   h += strisciaRegioni(id);
+  // il Pokepaste del team subito sotto il titolo, prima di tutto il resto
+  if (c.team && c.sez !== 'raid') h += pannelloPaste(c.team.id, c.team.pokepaste, 'Pokepaste del team', '', {}, c.team);
   if (MOD && !D) h += `<button type="button" class="bottone ed-apri ed-grande" data-raid="${esc(id.slice(5))}">✎ Modifica questo raid (turni, giocatori, testi)</button>`;
   if (g.lead || (MOD && D)) h += `<div class="lead"${ed(D, ['lead'])}>${g.lead ? markup(g.lead) : '<span class="ed-vuoto">＋ testo introduttivo</span>'}</div>`;
   if (g.warning) h += [].concat(g.warning).map((w, i) => `<div class="avviso"${ed(D, Array.isArray(g.warning) ? ['warning', i] : ['warning'])}>${markup(w)}</div>`).join('');
   else if (MOD && D) h += `<div class="avviso"${ed(D, ['warning'])}><span class="ed-vuoto">＋ avviso</span></div>`;
   if (c.sez === 'raid') h += sezioniRaid(id, g);
   else {
-    if (c.team) h += pannelloPaste(c.team.id, c.team.pokepaste);
     if (g.info) h += g.info.map((s, i) => sezioneInfo(s, D, i)).join('');
     if (MOD && D) h += piu(D, ['info'], 'Sezione informativa', 'info');
   }
@@ -819,8 +838,28 @@ const righeInfo = righe => (righe || []).map(r => {
   if (/^https?:\/\//.test(r)) return `<p><a class="chip" href="${esc(r)}" target="_blank" rel="noopener">${/youtu/.test(r) ? 'Video' : 'Documento originale'}</a></p>`;
   return `<p>${markup(r)}</p>`;
 }).join('');
+/* tabella delle mosse dei raid: per ogni turno, di ogni giocatore lo sprite del Pokémon e la mossa; in fondo i PS del boss.
+   Le mosse sono scritte «Pokémon — Mossa»: markup traduce e colora la frase intera, qui si tiene solo la parte della mossa. */
+function tabellaTurni(t) {
+  const cella = (testo, team) => {
+    if (!testo || testo === '—') return '<td class="tt-poke"></td><td class="tt-mossa tt-vuota">—</td>';
+    const i = testo.indexOf(' — ');
+    const sinistra = i < 0 ? testo : testo.slice(0, i);
+    // il Pokémon è il nome del team con cui comincia la cella (o il primo nome, se il team non c'è)
+    const poke = team.find(p => sinistra.startsWith(p)) || (sinistra.match(/^[A-Z][\w.'-]+(?: [A-Z][\w.'-]+)?/) || [''])[0];
+    const nota = sinistra.slice(poke.length).trim();
+    let mossa;
+    if (i < 0) mossa = markup(testo.slice(poke.length).trim() || testo);
+    else { const html = markup(testo), j = html.indexOf(' — '); mossa = j < 0 ? html : html.slice(j + 3); }
+    const sprite = poke ? imgSprite(poke, 'tt-sprite', ` title="${esc(L(poke))}"`) : '';
+    return `<td class="tt-poke">${sprite}</td><td class="tt-mossa">${mossa}${i >= 0 && nota ? `<small>${markup(nota)}</small>` : ''}</td>`;
+  };
+  return `<div class="scroll-x tt-scorri"><table class="tabella-mosse"><thead><tr><th>Turno</th>${t.pos.map(p => `<th colspan="2">${esc(p)}</th>`).join('')}<th>PS boss</th></tr></thead>
+    <tbody>${t.righe.map((r, k) => `<tr><th scope="row">T${esc(String(r.n))}</th>${r.mosse.map((m, q) => cella(m, t.team[q] || [])).join('')}<td class="tt-ps">${k === 0 ? imgSprite(t.boss, 'tt-sprite', ` title="${esc(L(t.boss))}"`) : ''}${esc(r.hp)}</td></tr>`).join('')}</tbody></table></div>`;
+}
 function sezioneInfo(s, D, i) {
   let corpo = '';
+  if (s.turni) corpo += tabellaTurni(s.turni);
   if (s.tabella) {
     corpo += `<div class="scroll-x"><table class="tabella-turni"><tr>${s.tabella.intestazione.map(c => `<th>${esc(c)}</th>`).join('')}</tr>
       ${s.tabella.righe.map(r => `<tr>${r.map(c => `<td>${markup(c)}</td>`).join('')}</tr>`).join('')}</table></div>`;
@@ -844,7 +883,7 @@ function sezioniRaid(id, g) {
   const R = docGuida(id), sid = id.slice(5);
   const gruppi = { luogo: [], avversari: [], crediti: [], checklist: [], build: [], altro: [] };
   (g.info || []).forEach((s, i) => {
-    if (s.tabella) return gruppi.altro.push([s, null]);   // tabella dei turni: generata, non si modifica qui
+    if (s.tabella || s.turni) return gruppi.altro.push([s, null]);   // tabella dei turni: generata, non si modifica qui
     if (/^build/i.test(s.titolo || '')) return gruppi.build.push([s, i]);
     const cat = SEZIONI_RAID.find(x => x[2].test(s.titolo || ''));
     gruppi[cat ? cat[0] : 'altro'].push([s, i]);
@@ -938,6 +977,8 @@ function vistaNodo(id, g, percorso) {
     ? `<div class="testa">${imgRitratto(gr.portrait, 'ritratto grande')}<div><h1>${esc(L(gr.name))}</h1><div class="det">${esc(L(g.title))}</div></div></div>`
     : `<h1>${esc(L(g.title))}</h1>`;
   h += strisciaRegioni(id);
+  // nelle Gym Rerun il Pokepaste del team è a portata di mano anche dentro ogni palestra
+  if (c.sez === 'gym' && c.team) h += pannelloPaste(c.team.id, c.team.pokepaste, 'Pokepaste del team', '', {}, c.team);
   if (MOD && !D0) h += `<button type="button" class="bottone ed-apri ed-grande" data-raid="${esc(id.slice(5))}">✎ Modifica questo raid (turni, giocatori, testi)</button>`;
   if (percorso.length > 1 && etichette.some(Boolean)) {
     h += `<div class="percorso">${etichette.map((t, i) => t ? `<a href="${href('g', id, percorso.slice(0, i + 1).join('~'))}">${piano(t)}</a>` : '').join('')}</div>`;
@@ -956,10 +997,18 @@ function vistaNodo(id, g, percorso) {
     h += `<div class="opzioni"><a class="voce" href="${href('g', id, base + '~' + b.nodeId)}"><span class="corpo"><span class="titolo">Continua →</span></span>${az(D, [...P, 'branch'], 'dest del', { goto: true })}</a></div>`;
   } else if (b && b.options && b.options.length) {
     if (b.prompt || (MOD && D)) h += `<p class="domanda"${ed(D, [...P, 'branch', 'prompt'], 'riga')}>${b.prompt ? markup(b.prompt) : '＋ domanda (es. «Com\'è andata?»)'}</p>`;
-    // «prosegui» solo se le scelte sono tutte situazioni che possono anche non capitare («Se … :»);
-    // se la guida dice chi entra dopo o dà alternative complete, la strada è una di quelle e il pulsante non serve
-    const situazione = l => /^(⚠|se\b|if\b|nel caso|in caso|quando|qualora)/i.test(String(l).replace(/\{[#\w][#\w ]*:([^}]*)\}/g, '$1').trim());
-    const avanti = g.groups && !g.noNext && gi >= 0 && b.options.every(o => situazione(o.label)) ? opzione(href('g', id, base + '~!fine'), 'Nessuna di queste → prosegui', b.options.length, null, 'prosegui') : '';
+    // «prosegui» solo se le scelte sono casi che possono anche non capitare:
+    // - tutte situazioni («Se … :»), oppure
+    // - nelle Gym Rerun, varianti («vs LANTURN:», «Con PIOVISCHIO:», «Nessun …:») quando il passaggio ha già la sua
+    //   strategia: la strada normale è quella del passaggio, le scelte servono solo se capita quel caso.
+    //   (Nelle altre guide «vs Gengar veloce / lento» copre tutti i casi: lì resta la regola dei «Se …».)
+    // Se la guida dice chi entra dopo, o le scelte coprono tutti i casi senza una strategia comune, il pulsante non serve.
+    const pulito = l => String(l).replace(/\{[#\w][#\w ]*:([^}]*)\}/g, '$1').trim();
+    const situazione = l => /^(⚠|se\b|if\b|nel caso|in caso|quando|qualora)/i.test(pulito(l));
+    const variante = l => situazione(l) || /^(vs|con|nessun[oa]?|senza)\b/i.test(pulito(l));
+    const haStrategia = (n.steps || []).some(s => s.kind === 'action' || s.kind === 'fly');
+    const facoltative = b.options.every(o => situazione(o.label)) || (c.sez === 'gym' && haStrategia && b.options.every(o => variante(o.label)));
+    const avanti = g.groups && !g.noNext && gi >= 0 && facoltative ? opzione(href('g', id, base + '~!fine'), 'Nessuna di queste → prosegui', b.options.length, null, 'prosegui') : '';
     h += `<div class="opzioni${b.options.length > 4 ? ' griglia' : ''}">${b.options.map((o, i) => opzione(href('g', id, base + '~' + o.nodeId), o.label, i, o.portrait, '', D, [...P, 'branch', 'options', i])).join('')}</div>`;
     h += piu(D, [...P, 'branch', 'options'], 'Situazione / scelta', 'opzione');
     if (avanti) h += `<div class="opzioni">${avanti}</div>`;
@@ -1148,7 +1197,9 @@ function espandiRaid(id, src) {
     };
   });
   const info = [...(src.info || [])];
-  if (turni.length) info.push({ titolo: 'Tabella delle mosse', tabella: { intestazione: ['T', ...pos, 'PS'], righe: turni.map(t => [String(t.n), ...pos.map(q => (t.mosse || {})[q] || '—'), t.hp || '']) } });
+  if (turni.length) info.push({ titolo: 'Tabella delle mosse', turni: { boss: src.boss, pos,
+    team: pos.map(q => ((src.giocatori || {})[q] || {}).team || []),
+    righe: turni.map(t => ({ n: t.n, hp: t.hp || '', mosse: pos.map(q => (t.mosse || {})[q] || '') })) } });
   return { id: 'raid_' + id, title: src.titolo, lead: src.lead, warning: src.avviso, groupPrompt: 'Scegli la tua posizione', noNext: true, info, groups, nodes };
 }
 
@@ -1161,6 +1212,8 @@ async function aggiornaDaGitHub(token) {
 /* versione nuova dell'app scaricata dal launcher: si ricarica subito, se non si sta modificando qualcosa */
 if (ospite) ospite.addEventListener('message', e => {
   let m = {}; try { m = typeof e.data === 'string' ? JSON.parse(e.data) : e.data; } catch { return; }
+  // chiusa nel cristallo la pagina resta viva: si fermano le animazioni, così non lavora per niente (nemmeno mentre si gioca)
+  if (m.t === 'visibile') { document.documentElement.classList.toggle('in-pausa', !m.v); return; }
   if (m.t !== 'app-aggiornata') return;
   if (MOD || document.querySelector('.finestrella-sfondo')) { avviso(`App aggiornata alla versione ${m.versione}: sarà attiva al prossimo avvio.`, 5000); return; }
   avviso(`App aggiornata alla versione ${m.versione} ✓`, 2000);

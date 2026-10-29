@@ -19,14 +19,27 @@ $filePos = Join-Path $cartellaDati 'cristallo.txt'
 $fileFinestra = Join-Path $cartellaDati 'finestra.txt'
 $fileIco = Join-Path $cartellaApp 'img\cristallo.ico'
 $url = 'https://willowisp.local/index.html?app=1'
-function Scrivi-Registro($m) { Add-Content -Path $registro -Value ('{0:HH:mm:ss} {1}' -f (Get-Date), $m) }
+function Scrivi-Registro($m) { try { Add-Content -Path $registro -Value ('{0:yyyy-MM-dd HH:mm:ss} {1}' -f (Get-Date), $m) } catch {} }
+# l'app parte nascosta: se qualcosa va storto non deve restare invisibile senza dire niente
+function Avvisa($testo) { [void][System.Windows.Forms.MessageBox]::Show("$testo`n`nDettagli nel file: $registro", 'willowisp app', 'OK', 'Warning') }
+trap { Scrivi-Registro "errore all'avvio (riga $($_.InvocationInfo.ScriptLineNumber)): $_"; Avvisa "willowisp app non è riuscita ad aprirsi.`n`n$_"; break }
+Scrivi-Registro "avvio $((Get-Content (Join-Path $cartellaApp 'versione.json') -Raw -ErrorAction SilentlyContinue) -replace '\s+', ' ') da $cartellaApp"
 
-if (-not (Test-Path "${env:ProgramFiles(x86)}\Microsoft\EdgeWebView\Application")) { Start-Process (Join-Path $cartellaApp 'index.html'); return }
+# il motore delle pagine (WebView2 Runtime, quello di Edge): si chiede direttamente a lui se c'è,
+# così vale sia l'installazione per tutto il PC sia quella solo per l'utente
+$versioneWV = $null
 try {
   $env:PATH = "$cartellaWV;$env:PATH"
   Add-Type -Path (Join-Path $cartellaWV 'Microsoft.Web.WebView2.Core.dll')
   Add-Type -Path (Join-Path $cartellaWV 'Microsoft.Web.WebView2.WinForms.dll')
-} catch { Scrivi-Registro "WebView2: $_"; Start-Process (Join-Path $cartellaApp 'index.html'); return }
+  $versioneWV = [Microsoft.Web.WebView2.Core.CoreWebView2Environment]::GetAvailableBrowserVersionString([NullString]::Value)
+} catch { Scrivi-Registro "WebView2: $_" }
+if (-not $versioneWV) {
+  $r = [System.Windows.Forms.MessageBox]::Show("Per aprire willowisp app serve «Microsoft Edge WebView2 Runtime», che su questo PC non c'è.`n`nPremi OK per aprire la pagina di Microsoft da cui scaricarlo: installalo e riapri l'app.`nIntanto le guide si aprono nel browser.", 'willowisp app', 'OKCancel', 'Information')
+  if ("$r" -eq 'OK') { Start-Process 'https://go.microsoft.com/fwlink/p/?LinkId=2124703' }
+  Start-Process (Join-Path $cartellaApp 'index.html'); return
+}
+Scrivi-Registro "WebView2 $versioneWV"
 
 Add-Type -ReferencedAssemblies System.Windows.Forms, System.Drawing -TypeDefinition @'
 using System;
@@ -56,11 +69,14 @@ namespace Wisp {
     [DllImport("dwmapi.dll")] public static extern int DwmSetWindowAttribute(IntPtr h, int a, ref int v, int s);
     // trascinare / ridimensionare: si fa credere a Windows che il clic sia sulla barra o sul bordo
     public static void Trascina(IntPtr h, int ht) { ReleaseCapture(); SendMessage(h, 0xA1, new IntPtr(ht), IntPtr.Zero); }
-    // niente animazioni di Windows, angoli arrotondati, nessun contorno
+    // niente animazioni di Windows, nessun contorno e nessuna ombra di sistema: Windows 11 la disegnerebbe
+    // attorno al rettangolo della finestra anche quando l'app è chiusa nel cristallo (l'«alone» scuro).
+    // Gli angoli arrotondati li fa già la regione (Tonda).
     public static void Stile(IntPtr h) {
-      int v = 1; DwmSetWindowAttribute(h, 3, ref v, 4);
-      v = 2; DwmSetWindowAttribute(h, 33, ref v, 4);
-      v = unchecked((int)0xFFFFFFFE); DwmSetWindowAttribute(h, 34, ref v, 4);
+      int v = 1; DwmSetWindowAttribute(h, 3, ref v, 4);     // DWMWA_TRANSITIONS_FORCEDISABLED
+      v = 1; DwmSetWindowAttribute(h, 2, ref v, 4);         // DWMWA_NCRENDERING_POLICY = DISABLED: niente ombra
+      v = 1; DwmSetWindowAttribute(h, 33, ref v, 4);        // DWMWA_WINDOW_CORNER_PREFERENCE = DONOTROUND
+      v = unchecked((int)0xFFFFFFFE); DwmSetWindowAttribute(h, 34, ref v, 4);   // DWMWA_BORDER_COLOR = nessuno
     }
     public static void InCima(IntPtr h) { SetWindowPos(h, new IntPtr(-1), 0, 0, 0, 0, 0x0013); }
 
@@ -217,13 +233,21 @@ if (-not (Test-Path $segnoCollegamento)) {
 
 $filePunta = Join-Path $cartellaDati 'app-attuale.txt'
 
-# già aperta? la si riporta fuori dal cristallo e basta
+# già aperta (magari chiusa nel cristallo, o col cristallo finito fuori schermo)? le si chiede di farsi vedere e basta
 $mutex = New-Object Threading.Mutex($false, 'Local\willowisp-app')
 if (-not $mutex.WaitOne(0)) {
-  $gia = [Wisp.Win]::FindWindow([NullString]::Value, 'willowisp app')
-  if ($gia -ne [IntPtr]::Zero) { [void][Wisp.Win]::SetForegroundWindow($gia) }
+  try { [void][Threading.EventWaitHandle]::OpenExisting('Local\willowisp-app-apri').Set() }
+  catch { $gia = [Wisp.Win]::FindWindow([NullString]::Value, 'willowisp app'); if ($gia -ne [IntPtr]::Zero) { [void][Wisp.Win]::SetForegroundWindow($gia) } }
   return
 }
+$richiamo = New-Object Threading.EventWaitHandle($false, [Threading.EventResetMode]::AutoReset, 'Local\willowisp-app-apri')
+# siamo l'unica app aperta: i processi di WebView2 rimasti da una sessione chiusa male (stessa cartella dei dati)
+# impedirebbero al motore di partire, quindi si chiudono
+try {
+  if (Get-Process msedgewebview2 -ErrorAction SilentlyContinue) { Get-CimInstance Win32_Process -Filter "Name='msedgewebview2.exe'" -ErrorAction Stop |
+    Where-Object { $_.CommandLine -like "*$(Join-Path $cartellaDati 'webview2')*" } |
+    ForEach-Object { Scrivi-Registro "chiudo un WebView2 rimasto aperto ($($_.ProcessId))"; Stop-Process -Id $_.ProcessId -Force -ErrorAction SilentlyContinue } }
+} catch {}
 
 $dpi = [System.Windows.Forms.Screen]::PrimaryScreen.Bounds.Width / [Windows.SystemParameters]::PrimaryScreenWidth
 [Wisp.Win]::Raggio = [int](16 * $dpi)
@@ -245,6 +269,13 @@ if (Test-Path $fileFinestra) {
   if ($p.Count -ge 4) { $form.Size = New-Object Drawing.Size ([int]$p[2]), ([int]$p[3]) }
 }
 $salvaFinestra = { "$($form.Left);$($form.Top);$($form.Width);$($form.Height)" | Set-Content $fileFinestra }
+# chiusa nel cristallo la finestra va fuori da tutti gli schermi: anche invisibile, al suo posto Windows lascerebbe
+# un'impronta scura sul desktop. Quando si riapre, $sistema la rimette dove sta il cristallo.
+$via = {
+  $vs = [System.Windows.Forms.SystemInformation]::VirtualScreen
+  $form.Location = New-Object Drawing.Point ($vs.Left - $form.Width - 400), ($vs.Top - $form.Height - 400)
+}
+& $via
 
 $env:WEBVIEW2_ADDITIONAL_BROWSER_ARGUMENTS = '--disable-features=Translate,CalculateNativeWinOcclusion --disable-backgrounding-occluded-windows --disable-renderer-backgrounding'
 $web = New-Object Microsoft.Web.WebView2.WinForms.WebView2
@@ -302,8 +333,21 @@ $vEsci = New-Object Windows.Controls.MenuItem; $vEsci.Header = 'Esci'
 $img.ContextMenu = $menu
 
 # posizione del cristallo (ricordata): Left/Top della finestra trasparente
-$icona.Left = ($area.Right * $scala) - $LATO + 20; $icona.Top = 110
-if (Test-Path $filePos) { $p = (Get-Content $filePos) -split ';'; if ($p.Count -eq 2) { $icona.Left = [double]$p[0]; $icona.Top = [double]$p[1] } }
+# il centro del cristallo deve cadere su uno schermo che c'è ancora (monitor staccato, risoluzione cambiata…),
+# altrimenti il cristallo resterebbe irraggiungibile e l'app non si aprirebbe più
+$suUnoSchermo = { param($l, $t)
+  $c = New-Object Drawing.Point ([int](($l + $LATO / 2) / $scala)), ([int](($t + $LATO / 2) / $scala))
+  [bool]([System.Windows.Forms.Screen]::AllScreens | Where-Object { $_.WorkingArea.Contains($c) })
+}
+$posIniziale = { $icona.Left = ($area.Right * $scala) - $LATO + 20; $icona.Top = 110 }
+& $posIniziale
+if (Test-Path $filePos) {
+  try {
+    $p = (Get-Content $filePos) -split ';'
+    if ($p.Count -eq 2 -and (& $suUnoSchermo ([double]$p[0]) ([double]$p[1]))) { $icona.Left = [double]$p[0]; $icona.Top = [double]$p[1] }
+    else { Scrivi-Registro "il cristallo era fuori dagli schermi: torna al suo posto" }
+  } catch { Scrivi-Registro "posizione del cristallo: $_" }
+}
 $salvaPos = { "$($icona.Left);$($icona.Top)" | Set-Content $filePos }
 
 # dove va l'app: il suo logo (il cristallo in alto a sinistra) cade esattamente dove sta il cristallo galleggiante
@@ -321,13 +365,21 @@ $sistema = {
 $cristalloSulLogo = {
   $icona.Left = ($form.Left + $stato.logo.x * $dpi) * $scala - $LATO / 2
   $icona.Top = ($form.Top + $stato.logo.y * $dpi) * $scala - $LATO / 2
+  # logo fuori dallo schermo (app trascinata oltre il bordo): il cristallo resta dentro, sul bordo più vicino
+  if (-not (& $suUnoSchermo $icona.Left $icona.Top)) {
+    $c = New-Object Drawing.Point ([int](($icona.Left + $LATO / 2) / $scala)), ([int](($icona.Top + $LATO / 2) / $scala))
+    $wa = [System.Windows.Forms.Screen]::FromPoint($c).WorkingArea
+    $mezzo = 32 / $scala
+    $cx = [Math]::Max($wa.Left + $mezzo, [Math]::Min($wa.Right - $mezzo, $c.X)); $cy = [Math]::Max($wa.Top + $mezzo, [Math]::Min($wa.Bottom - $mezzo, $c.Y))
+    $icona.Left = $cx * $scala - $LATO / 2; $icona.Top = $cy * $scala - $LATO / 2
+  }
   & $salvaPos
 }
 $scalaLogo = { [Math]::Max(.3, [Math]::Min(1, $stato.logo.w / 58)) }
 # l'app si apre/chiude con un cerchio che cresce dal cristallo (animazione in Wisp.Win.Rivela)
 $finito = [Action] { try {
   $stato.animando = $false
-  if ($stato.apri) { [void]$web.Focus() } else { & $compareCristallo }
+  if ($stato.apri) { [void]$web.Focus() } else { & $via; & $compareCristallo; & $manda @{ t = 'visibile'; v = $false } }
 } catch { Scrivi-Registro "fine animazione: $_" } }
 $avvia = { param($apri, $ms)
   $stato.apri = $apri; $stato.animando = $true
@@ -337,6 +389,7 @@ $avvia = { param($apri, $ms)
 $espandi = {
   if ($stato.visibile -or -not $stato.pronta) { return }
   $stato.visibile = $true
+  & $manda @{ t = 'visibile'; v = $true }
   & $sistema
   # il cristallo si rimpicciolisce fino a diventare il logo dell'app, che intanto si apre attorno a lui
   $s = & $scalaLogo
@@ -369,7 +422,11 @@ $esci = { if ($stato.visibile) { & $cristalloSulLogo }; & $salvaPos; & $salvaFin
 
 # --- messaggi dalla pagina: trascina, bordi, torna nel cristallo
 $web.Add_CoreWebView2InitializationCompleted({ param($s, $e)
-  if (-not $e.IsSuccess) { Scrivi-Registro "WebView2 non parte: $($e.InitializationException)"; return }
+  if (-not $e.IsSuccess) {
+    Scrivi-Registro "WebView2 non parte: $($e.InitializationException)"
+    Avvisa "Il motore dell'app (WebView2) non è partito, quindi le guide si aprono nel browser.`nChiudi willowisp app e riaprila; se succede ancora, riavvia il PC.`n`n$($e.InitializationException.Message)"
+    Start-Process (Join-Path $cartellaApp 'index.html'); & $esci; return
+  }
   $st = $web.CoreWebView2.Settings
   $st.AreDefaultContextMenusEnabled = $false; $st.IsStatusBarEnabled = $false; $st.IsZoomControlEnabled = $false
   $st.AreDevToolsEnabled = $false; $st.AreBrowserAcceleratorKeysEnabled = $false
@@ -503,6 +560,14 @@ $timer.Interval = [TimeSpan]::FromMilliseconds(1000)
 $timer.Add_Tick({ try {
   if ($stato.visibile) { [Wisp.Win]::InCima($form.Handle) }
   if ($icona.IsVisible) { $icona.Topmost = $false; $icona.Topmost = $true }
+  # qualcuno ha riaperto l'app (doppio clic sull'icona) mentre era già aperta: la si fa vedere
+  if ($richiamo.WaitOne(0)) {
+    if ($stato.visibile) { [Wisp.Win]::InCima($form.Handle); [void][Wisp.Win]::SetForegroundWindow($form.Handle) }
+    else {
+      if (-not (& $suUnoSchermo $icona.Left $icona.Top)) { & $posIniziale; & $salvaPos }
+      & $espandi
+    }
+  }
 } catch { Scrivi-Registro $_ } })
 
 try {
@@ -510,5 +575,5 @@ try {
   [void]$web.EnsureCoreWebView2Async($null)
   $timer.Start()
   [System.Windows.Forms.Application]::Run($form)
-} catch { Scrivi-Registro "avvio: $_" }
+} catch { Scrivi-Registro "avvio: $_"; Avvisa "willowisp app si è chiusa per un errore.`n`n$_" }
 $mutex.ReleaseMutex()
