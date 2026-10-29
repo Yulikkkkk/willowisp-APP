@@ -145,6 +145,8 @@ body.ossidiana .crediti { position: relative; max-width: 720px; margin: -150px a
 body.ossidiana .crediti span { font-style: normal; font-weight: 600; letter-spacing: .2em; }
 body.ossidiana .crediti:hover { color: rgba(220, 210, 255, .85); }
 body.ossidiana .crediti .marchio { opacity: .6; transition: opacity .3s; }
+/* il nome dell'autore: in risalto, stesso neon del marchio (lettere bianche, alone rubino) */
+body.ossidiana .crediti .neon { color: #fff; text-shadow: 0 0 4px rgba(231, 53, 85, .95), 0 0 10px rgba(231, 53, 85, .65), 0 0 20px rgba(231, 53, 85, .35); }
 body.ossidiana .crediti:hover .marchio { opacity: 1; }
 body.ossidiana .titolone p { margin-top: 14px; font: 500 15px "Segoe UI", system-ui, sans-serif; letter-spacing: .3px; text-transform: none; color: var(--nebbia); }
 body.ossidiana .titolone::after { width: 190px; height: 2px; margin-top: 16px; border-radius: 2px; background: linear-gradient(90deg, transparent, var(--viola), var(--azzurro), transparent); }

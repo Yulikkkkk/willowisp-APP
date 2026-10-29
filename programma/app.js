@@ -706,7 +706,7 @@ function vistaHome(cat) {
     if (t) corpo += piu(CC, [LISTA[cat], ti, 'guide'], 'Regione', 'regione-' + cat);
   } else if (cat === 'red' || cat === 'hooh') {
     corpo += `<div class="lista opzioni">${listaTeam(cat).map((t, ti) => `<a class="voce grande" href="${href('g', t.guida)}">${cat === 'red' && !MOD ? imgRitratto('red') : spriteEd(t.icona, 'sprite', CC, [LISTA[cat], ti, 'icona'])}
-      <span class="corpo"><span class="titolo"><span${ed(CC, [LISTA[cat], ti, 'nome'], 'riga')}>${esc(L(t.nome))}</span>${t.gilda ? ' <span class="chip" style="color:var(--cristallo-chiaro)">gilda</span>' : ''}</span>
+      <span class="corpo"><span class="titolo"><span${ed(CC, [LISTA[cat], ti, 'nome'], 'riga')}>${esc(L(t.nome))}</span></span>
       <span class="sprites-team"${ed(CC, [LISTA[cat], ti, 'pokemon'], 'squadra')}>${(t.pokemon || []).map(p => imgSprite(p, '')).join('') || (MOD ? '<span class="ed-vuoto">＋ Pokémon</span>' : '')}</span></span>${az(CC, [LISTA[cat], ti], 'su giu del', { guida: t.guida })}${FRECCIA}</a>`).join('')}</div>`;
     corpo += piu(CC, [LISTA[cat]], cat === 'red' ? 'Nuova versione di Red' : 'Nuovo team Ho-Oh', 'team-' + cat);
   } else if (cat === 'raid') {
