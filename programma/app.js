@@ -705,7 +705,7 @@ function vistaRaid(id) {
   if (!r) return vistaErrore('Raid non trovato.');
   const voci = r.strategie.map((s, si) => `<a class="voce grande" href="${href('g', 'raid_' + s.id)}">${spriteEd(s.icona, 'sprite', CC, ['raid', ri, 'strategie', si, 'icona'])}
       <span class="corpo"><span class="titolo"${ed(CC, ['raid', ri, 'strategie', si, 'nome'], 'riga')}>${esc(s.nome)}</span><span class="det"${ed(CC, ['raid', ri, 'strategie', si, 'det'], 'riga')}>${esc(s.det || (MOD ? '＋ descrizione' : ''))}</span></span>${az(CC, ['raid', ri, 'strategie', si], 'su giu del', { raid: s.id })}${FRECCIA}</a>`).join('');
-  mostra(`<div class="testa">${spriteEd(r.icona || r.boss, 'sprite', CC, ['raid', ri, 'icona'])}<div><h1><span${ed(CC, ['raid', ri, 'boss'], 'riga')}>${esc(r.boss)}</span> <span style="color:var(--cristallo-chiaro);font-size:.7em">${'★'.repeat(r.stelle || 0)}</span></h1><div class="det"${ed(CC, ['raid', ri, 'luogo'], 'riga')}>${esc(L(r.luogo || ''))}</div></div></div>
+  mostra(`<div class="testa">${spriteEd(r.icona || r.boss, 'sprite', CC, ['raid', ri, 'icona'])}<div><h1 class="titolo-raid"><span${ed(CC, ['raid', ri, 'boss'], 'riga')}>${esc(r.boss)}</span> <span class="stelle-raid" style="color:var(--cristallo-chiaro);font-size:.7em">${'★'.repeat(r.stelle || 0)}</span></h1><div class="det"${ed(CC, ['raid', ri, 'luogo'], 'riga')}>${esc(L(r.luogo || ''))}</div></div></div>
     <h2>Strategie</h2><div class="lista opzioni">${voci}</div>${piu(CC, ['raid', ri, 'strategie'], 'Strategia', 'strategia')}<div class="azioni">${INDIETRO}</div>`, [['Raid', '#/c/raid'], [r.boss]]);
 }
 
@@ -757,7 +757,7 @@ function vistaGuida(id, g, gruppo) {
   const D = docModificabile(id);
   colAttivo = coloriPer(id);
   const bric = briciolaGuida(id, g);
-  let h = `<h1${ed(D, ['title'], 'riga')}>${esc(L(g.title))}</h1>`;
+  let h = `<h1${c.sez === 'raid' ? ' class="titolo-raid"' : ''}${ed(D, ['title'], 'riga')}>${esc(L(g.title))}</h1>`;
   h += strisciaRegioni(id);
   // il Pokepaste del team subito sotto il titolo, prima di tutto il resto
   if (c.team && c.sez !== 'raid') h += pannelloPaste(c.team.id, c.team.pokepaste, 'Pokepaste del team', '', {}, c.team);
@@ -975,7 +975,7 @@ function vistaNodo(id, g, percorso) {
   });
   let h = gr && gr.portrait
     ? `<div class="testa">${imgRitratto(gr.portrait, 'ritratto grande')}<div><h1>${esc(L(gr.name))}</h1><div class="det">${esc(L(g.title))}</div></div></div>`
-    : `<h1>${esc(L(g.title))}</h1>`;
+    : `<h1${c.sez === 'raid' ? ' class="titolo-raid"' : ''}>${esc(L(g.title))}</h1>`;
   h += strisciaRegioni(id);
   // nelle Gym Rerun il Pokepaste del team è a portata di mano anche dentro ogni palestra
   if (c.sez === 'gym' && c.team) h += pannelloPaste(c.team.id, c.team.pokepaste, 'Pokepaste del team', '', {}, c.team);

@@ -277,7 +277,9 @@ $via = {
 }
 & $via
 
-$env:WEBVIEW2_ADDITIONAL_BROWSER_ARGUMENTS = '--disable-features=Translate,CalculateNativeWinOcclusion --disable-backgrounding-occluded-windows --disable-renderer-backgrounding'
+# --enable-smooth-scrolling: scorrimento morbido con la rotella anche quando in Windows gli «effetti di animazione» sono spenti
+# (senza, Chromium salta a scatti di una riga)
+$env:WEBVIEW2_ADDITIONAL_BROWSER_ARGUMENTS = '--disable-features=Translate,CalculateNativeWinOcclusion --disable-backgrounding-occluded-windows --disable-renderer-backgrounding --enable-smooth-scrolling'
 $web = New-Object Microsoft.Web.WebView2.WinForms.WebView2
 $web.Dock = 'Fill'
 $web.DefaultBackgroundColor = $form.BackColor
