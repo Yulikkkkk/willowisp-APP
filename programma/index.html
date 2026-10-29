@@ -4,6 +4,12 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>willowisp app</title>
+<script>
+  // errori della pagina: al launcher, che li scrive nel suo registro (%LOCALAPPDATA%\ToolWisp\avvia.log)
+  if (window.chrome && window.chrome.webview) addEventListener('error', function (e) {
+    try { window.chrome.webview.postMessage(JSON.stringify({ t: 'errore-pagina', msg: e.message + ' (' + String(e.filename || '').split('/').pop() + ':' + e.lineno + ')' })); } catch (x) { }
+  });
+</script>
 <link rel="icon" href="img/cristallo.png" sizes="256x256" type="image/png">
 <link rel="stylesheet" href="stile.css">
 <link rel="stylesheet" href="ossidiana.css">
@@ -53,5 +59,18 @@
 <script src="dati/elenco-img.js"></script>
 <script src="app.js"></script>
 <script src="modifica.js"></script>
+<script>
+  // rete di sicurezza: se la pagina non riesce a disegnarsi (è successo subito dopo un aggiornamento, col launcher vecchio)
+  // la si riapre da capo, una volta sola
+  setTimeout(function () {
+    try {
+      var v = document.getElementById('vista');
+      if (v && !v.innerHTML.trim() && !sessionStorage.getItem('wisp.riaperta')) {
+        sessionStorage.setItem('wisp.riaperta', '1');
+        location.replace(location.pathname + location.search + (location.search ? '&' : '?') + 'r=' + Date.now() + location.hash);
+      }
+    } catch (e) { /* niente: al massimo resta com'è */ }
+  }, 5000);
+</script>
 </body>
 </html>

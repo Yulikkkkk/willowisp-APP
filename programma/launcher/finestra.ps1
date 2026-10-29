@@ -457,6 +457,7 @@ $web.Add_WebMessageReceived({ param($s, $e)
         'ricarica-ora' { & $passaAllaNuova }
         'logo' { $stato.logo = @{ x = [double]$j.x; y = [double]$j.y; w = [double]$j.w } }
         'esci' { & $esci }
+        'errore-pagina' { Scrivi-Registro "pagina: $($j.msg)" }
         'login' { & $avviaLogin }
         'logout' { Remove-Item $fileToken -ErrorAction SilentlyContinue }
         'apri' { if ($j.url -match '^https://') { Start-Process $j.url } }
@@ -502,7 +503,10 @@ $rispostaToken = { param($r)
     & $manda @{ t = 'login-errore'; msg = "$($j.error_description) $($j.error)".Trim() }
   } catch { Scrivi-Registro "token: $_" }
 }
+$versioneLauncher = [Wisp.Aggiorna]::Versione($cartellaApp)
 $web.Add_NavigationCompleted({
+  # la pagina sa così che il launcher è di quelli che si aggiornano da soli (i pacchetti fino alla 1.1.0 non lo erano)
+  & $manda @{ t = 'launcher'; versione = $versioneLauncher }
   if (-not $stato.pronta) { $stato.pronta = $true; & $espandi; $controlloApp.Start() }
 })
 
@@ -530,7 +534,8 @@ $passaAllaNuova = {
   $script:cartellaApp = $nuovaCartella; $script:nuovaCartella = $null
   $web.CoreWebView2.ClearVirtualHostNameToFolderMapping('willowisp.local')
   $web.CoreWebView2.SetVirtualHostNameToFolderMapping('willowisp.local', $cartellaApp, [Microsoft.Web.WebView2.Core.CoreWebView2HostResourceAccessKind]::Allow)
-  $web.CoreWebView2.Reload()
+  # la pagina si riapre da capo (indirizzo nuovo) invece di ricaricarla: niente resti della versione di prima
+  $web.CoreWebView2.Navigate("$url&v=$([DateTime]::Now.Ticks)")
   # le versioni vecchie scaricate non servono più
   Get-ChildItem $cartellaDati -Directory -Filter 'app-*' | Where-Object { $_.FullName -ne $cartellaApp } | ForEach-Object { try { Remove-Item $_.FullName -Recurse -Force -ErrorAction Stop } catch {} }
 }

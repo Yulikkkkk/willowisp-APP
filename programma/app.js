@@ -1223,11 +1223,18 @@ async function aggiornaDaGitHub(token) {
     if (await Dati.sincronizza(token)) { await preparaDati(); instrada(true); avviso('Guide aggiornate ✓'); }
   } catch { /* offline: si usa la copia salvata */ }
 }
+/* i pacchetti fino alla 1.1.0 hanno il launcher (finestra, cristallo, aggiornamenti) dentro tools\avvia.ps1, e quello
+   non si aggiorna da solo: la pagina nuova arriva, la finestra no. Chi ce l'ha lo scopre qui e riscarica il pacchetto. */
+let launcherNuovo = false;
+if (ospite) setTimeout(() => {
+  if (!launcherNuovo) avviso('La tua copia di willowisp app è vecchia: scarica di nuovo il pacchetto da Discord ed estrailo al posto di quello vecchio, così si aggiorneranno da sole anche la finestra e il cristallo.', 15000);
+}, 8000);
 /* versione nuova dell'app scaricata dal launcher: si ricarica subito, se non si sta modificando qualcosa */
 if (ospite) ospite.addEventListener('message', e => {
   let m = {}; try { m = typeof e.data === 'string' ? JSON.parse(e.data) : e.data; } catch { return; }
   // chiusa nel cristallo la pagina resta viva: si fermano le animazioni, così non lavora per niente (nemmeno mentre si gioca)
   if (m.t === 'visibile') { document.documentElement.classList.toggle('in-pausa', !m.v); return; }
+  if (m.t === 'launcher') { launcherNuovo = true; return; }
   if (m.t !== 'app-aggiornata') return;
   if (MOD || document.querySelector('.finestrella-sfondo')) { avviso(`App aggiornata alla versione ${m.versione}: sarà attiva al prossimo avvio.`, 5000); return; }
   avviso(`App aggiornata alla versione ${m.versione} ✓`, 2000);
