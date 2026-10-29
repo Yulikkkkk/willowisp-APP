@@ -997,7 +997,7 @@
       "nodeId": "n11_mvaak74b"
      },
      {
-      "label": "Risparmia strumenti",
+      "label": "Risparmia item",
       "nodeId": "n11_mvaak847"
      }
     ]
@@ -2207,7 +2207,7 @@
       "nodeId": "n11_mvaajhxf"
      },
      {
-      "label": "Risparmia strumenti",
+      "label": "Risparmia item",
       "nodeId": "n11_mvaaji16"
      }
     ]
@@ -2401,7 +2401,7 @@
       "nodeId": "n11_mvaahtjb"
      },
      {
-      "label": "Risparmia strumenti",
+      "label": "Risparmia item",
       "nodeId": "n11_mvaahtn6"
      }
     ]
@@ -2516,7 +2516,7 @@
       "nodeId": "n11_mvaafk01"
      },
      {
-      "label": "Risparmia strumenti",
+      "label": "Risparmia item",
       "nodeId": "n11_mvaafl5w"
      }
     ]
@@ -4743,7 +4743,7 @@
       "nodeId": "n11_mvaamm1q"
      },
      {
-      "label": "Risparmia strumenti",
+      "label": "Risparmia item",
       "nodeId": "n11_mvaamm5t"
      }
     ]
@@ -5161,7 +5161,7 @@
     "prompt": "Cosa ha fatto / mandato in campo l'avversario?",
     "options": [
      {
-      "label": "Azzardo",
+      "label": "Rischio",
       "nodeId": "n11_ml3kke8f"
      },
      {
@@ -5329,7 +5329,7 @@
     "prompt": "Cosa ha fatto / mandato in campo l'avversario?",
     "options": [
      {
-      "label": "Azzardo",
+      "label": "Rischio",
       "nodeId": "n11_ml3opope"
      },
      {
@@ -5488,7 +5488,7 @@
     "prompt": "Cosa ha fatto / mandato in campo l'avversario?",
     "options": [
      {
-      "label": "Azzardo",
+      "label": "Rischio",
       "nodeId": "n11_ml3oslrd"
      },
      {
@@ -5642,7 +5642,7 @@
     "prompt": "Cosa ha fatto / mandato in campo l'avversario?",
     "options": [
      {
-      "label": "Azzardo",
+      "label": "Rischio",
       "nodeId": "n11_ml3ovkhc"
      },
      {
@@ -6116,7 +6116,7 @@
     "prompt": "Cosa ha fatto / mandato in campo l'avversario?",
     "options": [
      {
-      "label": "Azzardo",
+      "label": "Rischio",
       "nodeId": "n11_ml3p9ywl"
      },
      {
@@ -7965,7 +7965,7 @@
       "nodeId": "n11_mvaalkha"
      },
      {
-      "label": "Risparmia strumenti",
+      "label": "Risparmia item",
       "nodeId": "n11_mvaalkm3"
      }
     ]
@@ -8430,7 +8430,7 @@
     "prompt": "Cosa ha fatto / mandato in campo l'avversario?",
     "options": [
      {
-      "label": "Economica (risparmia strumenti)",
+      "label": "Risparmia item",
       "nodeId": "n12_mig695uc"
      },
      {
@@ -9779,7 +9779,7 @@
       "nodeId": "n12_mkgvvv3e"
      },
      {
-      "label": "Economica (risparmia strumenti)",
+      "label": "Risparmia item",
       "nodeId": "n12_mkgvvvta"
      }
     ]
@@ -10419,7 +10419,7 @@
       "nodeId": "n12_mkgvrq9f"
      },
      {
-      "label": "Economica (risparmia strumenti)",
+      "label": "Risparmia item",
       "nodeId": "n12_mkgvrr95"
      }
     ]
@@ -10513,7 +10513,7 @@
       "nodeId": "n12_mkgvt61o"
      },
      {
-      "label": "Economica (risparmia strumenti)",
+      "label": "Risparmia item",
       "nodeId": "n12_mkgvt66a"
      }
     ]
@@ -10622,7 +10622,7 @@
       "nodeId": "n12_mkgvuvgc"
      },
      {
-      "label": "Economica (risparmia strumenti)",
+      "label": "Risparmia item",
       "nodeId": "n12_mkgvuw6r"
      }
     ]
@@ -10919,7 +10919,7 @@
       "nodeId": "n12_mkgvxtv2"
      },
      {
-      "label": "Economica (risparmia strumenti)",
+      "label": "Risparmia item",
       "nodeId": "n12_mkgvxtzv"
      }
     ]
@@ -11030,7 +11030,7 @@
       "nodeId": "n12_mkgvx3a2"
      },
      {
-      "label": "Economica (risparmia strumenti)",
+      "label": "Risparmia item",
       "nodeId": "n12_mkgvx3ec"
      }
     ]
@@ -11722,7 +11722,7 @@
       "nodeId": "n12_mkgw06ed"
      },
      {
-      "label": "Economica (risparmia strumenti)",
+      "label": "Risparmia item",
       "nodeId": "n12_mkgw06hz"
      }
     ]
@@ -11833,7 +11833,7 @@
       "nodeId": "n12_mkgvzkvb"
      },
      {
-      "label": "Economica (risparmia strumenti)",
+      "label": "Risparmia item",
       "nodeId": "n12_mkgvzkzk"
      }
     ]

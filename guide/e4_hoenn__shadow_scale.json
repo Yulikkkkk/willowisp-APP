@@ -5453,7 +5453,7 @@
       "nodeId": "n6_min1hdsa"
      },
      {
-      "label": "② Economica (risparmia strumenti)",
+      "label": "② Risparmia item",
       "nodeId": "n6_min1hdxl"
      }
     ]
@@ -5640,7 +5640,7 @@
       "nodeId": "n6_mihnrzz0"
      },
      {
-      "label": "② Economica (risparmia strumenti)",
+      "label": "② Risparmia item",
       "nodeId": "n6_mihns0wl"
      }
     ]
@@ -6465,7 +6465,7 @@
     "prompt": "Cosa ha fatto / mandato in campo l'avversario?",
     "options": [
      {
-      "label": "Azzardo su Velocità",
+      "label": "Rischio su Velocità",
       "nodeId": "n7_min74cf3"
      },
      {
@@ -7816,7 +7816,7 @@
     "prompt": "Cosa ha fatto / mandato in campo l'avversario?",
     "options": [
      {
-      "label": "Azzardo su Velocità",
+      "label": "Rischio su Velocità",
       "nodeId": "n7_mkyzagp8"
      },
      {
@@ -8193,7 +8193,7 @@
       "nodeId": "n7_mkyz5olw"
      },
      {
-      "label": "Azzardo su Velocità",
+      "label": "Rischio su Velocità",
       "nodeId": "n7_mkyz8ut2"
      }
     ]
@@ -8403,7 +8403,7 @@
       "nodeId": "n7_min75rw9"
      },
      {
-      "label": "Economica (risparmia strumenti)",
+      "label": "Risparmia item",
       "nodeId": "n7_ml4k7bdl"
      }
     ]
@@ -9709,7 +9709,7 @@
       "nodeId": "n7_min790r9"
      },
      {
-      "label": "Economica (risparmia strumenti)",
+      "label": "Risparmia item",
       "nodeId": "n7_ml4k8ye2"
      }
     ]
@@ -9788,7 +9788,7 @@
       "nodeId": "n7_min79gbx"
      },
      {
-      "label": "Economica (risparmia strumenti)",
+      "label": "Risparmia item",
       "nodeId": "n7_ml4k8a81"
      }
     ]
@@ -20245,7 +20245,7 @@
     "prompt": "Cosa ha fatto / mandato in campo l'avversario?",
     "options": [
      {
-      "label": "① Azzardo",
+      "label": "① Rischio",
       "nodeId": "n10_miqb7n4q"
      },
      {
@@ -21377,7 +21377,7 @@
       "nodeId": "n10_miqbil8i"
      },
      {
-      "label": "② Azzardo",
+      "label": "② Rischio",
       "nodeId": "n10_miqbilc1"
      }
     ]
@@ -21456,7 +21456,7 @@
       "nodeId": "n10_miqbqdhp"
      },
      {
-      "label": "② Azzardo",
+      "label": "② Rischio",
       "nodeId": "n10_miqbqdku"
      }
     ]
@@ -21759,7 +21759,7 @@
       "nodeId": "n10_ml7a41ck"
      },
      {
-      "label": "Economica (risparmia strumenti)",
+      "label": "Risparmia item",
       "nodeId": "n10_ml7a438h"
      }
     ]
@@ -22169,7 +22169,7 @@
       "nodeId": "n10_ml7a8ado"
      },
      {
-      "label": "Economica (risparmia strumenti)",
+      "label": "Risparmia item",
       "nodeId": "n10_ml7a8ahq"
      }
     ]
@@ -22248,7 +22248,7 @@
       "nodeId": "n10_ml7a6rqp"
      },
      {
-      "label": "Economica (risparmia strumenti)",
+      "label": "Risparmia item",
       "nodeId": "n10_ml7a6rza"
      },
      {
@@ -22545,7 +22545,7 @@
     "prompt": "Cosa ha fatto / mandato in campo l'avversario?",
     "options": [
      {
-      "label": "① Azzardo",
+      "label": "① Rischio",
       "nodeId": "n10_mioes3xk"
      },
      {

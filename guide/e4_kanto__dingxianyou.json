@@ -2153,7 +2153,7 @@
     "prompt": "Cosa ha fatto / mandato in campo l'avversario?",
     "options": [
      {
-      "label": "Azzardo",
+      "label": "Rischio",
       "nodeId": "n1_mo16057l"
      },
      {
@@ -2711,7 +2711,7 @@
       "nodeId": "n1_mlvclcjt"
      },
      {
-      "label": "economia",
+      "label": "Risparmia item",
       "nodeId": "n1_mlvclco1"
      }
     ]
@@ -5554,7 +5554,7 @@
     {
      "id": "nt",
      "kind": "note",
-     "text": "Risparmio · Gengar Congiura x3 (+6 Att. Sp.)"
+     "text": "Risparmia item · Gengar Congiura x3 (+6 Att. Sp.)"
     }
    ],
    "branch": null
@@ -6835,11 +6835,11 @@
     "prompt": "Cosa ha fatto / mandato in campo l'avversario?",
     "options": [
      {
-      "label": "economia",
+      "label": "Risparmia item",
       "nodeId": "n2_mm26qo5a"
      },
      {
-      "label": "Azzardo",
+      "label": "Rischio",
       "nodeId": "n2_mm26qoft"
      },
      {
@@ -7150,11 +7150,11 @@
     "prompt": "Cosa ha fatto / mandato in campo l'avversario?",
     "options": [
      {
-      "label": "economia",
+      "label": "Risparmia item",
       "nodeId": "n2_mmbkqaj2"
      },
      {
-      "label": "Azzardo",
+      "label": "Rischio",
       "nodeId": "n2_mmbkqami"
      },
      {
@@ -7395,11 +7395,11 @@
     "prompt": "Cosa ha fatto / mandato in campo l'avversario?",
     "options": [
      {
-      "label": "economia",
+      "label": "Risparmia item",
       "nodeId": "n2_mmip51qy"
      },
      {
-      "label": "Azzardo",
+      "label": "Rischio",
       "nodeId": "n2_mmip51v1"
      },
      {
@@ -7798,7 +7798,7 @@
     "prompt": "Cosa ha fatto / mandato in campo l'avversario?",
     "options": [
      {
-      "label": "economia",
+      "label": "Risparmia item",
       "nodeId": "n2_mmbkt8ah"
      },
      {
@@ -8236,7 +8236,7 @@
       "nodeId": "n2_mmranjhv"
      },
      {
-      "label": "economia",
+      "label": "Risparmia item",
       "nodeId": "n2_mmranjlt"
      }
     ]
@@ -12809,7 +12809,7 @@
       "nodeId": "n3_mmvw09ln"
      },
      {
-      "label": "Azzardo",
+      "label": "Rischio",
       "nodeId": "n3_mmvw09pi"
      }
     ]
@@ -13872,7 +13872,7 @@
     "prompt": "Cosa ha fatto / mandato in campo l'avversario?",
     "options": [
      {
-      "label": "Azzardo",
+      "label": "Rischio",
       "nodeId": "n4_mo150jc0"
      },
      {
@@ -14353,7 +14353,7 @@
       "nodeId": "n4_mnvse6c3"
      },
      {
-      "label": "Azzardo",
+      "label": "Rischio",
       "nodeId": "n4_mnvse6gf"
      }
     ]
@@ -15237,7 +15237,7 @@
       "nodeId": "n4_mnvs1j5f"
      },
      {
-      "label": "Azzardo",
+      "label": "Rischio",
       "nodeId": "n4_mnvs1j8t"
      }
     ]
@@ -15990,7 +15990,7 @@
       "nodeId": "n4_mnvs7iff"
      },
      {
-      "label": "Azzardo",
+      "label": "Rischio",
       "nodeId": "n4_mnvs7ijt"
      }
     ]
@@ -16587,7 +16587,7 @@
       "nodeId": "n4_mnvs0f4y"
      },
      {
-      "label": "Azzardo",
+      "label": "Rischio",
       "nodeId": "n4_mnvs0fa9"
      }
     ]
@@ -17009,7 +17009,7 @@
       "nodeId": "n4_mnvr8ejy"
      },
      {
-      "label": "Azzardo",
+      "label": "Rischio",
       "nodeId": "n4_mnvr8ep2"
      }
     ]
@@ -17346,7 +17346,7 @@
     {
      "id": "nt",
      "kind": "note",
-     "text": "Risparmio: usa Congiura x3 + Velocità X"
+     "text": "Risparmia item: usa Congiura x3 + Velocità X"
     }
    ],
    "branch": null
@@ -17589,7 +17589,7 @@
     {
      "id": "nt",
      "kind": "note",
-     "text": "Risparmio · Gengar Congiura x3 (+6 Att. Sp.) + Velocità X"
+     "text": "Risparmia item · Gengar Congiura x3 (+6 Att. Sp.) + Velocità X"
     }
    ],
    "branch": null
@@ -18682,7 +18682,7 @@
     {
      "id": "nt",
      "kind": "note",
-     "text": "Risparmio · Gengar Congiura x3 (+6 Att. Sp.) + Velocità X"
+     "text": "Risparmia item · Gengar Congiura x3 (+6 Att. Sp.) + Velocità X"
     }
    ],
    "branch": null
@@ -19093,7 +19093,7 @@
     {
      "id": "nt",
      "kind": "note",
-     "text": "Risparmio · Gengar Congiura x3 (+6 Att. Sp.) + Velocità X"
+     "text": "Risparmia item · Gengar Congiura x3 (+6 Att. Sp.) + Velocità X"
     }
    ],
    "branch": null
@@ -19354,7 +19354,7 @@
     {
      "id": "nt",
      "kind": "note",
-     "text": "Risparmio · Gengar Congiura x3 (+6 Att. Sp.) + Velocità X"
+     "text": "Risparmia item · Gengar Congiura x3 (+6 Att. Sp.) + Velocità X"
     }
    ],
    "branch": null
@@ -19704,7 +19704,7 @@
     {
      "id": "nt",
      "kind": "note",
-     "text": "Risparmio · Gengar Congiura x3 (+6 Att. Sp.) + Velocità X"
+     "text": "Risparmia item · Gengar Congiura x3 (+6 Att. Sp.) + Velocità X"
     }
    ],
    "branch": null

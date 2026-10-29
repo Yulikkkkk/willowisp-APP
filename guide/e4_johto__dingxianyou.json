@@ -2126,7 +2126,7 @@
     {
      "id": "nt",
      "kind": "note",
-     "text": "Risparmio · Gengar Congiura x2 (+4 Att. Sp.) · Due Palla Ombra su Empoleon"
+     "text": "Risparmia item · Gengar Congiura x2 (+4 Att. Sp.) · Due Palla Ombra su Empoleon"
     }
    ],
    "branch": null
@@ -3217,7 +3217,7 @@
       "nodeId": "n22_mmygilq0"
      },
      {
-      "label": "Azzardo",
+      "label": "Rischio",
       "nodeId": "n22_mmygiluc"
      }
     ]
@@ -9850,7 +9850,7 @@
     "prompt": "Cosa ha fatto / mandato in campo l'avversario?",
     "options": [
      {
-      "label": "economia",
+      "label": "Risparmia item",
       "nodeId": "n24_mmx42mas"
      },
      {
@@ -9858,7 +9858,7 @@
       "nodeId": "n24_mmx42mex"
      },
      {
-      "label": "Azzardo",
+      "label": "Rischio",
       "nodeId": "n24_mmx43hho"
      }
     ]
@@ -9943,7 +9943,7 @@
     "prompt": "Cosa ha fatto / mandato in campo l'avversario?",
     "options": [
      {
-      "label": "economia",
+      "label": "Risparmia item",
       "nodeId": "n24_mo6msud8"
      },
      {
@@ -10186,7 +10186,7 @@
     "prompt": "Cosa ha fatto / mandato in campo l'avversario?",
     "options": [
      {
-      "label": "economia",
+      "label": "Risparmia item",
       "nodeId": "n24_mmx44sy0"
      },
      {
@@ -10194,7 +10194,7 @@
       "nodeId": "n24_mmx44t22"
      },
      {
-      "label": "Azzardo",
+      "label": "Rischio",
       "nodeId": "n24_mmx44t6u"
      }
     ]
@@ -10470,7 +10470,7 @@
     "prompt": "Cosa ha fatto / mandato in campo l'avversario?",
     "options": [
      {
-      "label": "economia",
+      "label": "Risparmia item",
       "nodeId": "n24_mmx46wgn"
      },
      {
@@ -10478,7 +10478,7 @@
       "nodeId": "n24_mmx46wl6"
      },
      {
-      "label": "Azzardo",
+      "label": "Rischio",
       "nodeId": "n24_mmx46wp1"
      }
     ]
@@ -11965,7 +11965,7 @@
     "prompt": "Cosa ha fatto / mandato in campo l'avversario?",
     "options": [
      {
-      "label": "economia",
+      "label": "Risparmia item",
       "nodeId": "n24_mo6msasy"
      },
      {
@@ -12993,7 +12993,7 @@
     "prompt": "Cosa ha fatto / mandato in campo l'avversario?",
     "options": [
      {
-      "label": "Azzardo",
+      "label": "Rischio",
       "nodeId": "n24_mmfxr4qf"
      },
      {
@@ -13338,7 +13338,7 @@
     {
      "id": "nt",
      "kind": "note",
-     "text": "Risparmio · Volcarona Eledanza x2 (+2 Att. Sp./Dif. Sp./Vel)"
+     "text": "Risparmia item · Volcarona Eledanza x2 (+2 Att. Sp./Dif. Sp./Vel)"
     }
    ],
    "branch": null
@@ -17535,7 +17535,7 @@
     {
      "id": "nt",
      "kind": "note",
-     "text": "**Usa SOLO Shadow Ball** Risparmio: Volcarona Eledanza x2 (+2 Att. Sp./Dif. Sp./Vel)"
+     "text": "**Usa SOLO Shadow Ball** Risparmia item: Volcarona Eledanza x2 (+2 Att. Sp./Dif. Sp./Vel)"
     }
    ],
    "branch": {
@@ -19322,7 +19322,7 @@
     {
      "id": "nt",
      "kind": "note",
-     "text": "Risparmio: Congiura x3 + Velocità X"
+     "text": "Risparmia item: Congiura x3 + Velocità X"
     }
    ],
    "branch": null
@@ -20732,7 +20732,7 @@
     {
      "id": "nt",
      "kind": "note",
-     "text": "Risparmio: Congiura x3 + Velocità X"
+     "text": "Risparmia item: Congiura x3 + Velocità X"
     }
    ],
    "branch": null
@@ -21550,7 +21550,7 @@
     {
      "id": "nt",
      "kind": "note",
-     "text": "Risparmio: Congiura x3 + Velocità X"
+     "text": "Risparmia item: Congiura x3 + Velocità X"
     }
    ],
    "branch": null
@@ -21743,7 +21743,7 @@
     {
      "id": "nt",
      "kind": "note",
-     "text": "Risparmio: Congiura x3 + Velocità X"
+     "text": "Risparmia item: Congiura x3 + Velocità X"
     }
    ],
    "branch": null

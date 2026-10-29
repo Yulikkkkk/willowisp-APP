@@ -2080,7 +2080,7 @@
       "nodeId": "n22_mkgv1sn3"
      },
      {
-      "label": "Economica (risparmia strumenti)",
+      "label": "Risparmia item",
       "nodeId": "n22_mkgv1sqp"
      }
     ]
@@ -2560,7 +2560,7 @@
     "prompt": "Cosa ha fatto / mandato in campo l'avversario?",
     "options": [
      {
-      "label": "① Azzardo",
+      "label": "① Rischio",
       "nodeId": "n22_mird1f8g"
      },
      {
@@ -2726,7 +2726,7 @@
       "nodeId": "n22_mkgv0mpb"
      },
      {
-      "label": "Economica (risparmia strumenti)",
+      "label": "Risparmia item",
       "nodeId": "n22_mkgv0mt3"
      }
     ]
@@ -3134,7 +3134,7 @@
       "nodeId": "n22_mkgv1aju"
      },
      {
-      "label": "Economica (risparmia strumenti)",
+      "label": "Risparmia item",
       "nodeId": "n22_mkgv1anx"
      }
     ]
@@ -3935,7 +3935,7 @@
       "nodeId": "n22_mkgv070u"
      },
      {
-      "label": "Economica (risparmia strumenti)",
+      "label": "Risparmia item",
       "nodeId": "n22_mkgv0742"
      }
     ]
@@ -4995,7 +4995,7 @@
       "nodeId": "n22_mkguz9p4"
      },
      {
-      "label": "Economica (risparmia strumenti)",
+      "label": "Risparmia item",
       "nodeId": "n22_mkguzai1"
      }
     ]
@@ -13627,7 +13627,7 @@
       "nodeId": "n24_mkigetgv"
      },
      {
-      "label": "Economica (risparmia strumenti)",
+      "label": "Risparmia item",
       "nodeId": "n24_mkigetkz"
      }
     ]
@@ -14264,7 +14264,7 @@
       "nodeId": "n24_mkigdfwu"
      },
      {
-      "label": "Economica (risparmia strumenti)",
+      "label": "Risparmia item",
       "nodeId": "n24_mkigdgh1"
      }
     ]
@@ -15789,7 +15789,7 @@
       "nodeId": "n24_mjcvawbz"
      },
      {
-      "label": "② Economica (risparmia strumenti)",
+      "label": "② Risparmia item",
       "nodeId": "n24_mjcvawfz"
      }
     ]
@@ -16579,7 +16579,7 @@
       "nodeId": "n25_mitokke2"
      },
      {
-      "label": "Salamence (economico, rischioso)",
+      "label": "Salamence (risparmia item, rischioso)",
       "nodeId": "n25_mvnb3cch"
      }
     ]
@@ -17050,7 +17050,7 @@
       "nodeId": "n25_mjwymb66"
      },
      {
-      "label": "② Economica (risparmia strumenti)",
+      "label": "② Risparmia item",
       "nodeId": "n25_mjwymb9o"
      }
     ]
@@ -18391,7 +18391,7 @@
       "nodeId": "n25_mjwyjngg"
      },
      {
-      "label": "② Economica (risparmia strumenti)",
+      "label": "② Risparmia item",
       "nodeId": "n25_mjwyjnm1"
      }
     ]
@@ -24544,7 +24544,7 @@
     "prompt": "Cosa ha fatto / mandato in campo l'avversario?",
     "options": [
      {
-      "label": "Economica (risparmia strumenti)",
+      "label": "Risparmia item",
       "nodeId": "n26_mkt6kegz"
      },
      {
@@ -25684,7 +25684,7 @@
       "nodeId": "n26_mkzj6bde"
      },
      {
-      "label": "Economica (risparmia strumenti)",
+      "label": "Risparmia item",
       "nodeId": "n26_mkzj6hak"
      }
     ]
@@ -27468,7 +27468,7 @@
     "prompt": "Cosa ha fatto / mandato in campo l'avversario?",
     "options": [
      {
-      "label": "Economica (risparmia strumenti)",
+      "label": "Risparmia item",
       "nodeId": "n26_mj560rhd"
      },
      {
@@ -30496,7 +30496,7 @@
       "nodeId": "n26_mit1ypbh"
      },
      {
-      "label": "Sopra il 70% (un brutto colpo manda KO Chansey) · percorso che risparmia strumenti",
+      "label": "Sopra il 70% (un brutto colpo manda KO Chansey) · percorso che risparmia item",
       "nodeId": "n26_mit1ypf9"
      },
      {

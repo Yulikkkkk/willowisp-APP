@@ -8990,7 +8990,7 @@
     "prompt": "Cosa ha fatto / mandato in campo l'avversario?",
     "options": [
      {
-      "label": "economia",
+      "label": "Risparmia item",
       "nodeId": "n12_mnjtoawk"
      }
     ]
@@ -16389,7 +16389,7 @@
     {
      "id": "nt",
      "kind": "note",
-     "text": "Azzardo: se perdi, si consiglia di cambiare Regione/Superquattro"
+     "text": "Rischio: se perdi, si consiglia di cambiare Regione/Superquattro"
     }
    ],
    "branch": null
@@ -16418,7 +16418,7 @@
       "nodeId": "n14_mo5df72l"
      },
      {
-      "label": "Azzardo",
+      "label": "Rischio",
       "nodeId": "n14_mo5df7b2"
      }
     ]

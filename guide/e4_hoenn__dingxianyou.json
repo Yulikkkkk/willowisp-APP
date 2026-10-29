@@ -498,7 +498,7 @@
     {
      "id": "nt",
      "kind": "note",
-     "text": "usa attacchi superefficaci · Risparmio: Gengar Congiura x3 (+6 Att. Sp.)"
+     "text": "usa attacchi superefficaci · Risparmia item: Gengar Congiura x3 (+6 Att. Sp.)"
     }
    ],
    "branch": null
@@ -769,7 +769,7 @@
       "nodeId": "n6_mm0zra3d"
      },
      {
-      "label": "economia",
+      "label": "Risparmia item",
       "nodeId": "n6_mm0zrfi2"
      }
     ]
@@ -1294,7 +1294,7 @@
     {
      "id": "nt",
      "kind": "note",
-     "text": "usa attacchi superefficaci · Risparmio: Gengar Congiura x3 (+6 Att. Sp.)"
+     "text": "usa attacchi superefficaci · Risparmia item: Gengar Congiura x3 (+6 Att. Sp.)"
     }
    ],
    "branch": null
@@ -1385,7 +1385,7 @@
     {
      "id": "nt",
      "kind": "note",
-     "text": "Risparmio: Congiura x3 + Velocità X"
+     "text": "Risparmia item: Congiura x3 + Velocità X"
     }
    ],
    "branch": null
@@ -1497,7 +1497,7 @@
     {
      "id": "nt",
      "kind": "note",
-     "text": "Risparmio: · Gengar Congiura x3 (+6 Att. Sp.)"
+     "text": "Risparmia item: · Gengar Congiura x3 (+6 Att. Sp.)"
     }
    ],
    "branch": null
@@ -2016,7 +2016,7 @@
       "nodeId": "n6_mm0ydlk0"
      },
      {
-      "label": "economia",
+      "label": "Risparmia item",
       "nodeId": "n6_mm0ydpv8"
      }
     ]
@@ -2115,7 +2115,7 @@
       "nodeId": "n6_mm0ye1ul"
      },
      {
-      "label": "economia",
+      "label": "Risparmia item",
       "nodeId": "n6_mm0ye1yn"
      }
     ]
@@ -2693,7 +2693,7 @@
     {
      "id": "nt",
      "kind": "note",
-     "text": "Risparmio · Gengar Congiura x3 (+6 Att. Sp.)"
+     "text": "Risparmia item · Gengar Congiura x3 (+6 Att. Sp.)"
     }
    ],
    "branch": null
@@ -2949,7 +2949,7 @@
     {
      "id": "nt",
      "kind": "note",
-     "text": "Risparmio · Gengar Congiura x3 (+6 Att. Sp.)"
+     "text": "Risparmia item · Gengar Congiura x3 (+6 Att. Sp.)"
     }
    ],
    "branch": null
@@ -2986,7 +2986,7 @@
     {
      "id": "nt",
      "kind": "note",
-     "text": "Risparmio · Gengar Congiura x3 (+6 Att. Sp.) + Velocità X"
+     "text": "Risparmia item · Gengar Congiura x3 (+6 Att. Sp.) + Velocità X"
     }
    ],
    "branch": null
@@ -3406,7 +3406,7 @@
     {
      "id": "s8",
      "kind": "note",
-     "text": "Risparmio: · Gengar Congiura x3 (+6 Att. Sp.)"
+     "text": "Risparmia item: · Gengar Congiura x3 (+6 Att. Sp.)"
     }
    ],
    "branch": null
@@ -3741,7 +3741,7 @@
       "nodeId": "n6_mm103syg"
      },
      {
-      "label": "economia",
+      "label": "Risparmia item",
       "nodeId": "n6_mm103tsg"
      }
     ]
@@ -3901,7 +3901,7 @@
       "nodeId": "n6_mm104q2i"
      },
      {
-      "label": "economia",
+      "label": "Risparmia item",
       "nodeId": "n6_mm104q6g"
      }
     ]
@@ -4248,7 +4248,7 @@
     {
      "id": "nt",
      "kind": "note",
-     "text": "Risparmio · Gengar Congiura x3 (+6 Att. Sp.)"
+     "text": "Risparmia item · Gengar Congiura x3 (+6 Att. Sp.)"
     }
    ],
    "branch": null
@@ -4285,7 +4285,7 @@
     {
      "id": "nt",
      "kind": "note",
-     "text": "Risparmio · Gengar Congiura x3 (+6 Att. Sp.)"
+     "text": "Risparmia item · Gengar Congiura x3 (+6 Att. Sp.)"
     }
    ],
    "branch": null
@@ -4312,7 +4312,7 @@
     {
      "id": "nt",
      "kind": "note",
-     "text": "Risparmio · Gengar Congiura x3 (+6 Att. Sp.)"
+     "text": "Risparmia item · Gengar Congiura x3 (+6 Att. Sp.)"
     }
    ],
    "branch": null
@@ -4408,7 +4408,7 @@
     {
      "id": "nt",
      "kind": "note",
-     "text": "Risparmio · Gengar Congiura x3 (+6 Att. Sp.)"
+     "text": "Risparmia item · Gengar Congiura x3 (+6 Att. Sp.)"
     }
    ],
    "branch": null
@@ -4445,7 +4445,7 @@
     {
      "id": "nt",
      "kind": "note",
-     "text": "Risparmio · Gengar Congiura x3 (+6 Att. Sp.)"
+     "text": "Risparmia item · Gengar Congiura x3 (+6 Att. Sp.)"
     }
    ],
    "branch": null
@@ -4492,7 +4492,7 @@
     {
      "id": "s6",
      "kind": "note",
-     "text": "Risparmio: · Gengar Congiura x3 (+6 Att. Sp.)"
+     "text": "Risparmia item: · Gengar Congiura x3 (+6 Att. Sp.)"
     }
    ],
    "branch": null
@@ -4615,7 +4615,7 @@
       "nodeId": "n6_mm2gq71b"
      },
      {
-      "label": "economia",
+      "label": "Risparmia item",
       "nodeId": "n6_mm2gq753"
      }
     ]
@@ -4705,7 +4705,7 @@
     {
      "id": "nt",
      "kind": "note",
-     "text": "Risparmio · Gengar Congiura x3 (+6 Att. Sp.)"
+     "text": "Risparmia item · Gengar Congiura x3 (+6 Att. Sp.)"
     }
    ],
    "branch": null
@@ -5084,7 +5084,7 @@
     {
      "id": "nt",
      "kind": "note",
-     "text": "Risparmio · Gengar Congiura x3 (+6 Att. Sp.)"
+     "text": "Risparmia item · Gengar Congiura x3 (+6 Att. Sp.)"
     }
    ],
    "branch": null
@@ -5848,7 +5848,7 @@
     {
      "id": "nt",
      "kind": "note",
-     "text": "Risparmio · Gengar Congiura x3 (+6 Att. Sp.)"
+     "text": "Risparmia item · Gengar Congiura x3 (+6 Att. Sp.)"
     }
    ],
    "branch": null
@@ -6162,7 +6162,7 @@
     {
      "id": "nt",
      "kind": "note",
-     "text": "Risparmio · Gengar Congiura x3 (+6 Att. Sp.)"
+     "text": "Risparmia item · Gengar Congiura x3 (+6 Att. Sp.)"
     }
    ],
    "branch": null
@@ -6711,7 +6711,7 @@
     {
      "id": "nt",
      "kind": "note",
-     "text": "Risparmio · Gengar Congiura x3 (+6 Att. Sp.)"
+     "text": "Risparmia item · Gengar Congiura x3 (+6 Att. Sp.)"
     }
    ],
    "branch": null
@@ -6748,7 +6748,7 @@
     {
      "id": "nt",
      "kind": "note",
-     "text": "Risparmio · Gengar Congiura x3 (+6 Att. Sp.)"
+     "text": "Risparmia item · Gengar Congiura x3 (+6 Att. Sp.)"
     }
    ],
    "branch": null
@@ -7106,7 +7106,7 @@
       "nodeId": "n8_mmhapp84"
      },
      {
-      "label": "economia",
+      "label": "Risparmia item",
       "nodeId": "n8_mmhappsa"
      }
     ]
@@ -8573,7 +8573,7 @@
       "nodeId": "n8_mo5qm9db"
      },
      {
-      "label": "economia",
+      "label": "Risparmia item",
       "nodeId": "n8_mo5qmrq9"
      }
     ]
@@ -9924,7 +9924,7 @@
     "prompt": "Cosa ha fatto / mandato in campo l'avversario?",
     "options": [
      {
-      "label": "Azzardo",
+      "label": "Rischio",
       "nodeId": "n9_mnmokb4v"
      },
      {
@@ -11243,7 +11243,7 @@
     "prompt": "Cosa ha fatto / mandato in campo l'avversario?",
     "options": [
      {
-      "label": "Azzardo",
+      "label": "Rischio",
       "nodeId": "n9_mnmov86m"
      },
      {
@@ -11919,7 +11919,7 @@
     "prompt": "Cosa ha fatto / mandato in campo l'avversario?",
     "options": [
      {
-      "label": "Azzardo",
+      "label": "Rischio",
       "nodeId": "n9_mnmomcns"
      },
      {
@@ -12478,7 +12478,7 @@
     {
      "id": "nt",
      "kind": "note",
-     "text": "Azzardo: sacrifica Politoed e Poliwrath: Panciamburo (+6 Att)"
+     "text": "Rischio: sacrifica Politoed e Poliwrath: Panciamburo (+6 Att)"
     }
    ],
    "branch": {
@@ -17815,7 +17815,7 @@
       "nodeId": "n10_mn90xlbb"
      },
      {
-      "label": "Azzardo",
+      "label": "Rischio",
       "nodeId": "n10_mn90xlfb"
      }
     ]

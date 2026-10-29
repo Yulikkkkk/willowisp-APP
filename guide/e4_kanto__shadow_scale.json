@@ -1390,7 +1390,7 @@
       "nodeId": "n1_mv8ukcbv"
      },
      {
-      "label": "② Economica (risparmia strumenti)",
+      "label": "② Risparmia item",
       "nodeId": "n1_mv8ukcge"
      }
     ]
@@ -2269,7 +2269,7 @@
     "prompt": "Cosa ha fatto / mandato in campo l'avversario?",
     "options": [
      {
-      "label": "① Economica (risparmia strumenti)",
+      "label": "① Risparmia item",
       "nodeId": "n1_mv8uhb1p"
      },
      {
@@ -3531,7 +3531,7 @@
       "nodeId": "n1_mv8uf4fe"
      },
      {
-      "label": "② Economica (risparmia strumenti)",
+      "label": "② Risparmia item",
       "nodeId": "n1_mv8uf4iv"
      }
     ]
@@ -4973,7 +4973,7 @@
       "nodeId": "n1_mkm41cpm"
      },
      {
-      "label": "Economica (risparmia strumenti)",
+      "label": "Risparmia item",
       "nodeId": "n1_mkm41dyq"
      }
     ]
@@ -5042,7 +5042,7 @@
       "nodeId": "n1_ml2jfhmx"
      },
      {
-      "label": "Economica (risparmia strumenti)",
+      "label": "Risparmia item",
       "nodeId": "n1_ml2jfiut"
      }
     ]
@@ -5060,7 +5060,7 @@
     {
      "id": "nt",
      "kind": "note",
-     "text": "Se l'avversario cambia dopo Congiura x1 di Gengar, torna indietro di un passo e guarda l'opzione Risparmio"
+     "text": "Se l'avversario cambia dopo Congiura x1 di Gengar, torna indietro di un passo e guarda l'opzione Risparmia item"
     },
     {
      "id": "nt2",
@@ -6054,7 +6054,7 @@
     "prompt": "Cosa ha fatto / mandato in campo l'avversario?",
     "options": [
      {
-      "label": "① Economica (risparmia strumenti)",
+      "label": "① Risparmia item",
       "nodeId": "n1_mv8uiwdl"
      },
      {
@@ -6428,7 +6428,7 @@
     "prompt": "Cosa ha fatto / mandato in campo l'avversario?",
     "options": [
      {
-      "label": "① Economica (risparmia strumenti)",
+      "label": "① Risparmia item",
       "nodeId": "n1_mv8ul7vm"
      },
      {
@@ -7204,7 +7204,7 @@
       "nodeId": "n2_mkjgekhh"
      },
      {
-      "label": "Economica (risparmia strumenti)",
+      "label": "Risparmia item",
       "nodeId": "n2_mkjgekkw"
      }
     ]
@@ -7808,7 +7808,7 @@
       "nodeId": "n2_mn2kg53e"
      },
      {
-      "label": "Economica (risparmia strumenti)",
+      "label": "Risparmia item",
       "nodeId": "n2_mn2kg5xr"
      }
     ]
@@ -8658,7 +8658,7 @@
       "nodeId": "n2_mowgtwpx"
      },
      {
-      "label": "Economica (risparmia strumenti)",
+      "label": "Risparmia item",
       "nodeId": "n2_mowgtwu8"
      }
     ]
@@ -10759,7 +10759,7 @@
       "nodeId": "n2_mkifwj6o"
      },
      {
-      "label": "Economica (risparmia strumenti)",
+      "label": "Risparmia item",
       "nodeId": "n2_mkifwjaj"
      }
     ]
@@ -11427,7 +11427,7 @@
       "nodeId": "n2_mkiftzqq"
      },
      {
-      "label": "Economica (risparmia strumenti)",
+      "label": "Risparmia item",
       "nodeId": "n2_mkiftzvc"
      }
     ]
@@ -11687,7 +11687,7 @@
       "nodeId": "n2_mkifuqug"
      },
      {
-      "label": "Economica (risparmia strumenti)",
+      "label": "Risparmia item",
       "nodeId": "n2_mkifuqz5"
      }
     ]
@@ -11997,7 +11997,7 @@
       "nodeId": "n2_mkifvc7p"
      },
      {
-      "label": "Economica (risparmia strumenti)",
+      "label": "Risparmia item",
       "nodeId": "n2_mkifvcbl"
      }
     ]
@@ -13099,7 +13099,7 @@
       "nodeId": "n2_mkifr5p1"
      },
      {
-      "label": "Economica (risparmia strumenti)",
+      "label": "Risparmia item",
       "nodeId": "n2_mkifr5t1"
      }
     ]
@@ -14609,7 +14609,7 @@
       "nodeId": "n2_mkjgde4c"
      },
      {
-      "label": "Economica (risparmia strumenti)",
+      "label": "Risparmia item",
       "nodeId": "n2_mkjgde8r"
      }
     ]
@@ -15819,7 +15819,7 @@
       "nodeId": "n2_mkjgf2y3"
      },
      {
-      "label": "Economica (risparmia strumenti)",
+      "label": "Risparmia item",
       "nodeId": "n2_mkjgf31x"
      }
     ]
@@ -17109,7 +17109,7 @@
       "nodeId": "n3_miir2x7c"
      },
      {
-      "label": "Economica (risparmia strumenti)",
+      "label": "Risparmia item",
       "nodeId": "n3_miir2xbt"
      }
     ]
@@ -18639,7 +18639,7 @@
       "nodeId": "n3_miitchxg"
      },
      {
-      "label": "Economica (risparmia strumenti)",
+      "label": "Risparmia item",
       "nodeId": "n3_miitci1k"
      }
     ]
@@ -19450,7 +19450,7 @@
       "nodeId": "n3_mij3fhnq"
      },
      {
-      "label": "② Economica (risparmia strumenti)",
+      "label": "② Risparmia item",
       "nodeId": "n3_mij3fhsi"
      }
     ]
@@ -20275,7 +20275,7 @@
       "nodeId": "n3_miisk80n"
      },
      {
-      "label": "Economica (risparmia strumenti)",
+      "label": "Risparmia item",
       "nodeId": "n3_mkevubyq"
      }
     ]
@@ -20725,7 +20725,7 @@
       "nodeId": "n3_mkevwa7o"
      },
      {
-      "label": "Economica (risparmia strumenti)",
+      "label": "Risparmia item",
       "nodeId": "n3_mkevwabb"
      }
     ]
@@ -20911,7 +20911,7 @@
       "nodeId": "n3_mkew0cla"
      },
      {
-      "label": "Economica (risparmia strumenti)",
+      "label": "Risparmia item",
       "nodeId": "n3_mkew0ezo"
      }
     ]
@@ -21273,7 +21273,7 @@
       "nodeId": "n3_miit2qzs"
      },
      {
-      "label": "Economica (risparmia strumenti)",
+      "label": "Risparmia item",
       "nodeId": "n3_miit2r43"
      }
     ]
@@ -26891,7 +26891,7 @@
       "nodeId": "n4_mr8ivr25"
      },
      {
-      "label": "Tyranitar (economico)",
+      "label": "Tyranitar (risparmia item)",
       "nodeId": "n4_mr8ivrvw"
      },
      {

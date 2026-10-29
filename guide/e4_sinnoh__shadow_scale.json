@@ -29894,7 +29894,7 @@
     "prompt": "Cosa ha fatto / mandato in campo l'avversario?",
     "options": [
      {
-      "label": "Risparmia strumenti",
+      "label": "Risparmia item",
       "nodeId": "n20_mk2gnme0"
      },
      {

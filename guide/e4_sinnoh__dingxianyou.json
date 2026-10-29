@@ -4884,7 +4884,7 @@
     {
      "id": "nt",
      "kind": "note",
-     "text": "[Risparmio: usa Protezione, poi Pigro · → entra Parasect · Volcarona Eledanza x1]"
+     "text": "[Risparmia item: usa Protezione, poi Pigro · → entra Parasect · Volcarona Eledanza x1]"
     }
    ],
    "branch": null
@@ -5428,7 +5428,7 @@
     {
      "id": "nt",
      "kind": "note",
-     "text": "[Risparmio: usa Protezione, poi Pigro · → entra Parasect · Volcarona Eledanza x1]"
+     "text": "[Risparmia item: usa Protezione, poi Pigro · → entra Parasect · Volcarona Eledanza x1]"
     }
    ],
    "branch": null
@@ -6877,7 +6877,7 @@
     "prompt": "Cosa ha fatto / mandato in campo l'avversario?",
     "options": [
      {
-      "label": "Durant [Azzardo]",
+      "label": "Durant [Rischio]",
       "nodeId": "n17_mnu6qm61"
      },
      {
@@ -6961,7 +6961,7 @@
     {
      "id": "nt",
      "kind": "note",
-     "text": "[Risparmio: usa Protezione, poi Pigro · → entra Parasect · Volcarona Eledanza x1]"
+     "text": "[Risparmia item: usa Protezione, poi Pigro · → entra Parasect · Volcarona Eledanza x1]"
     }
    ],
    "branch": null
@@ -7320,7 +7320,7 @@
       "nodeId": "n17_mmpr6omf"
      },
      {
-      "label": "Azzardo",
+      "label": "Rischio",
       "nodeId": "n17_mmpr6orc"
      }
     ]
@@ -7500,7 +7500,7 @@
       "nodeId": "n17_mmpr3q37"
      },
      {
-      "label": "Azzardo",
+      "label": "Rischio",
       "nodeId": "n17_mmpr3qkd"
      }
     ]
@@ -8066,7 +8066,7 @@
     {
      "id": "nt",
      "kind": "note",
-     "text": "[Risparmio: usa Protezione, poi Pigro · → entra Parasect · Volcarona Eledanza x1]"
+     "text": "[Risparmia item: usa Protezione, poi Pigro · → entra Parasect · Volcarona Eledanza x1]"
     }
    ],
    "branch": null
@@ -9207,7 +9207,7 @@
     "prompt": "Cosa ha fatto / mandato in campo l'avversario?",
     "options": [
      {
-      "label": "Durant [Azzardo]",
+      "label": "Durant [Rischio]",
       "nodeId": "n17_mnu5lisw"
      },
      {
@@ -9841,7 +9841,7 @@
     {
      "id": "nt",
      "kind": "note",
-     "text": "[Risparmio: usa Protezione, poi Pigro · → entra Parasect · Volcarona Eledanza x1]"
+     "text": "[Risparmia item: usa Protezione, poi Pigro · → entra Parasect · Volcarona Eledanza x1]"
     }
    ],
    "branch": null
@@ -10111,7 +10111,7 @@
       "nodeId": "n17_mmpr38bh"
      },
      {
-      "label": "Azzardo",
+      "label": "Rischio",
       "nodeId": "n17_mmpr38fl"
      }
     ]
@@ -10503,7 +10503,7 @@
     {
      "id": "nt",
      "kind": "note",
-     "text": "[Risparmio: usa Protezione, poi Pigro · → entra Parasect · Volcarona Eledanza x1]"
+     "text": "[Risparmia item: usa Protezione, poi Pigro · → entra Parasect · Volcarona Eledanza x1]"
     }
    ],
    "branch": null
@@ -10783,7 +10783,7 @@
       "nodeId": "n18_mmlvwwd6"
      },
      {
-      "label": "economia",
+      "label": "Risparmia item",
       "nodeId": "n18_mmlvwwgx"
      }
     ]
@@ -10942,7 +10942,7 @@
       "nodeId": "n18_mmlvw7s7"
      },
      {
-      "label": "economia",
+      "label": "Risparmia item",
       "nodeId": "n18_mmlvw7vv"
      }
     ]
@@ -13729,7 +13729,7 @@
     {
      "id": "nt",
      "kind": "note",
-     "text": "Risparmio: Teletrasporto su Slowbro - Segui la strategia di \"Ha mancato il calcio\""
+     "text": "Risparmia item: Teletrasporto su Slowbro - Segui la strategia di \"Ha mancato il calcio\""
     }
    ],
    "branch": {
@@ -15888,7 +15888,7 @@
     "prompt": "Cosa ha fatto / mandato in campo l'avversario?",
     "options": [
      {
-      "label": "Azzardo",
+      "label": "Rischio",
       "nodeId": "n19_mmxjydhc"
      },
      {
@@ -16440,7 +16440,7 @@
       "nodeId": "n19_mmm0dxj9"
      },
      {
-      "label": "Dragonite [Azzardo]",
+      "label": "Dragonite [Rischio]",
       "nodeId": "n19_mmm0dy7p"
      },
      {
@@ -17853,7 +17853,7 @@
     "prompt": "Cosa ha fatto / mandato in campo l'avversario?",
     "options": [
      {
-      "label": "Azzardo",
+      "label": "Rischio",
       "nodeId": "n19_mmpxajyc"
      },
      {
