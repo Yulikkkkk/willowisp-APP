@@ -10,7 +10,7 @@
     try { window.chrome.webview.postMessage(JSON.stringify({ t: 'errore-pagina', msg: e.message + ' (' + String(e.filename || '').split('/').pop() + ':' + e.lineno + ')' })); } catch (x) { }
   });
 </script>
-<link rel="icon" href="img/cristallo.png" sizes="256x256" type="image/png">
+<link rel="icon" href="img/icona-app.png" sizes="256x256" type="image/png">
 <link rel="stylesheet" href="stile.css">
 <link rel="stylesheet" href="ossidiana.css">
 </head>
@@ -31,7 +31,7 @@
 <header class="barra">
   <div class="logo">
     <button class="logo-cristallo" id="btn-cristallo" title="Home" aria-label="Home"><img id="logo-img" src="img/cristallo.png" alt="" width="30" height="30"></button>
-    <a class="logo-testo" href="#/" title="Home">willowisp <b>app</b></a>
+    <a class="logo-testo" href="#/" title="Home"><span class="marchio">will<span class="o">Ø</span>wisp</span> <b>app</b></a>
   </div>
   <div class="barra-azioni">
     <button class="icona pennetta" id="btn-modifica" title="Modalità modifica (solo admin)" aria-label="Modalità modifica" hidden>
@@ -45,6 +45,7 @@
 </header>
 <nav class="briciole" id="briciole"></nav>
 <main id="vista" tabindex="-1"></main>
+<footer class="crediti">crediti app · <span>Yulikk</span> &amp; <span><span class="marchio">will<span class="o">Ø</span>wisp</span> team</span></footer>
 <nav class="navi" id="navi">
   <a class="navi-b" id="btn-home" href="#/" title="Home" aria-label="Home"><svg viewBox="0 0 24 24"><path d="M4 11l8-7 8 7M6 9.5V20h4.5v-6h3v6H18V9.5"/></svg></a>
 </nav>

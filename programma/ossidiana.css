@@ -126,10 +126,26 @@ body.ossidiana .titolone h1 { letter-spacing: .1em;
   /* spessore: un rilievo rubino a strati sotto le lettere, poi un alone rosso morbido e l'ombra sul fondo */
   text-shadow: 0 1px 0 #ff8fa3, 0 2px 0 #e73555, 0 3px 0 #c2223f, 0 4px 0 #9a1530, 0 5px 0 #6e0c22, 0 6px 14px rgba(231, 53, 85, .55), 0 10px 28px rgba(0, 0, 0, .7); }
 body.ossidiana .titolone h1::before, body.ossidiana .titolone h1::after { width: .36em; height: .9em; margin-top: -.48em; background: url("img/ossidiana/cristallo-mini.svg") center / contain no-repeat; filter: drop-shadow(0 0 6px rgba(231, 53, 85, .6)); }
-/* titoli dei raid: lo stesso spessore rubino dei titoli delle categorie, un po' più basso per la misura minore */
-body.ossidiana h1.titolo-raid, body.ossidiana h1.titolo-raid span:not(.stelle-raid) {
+/* tutti i titoli delle pagine (guide, palestre, Superquattro, raid…): lo stesso spessore rubino dei titoli delle
+   categorie, un po' più basso per la misura minore */
+body.ossidiana main h1:not(.titolone h1), body.ossidiana main h1:not(.titolone h1) span:not(.stelle-raid):not(.marchio):not(.o) {
   text-shadow: 0 1px 0 #ff8fa3, 0 2px 0 #e73555, 0 3px 0 #b01d3a, 0 4px 0 #7c1029, 0 5px 12px rgba(231, 53, 85, .5), 0 8px 22px rgba(0, 0, 0, .65); }
-body.ossidiana h1.titolo-raid .stelle-raid { text-shadow: 0 2px 0 #7c1029, 0 4px 10px rgba(0, 0, 0, .6); }
+body.ossidiana main h1 .stelle-raid { text-shadow: 0 2px 0 #7c1029, 0 4px 10px rgba(0, 0, 0, .6); }
+/* il nome della gilda, «willØwisp»: lettere bianche con alone rosso, la Ø rossa con alone bianco (risalta sul resto) */
+body.ossidiana .marchio { color: #fff; white-space: nowrap;
+  text-shadow: 0 0 4px rgba(231, 53, 85, .95), 0 0 10px rgba(231, 53, 85, .6), 0 0 18px rgba(231, 53, 85, .3); }
+body.ossidiana .marchio .o { color: #ff2e52;
+  text-shadow: 0 0 2px #fff, 0 0 6px rgba(255, 255, 255, .95), 0 0 12px rgba(255, 255, 255, .55); }
+body.ossidiana .logo-testo .marchio { letter-spacing: inherit; }
+/* firma in fondo a ogni guida */
+body.ossidiana .firma-guida { margin: 30px 0 0; text-align: center; font: italic 500 13px/1.4 var(--serif); letter-spacing: .06em; color: var(--nebbia); opacity: .8; }
+/* crediti dell'app: in fondo a ogni pagina, discreti (si accendono col cursore) */
+body.ossidiana .crediti { position: relative; max-width: 720px; margin: -150px auto 0; padding: 0 18px 110px; text-align: center;
+  font: italic 400 12.5px/1 var(--serif); letter-spacing: .14em; color: rgba(168, 179, 210, .38); transition: color .3s; user-select: none; }
+body.ossidiana .crediti span { font-style: normal; font-weight: 600; letter-spacing: .2em; }
+body.ossidiana .crediti:hover { color: rgba(220, 210, 255, .85); }
+body.ossidiana .crediti .marchio { opacity: .6; transition: opacity .3s; }
+body.ossidiana .crediti:hover .marchio { opacity: 1; }
 body.ossidiana .titolone p { margin-top: 14px; font: 500 15px "Segoe UI", system-ui, sans-serif; letter-spacing: .3px; text-transform: none; color: var(--nebbia); }
 body.ossidiana .titolone::after { width: 190px; height: 2px; margin-top: 16px; border-radius: 2px; background: linear-gradient(90deg, transparent, var(--viola), var(--azzurro), transparent); }
 

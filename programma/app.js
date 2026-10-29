@@ -593,6 +593,18 @@ function cittaGruppo(regione, gr) {
 const vista = $('#vista');
 const FRECCIA = '<span class="freccia"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></span>';
 let restaQui = false;   // ridisegno dopo una modifica: niente animazione né ritorno in cima
+/* il nome della gilda, ovunque compaia (anche dentro le guide): «willØwisp», la Ø rossa con alone bianco,
+   il resto bianco con alone rosso. marchia() lo sistema nel testo già disegnato, senza toccare i dati delle guide. */
+const MARCHIO = '<span class="marchio">will<span class="o">Ø</span>wisp</span>';
+const RX_MARCHIO = /will[oøØ0]wisp/gi;
+function marchia(el) {
+  const w = document.createTreeWalker(el, NodeFilter.SHOW_TEXT, { acceptNode: n => {
+    RX_MARCHIO.lastIndex = 0;
+    return RX_MARCHIO.test(n.data) && !n.parentElement.closest('.marchio, script, style, textarea, input') ? NodeFilter.FILTER_ACCEPT : NodeFilter.FILTER_REJECT;
+  } });
+  const nodi = []; while (w.nextNode()) nodi.push(w.currentNode);
+  nodi.forEach(n => { const t = document.createElement('template'); t.innerHTML = esc(n.data).replace(RX_MARCHIO, MARCHIO); n.replaceWith(t.content); });
+}
 /* dissolvenza morbida ma leggera: solo opacità (la fa la scheda grafica, niente copie della pagina vecchia).
    Non si sfuma la pagina intera: un contenitore semitrasparente spegne la sfocatura dei riquadri di vetro
    (backdrop-filter) e a fine dissolvenza il vetro «scatterebbe». Si sfumano i riquadri e il resto, ognuno per conto suo. */
@@ -610,6 +622,7 @@ function mostra(html, briciole = [], casa = false) {
   $('#briciole').innerHTML = briciole.length
     ? briciole.map(([t, u]) => u ? `<a href="${u}">${esc(L(t))}</a>` : `<span>${esc(L(t))}</span>`).join('<span class="sep">›</span>')
     : '';
+  marchia(vista); marchia($('#briciole'));
   if (restaQui) { window.scrollTo(0, y); vista.classList.add('fermo'); }
   else {
     vista.classList.remove('fermo');
@@ -765,6 +778,8 @@ function strisciaRegioni(id) {
 }
 /* in modalità modifica le guide dei raid si cambiano dal modulo dei turni (sono generate da lì) */
 const docModificabile = id => id.startsWith('raid_') ? null : docGuida(id);
+/* firma in fondo a ogni guida: le guide di BattGuide e dei raid sono tradotte dal team; quella della gilda è sua */
+const firmaGuida = c => `<p class="firma-guida">${c.team && c.team.gilda ? 'Guida' : 'Traduzione'} a cura del team ${MARCHIO}</p>`;
 
 function vistaGuida(id, g, gruppo) {
   const c = contesto[id] || {};
@@ -773,8 +788,8 @@ function vistaGuida(id, g, gruppo) {
   const bric = briciolaGuida(id, g);
   let h = `<h1${c.sez === 'raid' ? ' class="titolo-raid"' : ''}${ed(D, ['title'], 'riga')}>${esc(L(g.title))}</h1>`;
   h += strisciaRegioni(id);
-  // il Pokepaste del team subito sotto il titolo, prima di tutto il resto
-  if (c.team && c.sez !== 'raid') h += pannelloPaste(c.team.id, c.team.pokepaste, 'Pokepaste del team', '', {}, c.team);
+  // il Pokepaste del team subito sotto il titolo (nelle Gym Rerun sta solo nella pagina della categoria, prima di partire)
+  if (c.team && c.sez !== 'raid' && c.sez !== 'gym') h += pannelloPaste(c.team.id, c.team.pokepaste, 'Pokepaste del team', '', {}, c.team);
   if (MOD && !D) h += `<button type="button" class="bottone ed-apri ed-grande" data-raid="${esc(id.slice(5))}">✎ Modifica questo raid (turni, giocatori, testi)</button>`;
   if (g.lead || (MOD && D)) h += `<div class="lead"${ed(D, ['lead'])}>${g.lead ? markup(g.lead) : '<span class="ed-vuoto">＋ testo introduttivo</span>'}</div>`;
   if (g.warning) h += [].concat(g.warning).map((w, i) => `<div class="avviso"${ed(D, Array.isArray(g.warning) ? ['warning', i] : ['warning'])}>${markup(w)}</div>`).join('');
@@ -818,6 +833,7 @@ function vistaGuida(id, g, gruppo) {
     h += piu(D, ['entryPoints'], 'Punto di partenza', 'ingresso');
   }
   h += `<div class="azioni">${INDIETRO}</div>`;
+  h += firmaGuida(c);
   mostra(h, bric);
 }
 function voceIngresso(id, e, i, base, D, p) {
@@ -991,8 +1007,6 @@ function vistaNodo(id, g, percorso) {
     ? `<div class="testa">${imgRitratto(gr.portrait, 'ritratto grande')}<div><h1>${esc(L(gr.name))}</h1><div class="det">${esc(L(g.title))}</div></div></div>`
     : `<h1${c.sez === 'raid' ? ' class="titolo-raid"' : ''}>${esc(L(g.title))}</h1>`;
   h += strisciaRegioni(id);
-  // nelle Gym Rerun il Pokepaste del team è a portata di mano anche dentro ogni palestra
-  if (c.sez === 'gym' && c.team) h += pannelloPaste(c.team.id, c.team.pokepaste, 'Pokepaste del team', '', {}, c.team);
   if (MOD && !D0) h += `<button type="button" class="bottone ed-apri ed-grande" data-raid="${esc(id.slice(5))}">✎ Modifica questo raid (turni, giocatori, testi)</button>`;
   if (percorso.length > 1 && etichette.some(Boolean)) {
     h += `<div class="percorso">${etichette.map((t, i) => t ? `<a href="${href('g', id, percorso.slice(0, i + 1).join('~'))}">${piano(t)}</a>` : '').join('')}</div>`;
@@ -1033,6 +1047,7 @@ function vistaNodo(id, g, percorso) {
   h += `<div class="azioni">${INDIETRO}`;
   if (n.restartNodeId) h += `<a class="bottone" href="${href('g', id, n.restartNodeId)}">↺ Ricomincia</a>`;
   h += `<a class="bottone inizio" href="${href('g', id)}"><svg viewBox="0 0 24 24"><path d="M4 5.5C6.5 4.3 9.3 4.3 12 6c2.7-1.7 5.5-1.7 8-.5V19c-2.5-1.2-5.3-1.2-8 .5-2.7-1.7-5.5-1.7-8-.5z"/><path d="M12 6v13.5"/></svg>Inizio ${c.sez === 'gym' ? 'regione' : 'guida'}</a></div>`;
+  h += firmaGuida(c);
   mostra(h, bric);
 }
 
@@ -1227,7 +1242,7 @@ async function aggiornaDaGitHub(token) {
    non si aggiorna da solo: la pagina nuova arriva, la finestra no. Chi ce l'ha lo scopre qui e riscarica il pacchetto. */
 let launcherNuovo = false;
 if (ospite) setTimeout(() => {
-  if (!launcherNuovo) avviso('La tua copia di willowisp app è vecchia: scarica di nuovo il pacchetto da Discord ed estrailo al posto di quello vecchio, così si aggiorneranno da sole anche la finestra e il cristallo.', 15000);
+  if (!launcherNuovo) avviso('La tua copia di willØwisp app è vecchia: scarica di nuovo il pacchetto da Discord ed estrailo al posto di quello vecchio, così si aggiorneranno da sole anche la finestra e il cristallo.', 15000);
 }, 8000);
 /* versione nuova dell'app scaricata dal launcher: si ricarica subito, se non si sta modificando qualcosa */
 if (ospite) ospite.addEventListener('message', e => {

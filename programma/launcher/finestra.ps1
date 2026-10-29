@@ -17,7 +17,8 @@ New-Item -ItemType Directory -Force $cartellaDati | Out-Null
 $registro = Join-Path $cartellaDati 'avvia.log'
 $filePos = Join-Path $cartellaDati 'cristallo.txt'
 $fileFinestra = Join-Path $cartellaDati 'finestra.txt'
-$fileIco = Join-Path $cartellaApp 'img\cristallo.ico'
+$fileIco = Join-Path $cartellaApp 'img\icona-app.ico'
+if (-not (Test-Path $fileIco)) { $fileIco = Join-Path $cartellaApp 'img\cristallo.ico' }
 $url = 'https://willowisp.local/index.html?app=1'
 function Scrivi-Registro($m) { try { Add-Content -Path $registro -Value ('{0:yyyy-MM-dd HH:mm:ss} {1}' -f (Get-Date), $m) } catch {} }
 # l'app parte nascosta: se qualcosa va storto non deve restare invisibile senza dire niente
@@ -79,6 +80,9 @@ namespace Wisp {
       v = unchecked((int)0xFFFFFFFE); DwmSetWindowAttribute(h, 34, ref v, 4);   // DWMWA_BORDER_COLOR = nessuno
     }
     public static void InCima(IntPtr h) { SetWindowPos(h, new IntPtr(-1), 0, 0, 0, 0, 0x0013); }
+    // un'identità tutta sua sulla barra di Windows: senza, l'app finisce nel gruppo di PowerShell e ne prende l'icona
+    [DllImport("shell32.dll")] static extern int SetCurrentProcessExplicitAppUserModelID([MarshalAs(UnmanagedType.LPWStr)] string id);
+    public static void IdApp(string id) { SetCurrentProcessExplicitAppUserModelID(id); }
 
     [DllImport("user32.dll")] static extern int SetWindowRgn(IntPtr h, IntPtr rgn, bool redraw);
     [DllImport("gdi32.dll")] static extern IntPtr CreateRectRgn(int l, int t, int r, int b);
@@ -131,6 +135,7 @@ namespace Wisp {
 }
 '@
 [void][Wisp.Win]::SetProcessDPIAware()
+try { [Wisp.Win]::IdApp('willowisp.app') } catch { Scrivi-Registro "identità sulla barra: $_" }
 
 # --- aggiornamenti dell'app: i file del programma stanno nella cartella programma/ del repository delle guide
 Add-Type -ReferencedAssemblies System.Windows.Forms, System.Web.Extensions -TypeDefinition @'
@@ -222,18 +227,24 @@ namespace Wisp {
 # collegamento sul desktop con l'icona del cristallo. Si crea al primo avvio e si rifà quando il pacchetto è nuovo
 # o è stato spostato (il segno ricorda per quale cartella è stato fatto): un'icona rimasta da un pacchetto vecchio
 # aprirebbe ancora quello. Se lo si cancella apposta, per la stessa cartella resta cancellato.
+# L'immagine dell'icona sta in un posto fisso (ToolWisp\icona-app.ico): le cartelle scaricate negli aggiornamenti
+# vengono cancellate col tempo e quella del pacchetto non si aggiorna. Se l'icona cambia, il collegamento si rifà una volta.
+$iconaFissa = Join-Path $cartellaDati 'icona-app.ico'
+try {
+  if (-not (Test-Path $iconaFissa) -or (Get-FileHash $iconaFissa).Hash -ne (Get-FileHash $fileIco).Hash) { Copy-Item $fileIco $iconaFissa -Force }
+} catch { Scrivi-Registro "icona: $_" }
 $segnoCollegamento = Join-Path $cartellaDati 'collegamento.txt'
 $fattoPer = if (Test-Path $segnoCollegamento) { "$(Get-Content $segnoCollegamento -Raw -Encoding UTF8)".Trim() } else { '' }
-if ($fattoPer -ne $radice) {
+$segnoAttuale = "$radice|$((Get-FileHash $iconaFissa -ErrorAction SilentlyContinue).Hash)"
+if ($fattoPer -ne $segnoAttuale) {
   try {
     $sh = New-Object -ComObject WScript.Shell
     $l = $sh.CreateShortcut((Join-Path ([Environment]::GetFolderPath('Desktop')) 'willowisp app.lnk'))
-    # l'icona viene dalla cartella del pacchetto: quelle scaricate negli aggiornamenti vengono cancellate col tempo
-    $l.TargetPath = Join-Path $radice 'willowisp app.vbs'; $l.WorkingDirectory = $radice; $l.IconLocation = "$(Join-Path $radice 'app\img\cristallo.ico'),0"; $l.Description = 'Guide della gilda willØwisp'
+    $l.TargetPath = Join-Path $radice 'willowisp app.vbs'; $l.WorkingDirectory = $radice; $l.IconLocation = "$iconaFissa,0"; $l.Description = 'Guide della gilda willØwisp'
     $l.Save()
     Scrivi-Registro "collegamento sul desktop per $radice"
   } catch { Scrivi-Registro "collegamento: $_" }
-  Set-Content $segnoCollegamento $radice -Encoding UTF8
+  Set-Content $segnoCollegamento $segnoAttuale -Encoding UTF8
 }
 
 $filePunta = Join-Path $cartellaDati 'app-attuale.txt'
