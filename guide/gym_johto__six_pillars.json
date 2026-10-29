@@ -283,7 +283,12 @@
     {
      "id": "a0",
      "kind": "action",
-     "text": "ERUZIONE + BRUCIATUTTO"
+     "text": "Turno 1: ERUZIONE + cambia Garchomp con Weezing"
+    },
+    {
+     "id": "a1",
+     "kind": "action",
+     "text": "Turno 2: ERUZIONE + {@Weezing:BRUCIATUTTO}"
     }
    ],
    "branch": null
