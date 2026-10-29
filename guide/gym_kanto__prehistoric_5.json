@@ -52,7 +52,7 @@
   "vermillion": {
    "id": "vermillion",
    "title": "",
-   "leadHint": "{orange:Heatran} e {red:Typhlosion}",
+   "leadHint": "Heatran e Typhlosion",
    "steps": [
     {
      "id": "s1",
@@ -62,7 +62,7 @@
     {
      "id": "s2",
      "kind": "action",
-     "text": "Se il lead porta la pioggia: scambia {orange:Heatran} ➔ {yellow:Torkoal} → {@Torkoal:ALTRUISMO}"
+     "text": "Se il lead porta la pioggia: scambia Heatran ➔ Torkoal → {@Torkoal:ALTRUISMO}"
     },
     {
      "id": "fly",
@@ -102,7 +102,7 @@
   "pewter": {
    "id": "pewter",
    "title": "",
-   "leadHint": "{blue:Blastoise} e {rock:Archeops}",
+   "leadHint": "Blastoise e Archeops",
    "steps": [
     {
      "id": "s1",
@@ -112,7 +112,7 @@
     {
      "id": "s2",
      "kind": "action",
-     "text": "Se {rock:Archeops} va KO, sostituiscilo con {orange:Heatran}"
+     "text": "Se Archeops va KO, sostituiscilo con Heatran"
     },
     {
      "id": "fly",
@@ -138,7 +138,7 @@
     {
      "id": "s1",
      "kind": "action",
-     "text": "Turno 1: scambia {blue:Blastoise} ➔ {orange:Heatran} ({@Heatran:LAVASBUFFO}). {rock:Archeops} potrebbe andare KO"
+     "text": "Turno 1: scambia Blastoise ➔ Heatran ({@Heatran:LAVASBUFFO}). Archeops potrebbe andare KO"
     },
     {
      "id": "s2",
@@ -157,17 +157,17 @@
   "cerulean": {
    "id": "cerulean",
    "title": "",
-   "leadHint": "{yellow:Torkoal} e {rock:Archeops}",
+   "leadHint": "Torkoal e Archeops",
    "steps": [
     {
      "id": "s1",
      "kind": "action",
-     "text": "Turno 1: ESPLOSIONE + FRANA (oppure lead {yellow:Torkoal} + {blue:Blastoise}: ESPLOSIONE + ZAMPILLO)"
+     "text": "Turno 1: ESPLOSIONE + FRANA (oppure lead Torkoal + Blastoise: ESPLOSIONE + ZAMPILLO)"
     },
     {
      "id": "s2",
      "kind": "action",
-     "text": "Poi entrano {orange:Heatran} + {red:Typhlosion}: {@Heatran:LAVASBUFFO} + ERUZIONE"
+     "text": "Poi entrano Heatran + Typhlosion: {@Heatran:LAVASBUFFO} + ERUZIONE"
     },
     {
      "id": "fly",
@@ -181,7 +181,7 @@
   "celadon": {
    "id": "celadon",
    "title": "",
-   "leadHint": "{orange:Heatran} e {red:Typhlosion}",
+   "leadHint": "Heatran e Typhlosion",
    "steps": [
     {
      "id": "s1",

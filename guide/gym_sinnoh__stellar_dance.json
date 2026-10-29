@@ -74,7 +74,7 @@
   "oreburgh": {
    "id": "oreburgh",
    "title": "",
-   "leadHint": "{#6CC8FF:Blastoise} e {#CDB2FF:Weezing}",
+   "leadHint": "Blastoise e Weezing",
    "steps": [
     {
      "id": "s1",
@@ -103,7 +103,7 @@
     {
      "id": "s1",
      "kind": "action",
-     "text": "Turno 1: {#CDB2FF:X.Sp. Atk} + {@Blastoise:ZAMPILLO}"
+     "text": "Turno 1: Att. Speciale X + {@Blastoise:ZAMPILLO}"
     },
     {
      "id": "s2",
@@ -120,7 +120,7 @@
     {
      "id": "s1",
      "kind": "action",
-     "text": "Turno 1: {@Blastoise:ZAMPILLO} + cambia {#CDB2FF:Weezing} con {#BDEFFF:Vanilluxe}"
+     "text": "Turno 1: {@Blastoise:ZAMPILLO} + cambia Weezing con Vanilluxe"
     },
     {
      "id": "s2",
@@ -133,7 +133,7 @@
   "veilstone": {
    "id": "veilstone",
    "title": "",
-   "leadHint": "{#6CC8FF:Blastoise} e {#FF4A3A:Typhlosion}",
+   "leadHint": "Blastoise e Typhlosion",
    "steps": [
     {
      "id": "s1",
@@ -174,7 +174,7 @@
     {
      "id": "s1",
      "kind": "action",
-     "text": "Turno 1: {#6CC8FF:X.Sp. Atk} + {@Typhlosion:ERUZIONE}"
+     "text": "Turno 1: Att. Speciale X + {@Typhlosion:ERUZIONE}"
     },
     {
      "id": "s2",
@@ -187,7 +187,7 @@
   "sunyshore": {
    "id": "sunyshore",
    "title": "",
-   "leadHint": "{#6CC8FF:Blastoise} e {#E58FC4:Meloetta}",
+   "leadHint": "Blastoise e Meloetta",
    "steps": [
     {
      "id": "s1",
@@ -212,7 +212,7 @@
     {
      "id": "s1",
      "kind": "action",
-     "text": "Turno 1: {#6CC8FF:X.Sp. Atk} + {@Meloetta:GRANVOCE}"
+     "text": "Turno 1: Att. Speciale X + {@Meloetta:GRANVOCE}"
     },
     {
      "id": "s2",
@@ -225,7 +225,7 @@
   "eterna": {
    "id": "eterna",
    "title": "",
-   "leadHint": "{#E58FC4:Meloetta} e {#FF9A40:Heatran}",
+   "leadHint": "Meloetta e Heatran",
    "steps": [],
    "branch": {
     "kind": "choice",
@@ -257,7 +257,7 @@
     {
      "id": "s2",
      "kind": "action",
-     "text": "Turno 2 (entra {#FF4A3A:Typhlosion}): {@Typhlosion:LAVASBUFFO} + {@Heatran:LAVASBUFFO}"
+     "text": "Turno 2 (entra Typhlosion): {@Typhlosion:LAVASBUFFO} + {@Heatran:LAVASBUFFO}"
     }
    ],
    "branch": null
@@ -286,7 +286,7 @@
     {
      "id": "s2",
      "kind": "action",
-     "text": "Turno 2: {@Heatran:BRUCIATUTTO} + cambia {#E58FC4:Meloetta} con {#CDB2FF:Weezing}"
+     "text": "Turno 2: {@Heatran:BRUCIATUTTO} + cambia Meloetta con Weezing"
     },
     {
      "id": "s3",
@@ -299,7 +299,7 @@
   "hearthome": {
    "id": "hearthome",
    "title": "",
-   "leadHint": "{#FF4A3A:Typhlosion} e {#FF9A40:Heatran}",
+   "leadHint": "Typhlosion e Heatran",
    "steps": [
     {
      "id": "s1",
@@ -382,7 +382,7 @@
     {
      "id": "s2",
      "kind": "action",
-     "text": "Turno 2: cambia {#FF4A3A:Typhlosion} con {#CDB2FF:Weezing} + {@Heatran:ERUZIONE}"
+     "text": "Turno 2: cambia Typhlosion con Weezing + {@Heatran:ERUZIONE}"
     },
     {
      "id": "s3",
@@ -409,12 +409,12 @@
     {
      "id": "s2",
      "kind": "action",
-     "text": "Senza Maledizione: Turno 2: {@Typhlosion:LAVASBUFFO} + cambia {#FF9A40:Heatran} con {#CDB2FF:Weezing} · Turno 3: {@Typhlosion:LAVASBUFFO} + {@Weezing:GARANZIA}"
+     "text": "Senza Maledizione: Turno 2: {@Typhlosion:LAVASBUFFO} + cambia Heatran con Weezing · Turno 3: {@Typhlosion:LAVASBUFFO} + {@Weezing:GARANZIA}"
     },
     {
      "id": "s3",
      "kind": "action",
-     "text": "Colpito da Maledizione: {#FF4A3A:Typhlosion} va KO per Scontro, cambia {#FF9A40:Heatran} con {#6CC8FF:Blastoise}; una volta KO il Pokémon Fuoco, torna su {#FF9A40:Heatran} → {@Heatran:ERUZIONE}"
+     "text": "Colpito da Maledizione: Typhlosion va KO per Scontro, cambia Heatran con Blastoise; una volta KO il Pokémon Fuoco, torna su Heatran → {@Heatran:ERUZIONE}"
     },
     {
      "id": "s4",
@@ -427,7 +427,7 @@
   "pastoria": {
    "id": "pastoria",
    "title": "",
-   "leadHint": "{#FF4A3A:Typhlosion} e {#CDB2FF:Weezing}",
+   "leadHint": "Typhlosion e Weezing",
    "steps": [
     {
      "id": "s1",
@@ -437,7 +437,7 @@
     {
      "id": "s2",
      "kind": "action",
-     "text": "Turno 2 (entrano {#FF9A40:Heatran} e {#E58FC4:Meloetta}): {@Heatran:BRUCIATUTTO} + {@Meloetta:GRANVOCE}"
+     "text": "Turno 2 (entrano Heatran e Meloetta): {@Heatran:BRUCIATUTTO} + {@Meloetta:GRANVOCE}"
     }
    ],
    "branch": {
@@ -477,7 +477,7 @@
     {
      "id": "s2",
      "kind": "action",
-     "text": "Turno 2 (entrano {#FF9A40:Heatran} e {#E58FC4:Meloetta}): {#FF9A40:X.Sp. Atk} + {@Meloetta:GRANVOCE}"
+     "text": "Turno 2 (entrano Heatran e Meloetta): Att. Speciale X + {@Meloetta:GRANVOCE}"
     },
     {
      "id": "s3",

@@ -63,7 +63,7 @@
   "goldenrod": {
    "id": "goldenrod",
    "title": "",
-   "leadHint": "{cream:Meloetta} e {red:Typhlosion}",
+   "leadHint": "Meloetta e Typhlosion",
    "steps": [
     {
      "id": "s1",
@@ -88,7 +88,7 @@
     {
      "id": "s1",
      "kind": "action",
-     "text": "Cambia entrambi i lead con {rock:Aerodactyl} + {steel:Excadrill}"
+     "text": "Cambia entrambi i lead con Aerodactyl + Excadrill"
     },
     {
      "id": "s2",
@@ -101,7 +101,7 @@
   "azalea": {
    "id": "azalea",
    "title": "",
-   "leadHint": "{rock:Aerodactyl} e {red:Typhlosion}",
+   "leadHint": "Aerodactyl e Typhlosion",
    "steps": [
     {
      "id": "s1",
@@ -147,7 +147,7 @@
     {
      "id": "s1",
      "kind": "action",
-     "text": "Cambia entrambi i lead con {rock:Aerodactyl} + {steel:Excadrill}"
+     "text": "Cambia entrambi i lead con Aerodactyl + Excadrill"
     },
     {
      "id": "s2",
@@ -160,7 +160,7 @@
   "violet": {
    "id": "violet",
    "title": "",
-   "leadHint": "{blue:Blastoise} e {ice:Vanilluxe}",
+   "leadHint": "Blastoise e Vanilluxe",
    "steps": [
     {
      "id": "s1",
@@ -185,7 +185,7 @@
     {
      "id": "s1",
      "kind": "action",
-     "text": "Att. Speciale X su {blue:Blastoise} + ZAMPILLO"
+     "text": "Att. Speciale X su Blastoise + ZAMPILLO"
     }
    ],
    "branch": null
@@ -193,7 +193,7 @@
   "mahogany": {
    "id": "mahogany",
    "title": "",
-   "leadHint": "{rock:Aerodactyl} e {red:Typhlosion}",
+   "leadHint": "Aerodactyl e Typhlosion",
    "steps": [
     {
      "id": "s1",
@@ -211,7 +211,7 @@
   "cianwood": {
    "id": "cianwood",
    "title": "",
-   "leadHint": "{cream:Meloetta} e {red:Typhlosion}",
+   "leadHint": "Meloetta e Typhlosion",
    "steps": [
     {
      "id": "s1",

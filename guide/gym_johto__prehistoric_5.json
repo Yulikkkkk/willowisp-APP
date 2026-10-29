@@ -74,7 +74,7 @@
   "violet": {
    "id": "violet",
    "title": "",
-   "leadHint": "{orange:Heatran} e {blue:Blastoise}",
+   "leadHint": "Heatran e Blastoise",
    "steps": [
     {
      "id": "s1",
@@ -84,7 +84,7 @@
     {
      "id": "s2",
      "kind": "note",
-     "text": "{orange:Heatran} e {blue:Blastoise} potrebbero subire danni. Se è così, continua"
+     "text": "Heatran e Blastoise potrebbero subire danni. Se è così, continua"
     },
     {
      "id": "fly",
@@ -98,7 +98,7 @@
   "mahogany": {
    "id": "mahogany",
    "title": "",
-   "leadHint": "{orange:Heatran} e {red:Typhlosion}",
+   "leadHint": "Heatran e Typhlosion",
    "steps": [
     {
      "id": "s1",
@@ -129,12 +129,12 @@
   "goldenrod": {
    "id": "goldenrod",
    "title": "",
-   "leadHint": "{orange:Heatran} e {blue:Blastoise}",
+   "leadHint": "Heatran e Blastoise",
    "steps": [
     {
      "id": "s1",
      "kind": "setup",
-     "text": "{orange:Heatran} a sinistra (sopra {blue:Blastoise} nell'ordine della squadra)"
+     "text": "Heatran a sinistra (sopra Blastoise nell'ordine della squadra)"
     },
     {
      "id": "s2",
@@ -144,7 +144,7 @@
     {
      "id": "s3",
      "kind": "note",
-     "text": "{orange:Heatran} potrebbe subire danni. Se è così, continua"
+     "text": "Heatran potrebbe subire danni. Se è così, continua"
     },
     {
      "id": "fly",
@@ -158,7 +158,7 @@
   "azalea": {
    "id": "azalea",
    "title": "",
-   "leadHint": "{orange:Heatran} e {red:Typhlosion}",
+   "leadHint": "Heatran e Typhlosion",
    "steps": [
     {
      "id": "s1",
@@ -168,12 +168,12 @@
     {
      "id": "s2",
      "kind": "action",
-     "text": "Se compare la tempesta di sabbia: scambia {red:Typhlosion} ➔ {yellow:Torkoal} → {@Torkoal:ALTRUISMO}"
+     "text": "Se compare la tempesta di sabbia: scambia Typhlosion ➔ Torkoal → {@Torkoal:ALTRUISMO}"
     },
     {
      "id": "s3",
      "kind": "note",
-     "text": "{orange:Heatran} potrebbe subire danni. Se è così, continua"
+     "text": "Heatran potrebbe subire danni. Se è così, continua"
     },
     {
      "id": "fly",
@@ -187,7 +187,7 @@
   "olivine": {
    "id": "olivine",
    "title": "",
-   "leadHint": "{orange:Heatran} e {red:Typhlosion}",
+   "leadHint": "Heatran e Typhlosion",
    "steps": [
     {
      "id": "s1",
@@ -221,7 +221,7 @@
     {
      "id": "s1",
      "kind": "action",
-     "text": "scambia {orange:Heatran} ➔ {yellow:Torkoal} → {@Torkoal:ALTRUISMO}"
+     "text": "scambia Heatran ➔ Torkoal → {@Torkoal:ALTRUISMO}"
     },
     {
      "id": "fly",
@@ -239,7 +239,7 @@
     {
      "id": "s1",
      "kind": "action",
-     "text": "scambia {orange:Heatran} ➔ {yellow:Torkoal} → ESPLOSIONE"
+     "text": "scambia Heatran ➔ Torkoal → ESPLOSIONE"
     },
     {
      "id": "s2",
@@ -258,7 +258,7 @@
   "cianwood": {
    "id": "cianwood",
    "title": "",
-   "leadHint": "{yellow:Torkoal} e {blue:Blastoise}",
+   "leadHint": "Torkoal e Blastoise",
    "steps": [
     {
      "id": "s1",
@@ -268,7 +268,7 @@
     {
      "id": "s2",
      "kind": "action",
-     "text": "Poi entrano {orange:Heatran} + {red:Typhlosion}: {@Heatran:LAVASBUFFO} + ERUZIONE"
+     "text": "Poi entrano Heatran + Typhlosion: {@Heatran:LAVASBUFFO} + ERUZIONE"
     },
     {
      "id": "s3",

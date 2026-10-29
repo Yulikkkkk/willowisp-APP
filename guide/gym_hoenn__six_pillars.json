@@ -63,7 +63,7 @@
   "lavaridge": {
    "id": "lavaridge",
    "title": "",
-   "leadHint": "{blue:Blastoise} e {cream:Togekiss}",
+   "leadHint": "Blastoise e Togekiss",
    "steps": [
     {
      "id": "a0",
@@ -101,7 +101,7 @@
   "dewford": {
    "id": "dewford",
    "title": "",
-   "leadHint": "{blue:Blastoise} e {ice:Vanilluxe}",
+   "leadHint": "Blastoise e Vanilluxe",
    "steps": [
     {
      "id": "a0",
@@ -119,7 +119,7 @@
   "fortree": {
    "id": "fortree",
    "title": "",
-   "leadHint": "{blue:Blastoise} e {purple:Weezing}",
+   "leadHint": "Blastoise e Weezing",
    "steps": [
     {
      "id": "a0",
@@ -162,7 +162,7 @@
   "mauville": {
    "id": "mauville",
    "title": "",
-   "leadHint": "{red:Typhlosion} e {blue:Garchomp}",
+   "leadHint": "Typhlosion e Garchomp",
    "steps": [
     {
      "id": "a0",
@@ -194,7 +194,7 @@
     {
      "id": "a0",
      "kind": "action",
-     "text": "Turno 1: ERUZIONE + cambia {blue:Garchomp} con {cream:Togekiss}"
+     "text": "Turno 1: ERUZIONE + cambia Garchomp con Togekiss"
     },
     {
      "id": "a1",
@@ -212,7 +212,7 @@
   "rustboro": {
    "id": "rustboro",
    "title": "",
-   "leadHint": "{blue:Blastoise} e {purple:Weezing}",
+   "leadHint": "Blastoise e Weezing",
    "steps": [
     {
      "id": "a0",

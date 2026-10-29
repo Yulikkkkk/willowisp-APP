@@ -110,7 +110,7 @@
   "castelia": {
    "id": "castelia",
    "title": "",
-   "leadHint": "{blue:Blastoise} e {ice:Vanilluxe}",
+   "leadHint": "Blastoise e Vanilluxe",
    "steps": [
     {
      "id": "a0",
@@ -123,7 +123,7 @@
   "striaton_chili": {
    "id": "striaton_chili",
    "title": "",
-   "leadHint": "{blue:Blastoise} e {cream:Togekiss}",
+   "leadHint": "Blastoise e Togekiss",
    "steps": [
     {
      "id": "a0",
@@ -136,7 +136,7 @@
   "striaton_cilan": {
    "id": "striaton_cilan",
    "title": "",
-   "leadHint": "{red:Typhlosion} e {cream:Togekiss}",
+   "leadHint": "Typhlosion e Togekiss",
    "steps": [
     {
      "id": "a0",
@@ -169,7 +169,7 @@
   "striaton_cress": {
    "id": "striaton_cress",
    "title": "",
-   "leadHint": "{red:Typhlosion} e {cream:Togekiss}",
+   "leadHint": "Typhlosion e Togekiss",
    "steps": [
     {
      "id": "a0",
@@ -194,12 +194,12 @@
     {
      "id": "a0",
      "kind": "action",
-     "text": "Turno 1: cambia {red:Typhlosion} con {ice:Vanilluxe} + GRANVOCE"
+     "text": "Turno 1: cambia Typhlosion con Vanilluxe + GRANVOCE"
     },
     {
      "id": "a1",
      "kind": "action",
-     "text": "Turno 2: doppio GRANVOCE ({ice:Vanilluxe} + {cream:Togekiss})"
+     "text": "Turno 2: doppio GRANVOCE (Vanilluxe + Togekiss)"
     }
    ],
    "branch": null
@@ -207,7 +207,7 @@
   "nimbasa": {
    "id": "nimbasa",
    "title": "",
-   "leadHint": "{blue:Blastoise} e {purple:Weezing}",
+   "leadHint": "Blastoise e Weezing",
    "steps": [
     {
      "id": "a0",
@@ -267,7 +267,7 @@
   "mistralton": {
    "id": "mistralton",
    "title": "",
-   "leadHint": "{blue:Blastoise} e {ice:Vanilluxe}",
+   "leadHint": "Blastoise e Vanilluxe",
    "steps": [],
    "branch": {
     "kind": "choice",
@@ -306,7 +306,7 @@
     {
      "id": "a0",
      "kind": "action",
-     "text": "BLIZZARD a ripetizione: {@Blastoise:BORA} + BORA"
+     "text": "BORA a ripetizione: {@Blastoise:BORA} + BORA"
     }
    ],
    "branch": null
@@ -318,7 +318,7 @@
     {
      "id": "a0",
      "kind": "action",
-     "text": "Turno 1: BORA + cambia {blue:Blastoise} con {purple:Weezing}"
+     "text": "Turno 1: BORA + cambia Blastoise con Weezing"
     },
     {
      "id": "a1",
@@ -331,7 +331,7 @@
   "opelucid": {
    "id": "opelucid",
    "title": "",
-   "leadHint": "{red:Typhlosion} e {ice:Vanilluxe}",
+   "leadHint": "Typhlosion e Vanilluxe",
    "steps": [
     {
      "id": "a0",
@@ -371,7 +371,7 @@
     {
      "id": "a0",
      "kind": "action",
-     "text": "Se **Emboar** sopravvive e manda KO {ice:Vanilluxe}, manda in campo {blue:Blastoise} → {@Blastoise:BORA}"
+     "text": "Se **Emboar** sopravvive e manda KO Vanilluxe, manda in campo Blastoise → {@Blastoise:BORA}"
     },
     {
      "id": "w1",
@@ -388,7 +388,7 @@
     {
      "id": "a0",
      "kind": "action",
-     "text": "Se **Lapras** sopravvive e manda KO {red:Typhlosion}, manda in campo {blue:Garchomp} → TERREMOTO"
+     "text": "Se **Lapras** sopravvive e manda KO Typhlosion, manda in campo Garchomp → TERREMOTO"
     },
     {
      "id": "w1",
@@ -405,7 +405,7 @@
     {
      "id": "a0",
      "kind": "action",
-     "text": "Se **Samurott** sopravvive e manda KO {red:Typhlosion}, manda in campo {cream:Togekiss} → GRANVOCE"
+     "text": "Se **Samurott** sopravvive e manda KO Typhlosion, manda in campo Togekiss → GRANVOCE"
     },
     {
      "id": "w1",
@@ -418,7 +418,7 @@
   "driftveil": {
    "id": "driftveil",
    "title": "",
-   "leadHint": "{blue:Blastoise} e {purple:Weezing}",
+   "leadHint": "Blastoise e Weezing",
    "steps": [
     {
      "id": "a0",
@@ -472,7 +472,7 @@
   "nacrene": {
    "id": "nacrene",
    "title": "",
-   "leadHint": "{purple:Weezing} e {blue:Garchomp}",
+   "leadHint": "Weezing e Garchomp",
    "steps": [
     {
      "id": "w0",
@@ -507,7 +507,7 @@
     {
      "id": "a0",
      "kind": "action",
-     "text": "Cambia {blue:Garchomp} con {red:Typhlosion}"
+     "text": "Cambia Garchomp con Typhlosion"
     },
     {
      "id": "a1",

@@ -52,7 +52,7 @@
   "veilstone": {
    "id": "veilstone",
    "title": "",
-   "leadHint": "{rock:Aerodactyl} e {red:Typhlosion}",
+   "leadHint": "Aerodactyl e Typhlosion",
    "steps": [
     {
      "id": "a0",
@@ -70,7 +70,7 @@
   "eterna": {
    "id": "eterna",
    "title": "",
-   "leadHint": "{rock:Aerodactyl} e {red:Typhlosion}",
+   "leadHint": "Aerodactyl e Typhlosion",
    "steps": [
     {
      "id": "a0",
@@ -83,7 +83,7 @@
   "oreburgh": {
    "id": "oreburgh",
    "title": "",
-   "leadHint": "{rock:Aerodactyl} e {steel:Excadrill}",
+   "leadHint": "Aerodactyl e Excadrill",
    "steps": [
     {
      "id": "a0",
@@ -108,12 +108,12 @@
     {
      "id": "a0",
      "kind": "action",
-     "text": "Cambia {steel:Excadrill} con {ice:Vanilluxe}"
+     "text": "Cambia Excadrill con Vanilluxe"
     },
     {
      "id": "a1",
      "kind": "action",
-     "text": "Se {rock:Aerodactyl} va KO, fai entrare {blue:Blastoise}"
+     "text": "Se Aerodactyl va KO, fai entrare Blastoise"
     }
    ],
    "branch": null
@@ -121,7 +121,7 @@
   "sunyshore": {
    "id": "sunyshore",
    "title": "",
-   "leadHint": "{cream:Togekiss} e {blue:Blastoise}",
+   "leadHint": "Togekiss e Blastoise",
    "steps": [
     {
      "id": "a0",
@@ -163,12 +163,12 @@
     {
      "id": "a0",
      "kind": "action",
-     "text": "Cambia {blue:Blastoise} con {ice:Vanilluxe} (lascialo andare KO)"
+     "text": "Cambia Blastoise con Vanilluxe (lascialo andare KO)"
     },
     {
      "id": "a1",
      "kind": "action",
-     "text": "Poi fai entrare {steel:Excadrill}"
+     "text": "Poi fai entrare Excadrill"
     },
     {
      "id": "n2",

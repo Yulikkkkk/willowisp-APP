@@ -52,7 +52,7 @@
   "vermillion": {
    "id": "vermillion",
    "title": "",
-   "leadHint": "{red:Typhlosion} e {blue:Garchomp}",
+   "leadHint": "Typhlosion e Garchomp",
    "steps": [
     {
      "id": "a0",
@@ -95,7 +95,7 @@
   "cinnabar": {
    "id": "cinnabar",
    "title": "",
-   "leadHint": "{blue:Blastoise} e {purple:Weezing}",
+   "leadHint": "Blastoise e Weezing",
    "steps": [],
    "branch": {
     "kind": "choice",
@@ -122,7 +122,7 @@
     {
      "id": "a0",
      "kind": "action",
-     "text": "Turno 1: ZAMPILLO + cambia {purple:Weezing} con {ice:Vanilluxe}"
+     "text": "Turno 1: ZAMPILLO + cambia Weezing con Vanilluxe"
     },
     {
      "id": "a1",
@@ -164,7 +164,7 @@
   "celadon": {
    "id": "celadon",
    "title": "",
-   "leadHint": "{blue:Blastoise} e {purple:Weezing}",
+   "leadHint": "Blastoise e Weezing",
    "steps": [
     {
      "id": "a0",
@@ -202,7 +202,7 @@
   "saffron": {
    "id": "saffron",
    "title": "",
-   "leadHint": "{red:Typhlosion} e {blue:Garchomp}",
+   "leadHint": "Typhlosion e Garchomp",
    "steps": [
     {
      "id": "a0",

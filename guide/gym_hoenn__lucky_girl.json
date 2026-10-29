@@ -63,7 +63,7 @@
   "lavaridge": {
    "id": "lavaridge",
    "title": "",
-   "leadHint": "{cream:Meloetta} e {blue:Blastoise}",
+   "leadHint": "Meloetta e Blastoise",
    "steps": [
     {
      "id": "s1",
@@ -109,7 +109,7 @@
     {
      "id": "s1",
      "kind": "action",
-     "text": "Turno 1: Att. Speciale X su {blue:Blastoise} + ZAMPILLO"
+     "text": "Turno 1: Att. Speciale X su Blastoise + ZAMPILLO"
     },
     {
      "id": "s2",
@@ -122,7 +122,7 @@
   "dewford": {
    "id": "dewford",
    "title": "",
-   "leadHint": "{cream:Meloetta} e {blue:Blastoise}",
+   "leadHint": "Meloetta e Blastoise",
    "steps": [
     {
      "id": "s1",
@@ -135,7 +135,7 @@
   "mauville": {
    "id": "mauville",
    "title": "",
-   "leadHint": "{cream:Meloetta} e {red:Typhlosion}",
+   "leadHint": "Meloetta e Typhlosion",
    "steps": [
     {
      "id": "s1",
@@ -160,7 +160,7 @@
     {
      "id": "s1",
      "kind": "action",
-     "text": "Velocità X su {red:Typhlosion} + ERUZIONE"
+     "text": "Velocità X su Typhlosion + ERUZIONE"
     }
    ],
    "branch": null
@@ -168,7 +168,7 @@
   "rustboro": {
    "id": "rustboro",
    "title": "",
-   "leadHint": "{rock:Aerodactyl} e {steel:Excadrill}",
+   "leadHint": "Aerodactyl e Excadrill",
    "steps": [
     {
      "id": "s1",
@@ -197,7 +197,7 @@
     {
      "id": "s1",
      "kind": "action",
-     "text": "Velocità X su {steel:Excadrill} + TERREMOTO"
+     "text": "Velocità X su Excadrill + TERREMOTO"
     }
    ],
    "branch": null
@@ -205,7 +205,7 @@
   "fortree": {
    "id": "fortree",
    "title": "",
-   "leadHint": "{rock:Aerodactyl} e {ice:Vanilluxe}",
+   "leadHint": "Aerodactyl e Vanilluxe",
    "steps": [
     {
      "id": "s1",
@@ -267,12 +267,12 @@
     {
      "id": "s2",
      "kind": "action",
-     "text": "Turno 2: FRANA + Attacco X su {rock:Aerodactyl}"
+     "text": "Turno 2: FRANA + Attacco X su Aerodactyl"
     },
     {
      "id": "s3",
      "kind": "action",
-     "text": "Turno 3: FRANA + Precisione X su {rock:Aerodactyl}"
+     "text": "Turno 3: FRANA + Precisione X su Aerodactyl"
     },
     {
      "id": "s4",

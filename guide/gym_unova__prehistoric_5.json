@@ -110,7 +110,7 @@
   "castelia": {
    "id": "castelia",
    "title": "",
-   "leadHint": "{blue:Blastoise} e {orange:Heatran}",
+   "leadHint": "Blastoise e Heatran",
    "steps": [
     {
      "id": "s1",
@@ -134,7 +134,7 @@
   "nimbasa": {
    "id": "nimbasa",
    "title": "",
-   "leadHint": "{blue:Blastoise} e {orange:Heatran}",
+   "leadHint": "Blastoise e Heatran",
    "steps": [
     {
      "id": "s1",
@@ -144,7 +144,7 @@
     {
      "id": "s2",
      "kind": "note",
-     "text": "{orange:Heatran} potrebbe subire danni. Se è così, continua"
+     "text": "Heatran potrebbe subire danni. Se è così, continua"
     },
     {
      "id": "fly",
@@ -158,7 +158,7 @@
   "driftveil": {
    "id": "driftveil",
    "title": "",
-   "leadHint": "{yellow:Torkoal} e {rock:Archeops}",
+   "leadHint": "Torkoal e Archeops",
    "steps": [
     {
      "id": "s1",
@@ -168,7 +168,7 @@
     {
      "id": "s2",
      "kind": "action",
-     "text": "Poi entrano {orange:Heatran} + {red:Typhlosion}: {@Heatran:LAVASBUFFO} + ERUZIONE"
+     "text": "Poi entrano Heatran + Typhlosion: {@Heatran:LAVASBUFFO} + ERUZIONE"
     },
     {
      "id": "fly",
@@ -189,7 +189,7 @@
   "striaton_chili": {
    "id": "striaton_chili",
    "title": "",
-   "leadHint": "{blue:Blastoise} e {rock:Archeops}",
+   "leadHint": "Blastoise e Archeops",
    "steps": [
     {
      "id": "s1",
@@ -199,7 +199,7 @@
     {
      "id": "s2",
      "kind": "warning",
-     "text": "Se {blue:Blastoise} subisce danni dal lead Fuoco: PC Reset"
+     "text": "Se Blastoise subisce danni dal lead Fuoco: PC Reset"
     },
     {
      "id": "fly",
@@ -213,7 +213,7 @@
   "striaton_cilan": {
    "id": "striaton_cilan",
    "title": "",
-   "leadHint": "{orange:Heatran} e {red:Typhlosion}",
+   "leadHint": "Heatran e Typhlosion",
    "steps": [
     {
      "id": "s1",
@@ -232,7 +232,7 @@
   "striaton_cress": {
    "id": "striaton_cress",
    "title": "",
-   "leadHint": "{yellow:Torkoal} e {red:Typhlosion}",
+   "leadHint": "Torkoal e Typhlosion",
    "steps": [
     {
      "id": "s1",
@@ -251,7 +251,7 @@
   "mistralton": {
    "id": "mistralton",
    "title": "",
-   "leadHint": "{blue:Blastoise} e {orange:Heatran}",
+   "leadHint": "Blastoise e Heatran",
    "steps": [
     {
      "id": "s1",
@@ -261,7 +261,7 @@
     {
      "id": "s2",
      "kind": "note",
-     "text": "Potresti subire Pulsantefuga: continua ad attaccare. Se {orange:Heatran} o {red:Typhlosion} va KO, fai PC Reset, continua e salta il prossimo PC Reset"
+     "text": "Potresti subire Pulsantefuga: continua ad attaccare. Se Heatran o Typhlosion va KO, fai PC Reset, continua e salta il prossimo PC Reset"
     },
     {
      "id": "fly",
@@ -275,7 +275,7 @@
   "icirrus": {
    "id": "icirrus",
    "title": "",
-   "leadHint": "{red:Typhlosion} e {orange:Heatran}",
+   "leadHint": "Typhlosion e Heatran",
    "steps": [
     {
      "id": "s1",
@@ -306,7 +306,7 @@
   "opelucid": {
    "id": "opelucid",
    "title": "",
-   "leadHint": "{yellow:Torkoal} e {rock:Archeops}",
+   "leadHint": "Torkoal e Archeops",
    "steps": [
     {
      "id": "s1",
@@ -316,7 +316,7 @@
     {
      "id": "s2",
      "kind": "action",
-     "text": "Poi entrano {orange:Heatran} + {red:Typhlosion}: {@Heatran:LAVASBUFFO} + ERUZIONE"
+     "text": "Poi entrano Heatran + Typhlosion: {@Heatran:LAVASBUFFO} + ERUZIONE"
     },
     {
      "id": "fly",

@@ -52,7 +52,7 @@
   "veilstone": {
    "id": "veilstone",
    "title": "",
-   "leadHint": "{rock:Archeops} e {red:Typhlosion}",
+   "leadHint": "Archeops e Typhlosion",
    "steps": [
     {
      "id": "s1",
@@ -62,7 +62,7 @@
     {
      "id": "s2",
      "kind": "note",
-     "text": "{rock:Archeops} potrebbe subire danni. Continua, oppure curati per sicurezza o se è KO"
+     "text": "Archeops potrebbe subire danni. Continua, oppure curati per sicurezza o se è KO"
     },
     {
      "id": "fly",
@@ -76,7 +76,7 @@
   "eterna": {
    "id": "eterna",
    "title": "",
-   "leadHint": "{rock:Archeops} e {orange:Heatran}",
+   "leadHint": "Archeops e Heatran",
    "steps": [
     {
      "id": "s1",
@@ -86,7 +86,7 @@
     {
      "id": "s2",
      "kind": "note",
-     "text": "Se {rock:Archeops} è sotto il 50%, curati dopo. Fai entrare {red:Typhlosion} se serve"
+     "text": "Se Archeops è sotto il 50%, curati dopo. Fai entrare Typhlosion se serve"
     },
     {
      "id": "fly",
@@ -100,7 +100,7 @@
   "sunyshore": {
    "id": "sunyshore",
    "title": "",
-   "leadHint": "{rock:Archeops} e {blue:Blastoise}",
+   "leadHint": "Archeops e Blastoise",
    "steps": [
     {
      "id": "s1",
@@ -136,17 +136,17 @@
     {
      "id": "s2",
      "kind": "action",
-     "text": "scambia {blue:Blastoise} ➔ {yellow:Torkoal} → {@Torkoal:ALTRUISMO}"
+     "text": "scambia Blastoise ➔ Torkoal → {@Torkoal:ALTRUISMO}"
     },
     {
      "id": "s3",
      "kind": "action",
-     "text": "Fai entrare {red:Typhlosion} appena possibile"
+     "text": "Fai entrare Typhlosion appena possibile"
     },
     {
      "id": "s4",
      "kind": "action",
-     "text": "Quando esce **Galvantula**: EXPLOSION con {yellow:Torkoal}"
+     "text": "Quando esce **Galvantula**: ESPLOSIONE con Torkoal"
     },
     {
      "id": "s5",
@@ -165,7 +165,7 @@
   "pastoria": {
    "id": "pastoria",
    "title": "",
-   "leadHint": "{yellow:Torkoal} e {rock:Archeops}",
+   "leadHint": "Torkoal e Archeops",
    "steps": [
     {
      "id": "s1",
@@ -175,7 +175,7 @@
     {
      "id": "s2",
      "kind": "action",
-     "text": "Poi entrano {orange:Heatran} + {red:Typhlosion}: {@Heatran:LAVASBUFFO} + ERUZIONE"
+     "text": "Poi entrano Heatran + Typhlosion: {@Heatran:LAVASBUFFO} + ERUZIONE"
     }
    ],
    "branch": null,

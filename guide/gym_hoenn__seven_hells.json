@@ -63,7 +63,7 @@
   "lavaridge": {
    "id": "lavaridge",
    "title": "",
-   "leadHint": "{rock:Aerodactyl} e {blue:Blastoise}",
+   "leadHint": "Aerodactyl e Blastoise",
    "steps": [
     {
      "id": "a0",
@@ -76,7 +76,7 @@
   "mauville": {
    "id": "mauville",
    "title": "",
-   "leadHint": "{rock:Aerodactyl} e {red:Typhlosion}",
+   "leadHint": "Aerodactyl e Typhlosion",
    "steps": [
     {
      "id": "a0",
@@ -89,7 +89,7 @@
   "rustboro": {
    "id": "rustboro",
    "title": "",
-   "leadHint": "{rock:Aerodactyl} e {steel:Excadrill}",
+   "leadHint": "Aerodactyl e Excadrill",
    "steps": [
     {
      "id": "a0",
@@ -102,7 +102,7 @@
   "dewford": {
    "id": "dewford",
    "title": "",
-   "leadHint": "{cream:Togekiss} e {blue:Blastoise}",
+   "leadHint": "Togekiss e Blastoise",
    "steps": [
     {
      "id": "a0",
@@ -115,7 +115,7 @@
   "fortree": {
    "id": "fortree",
    "title": "",
-   "leadHint": "{rock:Aerodactyl} e {ice:Vanilluxe}",
+   "leadHint": "Aerodactyl e Vanilluxe",
    "steps": [
     {
      "id": "a0",

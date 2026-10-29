@@ -74,7 +74,7 @@
   "vermilion": {
    "id": "vermilion",
    "title": "",
-   "leadHint": "{#FF9A40:Heatran} e {#E58FC4:Meloetta}",
+   "leadHint": "Heatran e Meloetta",
    "steps": [
     {
      "id": "s1",
@@ -84,7 +84,7 @@
     {
      "id": "s2",
      "kind": "action",
-     "text": "Con la pioggia (Piovischio): Turno 1: {#FF9A40:X.Sp. Atk} + {@Meloetta:GRANVOCE} · poi una mossa qualsiasi + {@Meloetta:GRANVOCE}"
+     "text": "Con la pioggia (Piovischio): Turno 1: Att. Speciale X + {@Meloetta:GRANVOCE} · poi una mossa qualsiasi + {@Meloetta:GRANVOCE}"
     }
    ],
    "branch": null
@@ -92,7 +92,7 @@
   "saffron": {
    "id": "saffron",
    "title": "",
-   "leadHint": "{#FF4A3A:Typhlosion} e {#CDB2FF:Weezing}",
+   "leadHint": "Typhlosion e Weezing",
    "steps": [
     {
      "id": "s1",
@@ -141,7 +141,7 @@
     {
      "id": "s1",
      "kind": "action",
-     "text": "Turno 1: {@Typhlosion:ERUZIONE} + cambia {#CDB2FF:Weezing} con {#6CC8FF:Blastoise}"
+     "text": "Turno 1: {@Typhlosion:ERUZIONE} + cambia Weezing con Blastoise"
     },
     {
      "id": "s2",
@@ -170,7 +170,7 @@
     {
      "id": "s1",
      "kind": "action",
-     "text": "Turno 1: {@Typhlosion:ERUZIONE} + cambia {#CDB2FF:Weezing} con {#E58FC4:Meloetta}"
+     "text": "Turno 1: {@Typhlosion:ERUZIONE} + cambia Weezing con Meloetta"
     },
     {
      "id": "s2",
@@ -187,7 +187,7 @@
     {
      "id": "s1",
      "kind": "action",
-     "text": "Metodo 1: {@Typhlosion:ERUZIONE} + {#CDB2FF:X.Sp. Atk} · poi {@Typhlosion:ERUZIONE} + {#CDB2FF:X.Speed}"
+     "text": "Metodo 1: {@Typhlosion:ERUZIONE} + Att. Speciale X · poi {@Typhlosion:ERUZIONE} + Velocità X"
     },
     {
      "id": "s2",
@@ -200,7 +200,7 @@
   "celadon": {
    "id": "celadon",
    "title": "",
-   "leadHint": "{#FF9A40:Heatran} e {#FF4A3A:Typhlosion}",
+   "leadHint": "Heatran e Typhlosion",
    "steps": [
     {
      "id": "s1",
@@ -210,7 +210,7 @@
     {
      "id": "s2",
      "kind": "action",
-     "text": "Turno 1: {@Heatran:ERUZIONE} + cambia {#FF4A3A:Typhlosion} con {#CDB2FF:Weezing}"
+     "text": "Turno 1: {@Heatran:ERUZIONE} + cambia Typhlosion con Weezing"
     },
     {
      "id": "s3",
@@ -240,7 +240,7 @@
     {
      "id": "s2",
      "kind": "action",
-     "text": "Turno 2: {@Heatran:ERUZIONE} + cambia {#FF4A3A:Typhlosion} con {#CDB2FF:Weezing}"
+     "text": "Turno 2: {@Heatran:ERUZIONE} + cambia Typhlosion con Weezing"
     },
     {
      "id": "s3",
@@ -253,7 +253,7 @@
   "fuchsia": {
    "id": "fuchsia",
    "title": "",
-   "leadHint": "{#FF9A40:Heatran} e {#E58FC4:Meloetta}",
+   "leadHint": "Heatran e Meloetta",
    "steps": [],
    "branch": {
     "kind": "choice",
@@ -280,7 +280,7 @@
     {
      "id": "s1",
      "kind": "action",
-     "text": "Turno 1: {@Heatran:ERUZIONE} + {@Meloetta:RETROMARCIA} (entra {#CDB2FF:Weezing})"
+     "text": "Turno 1: {@Heatran:ERUZIONE} + {@Meloetta:RETROMARCIA} (entra Weezing)"
     },
     {
      "id": "s2",
@@ -297,7 +297,7 @@
     {
      "id": "s1",
      "kind": "action",
-     "text": "Turno 1: {#FF9A40:X.Sp. Atk} + {@Meloetta:GRANVOCE}"
+     "text": "Turno 1: Att. Speciale X + {@Meloetta:GRANVOCE}"
     },
     {
      "id": "s2",
@@ -314,7 +314,7 @@
     {
      "id": "s1",
      "kind": "action",
-     "text": "Turno 1: {@Heatran:ERUZIONE} + {#E58FC4:X.Speed}"
+     "text": "Turno 1: {@Heatran:ERUZIONE} + Velocità X"
     },
     {
      "id": "s2",
@@ -342,7 +342,7 @@
   "pewter": {
    "id": "pewter",
    "title": "",
-   "leadHint": "{#6CC8FF:Blastoise} e {#CDB2FF:Weezing}",
+   "leadHint": "Blastoise e Weezing",
    "steps": [],
    "branch": {
     "kind": "choice",
@@ -389,7 +389,7 @@
     {
      "id": "s1",
      "kind": "action",
-     "text": "Turno 1: {@Blastoise:ZAMPILLO} + {#CDB2FF:X.Accuracy}"
+     "text": "Turno 1: {@Blastoise:ZAMPILLO} + Precisione X"
     },
     {
      "id": "s2",
@@ -435,7 +435,7 @@
     {
      "id": "s2",
      "kind": "action",
-     "text": "Turno 2 (entrano {#BDEFFF:Vanilluxe} e {#E58FC4:Meloetta}): {@Vanilluxe:BORA} + {@Meloetta:GRANVOCE}"
+     "text": "Turno 2 (entrano Vanilluxe e Meloetta): {@Vanilluxe:BORA} + {@Meloetta:GRANVOCE}"
     }
    ],
    "branch": null
@@ -468,12 +468,12 @@
   "cerulean_fast": {
    "id": "cerulean_fast",
    "title": "",
-   "leadHint": "{#E58FC4:Meloetta} e {#CDB2FF:Weezing}",
+   "leadHint": "Meloetta e Weezing",
    "steps": [
     {
      "id": "s1",
      "kind": "action",
-     "text": "Turno 1: {@Meloetta:GRANVOCE} + {#CDB2FF:X.Sp. Atk}"
+     "text": "Turno 1: {@Meloetta:GRANVOCE} + Att. Speciale X"
     },
     {
      "id": "s2",
@@ -523,7 +523,7 @@
   "cerulean_save": {
    "id": "cerulean_save",
    "title": "",
-   "leadHint": "{#6CC8FF:Blastoise} e {#CDB2FF:Weezing}",
+   "leadHint": "Blastoise e Weezing",
    "steps": [],
    "branch": {
     "kind": "choice",

@@ -63,7 +63,7 @@
   "lavaridge": {
    "id": "lavaridge",
    "title": "",
-   "leadHint": "{rock:Archeops} e {blue:Blastoise}",
+   "leadHint": "Archeops e Blastoise",
    "steps": [
     {
      "id": "s1",
@@ -82,7 +82,7 @@
   "mauville": {
    "id": "mauville",
    "title": "",
-   "leadHint": "{rock:Archeops} e {orange:Heatran}",
+   "leadHint": "Archeops e Heatran",
    "steps": [
     {
      "id": "s1",
@@ -101,7 +101,7 @@
   "fortree": {
    "id": "fortree",
    "title": "",
-   "leadHint": "{rock:Archeops} e {red:Typhlosion}",
+   "leadHint": "Archeops e Typhlosion",
    "steps": [
     {
      "id": "s1",
@@ -111,17 +111,17 @@
     {
      "id": "s2",
      "kind": "action",
-     "text": "Se c'è la pioggia: scambia {rock:Archeops} ➔ {yellow:Torkoal} → {@Torkoal:ALTRUISMO}"
+     "text": "Se c'è la pioggia: scambia Archeops ➔ Torkoal → {@Torkoal:ALTRUISMO}"
     },
     {
      "id": "s3",
      "kind": "note",
-     "text": "Se {rock:Archeops} va KO: fai entrare {orange:Heatran} ({@Heatran:LAVASBUFFO}), continua senza curarti al PC"
+     "text": "Se Archeops va KO: fai entrare Heatran ({@Heatran:LAVASBUFFO}), continua senza curarti al PC"
     },
     {
      "id": "s4",
      "kind": "note",
-     "text": "Se {yellow:Torkoal} viene paralizzato da Tuono: usa Antiparalisi dopo la palestra o cura al PC"
+     "text": "Se Torkoal viene paralizzato da Tuono: usa Antiparalisi dopo la palestra o cura al PC"
     },
     {
      "id": "fly",
@@ -135,7 +135,7 @@
   "dewford": {
    "id": "dewford",
    "title": "",
-   "leadHint": "{orange:Heatran} e {blue:Blastoise}",
+   "leadHint": "Heatran e Blastoise",
    "steps": [
     {
      "id": "s1",
@@ -154,7 +154,7 @@
   "petalburg": {
    "id": "petalburg",
    "title": "",
-   "leadHint": "{yellow:Torkoal} e {blue:Blastoise}",
+   "leadHint": "Torkoal e Blastoise",
    "steps": [
     {
      "id": "s1",
@@ -164,7 +164,7 @@
     {
      "id": "s2",
      "kind": "action",
-     "text": "Poi entrano {orange:Heatran} + {red:Typhlosion}: {@Heatran:LAVASBUFFO} + ERUZIONE"
+     "text": "Poi entrano Heatran + Typhlosion: {@Heatran:LAVASBUFFO} + ERUZIONE"
     },
     {
      "id": "fly",

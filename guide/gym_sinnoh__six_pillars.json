@@ -52,7 +52,7 @@
   "pastoria": {
    "id": "pastoria",
    "title": "",
-   "leadHint": "{blue:Blastoise} e {purple:Weezing}",
+   "leadHint": "Blastoise e Weezing",
    "steps": [
     {
      "id": "a0",
@@ -80,7 +80,7 @@
   "eterna": {
    "id": "eterna",
    "title": "",
-   "leadHint": "{red:Typhlosion} e {cream:Togekiss}",
+   "leadHint": "Typhlosion e Togekiss",
    "steps": [
     {
      "id": "a0",
@@ -118,7 +118,7 @@
     {
      "id": "a1",
      "kind": "action",
-     "text": "Turno 2: BRUCIATUTTO + cambia {cream:Togekiss} con {purple:Weezing} → GARANZIA"
+     "text": "Turno 2: BRUCIATUTTO + cambia Togekiss con Weezing → GARANZIA"
     },
     {
      "id": "w1",
@@ -147,7 +147,7 @@
     {
      "id": "a0",
      "kind": "action",
-     "text": "Turno 1: ERUZIONE + cambia {cream:Togekiss} con {purple:Weezing}"
+     "text": "Turno 1: ERUZIONE + cambia Togekiss con Weezing"
     },
     {
      "id": "a1",
@@ -160,7 +160,7 @@
   "veilstone": {
    "id": "veilstone",
    "title": "",
-   "leadHint": "{red:Typhlosion} e {cream:Togekiss}",
+   "leadHint": "Typhlosion e Togekiss",
    "steps": [
     {
      "id": "a0",
@@ -241,7 +241,7 @@
   "oreburgh": {
    "id": "oreburgh",
    "title": "",
-   "leadHint": "{blue:Blastoise} e {purple:Weezing}",
+   "leadHint": "Blastoise e Weezing",
    "steps": [
     {
      "id": "a0",
@@ -277,7 +277,7 @@
     {
      "id": "a0",
      "kind": "action",
-     "text": "Turno 1: ZAMPILLO + cambia {purple:Weezing} con {ice:Vanilluxe}"
+     "text": "Turno 1: ZAMPILLO + cambia Weezing con Vanilluxe"
     },
     {
      "id": "a1",
@@ -304,7 +304,7 @@
     {
      "id": "a1",
      "kind": "action",
-     "text": "Se {purple:Weezing} va KO per un **Psichico critico**, fai entrare {ice:Vanilluxe} → BORA"
+     "text": "Se Weezing va KO per un **Psichico critico**, fai entrare Vanilluxe → BORA"
     },
     {
      "id": "nt",

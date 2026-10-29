@@ -11,22 +11,22 @@
   "t1": {
    "id": "t1",
    "title": "Turno 1",
-   "leadHint": "{yellow:Shuckle}, {orange:Rotom Calore} e {blue:Ducklett}",
+   "leadHint": "Shuckle, Rotom Calore e Ducklett",
    "steps": [
     {
      "id": "a",
      "kind": "action",
-     "text": "{yellow:Shuckle}: PARIDIFESA su {orange:Rotom}"
+     "text": "Shuckle: PARIDIFESA su Rotom"
     },
     {
      "id": "b",
      "kind": "action",
-     "text": "{orange:Rotom}: SNATCH su sé stesso"
+     "text": "Rotom: SCIPPO su sé stesso"
     },
     {
      "id": "c",
      "kind": "action",
-     "text": "{blue:Ducklett}: ACQUANELLO"
+     "text": "Ducklett: ACQUANELLO"
     }
    ],
    "branch": {
@@ -46,12 +46,12 @@
     {
      "id": "a",
      "kind": "action",
-     "text": "{yellow:Shuckle}: BIND su **Ho-Oh**"
+     "text": "Shuckle: LEGATUTTO su **Ho-Oh**"
     },
     {
      "id": "b",
      "kind": "action",
-     "text": "{orange:Rotom}: CONGIURA"
+     "text": "Rotom: CONGIURA"
     }
    ],
    "branch": {
@@ -71,12 +71,12 @@
     {
      "id": "a",
      "kind": "action",
-     "text": "{yellow:Shuckle}: BIND su **Ho-Oh**"
+     "text": "Shuckle: LEGATUTTO su **Ho-Oh**"
     },
     {
      "id": "b",
      "kind": "action",
-     "text": "{orange:Rotom}: CONGIURA"
+     "text": "Rotom: CONGIURA"
     }
    ],
    "branch": {
@@ -96,12 +96,12 @@
     {
      "id": "n",
      "kind": "note",
-     "text": "Se {yellow:Shuckle} è ancora in campo: BIND su **Ho-Oh**"
+     "text": "Se Shuckle è ancora in campo: LEGATUTTO su **Ho-Oh**"
     },
     {
      "id": "b",
      "kind": "action",
-     "text": "{orange:Rotom}: CONGIURA"
+     "text": "Rotom: CONGIURA"
     }
    ],
    "branch": {
@@ -121,12 +121,12 @@
     {
      "id": "s",
      "kind": "setup",
-     "text": "Qui {orange:Rotom} dovrebbe essere a +6 Att. Sp."
+     "text": "Qui Rotom dovrebbe essere a +6 Att. Sp."
     },
     {
      "id": "a",
      "kind": "action",
-     "text": "{orange:Rotom}: SCARICA"
+     "text": "Rotom: SCARICA"
     },
     {
      "id": "n",
@@ -161,7 +161,7 @@
     {
      "id": "a",
      "kind": "action",
-     "text": "{orange:Rotom}: CONGIURA"
+     "text": "Rotom: CONGIURA"
     }
    ],
    "branch": {
@@ -181,7 +181,7 @@
     {
      "id": "a",
      "kind": "action",
-     "text": "{orange:Rotom}: FULMINE"
+     "text": "Rotom: FULMINE"
     },
     {
      "id": "n",

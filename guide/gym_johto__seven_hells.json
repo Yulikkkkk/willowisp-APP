@@ -74,7 +74,7 @@
   "goldenrod": {
    "id": "goldenrod",
    "title": "",
-   "leadHint": "{cream:Togekiss} e {red:Typhlosion}",
+   "leadHint": "Togekiss e Typhlosion",
    "steps": [
     {
      "id": "a0",
@@ -99,7 +99,7 @@
     {
      "id": "a0",
      "kind": "action",
-     "text": "Cambia entrambi i lead con {rock:Aerodactyl} + {steel:Excadrill}"
+     "text": "Cambia entrambi i lead con Aerodactyl + Excadrill"
     },
     {
      "id": "a1",
@@ -112,7 +112,7 @@
   "azalea": {
    "id": "azalea",
    "title": "",
-   "leadHint": "{rock:Aerodactyl} e {red:Typhlosion}",
+   "leadHint": "Aerodactyl e Typhlosion",
    "steps": [
     {
      "id": "a0",
@@ -122,7 +122,7 @@
     {
      "id": "a1",
      "kind": "action",
-     "text": "Se c'è la tempesta di sabbia: cambia {rock:Aerodactyl} con {ice:Vanilluxe}"
+     "text": "Se c'è la tempesta di sabbia: cambia Aerodactyl con Vanilluxe"
     }
    ],
    "branch": null
@@ -130,7 +130,7 @@
   "violet": {
    "id": "violet",
    "title": "",
-   "leadHint": "{rock:Aerodactyl} e {ice:Vanilluxe}",
+   "leadHint": "Aerodactyl e Vanilluxe",
    "steps": [
     {
      "id": "a0",
@@ -140,7 +140,7 @@
     {
      "id": "a1",
      "kind": "action",
-     "text": "Con la pioggia attiva: usa {ice:Vanilluxe} VENTOGELATO"
+     "text": "Con la pioggia attiva: usa Vanilluxe VENTOGELATO"
     },
     {
      "id": "w1",
@@ -153,7 +153,7 @@
   "mahogany": {
    "id": "mahogany",
    "title": "",
-   "leadHint": "{rock:Aerodactyl} e {red:Typhlosion}",
+   "leadHint": "Aerodactyl e Typhlosion",
    "steps": [
     {
      "id": "a0",
@@ -171,7 +171,7 @@
   "cianwood": {
    "id": "cianwood",
    "title": "",
-   "leadHint": "{cream:Togekiss} e {steel:Excadrill}",
+   "leadHint": "Togekiss e Excadrill",
    "steps": [
     {
      "id": "a0",
@@ -201,7 +201,7 @@
     {
      "id": "a0",
      "kind": "action",
-     "text": "scambia {steel:Excadrill} → {ice:Vanilluxe} → {steel:Excadrill}"
+     "text": "scambia Excadrill → Vanilluxe → Excadrill"
     }
    ],
    "branch": null
@@ -209,7 +209,7 @@
   "olivine": {
    "id": "olivine",
    "title": "",
-   "leadHint": "{cream:Togekiss} e {red:Typhlosion}",
+   "leadHint": "Togekiss e Typhlosion",
    "steps": [
     {
      "id": "a0",
@@ -219,7 +219,7 @@
     {
      "id": "a1",
      "kind": "action",
-     "text": "Se {red:Typhlosion} va KO, fai entrare {steel:Excadrill}"
+     "text": "Se Typhlosion va KO, fai entrare Excadrill"
     }
    ],
    "branch": null

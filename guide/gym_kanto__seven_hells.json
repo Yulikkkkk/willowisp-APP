@@ -63,7 +63,7 @@
   "vermillion": {
    "id": "vermillion",
    "title": "",
-   "leadHint": "{rock:Aerodactyl} e {steel:Excadrill}",
+   "leadHint": "Aerodactyl e Excadrill",
    "steps": [
     {
      "id": "a0",
@@ -76,17 +76,17 @@
   "cinnabar": {
    "id": "cinnabar",
    "title": "",
-   "leadHint": "{blue:Blastoise}",
+   "leadHint": "Blastoise",
    "steps": [
     {
      "id": "s0",
      "kind": "setup",
-     "text": "Inizia con {blue:Blastoise} e chiunque altro"
+     "text": "Inizia con Blastoise e chiunque altro"
     },
     {
      "id": "a0",
      "kind": "action",
-     "text": "Turno 1: ci sarà il sole → ZAMPILLO + cambia l'altro Pokémon con {ice:Vanilluxe}"
+     "text": "Turno 1: ci sarà il sole → ZAMPILLO + cambia l'altro Pokémon con Vanilluxe"
     },
     {
      "id": "a1",
@@ -111,7 +111,7 @@
     {
      "id": "a0",
      "kind": "action",
-     "text": "Cambia entrambi i lead con {rock:Aerodactyl} + {steel:Excadrill}"
+     "text": "Cambia entrambi i lead con Aerodactyl + Excadrill"
     },
     {
      "id": "a1",
@@ -124,7 +124,7 @@
   "pewter": {
    "id": "pewter",
    "title": "",
-   "leadHint": "{rock:Aerodactyl} e {steel:Excadrill}",
+   "leadHint": "Aerodactyl e Excadrill",
    "steps": [
     {
      "id": "a0",
@@ -137,7 +137,7 @@
   "saffron": {
    "id": "saffron",
    "title": "",
-   "leadHint": "{rock:Aerodactyl} e {steel:Excadrill}",
+   "leadHint": "Aerodactyl e Excadrill",
    "steps": [
     {
      "id": "a0",
@@ -150,7 +150,7 @@
   "fuchsia": {
    "id": "fuchsia",
    "title": "",
-   "leadHint": "{rock:Aerodactyl} e {red:Typhlosion}",
+   "leadHint": "Aerodactyl e Typhlosion",
    "steps": [
     {
      "id": "a0",
@@ -160,7 +160,7 @@
     {
      "id": "a1",
      "kind": "action",
-     "text": "Se {steel:Excadrill} entra per Cartelrosso: usa {@Excadrill:FRANA} (non TERREMOTO, altrimenti manda KO Typhlosion)"
+     "text": "Se Excadrill entra per Cartelrosso: usa {@Excadrill:FRANA} (non TERREMOTO, altrimenti manda KO Typhlosion)"
     },
     {
      "id": "n1",

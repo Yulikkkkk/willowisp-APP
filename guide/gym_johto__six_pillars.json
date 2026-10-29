@@ -85,7 +85,7 @@
   "violet": {
    "id": "violet",
    "title": "",
-   "leadHint": "{blue:Blastoise} e {ice:Vanilluxe}",
+   "leadHint": "Blastoise e Vanilluxe",
    "steps": [
     {
      "id": "a0",
@@ -118,7 +118,7 @@
   "blackthorn": {
    "id": "blackthorn",
    "title": "",
-   "leadHint": "{blue:Blastoise} e {purple:Weezing}",
+   "leadHint": "Blastoise e Weezing",
    "steps": [
     {
      "id": "a0",
@@ -161,7 +161,7 @@
   "cianwood": {
    "id": "cianwood",
    "title": "",
-   "leadHint": "{cream:Togekiss} e {blue:Garchomp}",
+   "leadHint": "Togekiss e Garchomp",
    "steps": [
     {
      "id": "a0",
@@ -179,12 +179,12 @@
   "goldenrod": {
    "id": "goldenrod",
    "title": "",
-   "leadHint": "{blue:Garchomp} e {cream:Togekiss}",
+   "leadHint": "Garchomp e Togekiss",
    "steps": [
     {
      "id": "s1",
      "kind": "setup",
-     "text": "{blue:Garchomp} nel primo slot e {cream:Togekiss} nel secondo slot"
+     "text": "Garchomp nel primo slot e Togekiss nel secondo slot"
     },
     {
      "id": "a0",
@@ -194,7 +194,7 @@
     {
      "id": "a1",
      "kind": "action",
-     "text": "Fai entrare {red:Typhlosion} se {blue:Garchomp} va KO"
+     "text": "Fai entrare Typhlosion se Garchomp va KO"
     },
     {
      "id": "nt",
@@ -207,7 +207,7 @@
   "olivine": {
    "id": "olivine",
    "title": "",
-   "leadHint": "{red:Typhlosion} e {purple:Weezing}",
+   "leadHint": "Typhlosion e Weezing",
    "steps": [
     {
      "id": "a0",
@@ -250,7 +250,7 @@
   "azalea": {
    "id": "azalea",
    "title": "",
-   "leadHint": "{red:Typhlosion} e {blue:Garchomp}",
+   "leadHint": "Typhlosion e Garchomp",
    "steps": [
     {
      "id": "a0",
@@ -295,7 +295,7 @@
     {
      "id": "a0",
      "kind": "action",
-     "text": "ERUZIONE + cambia {blue:Garchomp} con {blue:Blastoise} → ZAMPILLO"
+     "text": "ERUZIONE + cambia Garchomp con Blastoise → ZAMPILLO"
     }
    ],
    "branch": null
@@ -312,7 +312,7 @@
     {
      "id": "a1",
      "kind": "action",
-     "text": "Turno 2: {cream:LANCIAFIAMME} (bersaglio **Shuckle** e **Scizor**) + TERREMOTO"
+     "text": "Turno 2: LANCIAFIAMME (bersaglio **Shuckle** e **Scizor**) + TERREMOTO"
     },
     {
      "id": "w1",
@@ -325,7 +325,7 @@
   "mahogany": {
    "id": "mahogany",
    "title": "",
-   "leadHint": "{purple:Weezing} e {blue:Garchomp}",
+   "leadHint": "Weezing e Garchomp",
    "steps": [],
    "branch": {
     "kind": "choice",
@@ -407,7 +407,7 @@
     {
      "id": "a0",
      "kind": "action",
-     "text": "Turno 1: ESPLOSIONE, poi {blue:Garchomp} cambia direttamente con {blue:Blastoise}"
+     "text": "Turno 1: ESPLOSIONE, poi Garchomp cambia direttamente con Blastoise"
     },
     {
      "id": "a1",

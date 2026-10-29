@@ -74,7 +74,7 @@
   "vermillion": {
    "id": "vermillion",
    "title": "",
-   "leadHint": "{cream:Meloetta} e {red:Typhlosion}",
+   "leadHint": "Meloetta e Typhlosion",
    "steps": [
     {
      "id": "s1",
@@ -95,7 +95,7 @@
     {
      "id": "n1",
      "kind": "note",
-     "text": "Se c'è la pioggia: HYPER VOICE + X Sp. Atk"
+     "text": "Se c'è la pioggia: GRANVOCE + X Sp. Atk"
     }
    ]
   },
@@ -114,12 +114,12 @@
   "cinnabar": {
    "id": "cinnabar",
    "title": "",
-   "leadHint": "{rock:Aerodactyl} e {blue:Blastoise}",
+   "leadHint": "Aerodactyl e Blastoise",
    "steps": [
     {
      "id": "s1",
      "kind": "action",
-     "text": "Turno 1: scambia {rock:Aerodactyl} » {ice:Vanilluxe} + ZAMPILLO"
+     "text": "Turno 1: scambia Aerodactyl » Vanilluxe + ZAMPILLO"
     },
     {
      "id": "s2",
@@ -157,7 +157,7 @@
   "pewter": {
    "id": "pewter",
    "title": "",
-   "leadHint": "{rock:Aerodactyl} e {steel:Excadrill}",
+   "leadHint": "Aerodactyl e Excadrill",
    "steps": [
     {
      "id": "s1",
@@ -170,12 +170,12 @@
   "saffron": {
    "id": "saffron",
    "title": "",
-   "leadHint": "{rock:Aerodactyl} e {steel:Excadrill}",
+   "leadHint": "Aerodactyl e Excadrill",
    "steps": [
     {
      "id": "s1",
      "kind": "setup",
-     "text": "{rock:Aerodactyl} deve avere tutti i PS"
+     "text": "Aerodactyl deve avere tutti i PS"
     },
     {
      "id": "s2",
@@ -193,12 +193,12 @@
   "celadon": {
    "id": "celadon",
    "title": "",
-   "leadHint": "{rock:Aerodactyl} e {red:Typhlosion}",
+   "leadHint": "Aerodactyl e Typhlosion",
    "steps": [
     {
      "id": "s1",
      "kind": "action",
-     "text": "Turno 1: Att. Speciale X (con {rock:Aerodactyl}) + ERUZIONE"
+     "text": "Turno 1: Att. Speciale X (con Aerodactyl) + ERUZIONE"
     },
     {
      "id": "s2",
@@ -223,7 +223,7 @@
     {
      "id": "s1",
      "kind": "action",
-     "text": "Lascia andare KO {rock:Aerodactyl}, entra con {ice:Vanilluxe}"
+     "text": "Lascia andare KO Aerodactyl, entra con Vanilluxe"
     }
    ],
    "branch": null
@@ -231,7 +231,7 @@
   "fuchsia": {
    "id": "fuchsia",
    "title": "",
-   "leadHint": "{rock:Aerodactyl} e {red:Typhlosion}",
+   "leadHint": "Aerodactyl e Typhlosion",
    "steps": [
     {
      "id": "s1",
@@ -241,7 +241,7 @@
     {
      "id": "s2",
      "kind": "action",
-     "text": "Se {steel:Excadrill} entra per Cartelrosso: usa {@Excadrill:FRANA} (non TERREMOTO, altrimenti manda KO Typhlosion)"
+     "text": "Se Excadrill entra per Cartelrosso: usa {@Excadrill:FRANA} (non TERREMOTO, altrimenti manda KO Typhlosion)"
     }
    ],
    "branch": {
@@ -273,7 +273,7 @@
     {
      "id": "s1",
      "kind": "action",
-     "text": "Con **Gengar** in campo: SHADOW BALL o PSYCHIC su **Gengar** + ERUPTION"
+     "text": "Con **Gengar** in campo: PALLA OMBRA o PSICHICO su **Gengar** + ERUZIONE"
     },
     {
      "id": "s2",
