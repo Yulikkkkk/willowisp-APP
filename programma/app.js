@@ -532,6 +532,19 @@ function popupMappa(etichettaHtml, svg, legenda) {
   if (!svg) return `<span class="vola"><span class="grilletto">${etichettaHtml}</span></span>`;
   return `<span class="vola"><span class="grilletto">${etichettaHtml}</span><span class="popup">${svg}${legenda ? `<span class="legenda-mappa">${legenda}</span>` : ''}</span></span>`;
 }
+/* «position: fixed» si misura dalla finestra, a meno che un antenato abbia transform, filter o backdrop-filter
+   (i riquadri di vetro): allora si misura da lui. Qui si trova quel riferimento, per compensarlo. */
+function origineFissa(el) {
+  for (let a = el.parentElement; a && a !== document.body; a = a.parentElement) {
+    const s = getComputedStyle(a);
+    if (s.transform !== 'none' || s.filter !== 'none' || s.backdropFilter !== 'none' || s.perspective !== 'none'
+      || /paint|layout|strict|content/.test(s.contain) || /transform|filter/.test(s.willChange)) {
+      const r = a.getBoundingClientRect();
+      return { x: r.left + a.clientLeft, y: r.top + a.clientTop };
+    }
+  }
+  return { x: 0, y: 0 };
+}
 /* la mappa si apre dove c'è posto (sotto o sopra il pulsante) e, se non basta, si rimpicciolisce: resta sempre intera dentro la finestra */
 function piazzaMappa(g) {
   const p = g.nextElementSibling;
@@ -559,8 +572,9 @@ function piazzaMappa(g) {
   const x = Math.min(Math.max(r.left, M), innerWidth - w - M);
   const y = sopraTutto ? alto + Math.max(0, (basso - alto - h) / 2)
     : Math.max(alto, Math.min(giu ? r.bottom + STACCO : r.top - STACCO - h, basso - h));
-  p.style.left = x + 'px';
-  p.style.top = y + 'px';
+  const o = origineFissa(p);
+  p.style.left = (x - o.x) + 'px';
+  p.style.top = (y - o.y) + 'px';
   p.style.transformOrigin = `${Math.round(r.left - x + 30)}px ${giu ? 'top' : 'bottom'}`;
 }
 // la mappa aperta (cursore sul pulsante): solo allora scorrere o ridimensionare la deve risistemare
