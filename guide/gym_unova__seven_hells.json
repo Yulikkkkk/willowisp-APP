@@ -1,0 +1,259 @@
+{
+ "id": "gym_unova",
+ "title": "Palestre — Unima",
+ "groupPrompt": "Scegli la palestra:",
+ "groups": [
+  {
+   "name": "Austropoli",
+   "portrait": "burgh",
+   "entries": [
+    {
+     "label": "Austropoli",
+     "nodeId": "castelia",
+     "portrait": "burgh"
+    }
+   ]
+  },
+  {
+   "name": "Levantopoli · Chicco",
+   "portrait": "chili",
+   "det": "Capopalestra tipo Fuoco",
+   "entries": [
+    {
+     "label": "Chicco",
+     "nodeId": "striaton_chili",
+     "portrait": "chili"
+    }
+   ]
+  },
+  {
+   "name": "Levantopoli · Spighetto",
+   "portrait": "cilan",
+   "det": "Capopalestra tipo Erba",
+   "entries": [
+    {
+     "label": "Spighetto",
+     "nodeId": "striaton_cilan",
+     "portrait": "cilan"
+    }
+   ]
+  },
+  {
+   "name": "Levantopoli · Maisello",
+   "portrait": "cress",
+   "det": "Capopalestra tipo Acqua",
+   "entries": [
+    {
+     "label": "Maisello",
+     "nodeId": "striaton_cress",
+     "portrait": "cress"
+    }
+   ]
+  },
+  {
+   "name": "Boreduopoli",
+   "portrait": "drayden",
+   "entries": [
+    {
+     "label": "Boreduopoli",
+     "nodeId": "opelucid",
+     "portrait": "drayden"
+    }
+   ]
+  },
+  {
+   "name": "Mistralopoli",
+   "portrait": "brycen",
+   "entries": [
+    {
+     "label": "Mistralopoli",
+     "nodeId": "icirrus",
+     "portrait": "brycen"
+    }
+   ]
+  },
+  {
+   "name": "Ponentopoli",
+   "portrait": "skyla",
+   "entries": [
+    {
+     "label": "Ponentopoli",
+     "nodeId": "mistralton",
+     "portrait": "skyla"
+    }
+   ]
+  },
+  {
+   "name": "Sciroccopoli",
+   "portrait": "elesa",
+   "entries": [
+    {
+     "label": "Sciroccopoli",
+     "nodeId": "nimbasa",
+     "portrait": "elesa"
+    }
+   ]
+  }
+ ],
+ "nodes": {
+  "castelia": {
+   "id": "castelia",
+   "title": "",
+   "leadHint": "{ice:Vanilluxe} e {blue:Blastoise}",
+   "steps": [
+    {
+     "id": "a0",
+     "kind": "action",
+     "text": "BORA + ZAMPILLO"
+    }
+   ],
+   "branch": null
+  },
+  "striaton_chili": {
+   "id": "striaton_chili",
+   "title": "",
+   "leadHint": "{rock:Aerodactyl} e {blue:Blastoise}",
+   "steps": [
+    {
+     "id": "a0",
+     "kind": "action",
+     "text": "FRANA + ZAMPILLO"
+    },
+    {
+     "id": "a1",
+     "kind": "action",
+     "text": "Se il lead ha doppio Prepotenza: scambia {rock:Aerodactyl} → {steel:Excadrill} → {rock:Aerodactyl}"
+    }
+   ],
+   "branch": {
+    "kind": "choice",
+    "options": [
+     {
+      "label": "Se TYPHLOSION è in campo:",
+      "nodeId": "striaton_chili_typhlosion"
+     }
+    ]
+   }
+  },
+  "striaton_chili_typhlosion": {
+   "id": "striaton_chili_typhlosion",
+   "title": "",
+   "steps": [
+    {
+     "id": "a0",
+     "kind": "action",
+     "text": "PIOGGIADANZA + ZAMPILLO"
+    },
+    {
+     "id": "a1",
+     "kind": "action",
+     "text": "Poi: FRANA + ZAMPILLO"
+    }
+   ],
+   "branch": null
+  },
+  "striaton_cilan": {
+   "id": "striaton_cilan",
+   "title": "",
+   "leadHint": "{cream:Togekiss} e {red:Typhlosion}",
+   "steps": [
+    {
+     "id": "a0",
+     "kind": "action",
+     "text": "GRANVOCE + ERUZIONE"
+    }
+   ],
+   "branch": null
+  },
+  "striaton_cress": {
+   "id": "striaton_cress",
+   "title": "",
+   "leadHint": "{cream:Togekiss} e {steel:Excadrill}",
+   "steps": [
+    {
+     "id": "a0",
+     "kind": "action",
+     "text": "GRANVOCE + TERREMOTO"
+    },
+    {
+     "id": "a1",
+     "kind": "action",
+     "text": "Se il lead ha doppio Prepotenza o c'è la pioggia: scambia {steel:Excadrill} → {ice:Vanilluxe} → {steel:Excadrill}"
+    }
+   ],
+   "branch": null
+  },
+  "opelucid": {
+   "id": "opelucid",
+   "title": "",
+   "leadHint": "{ice:Vanilluxe} e {red:Typhlosion}",
+   "steps": [
+    {
+     "id": "a0",
+     "kind": "action",
+     "text": "BORA + ERUZIONE"
+    },
+    {
+     "id": "w1",
+     "kind": "warning",
+     "text": "Dopo Boreduopoli, usa le mosse secondarie (BRUCIATUTTO, VENTOGELATO)"
+    }
+   ],
+   "branch": null
+  },
+  "icirrus": {
+   "id": "icirrus",
+   "title": "",
+   "leadHint": "{rock:Aerodactyl} e {red:Typhlosion}",
+   "steps": [
+    {
+     "id": "a0",
+     "kind": "action",
+     "text": "Turno 1: GIORNODISOLE + BRUCIATUTTO"
+    },
+    {
+     "id": "a1",
+     "kind": "action",
+     "text": "Poi: FRANA + BRUCIATUTTO"
+    }
+   ],
+   "branch": null
+  },
+  "mistralton": {
+   "id": "mistralton",
+   "title": "",
+   "leadHint": "{rock:Aerodactyl} e {ice:Vanilluxe}",
+   "steps": [
+    {
+     "id": "a0",
+     "kind": "action",
+     "text": "FRANA + VENTOGELATO"
+    }
+   ],
+   "branch": null
+  },
+  "nimbasa": {
+   "id": "nimbasa",
+   "title": "",
+   "leadHint": "{cream:Togekiss} e {red:Typhlosion}",
+   "steps": [
+    {
+     "id": "a0",
+     "kind": "action",
+     "text": "GRANVOCE + BRUCIATUTTO"
+    },
+    {
+     "id": "n1",
+     "kind": "note",
+     "text": "Tempo: restano ~14 min dopo questa palestra"
+    },
+    {
+     "id": "n2",
+     "kind": "note",
+     "text": "CURATI e vai a JOHTO"
+    }
+   ],
+   "branch": null
+  }
+ }
+}

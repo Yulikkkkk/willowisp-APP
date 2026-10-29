@@ -1,0 +1,286 @@
+{
+ "id": "gym_unova",
+ "title": "Palestre — Unima",
+ "groupPrompt": "Scegli la palestra:",
+ "groups": [
+  {
+   "name": "Austropoli",
+   "portrait": "burgh",
+   "entries": [
+    {
+     "label": "Austropoli",
+     "nodeId": "castelia",
+     "portrait": "burgh"
+    }
+   ]
+  },
+  {
+   "name": "Levantopoli · Chicco",
+   "portrait": "chili",
+   "det": "Capopalestra tipo Fuoco",
+   "entries": [
+    {
+     "label": "Chicco",
+     "nodeId": "striaton_chili",
+     "portrait": "chili"
+    }
+   ]
+  },
+  {
+   "name": "Levantopoli · Spighetto",
+   "portrait": "cilan",
+   "det": "Capopalestra tipo Erba",
+   "entries": [
+    {
+     "label": "Spighetto",
+     "nodeId": "striaton_cilan",
+     "portrait": "cilan"
+    }
+   ]
+  },
+  {
+   "name": "Levantopoli · Maisello",
+   "portrait": "cress",
+   "det": "Capopalestra tipo Acqua",
+   "entries": [
+    {
+     "label": "Maisello",
+     "nodeId": "striaton_cress",
+     "portrait": "cress"
+    }
+   ]
+  },
+  {
+   "name": "Boreduopoli",
+   "portrait": "drayden",
+   "entries": [
+    {
+     "label": "Boreduopoli",
+     "nodeId": "opelucid",
+     "portrait": "drayden"
+    }
+   ]
+  },
+  {
+   "name": "Mistralopoli",
+   "portrait": "brycen",
+   "entries": [
+    {
+     "label": "Mistralopoli",
+     "nodeId": "icirrus",
+     "portrait": "brycen"
+    }
+   ]
+  },
+  {
+   "name": "Ponentopoli",
+   "portrait": "skyla",
+   "entries": [
+    {
+     "label": "Ponentopoli",
+     "nodeId": "mistralton",
+     "portrait": "skyla"
+    }
+   ]
+  },
+  {
+   "name": "Sciroccopoli",
+   "portrait": "elesa",
+   "entries": [
+    {
+     "label": "Sciroccopoli",
+     "nodeId": "nimbasa",
+     "portrait": "elesa"
+    }
+   ]
+  }
+ ],
+ "nodes": {
+  "castelia": {
+   "id": "castelia",
+   "title": "",
+   "leadHint": "{ice:Vanilluxe} e {blue:Blastoise}",
+   "steps": [
+    {
+     "id": "s1",
+     "kind": "action",
+     "text": "BORA + ZAMPILLO"
+    }
+   ],
+   "branch": null
+  },
+  "striaton_chili": {
+   "id": "striaton_chili",
+   "title": "",
+   "leadHint": "{cream:Meloetta} e {blue:Blastoise}",
+   "steps": [
+    {
+     "id": "s1",
+     "kind": "action",
+     "text": "ALTRUISMO + ZAMPILLO"
+    }
+   ],
+   "branch": {
+    "kind": "choice",
+    "options": [
+     {
+      "label": "vs NINETALES/TYPHLOSION:",
+      "nodeId": "striaton_chili_ninetales"
+     }
+    ]
+   }
+  },
+  "striaton_chili_ninetales": {
+   "id": "striaton_chili_ninetales",
+   "title": "",
+   "steps": [
+    {
+     "id": "s1",
+     "kind": "action",
+     "text": "Att. Speciale X su {blue:Blastoise} + ZAMPILLO"
+    }
+   ],
+   "branch": null
+  },
+  "striaton_cilan": {
+   "id": "striaton_cilan",
+   "title": "",
+   "leadHint": "{cream:Meloetta} e {red:Typhlosion}",
+   "steps": [
+    {
+     "id": "s1",
+     "kind": "action",
+     "text": "GRANVOCE + BRUCIATUTTO"
+    }
+   ],
+   "branch": null
+  },
+  "striaton_cress": {
+   "id": "striaton_cress",
+   "title": "",
+   "leadHint": "{cream:Meloetta} e {red:Typhlosion}",
+   "steps": [
+    {
+     "id": "s1",
+     "kind": "action",
+     "text": "GRANVOCE + ERUZIONE"
+    }
+   ],
+   "branch": null
+  },
+  "opelucid": {
+   "id": "opelucid",
+   "title": "",
+   "leadHint": "{ice:Vanilluxe} e {red:Typhlosion}",
+   "steps": [
+    {
+     "id": "s1",
+     "kind": "action",
+     "text": "BORA + ERUZIONE"
+    }
+   ],
+   "branch": null
+  },
+  "icirrus": {
+   "id": "icirrus",
+   "title": "",
+   "leadHint": "{rock:Aerodactyl} e {red:Typhlosion}",
+   "steps": [
+    {
+     "id": "s1",
+     "kind": "action",
+     "text": "Turno 1: GIORNODISOLE + ERUZIONE"
+    },
+    {
+     "id": "s2",
+     "kind": "action",
+     "text": "Poi: FRANA + ERUZIONE"
+    }
+   ],
+   "branch": null
+  },
+  "mistralton": {
+   "id": "mistralton",
+   "title": "",
+   "leadHint": "{blue:Blastoise} e {ice:Vanilluxe}",
+   "steps": [
+    {
+     "id": "s1",
+     "kind": "action",
+     "text": "{@Blastoise:BORA} + VENTOGELATO"
+    },
+    {
+     "id": "s2",
+     "kind": "note",
+     "text": "Usa doppio BORA appena puoi, o ricarica i PP con le Baccamela per chiudere sicuro in 3 turni"
+    }
+   ],
+   "branch": {
+    "kind": "choice",
+    "options": [
+     {
+      "label": "Nessun WHIMSICOTT o SKARMORY nel lead:",
+      "nodeId": "mistralton_nowhimsi"
+     }
+    ]
+   }
+  },
+  "mistralton_nowhimsi": {
+   "id": "mistralton_nowhimsi",
+   "title": "",
+   "steps": [
+    {
+     "id": "s1",
+     "kind": "action",
+     "text": "{@Blastoise:BORA} + Att. Speciale X"
+    }
+   ],
+   "branch": null
+  },
+  "nimbasa": {
+   "id": "nimbasa",
+   "title": "",
+   "leadHint": "{cream:Meloetta} e {red:Typhlosion}",
+   "steps": [
+    {
+     "id": "s1",
+     "kind": "action",
+     "text": "GRANVOCE + BRUCIATUTTO (ERUZIONE appena possibile)"
+    }
+   ],
+   "branch": {
+    "kind": "choice",
+    "options": [
+     {
+      "label": "vs AMPHAROS/MILOTIC:",
+      "nodeId": "nimbasa_ampharos"
+     }
+    ]
+   },
+   "notesAfter": [
+    {
+     "id": "n1",
+     "kind": "note",
+     "text": "CURATI e vai a JOHTO"
+    }
+   ]
+  },
+  "nimbasa_ampharos": {
+   "id": "nimbasa_ampharos",
+   "title": "",
+   "steps": [
+    {
+     "id": "s1",
+     "kind": "action",
+     "text": "GRANVOCE + Att. Speciale X"
+    },
+    {
+     "id": "s2",
+     "kind": "note",
+     "text": "CURATI e vai a JOHTO"
+    }
+   ],
+   "branch": null
+  }
+ }
+}

@@ -1,0 +1,318 @@
+{
+ "id": "gym_sinnoh",
+ "title": "Palestre — Sinnoh",
+ "groupPrompt": "Scegli la palestra:",
+ "groups": [
+  {
+   "name": "Pratopoli",
+   "portrait": "crasherwake",
+   "entries": [
+    {
+     "label": "Pratopoli",
+     "nodeId": "pastoria",
+     "portrait": "crasherwake"
+    }
+   ]
+  },
+  {
+   "name": "Evopoli",
+   "portrait": "gardenia",
+   "entries": [
+    {
+     "label": "Evopoli",
+     "nodeId": "eterna",
+     "portrait": "gardenia"
+    }
+   ]
+  },
+  {
+   "name": "Rupepoli",
+   "portrait": "maylene",
+   "entries": [
+    {
+     "label": "Rupepoli",
+     "nodeId": "veilstone",
+     "portrait": "maylene"
+    }
+   ]
+  },
+  {
+   "name": "Mineropoli",
+   "portrait": "roark",
+   "entries": [
+    {
+     "label": "Mineropoli",
+     "nodeId": "oreburgh",
+     "portrait": "roark"
+    }
+   ]
+  }
+ ],
+ "nodes": {
+  "pastoria": {
+   "id": "pastoria",
+   "title": "",
+   "leadHint": "{blue:Blastoise} e {purple:Weezing}",
+   "steps": [
+    {
+     "id": "a0",
+     "kind": "action",
+     "text": "Turno 1: BRUCIAPELO su **Sharpedo** + ESPLOSIONE"
+    },
+    {
+     "id": "a1",
+     "kind": "action",
+     "text": "Turno 2: GRANVOCE + TERREMOTO"
+    },
+    {
+     "id": "n1",
+     "kind": "note",
+     "text": "Se vuoi, cambia canale per teletrasportarti all'uscita"
+    },
+    {
+     "id": "n2",
+     "kind": "note",
+     "text": "CURATI!"
+    }
+   ],
+   "branch": null
+  },
+  "eterna": {
+   "id": "eterna",
+   "title": "",
+   "leadHint": "{red:Typhlosion} e {cream:Togekiss}",
+   "steps": [
+    {
+     "id": "a0",
+     "kind": "action",
+     "text": "BRUCIATUTTO + GRANVOCE"
+    }
+   ],
+   "branch": {
+    "kind": "choice",
+    "options": [
+     {
+      "label": "vs NINETALES:",
+      "nodeId": "eterna_ninetales"
+     },
+     {
+      "label": "vs ROSERADE:",
+      "nodeId": "eterna_roserade"
+     },
+     {
+      "label": "vs WHIMSICOTT:",
+      "nodeId": "eterna_whimsicott"
+     }
+    ]
+   }
+  },
+  "eterna_ninetales": {
+   "id": "eterna_ninetales",
+   "title": "",
+   "steps": [
+    {
+     "id": "a0",
+     "kind": "action",
+     "text": "Turno 1: BRUCIATUTTO + GRANVOCE"
+    },
+    {
+     "id": "a1",
+     "kind": "action",
+     "text": "Turno 2: BRUCIATUTTO + cambia {cream:Togekiss} con {purple:Weezing} → GARANZIA"
+    },
+    {
+     "id": "w1",
+     "kind": "warning",
+     "text": "Potresti dover curare Typhlosion se ha perso PS"
+    }
+   ],
+   "branch": null
+  },
+  "eterna_roserade": {
+   "id": "eterna_roserade",
+   "title": "",
+   "steps": [
+    {
+     "id": "a0",
+     "kind": "action",
+     "text": "ERUZIONE + GRANVOCE"
+    }
+   ],
+   "branch": null
+  },
+  "eterna_whimsicott": {
+   "id": "eterna_whimsicott",
+   "title": "",
+   "steps": [
+    {
+     "id": "a0",
+     "kind": "action",
+     "text": "Turno 1: ERUZIONE + cambia {cream:Togekiss} con {purple:Weezing}"
+    },
+    {
+     "id": "a1",
+     "kind": "action",
+     "text": "Turno 2: ERUZIONE + {@Weezing:BRUCIATUTTO}"
+    }
+   ],
+   "branch": null
+  },
+  "veilstone": {
+   "id": "veilstone",
+   "title": "",
+   "leadHint": "{red:Typhlosion} e {cream:Togekiss}",
+   "steps": [
+    {
+     "id": "a0",
+     "kind": "action",
+     "text": "ERUZIONE + ALTRUISMO"
+    }
+   ],
+   "branch": {
+    "kind": "choice",
+    "options": [
+     {
+      "label": "vs INFERNAPE:",
+      "nodeId": "veilstone_infernape"
+     },
+     {
+      "label": "vs MIENSHAO:",
+      "nodeId": "veilstone_mienshao"
+     }
+    ]
+   },
+   "notesAfter": [
+    {
+     "id": "n1",
+     "kind": "note",
+     "text": "Poi cambia canale per usare TP e uscire"
+    },
+    {
+     "id": "w1",
+     "kind": "warning",
+     "text": "Potresti dover curare Typhlosion se ha perso PS"
+    }
+   ]
+  },
+  "veilstone_infernape": {
+   "id": "veilstone_infernape",
+   "title": "",
+   "steps": [
+    {
+     "id": "a0",
+     "kind": "action",
+     "text": "ERUZIONE + GRANVOCE"
+    },
+    {
+     "id": "n1",
+     "kind": "note",
+     "text": "Poi cambia canale per usare TP e uscire"
+    },
+    {
+     "id": "w1",
+     "kind": "warning",
+     "text": "Potresti dover curare Typhlosion se ha perso PS"
+    }
+   ],
+   "branch": null
+  },
+  "veilstone_mienshao": {
+   "id": "veilstone_mienshao",
+   "title": "",
+   "steps": [
+    {
+     "id": "a0",
+     "kind": "action",
+     "text": "BRUCIATUTTO + GRANVOCE"
+    },
+    {
+     "id": "n1",
+     "kind": "note",
+     "text": "Poi cambia canale per usare TP e uscire"
+    },
+    {
+     "id": "w1",
+     "kind": "warning",
+     "text": "Potresti dover curare Typhlosion se ha perso PS"
+    }
+   ],
+   "branch": null
+  },
+  "oreburgh": {
+   "id": "oreburgh",
+   "title": "",
+   "leadHint": "{blue:Blastoise} e {purple:Weezing}",
+   "steps": [
+    {
+     "id": "a0",
+     "kind": "action",
+     "text": "ZAMPILLO + GARANZIA"
+    }
+   ],
+   "branch": {
+    "kind": "choice",
+    "options": [
+     {
+      "label": "vs PROBOPASS:",
+      "nodeId": "oreburgh_probopass"
+     },
+     {
+      "label": "vs TYRANITAR + EXCADRILL:",
+      "nodeId": "oreburgh_tyranitar"
+     }
+    ]
+   },
+   "notesAfter": [
+    {
+     "id": "nt",
+     "kind": "note",
+     "text": "Vai a JOHTO"
+    }
+   ]
+  },
+  "oreburgh_probopass": {
+   "id": "oreburgh_probopass",
+   "title": "",
+   "steps": [
+    {
+     "id": "a0",
+     "kind": "action",
+     "text": "Turno 1: ZAMPILLO + cambia {purple:Weezing} con {ice:Vanilluxe}"
+    },
+    {
+     "id": "a1",
+     "kind": "action",
+     "text": "Turno 2: ZAMPILLO + BORA"
+    },
+    {
+     "id": "nt",
+     "kind": "note",
+     "text": "Vai a JOHTO"
+    }
+   ],
+   "branch": null
+  },
+  "oreburgh_tyranitar": {
+   "id": "oreburgh_tyranitar",
+   "title": "",
+   "steps": [
+    {
+     "id": "a0",
+     "kind": "action",
+     "text": "Turno 2: se escono insieme **Cradily** e **Slowbro**, usa GARANZIA su **Cradily**"
+    },
+    {
+     "id": "a1",
+     "kind": "action",
+     "text": "Se {purple:Weezing} va KO per un **Psichico critico**, fai entrare {ice:Vanilluxe} → BORA"
+    },
+    {
+     "id": "nt",
+     "kind": "note",
+     "text": "Se Weezing va KO, curati e vai a JOHTO. Se NON va KO, vai a JOHTO senza curarti"
+    }
+   ],
+   "branch": null
+  }
+ }
+}

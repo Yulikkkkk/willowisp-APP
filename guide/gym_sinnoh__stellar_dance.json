@@ -1,0 +1,540 @@
+{
+ "id": "gym_sinnoh",
+ "title": "Palestre — Sinnoh",
+ "groupPrompt": "Scegli la palestra:",
+ "groups": [
+  {
+   "name": "Mineropoli",
+   "portrait": "roark",
+   "entries": [
+    {
+     "label": "Mineropoli",
+     "nodeId": "oreburgh",
+     "portrait": "roark"
+    }
+   ]
+  },
+  {
+   "name": "Rupepoli",
+   "portrait": "maylene",
+   "entries": [
+    {
+     "label": "Rupepoli",
+     "nodeId": "veilstone",
+     "portrait": "maylene"
+    }
+   ]
+  },
+  {
+   "name": "Arenipoli",
+   "portrait": "volkner",
+   "entries": [
+    {
+     "label": "Arenipoli",
+     "nodeId": "sunyshore",
+     "portrait": "volkner"
+    }
+   ]
+  },
+  {
+   "name": "Evopoli",
+   "portrait": "gardenia",
+   "entries": [
+    {
+     "label": "Evopoli",
+     "nodeId": "eterna",
+     "portrait": "gardenia"
+    }
+   ]
+  },
+  {
+   "name": "Cuoripoli",
+   "portrait": "fantina",
+   "entries": [
+    {
+     "label": "Cuoripoli",
+     "nodeId": "hearthome",
+     "portrait": "fantina"
+    }
+   ]
+  },
+  {
+   "name": "Pratopoli",
+   "portrait": "crasherwake",
+   "entries": [
+    {
+     "label": "Pratopoli",
+     "nodeId": "pastoria",
+     "portrait": "crasherwake"
+    }
+   ]
+  }
+ ],
+ "nodes": {
+  "oreburgh": {
+   "id": "oreburgh",
+   "title": "",
+   "leadHint": "{#6CC8FF:Blastoise} e {#CDB2FF:Weezing}",
+   "steps": [
+    {
+     "id": "s1",
+     "kind": "action",
+     "text": "{@Blastoise:ZAMPILLO} + {@Weezing:GARANZIA}"
+    }
+   ],
+   "branch": {
+    "kind": "choice",
+    "options": [
+     {
+      "label": "vs TYRANITAR + EXCADRILL:",
+      "nodeId": "oreburgh_ttar"
+     },
+     {
+      "label": "vs PROBOPASS:",
+      "nodeId": "oreburgh_probopass"
+     }
+    ]
+   }
+  },
+  "oreburgh_ttar": {
+   "id": "oreburgh_ttar",
+   "title": "",
+   "steps": [
+    {
+     "id": "s1",
+     "kind": "action",
+     "text": "Turno 1: {#CDB2FF:X.Sp. Atk} + {@Blastoise:ZAMPILLO}"
+    },
+    {
+     "id": "s2",
+     "kind": "action",
+     "text": "Turno 2: {@Blastoise:ZAMPILLO} + {@Weezing:GARANZIA}"
+    }
+   ],
+   "branch": null
+  },
+  "oreburgh_probopass": {
+   "id": "oreburgh_probopass",
+   "title": "",
+   "steps": [
+    {
+     "id": "s1",
+     "kind": "action",
+     "text": "Turno 1: {@Blastoise:ZAMPILLO} + cambia {#CDB2FF:Weezing} con {#BDEFFF:Vanilluxe}"
+    },
+    {
+     "id": "s2",
+     "kind": "action",
+     "text": "Turno 2: {@Blastoise:ZAMPILLO} + {@Vanilluxe:BORA}"
+    }
+   ],
+   "branch": null
+  },
+  "veilstone": {
+   "id": "veilstone",
+   "title": "",
+   "leadHint": "{#6CC8FF:Blastoise} e {#FF4A3A:Typhlosion}",
+   "steps": [
+    {
+     "id": "s1",
+     "kind": "action",
+     "text": "{@Blastoise:ALTRUISMO} + {@Typhlosion:ERUZIONE}"
+    }
+   ],
+   "branch": {
+    "kind": "choice",
+    "options": [
+     {
+      "label": "vs MIENSHAO:",
+      "nodeId": "veilstone_mienshao"
+     },
+     {
+      "label": "vs BRELOOM:",
+      "nodeId": "veilstone_breloom"
+     }
+    ]
+   }
+  },
+  "veilstone_mienshao": {
+   "id": "veilstone_mienshao",
+   "title": "",
+   "steps": [
+    {
+     "id": "s1",
+     "kind": "action",
+     "text": "{@Blastoise:BOLLA} + {@Typhlosion:ERUZIONE}"
+    }
+   ],
+   "branch": null
+  },
+  "veilstone_breloom": {
+   "id": "veilstone_breloom",
+   "title": "",
+   "steps": [
+    {
+     "id": "s1",
+     "kind": "action",
+     "text": "Turno 1: {#6CC8FF:X.Sp. Atk} + {@Typhlosion:ERUZIONE}"
+    },
+    {
+     "id": "s2",
+     "kind": "action",
+     "text": "Turno 2: {@Blastoise:ALTRUISMO} + {@Typhlosion:ERUZIONE}"
+    }
+   ],
+   "branch": null
+  },
+  "sunyshore": {
+   "id": "sunyshore",
+   "title": "",
+   "leadHint": "{#6CC8FF:Blastoise} e {#E58FC4:Meloetta}",
+   "steps": [
+    {
+     "id": "s1",
+     "kind": "action",
+     "text": "{@Blastoise:ZAMPILLO} + {@Meloetta:GRANVOCE}"
+    }
+   ],
+   "branch": {
+    "kind": "choice",
+    "options": [
+     {
+      "label": "vs LANTURN:",
+      "nodeId": "sunyshore_lanturn"
+     }
+    ]
+   }
+  },
+  "sunyshore_lanturn": {
+   "id": "sunyshore_lanturn",
+   "title": "",
+   "steps": [
+    {
+     "id": "s1",
+     "kind": "action",
+     "text": "Turno 1: {#6CC8FF:X.Sp. Atk} + {@Meloetta:GRANVOCE}"
+    },
+    {
+     "id": "s2",
+     "kind": "action",
+     "text": "Turno 2: {@Blastoise:ZAMPILLO} + {@Meloetta:GRANVOCE}"
+    }
+   ],
+   "branch": null
+  },
+  "eterna": {
+   "id": "eterna",
+   "title": "",
+   "leadHint": "{#E58FC4:Meloetta} e {#FF9A40:Heatran}",
+   "steps": [],
+   "branch": {
+    "kind": "choice",
+    "options": [
+     {
+      "label": "vs LEAVANNY/WHIMSICOTT/ROTOM:",
+      "nodeId": "eterna_leavanny"
+     },
+     {
+      "label": "vs ROSERADE:",
+      "nodeId": "eterna_roserade"
+     },
+     {
+      "label": "vs NINETALES:",
+      "nodeId": "eterna_ninetales"
+     }
+    ]
+   }
+  },
+  "eterna_leavanny": {
+   "id": "eterna_leavanny",
+   "title": "",
+   "steps": [
+    {
+     "id": "s1",
+     "kind": "action",
+     "text": "Turno 1: {@Meloetta:RETROMARCIA} + {@Heatran:LAVASBUFFO}"
+    },
+    {
+     "id": "s2",
+     "kind": "action",
+     "text": "Turno 2 (entra {#FF4A3A:Typhlosion}): {@Typhlosion:LAVASBUFFO} + {@Heatran:LAVASBUFFO}"
+    }
+   ],
+   "branch": null
+  },
+  "eterna_roserade": {
+   "id": "eterna_roserade",
+   "title": "",
+   "steps": [
+    {
+     "id": "s1",
+     "kind": "action",
+     "text": "{@Heatran:ERUZIONE} + {@Meloetta:GRANVOCE}"
+    }
+   ],
+   "branch": null
+  },
+  "eterna_ninetales": {
+   "id": "eterna_ninetales",
+   "title": "",
+   "steps": [
+    {
+     "id": "s1",
+     "kind": "action",
+     "text": "Turno 1: {@Heatran:BRUCIATUTTO} + {@Meloetta:GRANVOCE}"
+    },
+    {
+     "id": "s2",
+     "kind": "action",
+     "text": "Turno 2: {@Heatran:BRUCIATUTTO} + cambia {#E58FC4:Meloetta} con {#CDB2FF:Weezing}"
+    },
+    {
+     "id": "s3",
+     "kind": "action",
+     "text": "Turno 3: {@Weezing:GARANZIA}"
+    }
+   ],
+   "branch": null
+  },
+  "hearthome": {
+   "id": "hearthome",
+   "title": "",
+   "leadHint": "{#FF4A3A:Typhlosion} e {#FF9A40:Heatran}",
+   "steps": [
+    {
+     "id": "s1",
+     "kind": "warning",
+     "text": "Palestra facoltativa"
+    }
+   ],
+   "branch": {
+    "kind": "choice",
+    "options": [
+     {
+      "label": "vs MISDREAVUS:",
+      "nodeId": "hearthome_misdreavus"
+     },
+     {
+      "label": "vs MAROWAK/HAUNTER:",
+      "nodeId": "hearthome_marowak"
+     },
+     {
+      "label": "vs MISMAGIUS:",
+      "nodeId": "hearthome_mismagius"
+     },
+     {
+      "label": "vs GENGAR:",
+      "nodeId": "hearthome_gengar"
+     }
+    ]
+   },
+   "notesAfter": [
+    {
+     "id": "n1",
+     "kind": "note",
+     "text": "CURATI (#7)"
+    }
+   ]
+  },
+  "hearthome_misdreavus": {
+   "id": "hearthome_misdreavus",
+   "title": "",
+   "steps": [
+    {
+     "id": "s1",
+     "kind": "action",
+     "text": "{@Typhlosion:LAVASBUFFO} + {@Heatran:LAVASBUFFO}"
+    },
+    {
+     "id": "s2",
+     "kind": "note",
+     "text": "CURATI (#7)"
+    }
+   ],
+   "branch": null
+  },
+  "hearthome_marowak": {
+   "id": "hearthome_marowak",
+   "title": "",
+   "steps": [
+    {
+     "id": "s1",
+     "kind": "action",
+     "text": "{@Typhlosion:LAVASBUFFO} + {@Heatran:ERUZIONE}"
+    },
+    {
+     "id": "s2",
+     "kind": "note",
+     "text": "CURATI (#7)"
+    }
+   ],
+   "branch": null
+  },
+  "hearthome_mismagius": {
+   "id": "hearthome_mismagius",
+   "title": "",
+   "steps": [
+    {
+     "id": "s1",
+     "kind": "action",
+     "text": "Turno 1: {@Typhlosion:LAVASBUFFO} + {@Heatran:ERUZIONE}"
+    },
+    {
+     "id": "s2",
+     "kind": "action",
+     "text": "Turno 2: cambia {#FF4A3A:Typhlosion} con {#CDB2FF:Weezing} + {@Heatran:ERUZIONE}"
+    },
+    {
+     "id": "s3",
+     "kind": "action",
+     "text": "Turno 3: {@Weezing:GARANZIA} + {@Heatran:ERUZIONE}"
+    },
+    {
+     "id": "s4",
+     "kind": "note",
+     "text": "CURATI (#7)"
+    }
+   ],
+   "branch": null
+  },
+  "hearthome_gengar": {
+   "id": "hearthome_gengar",
+   "title": "",
+   "steps": [
+    {
+     "id": "s1",
+     "kind": "action",
+     "text": "Turno 1: {@Typhlosion:LAVASBUFFO} + {@Heatran:LAVASBUFFO}"
+    },
+    {
+     "id": "s2",
+     "kind": "action",
+     "text": "Senza Maledizione: Turno 2: {@Typhlosion:LAVASBUFFO} + cambia {#FF9A40:Heatran} con {#CDB2FF:Weezing} · Turno 3: {@Typhlosion:LAVASBUFFO} + {@Weezing:GARANZIA}"
+    },
+    {
+     "id": "s3",
+     "kind": "action",
+     "text": "Colpito da Maledizione: {#FF4A3A:Typhlosion} va KO per Scontro, cambia {#FF9A40:Heatran} con {#6CC8FF:Blastoise}; una volta KO il Pokémon Fuoco, torna su {#FF9A40:Heatran} → {@Heatran:ERUZIONE}"
+    },
+    {
+     "id": "s4",
+     "kind": "note",
+     "text": "CURATI (#7)"
+    }
+   ],
+   "branch": null
+  },
+  "pastoria": {
+   "id": "pastoria",
+   "title": "",
+   "leadHint": "{#FF4A3A:Typhlosion} e {#CDB2FF:Weezing}",
+   "steps": [
+    {
+     "id": "s1",
+     "kind": "action",
+     "text": "Turno 1: {@Typhlosion:GIORNODISOLE} + {@Weezing:ESPLOSIONE}"
+    },
+    {
+     "id": "s2",
+     "kind": "action",
+     "text": "Turno 2 (entrano {#FF9A40:Heatran} e {#E58FC4:Meloetta}): {@Heatran:BRUCIATUTTO} + {@Meloetta:GRANVOCE}"
+    }
+   ],
+   "branch": {
+    "kind": "choice",
+    "options": [
+     {
+      "label": "vs SHARPEDO + MANTINE:",
+      "nodeId": "pastoria_mantine"
+     },
+     {
+      "label": "vs LUDICOLO:",
+      "nodeId": "pastoria_ludicolo"
+     },
+     {
+      "label": "vs SHARPEDO + GYARADOS:",
+      "nodeId": "pastoria_gyarados"
+     }
+    ]
+   },
+   "notesAfter": [
+    {
+     "id": "n1",
+     "kind": "warning",
+     "text": "Ridai la Stolascelta a Heatran!"
+    }
+   ]
+  },
+  "pastoria_mantine": {
+   "id": "pastoria_mantine",
+   "title": "",
+   "steps": [
+    {
+     "id": "s1",
+     "kind": "action",
+     "text": "Turno 1: {@Typhlosion:BRUCIATUTTO} + {@Weezing:ESPLOSIONE}"
+    },
+    {
+     "id": "s2",
+     "kind": "action",
+     "text": "Turno 2 (entrano {#FF9A40:Heatran} e {#E58FC4:Meloetta}): {#FF9A40:X.Sp. Atk} + {@Meloetta:GRANVOCE}"
+    },
+    {
+     "id": "s3",
+     "kind": "action",
+     "text": "Turno 3: {@Heatran:ERUZIONE} + {@Meloetta:GRANVOCE}"
+    },
+    {
+     "id": "s4",
+     "kind": "warning",
+     "text": "Ridai la Stolascelta a Heatran!"
+    }
+   ],
+   "branch": null
+  },
+  "pastoria_ludicolo": {
+   "id": "pastoria_ludicolo",
+   "title": "",
+   "steps": [
+    {
+     "id": "s1",
+     "kind": "action",
+     "text": "Turno 1: {@Typhlosion:GIORNODISOLE} + {@Weezing:ESPLOSIONE}"
+    },
+    {
+     "id": "s2",
+     "kind": "action",
+     "text": "Turno 2: {@Heatran:ERUZIONE} + {@Meloetta:GRANVOCE}"
+    },
+    {
+     "id": "s3",
+     "kind": "warning",
+     "text": "Ridai la Stolascelta a Heatran!"
+    }
+   ],
+   "branch": null
+  },
+  "pastoria_gyarados": {
+   "id": "pastoria_gyarados",
+   "title": "",
+   "steps": [
+    {
+     "id": "s1",
+     "kind": "action",
+     "text": "Turno 1: {@Typhlosion:BRUCIATUTTO} + {@Weezing:ESPLOSIONE}"
+    },
+    {
+     "id": "s2",
+     "kind": "action",
+     "text": "Turno 2: {@Heatran:ERUZIONE} + {@Meloetta:GRANVOCE}"
+    },
+    {
+     "id": "s3",
+     "kind": "warning",
+     "text": "Ridai la Stolascelta a Heatran!"
+    }
+   ],
+   "branch": null
+  }
+ }
+}

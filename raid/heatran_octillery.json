@@ -1,0 +1,312 @@
+{
+ "titolo": "Heatran ★6 — Strategia Octillery",
+ "boss": "Heatran",
+ "lead": "Strategia della gilda willØwisp. Scegli la tua posizione (P1–P4) e segui il turno: la tua mossa è evidenziata, sotto trovi cosa fanno gli altri. RESET PER MAGMORTAR: si parte solo se l'add di destra è Magmortar.",
+ "avviso": "Tutti i Pokémon che il turno dice di far andare KO DEVONO andare KO: è così che entrano i Pokémon giusti al turno dopo.",
+ "giocatori": {
+  "P1": {
+   "team": [
+    "Excadrill",
+    "Nidoking",
+    "Octillery",
+    "Starmie",
+    "Kingdra",
+    "Jolteon"
+   ],
+   "ruolo": "Danno, Schermoluce, Falselacrime finale",
+   "paste": "https://pokepast.es/056d8bab0b071dc7"
+  },
+  "P2": {
+   "team": [
+    "Excadrill",
+    "Gliscor",
+    "Octillery",
+    "Pelipper",
+    "Politoed",
+    "Kingdra"
+   ],
+   "ruolo": "Battiterra, pioggia + Docciascudo",
+   "paste": "https://pokepast.es/4678086bb4640a11"
+  },
+  "P3": {
+   "team": [
+    "Weavile",
+    "Nidoking",
+    "Xatu",
+    "Flygon",
+    "Politoed",
+    "Kingdra"
+   ],
+   "ruolo": "Furto sugli Avanzi, Scacciabruma",
+   "paste": "https://pokepast.es/f876f08e575e26a9"
+  },
+  "P4": {
+   "team": [
+    "Excadrill",
+    "Nidoking",
+    "Pelipper",
+    "Flygon",
+    "Politoed",
+    "Kingdra"
+   ],
+   "ruolo": "Giravvita, Scacciabruma",
+   "paste": "https://pokepast.es/3fa34dc320a57302"
+  }
+ },
+ "turni": [
+  {
+   "n": 1,
+   "hp": "→ 87%",
+   "mosse": {
+    "P1": "Excadrill — Terremoto",
+    "P2": "Excadrill — Terremoto",
+    "P3": "Weavile — Furto (ruba gli Avanzi)",
+    "P4": "Excadrill — Giravvita"
+   },
+   "note": [
+    "Tutti colpiscono circa il 4%. Giravvita non deve mancare e Weavile ruba gli Avanzi a Heatran.",
+    "TUTTI I POKÉMON DEVONO ANDARE KO."
+   ],
+   "casi": [
+    {
+     "se": "Excadrill (P4) manca Giravvita",
+     "allora": [
+      "Resa: arrendetevi e ricominciate il raid."
+     ],
+     "fineRaid": true
+    }
+   ]
+  },
+  {
+   "n": 2,
+   "hp": "→ 72,5%",
+   "mosse": {
+    "P1": "Nidoking (Assorbisfera) — Geoforza",
+    "P2": "Gliscor — Battiterra",
+    "P3": "Nidoking — Geoforza",
+    "P4": "Nidoking — Geoforza"
+   },
+   "note": [
+    "Tutti colpiscono circa il 4%. Gliscor fa meno danno ma deve ridurre la Velocità di Heatran con Battiterra.",
+    "TUTTI I POKÉMON DEVONO ANDARE KO."
+   ]
+  },
+  {
+   "n": 3,
+   "hp": "→ 64,5%",
+   "mosse": {
+    "P1": "Octillery — Idropompa",
+    "P2": "Octillery — Idropompa",
+    "P3": "Xatu — Scacciabruma",
+    "P4": "Pelipper — Scacciabruma"
+   },
+   "note": [
+    "Pelipper mette la pioggia e, insieme al Scacciabruma di Xatu, toglie il Magmapool e le Levitoroccia; in più abbassano l'Elusione di Heatran a -2, così i prossimi Idropompa vanno a segno.",
+    "Magmortar DEVE mandare KO Pelipper con Fulmine.",
+    "Gli Idropompa degli Octillery fanno scattare il Boato di Heatran: Xatu e gli Octillery ne sono immuni (Magispecchio / Ventose).",
+    "TUTTI I POKÉMON DEVONO ANDARE KO DOPO IL BOATO."
+   ],
+   "casi": [
+    {
+     "se": "Magmortar attacca Xatu invece di Pelipper",
+     "allora": [
+      "Resa e ricominciate.",
+      "Date qualche EV in Difesa Speciale a Xatu, così Magmortar sceglie Pelipper."
+     ],
+     "fineRaid": true
+    }
+   ]
+  },
+  {
+   "n": 4,
+   "hp": "→ 56,5%",
+   "mosse": {
+    "P1": "Starmie — Schermoluce",
+    "P2": "Pelipper — Docciascudo (rimette la pioggia)",
+    "P3": "Flygon — Geoforza",
+    "P4": "Flygon — Geoforza"
+   },
+   "note": [
+    "I due Flygon colpiscono circa il 4% con Geoforza.",
+    "Da qui in avanti è probabile che Heatran usi Magmaclisma togliendo la pioggia.",
+    "PELIPPER E STARMIE VANNO KO."
+   ],
+   "casi": [
+    {
+     "se": "Xatu (P3) è sopravvissuto",
+     "allora": [
+      "Xatu usa Schermoluce e Starmie attacca con Idropompa."
+     ]
+    }
+   ]
+  },
+  {
+   "n": 5,
+   "hp": "→ 40,5%",
+   "mosse": {
+    "P1": "Kingdra — Idropompa",
+    "P2": "Politoed — Palla Clima (o Idropompa)",
+    "P3": "Flygon — Geoforza",
+    "P4": "Flygon — Geoforza"
+   },
+   "note": [
+    "P1 entra con Kingdra e P2 con Politoed: circa il 4% ciascuno, i Flygon circa il 4% con Geoforza.",
+    "Guardate velocità e percentuali per capire quando passare a Introforza Acqua con i Flygon: senza pioggia sono più veloci dei Kingdra, con la pioggia più lenti; sono sempre più veloci dei Politoed.",
+    "I Politoed che vanno KO vengono sostituiti dai Kingdra, a meno che non si tenga un Politoed per la fine.",
+    "UN FLYGON DEVE ANDARE KO."
+   ],
+   "casi": [
+    {
+     "se": "Starmie (P1) è sopravvissuto",
+     "allora": [
+      "Starmie attacca con Idropompa."
+     ]
+    }
+   ]
+  },
+  {
+   "n": 6,
+   "hp": "→ 29%",
+   "mosse": {
+    "P1": "Kingdra — Acquadisale",
+    "P2": "Kingdra (se Politoed è KO) / Politoed — Palla Clima",
+    "P3": "Politoed — Palla Clima se il tuo Flygon è KO · altrimenti Flygon — Introforza Acqua",
+    "P4": "Politoed — Palla Clima se il tuo Flygon è KO · altrimenti Flygon — Introforza Acqua"
+   },
+   "note": [
+    "Chi tra P3 e P4 ha perso il Flygon entra con Politoed e rimette la pioggia. Se l'Elusione di Heatran è ancora a -2 si può usare Idropompa, altrimenti meglio Palla Clima.",
+    "Kingdra usa Acquadisale, il Flygon rimasto usa Introforza Acqua.",
+    "FLYGON E KINGDRA DI P1 DEVONO ANDARE KO (e i Politoed se capita)."
+   ],
+   "casi": [
+    {
+     "se": "Serve tenere la pioggia senza sprecare un Politoed",
+     "allora": [
+      "Kingdra di P1 può usare Pioggiadanza in questo turno per risparmiare un Politoed, soprattutto se entrambi i Flygon sono vivi."
+     ]
+    }
+   ]
+  },
+  {
+   "n": 7,
+   "hp": "→ 0%",
+   "mosse": {
+    "P1": "Jolteon — Falselacrime",
+    "P2": "Kingdra — Acquadisale / Idropompa",
+    "P3": "Politoed (sostituisce l'ultimo Flygon) → poi Kingdra",
+    "P4": "Politoed (sostituisce l'ultimo Flygon) → poi Kingdra"
+   },
+   "note": [
+    "Turno 7 e successivi: P1 entra con Jolteon e usa Falselacrime per portare la Difesa Speciale di Heatran a -2 e rompere lo scudo.",
+    "L'ultimo Politoed sostituisce l'ultimo Flygon; quando i Politoed vanno KO entrano i Kingdra. Continuate finché Heatran non è a 0%.",
+    "Da qui c'è sempre un po' di RNG per il cambio di meteo dovuto a Magmaclisma: coordinatevi ogni turno con i Politoed e il Pioggiadanza del Kingdra di P1 per tenere sempre la pioggia.",
+    "JOLTEON VA KO."
+   ],
+   "casi": [
+    {
+     "se": "Heatran si accanisce su P1 e Jolteon esce troppo presto",
+     "allora": [
+      "Resa, oppure provate ad arrivare fino alla fine."
+     ]
+    }
+   ]
+  }
+ ],
+ "fine": "Heatran sconfitto! Ricompense: 1 Heatran 3x31 (ricatturabile ogni 3 mesi) e 20 Magmapietra ogni settimana (30 nelle catture).",
+ "info": [
+  {
+   "titolo": "Requisiti e ricompense",
+   "righe": [
+    "Il raid si trova a Sinnoh, dentro il Monte Ostile.",
+    "## Per raggiungerlo",
+    "Aver completato la storia di Sinnoh e raggiunto il Monte Ostile.",
+    "Aver fatto le lotte della storia e quelle per arrivare alla tana (conviene visitare il posto almeno una volta prima del raid). Servono Surf, Spaccaroccia, Forza, Scalaroccia e Volo.",
+    "⚠️ Con il nuovo aggiornamento si può scegliere il team dal box lotta: potete arrivare con un Parasect con Umidità (abilità nascosta) per evitare le Esplosione di Graveler e Magcargo nelle rocce, più gli schiavi MN.",
+    "## Per partecipare",
+    "OT Dex completato · 4 Pokémon OT nel team · nessuno strumento uguale nel team · nessun Pokémon della stessa specie · tutti i Pokémon al livello 100.",
+    "## Ricompense",
+    "1 Heatran 3x31 ricatturabile ogni 3 mesi e 20 Magmapietra (IV) ogni settimana (30 nelle catture)."
+   ]
+  },
+  {
+   "titolo": "Come arrivare",
+   "righe": [
+    "1. Dall'Area Provviste prosegui verso il Percorso 226.",
+    "2. Usa un repellente ed entra nell'erba in basso, fai il primo Scalaroccia per salire, evita l'allenatore e fai Scalaroccia per scendere; prosegui a destra, Scalaroccia per salire, sali le scale e affronta l'allenatore di schiena (probabilmente ti vedrà mentre scendi dalla prima parete).",
+    "3. Scendi e raggiungi la spiaggia a destra, passa con Surf sopra la roccia per evitare l'allenatore, supera l'isola, esci nell'erba dall'altro lato e vai a nord nel Percorso 227.",
+    "4. Prendi la bici e vai in alto a destra per il primo salto, passa dietro l'allenatore senza cadere dalla collina, fai il secondo salto e scendi dalla prima collina, poi prosegui in alto a sinistra.",
+    "5. Arrivato alla casa prosegui a destra e sali la scalinata, vai a destra e passa sul tronco.",
+    "6. Continua verso l'alto aggirando la collina nell'erba, salta le due colline a destra e affronta l'allenatore: sei al Monte Ostile.",
+    "7. Continua in alto e a sinistra seguendo l'unica strada fino all'ingresso.",
+    "8. La prima volta parte un pezzo di storia: alcune lotte appena entrati e altre nel cuore del monte, poi vieni teletrasportato all'ingresso.",
+    "9. Entra, scendi le scale e vai a destra. Risolvi con Forza il puzzle dei massi (sposta a destra il più alto e il più basso, poi su o giù quello centrale), prendi le scale in alto a sinistra e sali e scendi a destra e sinistra superando gli ostacoli con Forza e Spaccaroccia fino alla parte centrale del Monte Ostile.",
+    "10. Una volta dentro vai a destra, ignora le scale e gira a sinistra, rompi la roccia con Spaccaroccia, ignora la prima scala a sinistra e scendi dalla seconda.",
+    "11. Affronta i due allenatori sopra di te, sali la parete con Scalaroccia: sei davanti alla tana di Heatran."
+   ]
+  },
+  {
+   "titolo": "Meccaniche del boss",
+   "righe": [
+    "## Heatran",
+    "Abilità: Fuocardore · Strumento: Avanzi · Velocità base 77 · Difesa 106 · Dif. Sp. 106",
+    "Mosse: Magmaclisma, Geoforza, Solarraggio, Gemmoforza",
+    "## Add di sinistra",
+    "Torkoal [Vel 133] · Siccità · Palloncino — Altruismo, Eruzione, Troppoforte",
+    "## Add di destra",
+    "Magmortar [259] · Abilcintura — reset finché non esce lui (Psichico, Palla Clima, Ondacalda, Fulmine)",
+    "Garchomp [297] · Bijoudrago — resa (Terremoto, Dragartigli, Dragobolide)",
+    "Hydreigon [289] — resa",
+    "Salamence [293] · Assorbisfera — resa (Dragobolide, Eterelama)",
+    "Golem [183] · Vigore · Baccacrela — resa (Esplosione, Terremoto, Martelpugno)",
+    "Charizard [293 | 439] · Solarpotere · Stolascelta — resa (Lanciafiamme, Ondacalda, Dragopulsar)",
+    "## Meteo",
+    "Il sole lo mettono Torkoal (Siccità) e Magmaclisma (il primo colpo toglie la pioggia, il secondo mette il sole).",
+    "## Fasi",
+    "100% — Magmapool: il terreno brucia e fa il 25% di danno; servono due Scacciabruma per toglierlo.",
+    "80% — Levitoroccia: normali Levitoroccia con danno extra a fine turno.",
+    "67% — Boato: sostituisce i vostri Pokémon. Ventose e Magispecchio ne sono immuni.",
+    "50% — Ferroscudo: +2 Difesa.",
+    "40% — Adattamento: Heatran diventa resistente al tipo che l'ha colpito di più.",
+    "25% — Barriera: 4 cariche, Heatran deve essere a -2 Dif. Sp. per subire il danno pieno."
+   ]
+  },
+  {
+   "titolo": "Build dei Pokémon",
+   "righe": [
+    "## Excadrill — P1, P2, P4",
+    "Bendascelta · Adamant/Jolly/Naughty/Hasty/Lonely/Naive · IV 31 Att, 31 Vel · EV 252 Att, 252 Vel · Terremoto (P4: Giravvita) · alternative: Mamoswine, Krookodile, Nidoking (Geoforza) · ruolo: danno",
+    "## Weavile — P3",
+    "Nessuno strumento · Adamant/Jolly/Naughty/Hasty/Lonely/Naive · IV 31 Att, 0+ Vel · EV 252 Att, 252 Vel · Furto · alternative: Ambipom (Supplica), Krookodile · ruolo: rubare gli Avanzi a Heatran e una piccola % di danno",
+    "## Nidoking — P1, P3, P4",
+    "Forzabruta (abilità nascosta) · Assorbisfera (P1) o Lentiscelta · Modest/Mild/Rash · IV 31 Att. Sp., 31 Vel · EV 252 Att. Sp., 252 Vel · Geoforza · alternativa: Heracross (Zuffa) · ruolo: danno",
+    "## Gliscor — P2",
+    "Bijouterra · Naughty · IV 31 Att, 10+ Vel, PS e Dif. Sp. bassi · EV 252 Att, 252 Vel · Battiterra, Terremoto · ruolo: danneggiare Heatran e abbassargli la Velocità per aiutare Pelipper e Octillery",
+    "## Octillery — P1, P2",
+    "Ventose · Lentiscelta · Modest/Rash/Mild · IV 31 Att. Sp., 31 Vel · EV 252 Att. Sp., 252 Vel · Idropompa · mossa uovo: Zampillo (usata in altri raid) · ruolo: far scattare il Boato di Heatran, a cui è immune",
+    "## Pelipper — P2, P4",
+    "Piovischio · Stolascelta · Rash/Timid/Modest · IV 31 Att. Sp., 31 Vel · EV 252 Att. Sp., 252 Vel · Scacciabruma (P4) · mossa uovo: Docciascudo (P2) · ruolo: P2 mette la pioggia e protegge dal fuoco con Docciascudo, P4 usa Scacciabruma e abbassa l'Elusione di Heatran",
+    "## Xatu — P3, P4",
+    "Magispecchio (abilità nascosta) · Creta Luce · qualsiasi natura tranne -Dif. Sp. e -Vel · IV 2+ Vel · EV 252 Vel · Scacciabruma, Schermoluce · ruolo: con il secondo Scacciabruma toglie Magmapool e Levitoroccia, immune al Boato; se sopravvive usa Schermoluce e Starmie usa Idropompa",
+    "## Starmie — P1",
+    "Creta Luce · Modest/Rash/Mild · IV 25+ Att. Sp., 25+ Vel · EV 252 Att. Sp., 252 Dif. Sp. · Schermoluce, Idropompa · alternative: Milotic, Rotom Lavaggio, Golduck (senza Antimeteo) · ruolo: Schermoluce e danno con Idropompa se sopravvive",
+    "## Flygon — P3, P4",
+    "Assorbisfera · Modest · IV 31 Att. Sp., 31 Vel, 20+ PS e Dif. Sp. · EV 252 Att. Sp., 100 Vel, 152 Dif. Sp. · Geoforza, Introforza Acqua · ruolo: danno e rompere lo scudo",
+    "## Politoed — P2, P3, P4",
+    "Piovischio (abilità nascosta) · Bijouacqua · Timid · IV 31 Att. Sp., 29+ Vel, 25+ PS e Dif. Sp. · EV 252 Att. Sp., 252 Vel (244 Vel se 31 IV), il resto su PS o Dif. Sp. · Palla Clima, Idropompa · ruolo: pioggia, danno e rompere lo scudo",
+    "## Kingdra — P1, P2, P3, P4",
+    "Nuotovelox · Acqua Magica (P1), Corpetto assalto (P2, P3, P4) · Modest · IV 31 Att. Sp., 31 Vel, 25+ PS, Dif. Sp. e Difesa · EV P1: 252 Att. Sp., 64 Dif. Sp., 192 Vel · P2/P3/P4: 252 Att. Sp., 252 Dif. Sp. · Idropompa, Acquadisale (sotto il 50% di Heatran), Pioggiadanza (P1, quando serve) · ruolo: danno e rompere lo scudo",
+    "## Jolteon — P1",
+    "Stolascelta · tutto tranne -Vel · IV 0+ Vel · EV 252 Vel · Falselacrime · alternative: Whimsicott o qualsiasi Pokémon molto veloce con Falselacrime · ruolo: abbassare la Dif. Sp. di Heatran per rompere lo scudo",
+    "## MN insegnabili",
+    "Volo: Pelipper, Flygon, Xatu · Surf: Pelipper, Kingdra, Politoed, Nidoking · Forza: Flygon, Jolteon, Politoed, Nidoking, Excadrill · Spaccaroccia: Flygon, Jolteon, Politoed, Nidoking, Excadrill · Scalaroccia: Excadrill, Nidoking · Fossa: Nidoking, Excadrill"
+   ]
+  },
+  {
+   "titolo": "Crediti",
+   "righe": [
+    "Traduzione e adattamento: Masongod (gilda willØwisp). Se trovi errori, scrivigli 🙂",
+    "https://docs.google.com/document/d/1yVEjkQpBCzHQDoTTINUm9fZ1gfFKjNoRWtVYUTPPkDQ"
+   ]
+  }
+ ]
+}

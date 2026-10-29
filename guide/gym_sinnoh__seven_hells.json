@@ -1,0 +1,182 @@
+{
+ "id": "gym_sinnoh",
+ "title": "Palestre — Sinnoh",
+ "groupPrompt": "Scegli la palestra:",
+ "groups": [
+  {
+   "name": "Rupepoli",
+   "portrait": "maylene",
+   "entries": [
+    {
+     "label": "Rupepoli",
+     "nodeId": "veilstone",
+     "portrait": "maylene"
+    }
+   ]
+  },
+  {
+   "name": "Evopoli",
+   "portrait": "gardenia",
+   "entries": [
+    {
+     "label": "Evopoli",
+     "nodeId": "eterna",
+     "portrait": "gardenia"
+    }
+   ]
+  },
+  {
+   "name": "Mineropoli",
+   "portrait": "roark",
+   "entries": [
+    {
+     "label": "Mineropoli",
+     "nodeId": "oreburgh",
+     "portrait": "roark"
+    }
+   ]
+  },
+  {
+   "name": "Arenipoli",
+   "portrait": "volkner",
+   "entries": [
+    {
+     "label": "Arenipoli",
+     "nodeId": "sunyshore",
+     "portrait": "volkner"
+    }
+   ]
+  }
+ ],
+ "nodes": {
+  "veilstone": {
+   "id": "veilstone",
+   "title": "",
+   "leadHint": "{rock:Aerodactyl} e {red:Typhlosion}",
+   "steps": [
+    {
+     "id": "a0",
+     "kind": "action",
+     "text": "Turno 1: GIORNODISOLE + ERUZIONE"
+    },
+    {
+     "id": "a1",
+     "kind": "action",
+     "text": "Poi: FRANA + ERUZIONE"
+    }
+   ],
+   "branch": null
+  },
+  "eterna": {
+   "id": "eterna",
+   "title": "",
+   "leadHint": "{rock:Aerodactyl} e {red:Typhlosion}",
+   "steps": [
+    {
+     "id": "a0",
+     "kind": "action",
+     "text": "FRANA + ERUZIONE"
+    }
+   ],
+   "branch": null
+  },
+  "oreburgh": {
+   "id": "oreburgh",
+   "title": "",
+   "leadHint": "{rock:Aerodactyl} e {steel:Excadrill}",
+   "steps": [
+    {
+     "id": "a0",
+     "kind": "action",
+     "text": "FRANA + TERREMOTO"
+    }
+   ],
+   "branch": {
+    "kind": "choice",
+    "options": [
+     {
+      "label": "Se EXCADRILL è in campo:",
+      "nodeId": "oreburgh_excadrill"
+     }
+    ]
+   }
+  },
+  "oreburgh_excadrill": {
+   "id": "oreburgh_excadrill",
+   "title": "",
+   "steps": [
+    {
+     "id": "a0",
+     "kind": "action",
+     "text": "Cambia {steel:Excadrill} con {ice:Vanilluxe}"
+    },
+    {
+     "id": "a1",
+     "kind": "action",
+     "text": "Se {rock:Aerodactyl} va KO, fai entrare {blue:Blastoise}"
+    }
+   ],
+   "branch": null
+  },
+  "sunyshore": {
+   "id": "sunyshore",
+   "title": "",
+   "leadHint": "{cream:Togekiss} e {blue:Blastoise}",
+   "steps": [
+    {
+     "id": "a0",
+     "kind": "action",
+     "text": "GRANVOCE + ZAMPILLO"
+    }
+   ],
+   "branch": {
+    "kind": "choice",
+    "options": [
+     {
+      "label": "vs LANTURN:",
+      "nodeId": "sunyshore_lanturn"
+     }
+    ]
+   },
+   "notesAfter": [
+    {
+     "id": "n1",
+     "kind": "note",
+     "text": "Tempo: restano ~31 min dopo questa palestra"
+    },
+    {
+     "id": "n2",
+     "kind": "note",
+     "text": "CURATI e vai a UNIMA"
+    }
+   ]
+  },
+  "sunyshore_lanturn": {
+   "id": "sunyshore_lanturn",
+   "title": "",
+   "steps": [
+    {
+     "id": "s0",
+     "kind": "setup",
+     "text": "Lead con Lanturn"
+    },
+    {
+     "id": "a0",
+     "kind": "action",
+     "text": "Cambia {blue:Blastoise} con {ice:Vanilluxe} (lascialo andare KO)"
+    },
+    {
+     "id": "a1",
+     "kind": "action",
+     "text": "Poi fai entrare {steel:Excadrill}"
+    },
+    {
+     "id": "n2",
+     "kind": "note",
+     "text": "CURATI e vai a UNIMA"
+    }
+   ],
+   "branch": null
+  }
+ }
+}

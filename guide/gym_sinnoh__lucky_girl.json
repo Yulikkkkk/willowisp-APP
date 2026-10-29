@@ -1,0 +1,242 @@
+{
+ "id": "gym_sinnoh",
+ "title": "Palestre — Sinnoh",
+ "groupPrompt": "Scegli la palestra:",
+ "groups": [
+  {
+   "name": "Pratopoli",
+   "portrait": "crasherwake",
+   "entries": [
+    {
+     "label": "Pratopoli",
+     "nodeId": "pastoria",
+     "portrait": "crasherwake"
+    }
+   ]
+  },
+  {
+   "name": "Rupepoli",
+   "portrait": "maylene",
+   "entries": [
+    {
+     "label": "Rupepoli",
+     "nodeId": "veilstone",
+     "portrait": "maylene"
+    }
+   ]
+  },
+  {
+   "name": "Evopoli",
+   "portrait": "gardenia",
+   "entries": [
+    {
+     "label": "Evopoli",
+     "nodeId": "eterna",
+     "portrait": "gardenia"
+    }
+   ]
+  },
+  {
+   "name": "Mineropoli",
+   "portrait": "roark",
+   "entries": [
+    {
+     "label": "Mineropoli",
+     "nodeId": "oreburgh",
+     "portrait": "roark"
+    }
+   ]
+  },
+  {
+   "name": "Arenipoli",
+   "portrait": "volkner",
+   "entries": [
+    {
+     "label": "Arenipoli",
+     "nodeId": "sunyshore",
+     "portrait": "volkner"
+    }
+   ]
+  }
+ ],
+ "nodes": {
+  "pastoria": {
+   "id": "pastoria",
+   "title": "",
+   "leadHint": "{rock:Aerodactyl} e {cream:Meloetta}",
+   "steps": [
+    {
+     "id": "s1",
+     "kind": "setup",
+     "text": "Da qui in poi Meloetta tiene le Lentiscelta"
+    },
+    {
+     "id": "s2",
+     "kind": "action",
+     "text": "Att. Speciale X su {cream:Meloetta} + GRANVOCE"
+    },
+    {
+     "id": "s3",
+     "kind": "note",
+     "text": "Con la pioggia attiva: fai entrare {ice:Vanilluxe} quando {rock:Aerodactyl} va KO"
+    }
+   ],
+   "branch": {
+    "kind": "choice",
+    "options": [
+     {
+      "label": "vs SHARPEDO:",
+      "nodeId": "pastoria_sharpedo"
+     }
+    ]
+   }
+  },
+  "pastoria_sharpedo": {
+   "id": "pastoria_sharpedo",
+   "title": "",
+   "steps": [
+    {
+     "id": "s1",
+     "kind": "action",
+     "text": "Turno 1: FRANA + GRANVOCE"
+    },
+    {
+     "id": "s2",
+     "kind": "action",
+     "text": "Turno 2: SEMPRE Att. Speciale X su {cream:Meloetta}"
+    }
+   ],
+   "branch": null
+  },
+  "veilstone": {
+   "id": "veilstone",
+   "title": "",
+   "leadHint": "{rock:Aerodactyl} e {red:Typhlosion}",
+   "steps": [
+    {
+     "id": "s1",
+     "kind": "action",
+     "text": "Turno 1: GIORNODISOLE + ERUZIONE"
+    },
+    {
+     "id": "s2",
+     "kind": "action",
+     "text": "Poi: FRANA + ERUZIONE"
+    }
+   ],
+   "branch": null
+  },
+  "eterna": {
+   "id": "eterna",
+   "title": "",
+   "leadHint": "{cream:Meloetta} e {red:Typhlosion}",
+   "steps": [
+    {
+     "id": "s1",
+     "kind": "action",
+     "text": "GRANVOCE + ERUZIONE"
+    }
+   ],
+   "branch": null
+  },
+  "oreburgh": {
+   "id": "oreburgh",
+   "title": "",
+   "leadHint": "{rock:Aerodactyl} e {steel:Excadrill}",
+   "steps": [
+    {
+     "id": "s1",
+     "kind": "action",
+     "text": "FRANA + TERREMOTO"
+    }
+   ],
+   "branch": {
+    "kind": "choice",
+    "options": [
+     {
+      "label": "vs TYRANITAR + EXCADRILL:",
+      "nodeId": "oreburgh_tyranitar"
+     },
+     {
+      "label": "vs TYRANITAR + PROBOPASS:",
+      "nodeId": "oreburgh_probopass"
+     }
+    ]
+   }
+  },
+  "oreburgh_tyranitar": {
+   "id": "oreburgh_tyranitar",
+   "title": "",
+   "steps": [
+    {
+     "id": "s1",
+     "kind": "action",
+     "text": "PROTEZIONE + TERREMOTO"
+    },
+    {
+     "id": "s2",
+     "kind": "warning",
+     "text": "{steel:Excadrill} ha bisogno di IV difensivi alti per non attirare TERREMOTO"
+    }
+   ],
+   "branch": null
+  },
+  "oreburgh_probopass": {
+   "id": "oreburgh_probopass",
+   "title": "",
+   "steps": [
+    {
+     "id": "s1",
+     "kind": "note",
+     "text": "Team con Salamence: si risolve sempre in 4 turni"
+    }
+   ],
+   "branch": null
+  },
+  "sunyshore": {
+   "id": "sunyshore",
+   "title": "",
+   "leadHint": "{cream:Meloetta} e {blue:Blastoise}",
+   "steps": [
+    {
+     "id": "s1",
+     "kind": "action",
+     "text": "GRANVOCE + ZAMPILLO"
+    }
+   ],
+   "branch": {
+    "kind": "choice",
+    "options": [
+     {
+      "label": "vs LANTURN:",
+      "nodeId": "sunyshore_lanturn"
+     }
+    ]
+   },
+   "notesAfter": [
+    {
+     "id": "n1",
+     "kind": "note",
+     "text": "CURATI e vai a UNIMA"
+    }
+   ]
+  },
+  "sunyshore_lanturn": {
+   "id": "sunyshore_lanturn",
+   "title": "",
+   "steps": [
+    {
+     "id": "s1",
+     "kind": "action",
+     "text": "GRANVOCE + Att. Speciale X"
+    },
+    {
+     "id": "s2",
+     "kind": "note",
+     "text": "CURATI e vai a UNIMA"
+    }
+   ],
+   "branch": null
+  }
+ }
+}

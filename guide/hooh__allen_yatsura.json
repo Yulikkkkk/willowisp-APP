@@ -1,0 +1,195 @@
+{
+ "id": "hooh",
+ "title": "Ho-Oh (Rivincita) — Allen-Yatsura",
+ "entryPoints": [
+  {
+   "label": "Ho-Oh",
+   "nodeId": "t1"
+  }
+ ],
+ "nodes": {
+  "t1": {
+   "id": "t1",
+   "title": "Turno 1",
+   "leadHint": "{yellow:Shuckle}, {orange:Rotom Calore} e {blue:Ducklett}",
+   "steps": [
+    {
+     "id": "a",
+     "kind": "action",
+     "text": "{yellow:Shuckle}: PARIDIFESA su {orange:Rotom}"
+    },
+    {
+     "id": "b",
+     "kind": "action",
+     "text": "{orange:Rotom}: SNATCH su sé stesso"
+    },
+    {
+     "id": "c",
+     "kind": "action",
+     "text": "{blue:Ducklett}: ACQUANELLO"
+    }
+   ],
+   "branch": {
+    "kind": "choice",
+    "options": [
+     {
+      "label": "Turno 2",
+      "nodeId": "t2"
+     }
+    ]
+   }
+  },
+  "t2": {
+   "id": "t2",
+   "title": "Turno 2",
+   "steps": [
+    {
+     "id": "a",
+     "kind": "action",
+     "text": "{yellow:Shuckle}: BIND su **Ho-Oh**"
+    },
+    {
+     "id": "b",
+     "kind": "action",
+     "text": "{orange:Rotom}: CONGIURA"
+    }
+   ],
+   "branch": {
+    "kind": "choice",
+    "options": [
+     {
+      "label": "Turno 3",
+      "nodeId": "t3"
+     }
+    ]
+   }
+  },
+  "t3": {
+   "id": "t3",
+   "title": "Turno 3",
+   "steps": [
+    {
+     "id": "a",
+     "kind": "action",
+     "text": "{yellow:Shuckle}: BIND su **Ho-Oh**"
+    },
+    {
+     "id": "b",
+     "kind": "action",
+     "text": "{orange:Rotom}: CONGIURA"
+    }
+   ],
+   "branch": {
+    "kind": "choice",
+    "options": [
+     {
+      "label": "Turno 4",
+      "nodeId": "t4"
+     }
+    ]
+   }
+  },
+  "t4": {
+   "id": "t4",
+   "title": "Turno 4",
+   "steps": [
+    {
+     "id": "n",
+     "kind": "note",
+     "text": "Se {yellow:Shuckle} è ancora in campo: BIND su **Ho-Oh**"
+    },
+    {
+     "id": "b",
+     "kind": "action",
+     "text": "{orange:Rotom}: CONGIURA"
+    }
+   ],
+   "branch": {
+    "kind": "choice",
+    "options": [
+     {
+      "label": "Turno 5",
+      "nodeId": "t5"
+     }
+    ]
+   }
+  },
+  "t5": {
+   "id": "t5",
+   "title": "Turno 5",
+   "steps": [
+    {
+     "id": "s",
+     "kind": "setup",
+     "text": "Qui {orange:Rotom} dovrebbe essere a +6 Att. Sp."
+    },
+    {
+     "id": "a",
+     "kind": "action",
+     "text": "{orange:Rotom}: SCARICA"
+    },
+    {
+     "id": "n",
+     "kind": "note",
+     "text": "Usa SCARICA ogni volta che ci sono alleati accanto a **Ho-Oh**"
+    },
+    {
+     "id": "w",
+     "kind": "warning",
+     "text": "Usa SCARICA finché la prima forma di **Ho-Oh** non è sconfitta"
+    }
+   ],
+   "branch": {
+    "kind": "choice",
+    "options": [
+     {
+      "label": "vs HO-OH Shiny Radioso:",
+      "nodeId": "r1"
+     }
+    ]
+   }
+  },
+  "r1": {
+   "id": "r1",
+   "title": "HO-OH SHINY RADIOSO · Turno 1",
+   "steps": [
+    {
+     "id": "w",
+     "kind": "warning",
+     "text": "Le sue statistiche si azzerano appena **Ho-Oh** rinasce"
+    },
+    {
+     "id": "a",
+     "kind": "action",
+     "text": "{orange:Rotom}: CONGIURA"
+    }
+   ],
+   "branch": {
+    "kind": "choice",
+    "options": [
+     {
+      "label": "Turno 2",
+      "nodeId": "r2"
+     }
+    ]
+   }
+  },
+  "r2": {
+   "id": "r2",
+   "title": "HO-OH SHINY RADIOSO · Turno 2",
+   "steps": [
+    {
+     "id": "a",
+     "kind": "action",
+     "text": "{orange:Rotom}: FULMINE"
+    },
+    {
+     "id": "n",
+     "kind": "note",
+     "text": "Usa FULMINE finché **Ho-Oh** non è sconfitto"
+    }
+   ],
+   "branch": null
+  }
+ }
+}

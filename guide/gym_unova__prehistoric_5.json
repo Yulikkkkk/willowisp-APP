@@ -1,0 +1,338 @@
+{
+ "id": "gym_unova",
+ "title": "Palestre — Unima",
+ "groupPrompt": "Scegli la palestra:",
+ "groups": [
+  {
+   "name": "Austropoli",
+   "portrait": "burgh",
+   "entries": [
+    {
+     "label": "Austropoli",
+     "nodeId": "castelia",
+     "portrait": "burgh"
+    }
+   ]
+  },
+  {
+   "name": "Sciroccopoli",
+   "portrait": "elesa",
+   "entries": [
+    {
+     "label": "Sciroccopoli",
+     "nodeId": "nimbasa",
+     "portrait": "elesa"
+    }
+   ]
+  },
+  {
+   "name": "Libecciopoli",
+   "portrait": "clay",
+   "entries": [
+    {
+     "label": "Libecciopoli",
+     "nodeId": "driftveil",
+     "portrait": "clay"
+    }
+   ]
+  },
+  {
+   "name": "Levantopoli · Chicco",
+   "portrait": "chili",
+   "det": "Capopalestra tipo Fuoco",
+   "entries": [
+    {
+     "label": "Chicco",
+     "nodeId": "striaton_chili",
+     "portrait": "chili"
+    }
+   ]
+  },
+  {
+   "name": "Levantopoli · Spighetto",
+   "portrait": "cilan",
+   "det": "Capopalestra tipo Erba",
+   "entries": [
+    {
+     "label": "Spighetto",
+     "nodeId": "striaton_cilan",
+     "portrait": "cilan"
+    }
+   ]
+  },
+  {
+   "name": "Levantopoli · Maisello",
+   "portrait": "cress",
+   "det": "Capopalestra tipo Acqua",
+   "entries": [
+    {
+     "label": "Maisello",
+     "nodeId": "striaton_cress",
+     "portrait": "cress"
+    }
+   ]
+  },
+  {
+   "name": "Ponentopoli",
+   "portrait": "skyla",
+   "entries": [
+    {
+     "label": "Ponentopoli",
+     "nodeId": "mistralton",
+     "portrait": "skyla"
+    }
+   ]
+  },
+  {
+   "name": "Mistralopoli",
+   "portrait": "brycen",
+   "entries": [
+    {
+     "label": "Mistralopoli",
+     "nodeId": "icirrus",
+     "portrait": "brycen"
+    }
+   ]
+  },
+  {
+   "name": "Boreduopoli",
+   "portrait": "drayden",
+   "entries": [
+    {
+     "label": "Boreduopoli",
+     "nodeId": "opelucid",
+     "portrait": "drayden"
+    }
+   ]
+  }
+ ],
+ "nodes": {
+  "castelia": {
+   "id": "castelia",
+   "title": "",
+   "leadHint": "{blue:Blastoise} e {orange:Heatran}",
+   "steps": [
+    {
+     "id": "s1",
+     "kind": "action",
+     "text": "ZAMPILLO + ERUZIONE"
+    },
+    {
+     "id": "s2",
+     "kind": "note",
+     "text": "Se il team di Accelgor ti ha fatto danni, curati qui"
+    },
+    {
+     "id": "fly",
+     "kind": "fly",
+     "text": "VOLA A: SCIROCCOPOLI",
+     "flyTo": "Nimbasa"
+    }
+   ],
+   "branch": null
+  },
+  "nimbasa": {
+   "id": "nimbasa",
+   "title": "",
+   "leadHint": "{blue:Blastoise} e {orange:Heatran}",
+   "steps": [
+    {
+     "id": "s1",
+     "kind": "action",
+     "text": "ZAMPILLO + ERUZIONE"
+    },
+    {
+     "id": "s2",
+     "kind": "note",
+     "text": "{orange:Heatran} potrebbe subire danni. Se è così, continua"
+    },
+    {
+     "id": "fly",
+     "kind": "fly",
+     "text": "VOLA A: LIBECCIOPOLI",
+     "flyTo": "Driftveil"
+    }
+   ],
+   "branch": null
+  },
+  "driftveil": {
+   "id": "driftveil",
+   "title": "",
+   "leadHint": "{yellow:Torkoal} e {rock:Archeops}",
+   "steps": [
+    {
+     "id": "s1",
+     "kind": "action",
+     "text": "Turno 1: ESPLOSIONE + FRANA"
+    },
+    {
+     "id": "s2",
+     "kind": "action",
+     "text": "Poi entrano {orange:Heatran} + {red:Typhlosion}: {@Heatran:LAVASBUFFO} + ERUZIONE"
+    },
+    {
+     "id": "fly",
+     "kind": "fly",
+     "text": "VOLA A: LEVANTOPOLI",
+     "flyTo": "Striaton"
+    }
+   ],
+   "branch": null,
+   "notesAfter": [
+    {
+     "id": "n1",
+     "kind": "note",
+     "text": "PC RESET (~42 min di charm)"
+    }
+   ]
+  },
+  "striaton_chili": {
+   "id": "striaton_chili",
+   "title": "",
+   "leadHint": "{blue:Blastoise} e {rock:Archeops}",
+   "steps": [
+    {
+     "id": "s1",
+     "kind": "action",
+     "text": "ZAMPILLO + FRANA"
+    },
+    {
+     "id": "s2",
+     "kind": "warning",
+     "text": "Se {blue:Blastoise} subisce danni dal lead Fuoco: PC Reset"
+    },
+    {
+     "id": "fly",
+     "kind": "fly",
+     "text": "VOLA A: PONENTOPOLI",
+     "flyTo": "Mistralton"
+    }
+   ],
+   "branch": null
+  },
+  "striaton_cilan": {
+   "id": "striaton_cilan",
+   "title": "",
+   "leadHint": "{orange:Heatran} e {red:Typhlosion}",
+   "steps": [
+    {
+     "id": "s1",
+     "kind": "action",
+     "text": "ERUZIONE + {@Typhlosion:LAVASBUFFO}"
+    },
+    {
+     "id": "fly",
+     "kind": "fly",
+     "text": "VOLA A: PONENTOPOLI",
+     "flyTo": "Mistralton"
+    }
+   ],
+   "branch": null
+  },
+  "striaton_cress": {
+   "id": "striaton_cress",
+   "title": "",
+   "leadHint": "{yellow:Torkoal} e {red:Typhlosion}",
+   "steps": [
+    {
+     "id": "s1",
+     "kind": "action",
+     "text": "{@Torkoal:ALTRUISMO} + ERUZIONE"
+    },
+    {
+     "id": "fly",
+     "kind": "fly",
+     "text": "VOLA A: PONENTOPOLI",
+     "flyTo": "Mistralton"
+    }
+   ],
+   "branch": null
+  },
+  "mistralton": {
+   "id": "mistralton",
+   "title": "",
+   "leadHint": "{blue:Blastoise} e {orange:Heatran}",
+   "steps": [
+    {
+     "id": "s1",
+     "kind": "action",
+     "text": "ZAMPILLO + ERUZIONE"
+    },
+    {
+     "id": "s2",
+     "kind": "note",
+     "text": "Potresti subire Pulsantefuga: continua ad attaccare. Se {orange:Heatran} o {red:Typhlosion} va KO, fai PC Reset, continua e salta il prossimo PC Reset"
+    },
+    {
+     "id": "fly",
+     "kind": "fly",
+     "text": "VOLA A: MISTRALOPOLI",
+     "flyTo": "Icirrus"
+    }
+   ],
+   "branch": null
+  },
+  "icirrus": {
+   "id": "icirrus",
+   "title": "",
+   "leadHint": "{red:Typhlosion} e {orange:Heatran}",
+   "steps": [
+    {
+     "id": "s1",
+     "kind": "action",
+     "text": "{@Typhlosion:LAVASBUFFO} + {@Heatran:LAVASBUFFO}"
+    },
+    {
+     "id": "s2",
+     "kind": "note",
+     "text": "Se Bora congela: usa Antigelo nel turno del Pokémon congelato"
+    },
+    {
+     "id": "fly",
+     "kind": "fly",
+     "text": "VOLA A: BOREDUOPOLI",
+     "flyTo": "Opelucid"
+    }
+   ],
+   "branch": null,
+   "notesAfter": [
+    {
+     "id": "n1",
+     "kind": "note",
+     "text": "PC RESET (~32 min di charm)"
+    }
+   ]
+  },
+  "opelucid": {
+   "id": "opelucid",
+   "title": "",
+   "leadHint": "{yellow:Torkoal} e {rock:Archeops}",
+   "steps": [
+    {
+     "id": "s1",
+     "kind": "action",
+     "text": "Turno 1: ESPLOSIONE + VENTOINCODA"
+    },
+    {
+     "id": "s2",
+     "kind": "action",
+     "text": "Poi entrano {orange:Heatran} + {red:Typhlosion}: {@Heatran:LAVASBUFFO} + ERUZIONE"
+    },
+    {
+     "id": "fly",
+     "kind": "fly",
+     "text": "VOLA A AUSTROPOLI E VAI A JOHTO",
+     "flyTo": "Castelia"
+    }
+   ],
+   "branch": null,
+   "notesAfter": [
+    {
+     "id": "n1",
+     "kind": "note",
+     "text": "Vai a JOHTO"
+    }
+   ]
+  }
+ }
+}

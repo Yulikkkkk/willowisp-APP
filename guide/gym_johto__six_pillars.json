@@ -1,0 +1,453 @@
+{
+ "id": "gym_johto",
+ "title": "Palestre — Johto",
+ "groupPrompt": "Scegli la palestra:",
+ "groups": [
+  {
+   "name": "Violapoli",
+   "portrait": "falkner",
+   "entries": [
+    {
+     "label": "Violapoli",
+     "nodeId": "violet",
+     "portrait": "falkner"
+    }
+   ]
+  },
+  {
+   "name": "Ebanopoli",
+   "portrait": "clair",
+   "entries": [
+    {
+     "label": "Ebanopoli",
+     "nodeId": "blackthorn",
+     "portrait": "clair"
+    }
+   ]
+  },
+  {
+   "name": "Fiorlisopoli",
+   "portrait": "chuck",
+   "entries": [
+    {
+     "label": "Fiorlisopoli",
+     "nodeId": "cianwood",
+     "portrait": "chuck"
+    }
+   ]
+  },
+  {
+   "name": "Fiordoropoli",
+   "portrait": "whitney",
+   "entries": [
+    {
+     "label": "Fiordoropoli",
+     "nodeId": "goldenrod",
+     "portrait": "whitney"
+    }
+   ]
+  },
+  {
+   "name": "Olivinopoli",
+   "portrait": "jasmine",
+   "entries": [
+    {
+     "label": "Olivinopoli",
+     "nodeId": "olivine",
+     "portrait": "jasmine"
+    }
+   ]
+  },
+  {
+   "name": "Azalina",
+   "portrait": "bugsy",
+   "entries": [
+    {
+     "label": "Azalina",
+     "nodeId": "azalea",
+     "portrait": "bugsy"
+    }
+   ]
+  },
+  {
+   "name": "Mogania",
+   "portrait": "pryce",
+   "entries": [
+    {
+     "label": "Mogania",
+     "nodeId": "mahogany",
+     "portrait": "pryce"
+    }
+   ]
+  }
+ ],
+ "nodes": {
+  "violet": {
+   "id": "violet",
+   "title": "",
+   "leadHint": "{blue:Blastoise} e {ice:Vanilluxe}",
+   "steps": [
+    {
+     "id": "a0",
+     "kind": "action",
+     "text": "ZAMPILLO + BORA"
+    }
+   ],
+   "branch": {
+    "kind": "choice",
+    "options": [
+     {
+      "label": "vs ZAPDOS:",
+      "nodeId": "violet_zapdos"
+     }
+    ]
+   }
+  },
+  "violet_zapdos": {
+   "id": "violet_zapdos",
+   "title": "",
+   "steps": [
+    {
+     "id": "a0",
+     "kind": "action",
+     "text": "ZAMPILLO + {@Vanilluxe:GRANVOCE} (invece di BORA)"
+    }
+   ],
+   "branch": null
+  },
+  "blackthorn": {
+   "id": "blackthorn",
+   "title": "",
+   "leadHint": "{blue:Blastoise} e {purple:Weezing}",
+   "steps": [
+    {
+     "id": "a0",
+     "kind": "action",
+     "text": "Turno 1: ZAMPILLO + ESPLOSIONE"
+    },
+    {
+     "id": "a1",
+     "kind": "action",
+     "text": "Turno 2: GRANVOCE + BORA"
+    }
+   ],
+   "branch": {
+    "kind": "choice",
+    "options": [
+     {
+      "label": "vs BLASTOISE:",
+      "nodeId": "blackthorn_blastoise"
+     }
+    ]
+   }
+  },
+  "blackthorn_blastoise": {
+   "id": "blackthorn_blastoise",
+   "title": "",
+   "steps": [
+    {
+     "id": "a0",
+     "kind": "action",
+     "text": "Turno 1: BRUCIAPELO su **Blastoise** + ESPLOSIONE"
+    },
+    {
+     "id": "a1",
+     "kind": "action",
+     "text": "Turno 2: GRANVOCE + BORA"
+    }
+   ],
+   "branch": null
+  },
+  "cianwood": {
+   "id": "cianwood",
+   "title": "",
+   "leadHint": "{cream:Togekiss} e {blue:Garchomp}",
+   "steps": [
+    {
+     "id": "a0",
+     "kind": "action",
+     "text": "GRANVOCE + TERREMOTO"
+    },
+    {
+     "id": "nt",
+     "kind": "note",
+     "text": "Se GARCHOMP perde PS: CURATI prima di andare alla prossima PALESTRA."
+    }
+   ],
+   "branch": null
+  },
+  "goldenrod": {
+   "id": "goldenrod",
+   "title": "",
+   "leadHint": "{blue:Garchomp} e {cream:Togekiss}",
+   "steps": [
+    {
+     "id": "s1",
+     "kind": "setup",
+     "text": "{blue:Garchomp} nel primo slot e {cream:Togekiss} nel secondo slot"
+    },
+    {
+     "id": "a0",
+     "kind": "action",
+     "text": "GRANVOCE + TERREMOTO"
+    },
+    {
+     "id": "a1",
+     "kind": "action",
+     "text": "Fai entrare {red:Typhlosion} se {blue:Garchomp} va KO"
+    },
+    {
+     "id": "nt",
+     "kind": "note",
+     "text": "Curati dopo!"
+    }
+   ],
+   "branch": null
+  },
+  "olivine": {
+   "id": "olivine",
+   "title": "",
+   "leadHint": "{red:Typhlosion} e {purple:Weezing}",
+   "steps": [
+    {
+     "id": "a0",
+     "kind": "action",
+     "text": "ERUZIONE + GARANZIA"
+    }
+   ],
+   "branch": {
+    "kind": "choice",
+    "options": [
+     {
+      "label": "vs METAGROSS:",
+      "nodeId": "olivine_metagross"
+     }
+    ]
+   }
+  },
+  "olivine_metagross": {
+   "id": "olivine_metagross",
+   "title": "",
+   "steps": [
+    {
+     "id": "a0",
+     "kind": "action",
+     "text": "Turno 1: ERUZIONE + ESPLOSIONE"
+    },
+    {
+     "id": "a1",
+     "kind": "action",
+     "text": "Turno 2: GRANVOCE + TERREMOTO"
+    },
+    {
+     "id": "w1",
+     "kind": "warning",
+     "text": "Serve curarsi se viene usato ESPLOSIONE"
+    }
+   ],
+   "branch": null
+  },
+  "azalea": {
+   "id": "azalea",
+   "title": "",
+   "leadHint": "{red:Typhlosion} e {blue:Garchomp}",
+   "steps": [
+    {
+     "id": "a0",
+     "kind": "action",
+     "text": "ERUZIONE + DRAGARTIGLI"
+    }
+   ],
+   "branch": {
+    "kind": "choice",
+    "options": [
+     {
+      "label": "vs SCYTHER:",
+      "nodeId": "azalea_scyther"
+     },
+     {
+      "label": "vs LEDIAN:",
+      "nodeId": "azalea_ledian"
+     },
+     {
+      "label": "vs BEEDRILL:",
+      "nodeId": "azalea_beedrill"
+     }
+    ]
+   }
+  },
+  "azalea_scyther": {
+   "id": "azalea_scyther",
+   "title": "",
+   "steps": [
+    {
+     "id": "a0",
+     "kind": "action",
+     "text": "ERUZIONE + BRUCIATUTTO"
+    }
+   ],
+   "branch": null
+  },
+  "azalea_ledian": {
+   "id": "azalea_ledian",
+   "title": "",
+   "steps": [
+    {
+     "id": "a0",
+     "kind": "action",
+     "text": "ERUZIONE + cambia {blue:Garchomp} con {blue:Blastoise} → ZAMPILLO"
+    }
+   ],
+   "branch": null
+  },
+  "azalea_beedrill": {
+   "id": "azalea_beedrill",
+   "title": "",
+   "steps": [
+    {
+     "id": "a0",
+     "kind": "action",
+     "text": "Turno 1: ERUZIONE + TERREMOTO"
+    },
+    {
+     "id": "a1",
+     "kind": "action",
+     "text": "Turno 2: {cream:LANCIAFIAMME} (bersaglio **Shuckle** e **Scizor**) + TERREMOTO"
+    },
+    {
+     "id": "w1",
+     "kind": "warning",
+     "text": "Serve curarsi se Typhlosion è andato KO"
+    }
+   ],
+   "branch": null
+  },
+  "mahogany": {
+   "id": "mahogany",
+   "title": "",
+   "leadHint": "{purple:Weezing} e {blue:Garchomp}",
+   "steps": [],
+   "branch": {
+    "kind": "choice",
+    "options": [
+     {
+      "label": "vs ARTICUNO/WALREIN:",
+      "nodeId": "mahogany_articuno"
+     },
+     {
+      "label": "vs FROSLASS:",
+      "nodeId": "mahogany_froslass"
+     },
+     {
+      "label": "vs GLALIE:",
+      "nodeId": "mahogany_glalie"
+     },
+     {
+      "label": "vs MAMOSWINE:",
+      "nodeId": "mahogany_mamoswine"
+     }
+    ]
+   },
+   "notesAfter": [
+    {
+     "id": "nt",
+     "kind": "note",
+     "text": "CURATI e vai a UNIMA."
+    }
+   ]
+  },
+  "mahogany_articuno": {
+   "id": "mahogany_articuno",
+   "title": "",
+   "steps": [
+    {
+     "id": "a0",
+     "kind": "action",
+     "text": "Turno 1: ESPLOSIONE + DRAGARTIGLI (su **Articuno/Walrein**)"
+    },
+    {
+     "id": "a1",
+     "kind": "action",
+     "text": "Turno 2: ERUZIONE + GRANVOCE"
+    },
+    {
+     "id": "nt",
+     "kind": "note",
+     "text": "CURATI e vai a UNIMA."
+    }
+   ],
+   "branch": null
+  },
+  "mahogany_froslass": {
+   "id": "mahogany_froslass",
+   "title": "",
+   "steps": [
+    {
+     "id": "a0",
+     "kind": "action",
+     "text": "Turno 1: ESPLOSIONE + GIORNODISOLE"
+    },
+    {
+     "id": "a1",
+     "kind": "action",
+     "text": "Turno 2: ERUZIONE + ZAMPILLO"
+    },
+    {
+     "id": "nt",
+     "kind": "note",
+     "text": "CURATI e vai a UNIMA."
+    }
+   ],
+   "branch": null
+  },
+  "mahogany_glalie": {
+   "id": "mahogany_glalie",
+   "title": "",
+   "steps": [
+    {
+     "id": "a0",
+     "kind": "action",
+     "text": "Turno 1: ESPLOSIONE, poi {blue:Garchomp} cambia direttamente con {blue:Blastoise}"
+    },
+    {
+     "id": "a1",
+     "kind": "action",
+     "text": "Turno 2: ERUZIONE + TERREMOTO"
+    },
+    {
+     "id": "a2",
+     "kind": "action",
+     "text": "Turno 3: GRANVOCE + TERREMOTO"
+    },
+    {
+     "id": "nt",
+     "kind": "note",
+     "text": "CURATI e vai a UNIMA."
+    }
+   ],
+   "branch": null
+  },
+  "mahogany_mamoswine": {
+   "id": "mahogany_mamoswine",
+   "title": "",
+   "steps": [
+    {
+     "id": "a0",
+     "kind": "action",
+     "text": "Turno 1: ESPLOSIONE + DRAGARTIGLI (su **Mamoswine**)"
+    },
+    {
+     "id": "a1",
+     "kind": "action",
+     "text": "Turno 2: ZAMPILLO + ERUZIONE"
+    },
+    {
+     "id": "nt",
+     "kind": "note",
+     "text": "CURATI e vai a UNIMA."
+    }
+   ],
+   "branch": null
+  }
+ }
+}

@@ -1,0 +1,296 @@
+{
+ "titolo": "Heatran ★6 — Cloud Five (v0.74)",
+ "boss": "Heatran",
+ "lead": "Strategia Cloud Five di The Council (creata da Cadoiz). Durata stimata ~18 minuti. Al turno 1 e 2 alcune mosse dipendono dall'add di destra: Fuoco (Charizard/Magmortar), Terra (Garchomp/Golem) o Salamence.",
+ "avviso": "Versione in prova: in alcuni casi il danno non basta (Magmaclisma toglie la pioggia al T10 e Kingdra va KO prima di attaccare al T11). P4 Octillery dovrebbe tenere Abilcintura (non Acqua Magica). Ninetales di P4 è un po' fragile contro Garchomp e Golem.",
+ "giocatori": {
+  "P1": {
+   "team": [
+    "Golduck",
+    "Altaria",
+    "Swoobat",
+    "Pelipper",
+    "Swanna",
+    "Kingdra"
+   ],
+   "ruolo": "Docciascudo, Scacciabruma, Raggiro",
+   "paste": "https://pokepast.es/e6de7cfa96fdacda"
+  },
+  "P2": {
+   "team": [
+    "Swanna",
+    "Flygon",
+    "Dragonite",
+    "Seismitoad",
+    "Pelipper",
+    "Politoed"
+   ],
+   "ruolo": "Fortuncanto, Schermoluce, Colpodifango",
+   "paste": "https://pokepast.es/63616376bdb10b7b"
+  },
+  "P3": {
+   "team": [
+    "Infernape",
+    "Swampert",
+    "Seismitoad",
+    "Salamence",
+    "Octillery",
+    "Kingdra"
+   ],
+   "ruolo": "Gestione degli add, Scacciabruma",
+   "paste": "https://pokepast.es/ec0baaf6029d5c2f"
+  },
+  "P4": {
+   "team": [
+    "Whimsicott",
+    "Flygon",
+    "Octillery",
+    "Ninetales",
+    "Pelipper",
+    "Politoed"
+   ],
+   "ruolo": "Rapidscambio/Fascino, Falselacrime",
+   "paste": "https://pokepast.es/aeca1dd29bdf0856"
+  }
+ },
+ "turni": [
+  {
+   "n": 1,
+   "hp": "~100%",
+   "mosse": {
+    "P1": "Golduck — Docciascudo",
+    "P2": "Swanna — Fortuncanto",
+    "P3": "Infernape — Fuoco: Incanto · Terra: Rapidscambio · Salamence: Visotruce",
+    "P4": "Whimsicott — Fuoco: Rapidscambio · Terra: Fascino · Salamence: Rapidscambio"
+   },
+   "ordine": "Torkoal Altruismo → P4 → P2 → P3, poi in base all'add: Fuoco: P1 → Ondacalda dell'add → Heatran x4 · Terra: Terremoto dell'add → P1 → Heatran x4 · Salamence: P1 → Heatran x4 → Eterelama di Salamence su P1",
+   "note": [
+    "Add Fuoco: il Docciascudo di P1 deve arrivare prima delle mosse dell'add; Whimsicott (Burla) toglie la Scarf a Charizard prima che si muova. P4 attira il Ondacalda, ma Incanto e Docciascudo riducono molto il danno.",
+    "Add Terra: Infernape (P3) attira l'Terremoto ma sopravvive grazie al Fascino di P4. P2 deve avere la Scarf per muoversi prima di Garchomp e mettere Fortuncanto.",
+    "Salamence: Infernape attira Eterelama, ma serve Visotruce per evitare i tentennamenti nei turni dopo; Eterelama finisce su P1, che tiene la Baccacedro apposta.",
+    "Heatran 'vede' Solarraggio senza sole come una mossa da un turno a metà potenza: è fondamentale per capire i turni successivi. Heatran manda KO P3 e P2, poi P4 attira due Magmaclisma. P1 non viene mandato KO."
+   ]
+  },
+  {
+   "n": 2,
+   "hp": "~92%",
+   "mosse": {
+    "P1": "Golduck — Privazione",
+    "P2": "Flygon — Geoforza",
+    "P3": "Swampert — Fuoco: Visotruce · Terra: Lancio · Salamence: Incanto",
+    "P4": "Flygon — Geoforza"
+   },
+   "ordine": "P1 / P2 / P4 → Heatran carica Solarraggio → P3 → Solarraggio su P3 → Solarraggio x2 su P1 → Troppoforte di Torkoal su P2",
+   "note": [
+    "Solarraggio di Heatran manda KO sicuro P1 e P3 (P1 è indebolito dal Magmapool). P3 toglie agli add ogni speranza di fare danno nel resto della lotta."
+   ]
+  },
+  {
+   "n": 3,
+   "hp": "~80%",
+   "mosse": {
+    "P1": "Altaria — Scacciabruma (dopo la Levitoroccia)",
+    "P2": "Flygon — Geoforza",
+    "P3": "Seismitoad — Geoforza",
+    "P4": "Flygon — Geoforza"
+   },
+   "ordine": "P4 → P2 → Heatran x1 → P3 → Levitoroccia (80%) → P1",
+   "note": [
+    "Il Scacciabruma di P1 deve arrivare dopo la Levitoroccia.",
+    "Solarraggio manda KO sicuro P3. P1 attira il terzo attacco (Gemmoforza) e la bacca lo cura fuori dal range di Magmaclisma / Solarraggio."
+   ]
+  },
+  {
+   "n": 4,
+   "hp": "~72%",
+   "mosse": {
+    "P1": "Swoobat — Raggiro",
+    "P2": "Flygon — Geoforza",
+    "P3": "Salamence — Scacciabruma",
+    "P4": "Flygon — Geoforza"
+   },
+   "ordine": "P1 / P2 / P3 / P4 → Heatran x4 → Eruzione di Torkoal",
+   "note": [
+    "Ora c'è il sole e Heatran può usare Solarraggio in un turno: manda KO tutti da P1 a P4. P1 e P3 subiscono le Levitoroccia; P3 mette Prepotenza per indebolire ancora gli add Terra."
+   ]
+  },
+  {
+   "n": 5,
+   "hp": "~61%",
+   "mosse": {
+    "P1": "Pelipper — Idropompa",
+    "P2": "Dragonite — Schermoluce",
+    "P3": "Octillery — Idropompa",
+    "P4": "Octillery — Idropompa"
+   },
+   "ordine": "P2 → Heatran x1 → P1 → Heatran x3 → Boato (67%) → P3 e P4",
+   "note": [
+    "Heatran deve mandare KO sia P1 che P2 prima del Boato.",
+    "P1 attira il primo Gemmoforza, poi Heatran manda KO P1; P2 attira il terzo Gemmoforza e va KO. Così P1 e P2 vanno KO prima che P3/P4 attacchino e facciano scattare il Boato.",
+    "La resistenza di P1 e P2 è calibrata: troppo fragili attirano Solarraggio, troppo resistenti attirano Magmaclisma."
+   ]
+  },
+  {
+   "n": 6,
+   "hp": "~51%",
+   "mosse": {
+    "P1": "Swanna — Fortuncanto",
+    "P2": "Seismitoad — Colpodifango",
+    "P3": "Octillery — Idropompa",
+    "P4": "Octillery — Idropompa"
+   },
+   "ordine": "P1 → P2 → P3 e P4 → Ferroscudo (50%) → Heatran x4",
+   "note": [
+    "Colpodifango di P2 porta la Velocità di Heatran a 168, così P3/P4 attaccano prima che Heatran tolga la pioggia.",
+    "Heatran manda KO P1 con Gemmoforza e di solito usa Magmaclisma su P4; poi la pioggia finisce e Solarraggio manda KO P2."
+   ]
+  },
+  {
+   "n": 7,
+   "hp": "~38%",
+   "mosse": {
+    "P1": "Kingdra — Mulinello",
+    "P2": "Pelipper — Introforza",
+    "P3": "Octillery — Idropompa",
+    "P4": "Octillery — Acquadisale"
+   },
+   "ordine": "P1 → P2 → P3 e P4 → Adattamento (40%) → Heatran x4",
+   "note": [
+    "Molto probabilmente entrambi gli Octillery vanno KO. P4 deve sempre andare KO.",
+    "Se P3 sopravvive è troppo lento e spreca l'attacco al turno dopo, ma va bene: continuate."
+   ]
+  },
+  {
+   "n": 8,
+   "hp": "~27%",
+   "mosse": {
+    "P1": "Kingdra — Acquadisale",
+    "P2": "Politoed — Docciascudo",
+    "P3": "Kingdra — Acquadisale",
+    "P4": "Ninetales — Falselacrime"
+   },
+   "ordine": "P1 / P2 / P3 → Heatran x1 su P4 → P4 → Heatran x1 su P4 → Heatran x2 su P2 → Eruzione di Torkoal"
+  },
+  {
+   "n": 9,
+   "hp": "~10%",
+   "mosse": {
+    "P1": "Kingdra — Acquadisale",
+    "P2": "Politoed — Palla Clima",
+    "P3": "Kingdra — Acquadisale",
+    "P4": "Pelipper — Acquadisale"
+   },
+   "ordine": "P1 → Barriera (25%) → P3 → P2 → Heatran x1 → P4 → Heatran x3"
+  },
+  {
+   "n": 10,
+   "hp": "~0%",
+   "mosse": {
+    "P1": "Kingdra — Acquadisale",
+    "P2": "—",
+    "P3": "Kingdra — Acquadisale",
+    "P4": "Politoed — Palla Clima"
+   },
+   "ordine": "P1 / P3 / P4 → Heatran x1 su P1 → Heatran x2 su P4 → Heatran x1 su P3"
+  },
+  {
+   "n": 11,
+   "hp": "0%",
+   "mosse": {
+    "P1": "—",
+    "P2": "—",
+    "P3": "Kingdra — Acquadisale",
+    "P4": "—"
+   },
+   "ordine": "P3"
+  }
+ ],
+ "fine": "Heatran sconfitto! Se qualcosa va storto, chiedete nel canale #heatran-chat del server Discord Raid Den con lo screenshot del registro di lotta (stringhe disattivate).",
+ "info": [
+  {
+   "titolo": "Luogo e requisiti",
+   "righe": [
+    "Sinnoh — Monte Ostile. Servono Spaccaroccia, Forza e Scalaroccia.",
+    "Arrivare al Monte Argento: tutte e 5 le regioni completate (Superquattro sconfitto) e tutte le 602 voci del Pokédex verdi (leggendari esclusi).",
+    "Completare il Pokédex di Sinnoh (visti) e parlare con il professore a Sabbiafine.",
+    "Completare la missione del Monte Ostile: richiede tempo, fatela prima di fissare l'orario con il vostro gruppo!",
+    "Percorso: Volo all'Area Provviste e vai su → Percorso 228 → Percorsi 226 e 227 → entra nel Monte Ostile → vai nella parte posteriore della grotta → sali verso la tana di Heatran (c'è una strada alternativa se non avete Scalaroccia)."
+   ]
+  },
+  {
+   "titolo": "Avversari e meccaniche",
+   "righe": [
+    "## Heatran @ Avanzi · Levitazione · Vel 253",
+    "Statistiche finali: 910 PS / 1800 Att / 1060 Dif / 260 Att. Sp. / 1060 Dif. Sp. / 253 Vel · tetto di danno: 78 (4% superefficace), 58 (3% normale)",
+    "Solarraggio, Geoforza, Magmaclisma, Gemmoforza. Magmaclisma è preciso al 100%: con un meteo diverso dal sole lo toglie, senza meteo mette il sole; intrappola e toglie 1/8 dei PS a turno.",
+    "## Add di sinistra: Torkoal @ Palloncino · Siccità · Vel 133",
+    "Altruismo, Troppoforte, Solarraggio, Eruzione",
+    "## Add di destra (5 possibili, Vel 259–297)",
+    "Magmortar @ Abilcintura — Psichico, Palla Clima, Ondacalda, Fulmine",
+    "Garchomp @ Bijoudrago · Cartavetro — Dragobolide, Dragartigli, Terremoto, Breccia",
+    "Salamence @ Assorbisfera · Prepotenza — Dragobolide, Eterelama, Breccia, Dragartigli",
+    "Golem @ Baccacrela · Vigore — Esplosione, Martelpugno, Terremoto, Frana",
+    "Charizard @ Stolascelta · Solarpotere — Dragopulsar, Lanciafiamme, Ondacalda, Solarraggio",
+    "Tutti gli add hanno 25 IV, natura neutra e 252 EV in Velocità.",
+    "## Fasi",
+    "100% — Magmapool: brucia e toglie 1/8 dei PS a chi entra e a fine turno. Immuni: Volanti, Levitazione, Scarponi robusti; i Fuoco non si scottano. Servono due Scacciabruma.",
+    "80,9% — Levitoroccia (servono due Scacciabruma).",
+    "67,9% — Boato: tutti i Pokémon in campo vengono sostituiti a caso. Immuni: Magispecchio, Ventose, Antisuono.",
+    "50,9% — Ferroscudo.",
+    "40,9% — Adattamento: resistenza al tipo che ha fatto più danno.",
+    "25,9% — Barriera: servono 4 colpi forti (bersaglio a -2 Dif / -2 Dif. Sp. con attacco fisico/speciale, oppure brutto colpo)."
+   ]
+  },
+  {
+   "titolo": "Build (statistiche minime)",
+   "righe": [
+    "I Pokémon con ✧ si possono sostituire. Se le statistiche finali della sostituzione non sono indicate, chiedete a un theorycrafter.",
+    "## P1",
+    "Golduck @ Baccacedro · Antimeteo · IV 19+ PS / 20+ Dif. Sp. / 31 Vel · Timid, Hasty, Jolly",
+    "Altaria (HA) @ Baccaguava · Antimeteo · IV 31 PS · Timid, Hasty, Jolly",
+    "Swoobat ✧ @ Lentiscelta · IV qualsiasi · natura non +Dif. Sp. (alternativa: Xatu con lo stesso range, Vel 254+)",
+    "Pelipper @ Corpetto assalto · Piovischio · IV 21+ PS / 31 Att. Sp. / 21+ Dif. Sp. / 31 Vel · Modest, Mild",
+    "Swanna @ Stolascelta · IV 7+ Vel · Timid, Hasty, Jolly, Naive · mossa uovo Fortuncanto",
+    "Kingdra @ Legafascia · Nuotovelox · IV 24+ PS / 25+ Dif / 31 Att. Sp. / 25+ Dif. Sp. · Modest, Quiet",
+    "## P2",
+    "Swanna ✧ @ Stolascelta · IV 7+ Vel · Timid, Hasty, Jolly, Naive · mossa uovo Fortuncanto",
+    "Flygon @ Lentiscelta · IV 15+ PS / 31 Att. Sp. / 15+ Dif. Sp. / 31 Vel · Modest, Mild",
+    "Dragonite @ Creta Luce · Forza Interiore (NON Multisquame) · IV 3+ Vel · Timid, Hasty, Jolly (con natura neutra in Vel: 26+ Vel)",
+    "Seismitoad @ Assorbisfera · IV 17+ Att. Sp. / 3+ Dif. Sp. · Modest, Mild, Quiet",
+    "Pelipper @ Bijouterra · Piovischio · IV 28+ Att. Sp. / 30+ Vel · Modest, Mild",
+    "Politoed (HA) @ Anonimanto · IV 20+ PS / 31 Att. Sp. / 21+ Dif. Sp. / 31 Vel · Timid, Hasty",
+    "## P3",
+    "Infernape ✧ @ Stolascelta · IV qualsiasi · natura non +Dif e non +Dif. Sp. · mossa uovo Rapidscambio (alternativa: Monferno, Vel 199+)",
+    "Swampert @ Fiammosfera · IV 5+ PS / 5+ Dif. Sp. / 31 Vel · Timid, Hasty, Jolly",
+    "Seismitoad @ Bijouterra · IV 20+ PS / 31 Att. Sp. / 20+ Dif. Sp. / 31 Vel · Modest, Mild",
+    "Salamence ✧ · nessuno strumento · IV qualsiasi · natura non -Vel (alternativa: Staraptor con Prepotenza e Scacciabruma, Vel 254+)",
+    "Octillery @ Lentiscelta · Ventose · IV 19+ PS / 19+ Dif / 31 Att. Sp. / 20+ Dif. Sp. / 31 Vel · Modest",
+    "Kingdra @ Acqua Magica · IV 24+ PS / 25+ Dif / 31 Att. Sp. / 25+ Dif. Sp. · Modest, Quiet",
+    "## P4",
+    "Whimsicott @ Bendascelta · Burla · IV 31 PS · Calm, Gentle, Sassy, Careful (o neutra in Dif. Sp. con 6+ Dif. Sp.) · mossa uovo Rapidscambio",
+    "Flygon @ Lentiscelta · IV 12+ PS / 31 Att. Sp. / 12+ Dif. Sp. / 31 Vel · Modest, Mild",
+    "Octillery @ Abilcintura · Ventose · IV 28+ PS / 29+ Dif / 31 Att. Sp. / 29+ Dif. Sp. / 31 Vel · Modest",
+    "Ninetales @ Baccaroam · IV 20+ PS / 20+ Dif / 21+ Vel · natura non -Dif",
+    "Pelipper @ Corpetto assalto · Piovischio · IV 22+ PS / 31 Att. Sp. / 22+ Dif. Sp. / 31 Vel · Modest, Mild",
+    "Politoed (HA) @ Bijouacqua · IV 31 Att. Sp. / 23+ Vel · Timid, Hasty, Naive"
+   ]
+  },
+  {
+   "titolo": "Checklist prima del raid",
+   "righe": [
+    "Disattivate le stringhe di lotta, soprattutto le prime volte: così nel registro vedete cosa è successo.",
+    "P1: abilità Antimeteo su Golduck e Altaria, Piovischio su Pelipper, Nuotovelox su Kingdra.",
+    "P2: Forza Interiore su Dragonite, Piovischio su Pelipper.",
+    "Cromamuleto se volete."
+   ]
+  },
+  {
+   "titolo": "Crediti",
+   "righe": [
+    "Strategia creata da Cadoiz per The Council. Mantenuta da Cadoiz, RogueMaster (Phoebe) e Alde.",
+    "Video (v0.74): https://www.youtube.com/watch?v=bYkImf7b8rw",
+    "https://docs.google.com/document/d/1FCZxveUusrDXNs1IoU7bOykB8Qy3cAE52h0jT5lwOkw"
+   ]
+  }
+ ]
+}

@@ -1,0 +1,267 @@
+{
+ "titolo": "Cobalion ★6 — GOAT of All Time",
+ "boss": "Cobalion",
+ "lead": "Strategia GOAT of All Time di The Council (Jejgunz). Con le build corrette non c'è RNG. Leggete tutta la guida e controllate i Pokémon dei compagni prima di entrare.",
+ "avviso": "Abilità nascoste: Ninetales (Siccità), Nidoking (Forzabruta), Ampharos (Più), Murkrow (Burla). Mossa uovo: Whimsicott (Rapidscambio).",
+ "giocatori": {
+  "P1": {
+   "team": [
+    "Darmanitan",
+    "Charizard",
+    "Reuniclus",
+    "Ampharos",
+    "Lucario",
+    "Empoleon"
+   ],
+   "ruolo": "Distortozona, Gravità",
+   "paste": "https://pokepast.es/f6533f713ef10a45"
+  },
+  "P2": {
+   "team": [
+    "Darmanitan",
+    "Charizard",
+    "Nidoking",
+    "Ampharos",
+    "Kingdra",
+    "Empoleon"
+   ],
+   "ruolo": "Geoforza, Acquadisale",
+   "paste": "https://pokepast.es/04798f0bc64eb31d"
+  },
+  "P3": {
+   "team": [
+    "Ninetales",
+    "Charizard",
+    "Whimsicott",
+    "Ampharos",
+    "Lucario",
+    "Empoleon"
+   ],
+   "ruolo": "Sole, Rapidscambio (Fiammosfera)",
+   "paste": "https://pokepast.es/becd66baa47c947b"
+  },
+  "P4": {
+   "team": [
+    "Jirachi",
+    "Ampharos",
+    "Nidoking",
+    "Lucario",
+    "Murkrow",
+    "Ferrothorn"
+   ],
+   "ruolo": "Riflesso, Fortuncanto, Schermoluce, Spintone",
+   "paste": "https://pokepast.es/4cba5073afbcb0ad"
+  }
+ },
+ "turni": [
+  {
+   "n": 1,
+   "hp": "~88,5%",
+   "mosse": {
+    "P1": "Darmanitan — Fuococarica",
+    "P2": "Darmanitan — Fuococarica",
+    "P3": "Ninetales — Palla Clima",
+    "P4": "Jirachi — Riflesso"
+   },
+   "note": [
+    "Il sole indebolisce gli attacchi degli add e potenzia i nostri Fuoco: così possiamo usare Scarf e Focalnastro facendo comunque buon danno.",
+    "Ninetales si muove dopo il secondo attacco di Cobalion: lui e i Darmanitan assorbono tutti e 4 gli attacchi del boss.",
+    "Jirachi viene colpito solo dall'Empoleon add; un brutto colpo o una scottatura da Idrovampata non rovinano il raid.",
+    "Forzabruta + Fuococarica e Palla Clima servono a non scottare il boss troppo presto."
+   ]
+  },
+  {
+   "n": 2,
+   "hp": "~76,6%",
+   "mosse": {
+    "P1": "Charizard — Palla Clima",
+    "P2": "Charizard — Palla Clima",
+    "P3": "Charizard — Palla Clima",
+    "P4": "Jirachi — Fortuncanto"
+   },
+   "note": [
+    "Con il sole Palla Clima di Charizard fa il danno massimo; niente Lanciafiamme per non scottare il boss in anticipo.",
+    "Le doppie Focalnastro sui Charizard assorbono i 4 attacchi di Cobalion; Jirachi mette Fortuncanto e toglie tutto l'RNG.",
+    "In questo turno scattano le Schegge di Metallo: da qui ogni Pokémon a terra subisce danno quando entra e a fine turno."
+   ]
+  },
+  {
+   "n": 3,
+   "hp": "~72,6%",
+   "mosse": {
+    "P1": "Reuniclus — Distortozona",
+    "P2": "Nidoking — Geoforza",
+    "P3": "Whimsicott — Rapidscambio",
+    "P4": "Jirachi — Schermoluce"
+   },
+   "note": [
+    "Le statistiche qui sono fondamentali. Whimsicott dà a Cobalion la Fiammosfera: lo scotta (meno danno fisico + danno passivo) e gli toglie l'Abilcintura.",
+    "Cobalion colpisce Whimsicott con un Eterelama a cui sopravvive sempre, poi lo manda KO; i due colpi dopo mandano KO Jirachi (le statistiche fanno sì che scelga Jirachi invece di Nidoking e Reuniclus).",
+    "Il Samurott add prova Eterelama su Whimsicott ma viene deviato su Reuniclus, che tiene il Anonimanto per non tentennare e mette Distortozona come ultima azione.",
+    "Nidoking DEVE attaccare dopo l'Empoleon add, così non potenzia gli add e non mette la pioggia troppo presto. Dopo il suo colpo arrivano pioggia e +1 a tutte le statistiche degli add.",
+    "Nidoking e Reuniclus restano vivi per il turno dopo."
+   ]
+  },
+  {
+   "n": 4,
+   "hp": "~60,2%",
+   "mosse": {
+    "P1": "Reuniclus — Gravità",
+    "P2": "Nidoking — Geoforza",
+    "P3": "Ampharos — Focalcolpo",
+    "P4": "Ampharos — Focalcolpo"
+   },
+   "note": [
+    "Reuniclus deve mettere Gravità per primo: deve essere più lento di entrambi gli Ampharos.",
+    "Grazie a Gravità i due Focalcolpo sono precisi al 100%. Reuniclus e Nidoking assorbono i 4 attacchi di Cobalion e quello del Samurott.",
+    "L'Empoleon add colpisce l'Ampharos di P4 con Idrovampata: una scottatura non cambia nulla.",
+    "Qui scatta la meccanica del contatto, ma da ora usiamo solo mosse senza contatto. A fine turno restano gli Ampharos di P3 e P4 (P4 nel range di un Spadasolenne)."
+   ]
+  },
+  {
+   "n": 5,
+   "hp": "~43,9%",
+   "mosse": {
+    "P1": "Ampharos — Focalcolpo",
+    "P2": "Ampharos — Focalcolpo",
+    "P3": "Ampharos — Focalcolpo",
+    "P4": "Ampharos — Focalcolpo"
+   },
+   "note": [
+    "Quattro Focalcolpo portano il boss sotto il 50%: scatta Magnetascesa (annullato da Gravità) e gli add arrivano a +2.",
+    "P4 va KO con un colpo di Cobalion, l'Ampharos di P2 assorbe 3 colpi e va KO. Gli Ampharos di P1 e P3 prendono un colpo ciascuno dagli add e restano vivi."
+   ]
+  },
+  {
+   "n": 6,
+   "hp": "~28,6%",
+   "mosse": {
+    "P1": "Ampharos — Focalcolpo",
+    "P2": "Kingdra — Acquadisale",
+    "P3": "Ampharos — Focalcolpo",
+    "P4": "Nidoking — Geoforza"
+   },
+   "note": [
+    "Dopo il nostro terzo attacco scatta Lucidatura: +2 Velocità a boss e add. Così Kingdra (anche con Nuotovelox) è più lento di Cobalion e si muove per primo sotto Distortozona.",
+    "Ampharos e Nidoking assorbono i 4 attacchi di Cobalion e Kingdra sopravvive agli add: a fine turno resta solo Kingdra."
+   ]
+  },
+  {
+   "n": 7,
+   "hp": "~13,3%",
+   "mosse": {
+    "P1": "Lucario — Focalcolpo",
+    "P2": "Kingdra — Acquadisale",
+    "P3": "Lucario — Focalcolpo",
+    "P4": "Lucario — Focalcolpo"
+   },
+   "note": [
+    "Si fa danno e si va KO. Scatta l'ultimo potenziamento degli add al 25% (+3). A fine turno non resta nessuno in campo."
+   ]
+  },
+  {
+   "n": 8,
+   "hp": "~1,6%",
+   "mosse": {
+    "P1": "Empoleon — Idrocannone",
+    "P2": "Empoleon — Idrocannone",
+    "P3": "Empoleon — Idrocannone",
+    "P4": "Murkrow — Spintone"
+   },
+   "note": [
+    "Murkrow deve essere abbastanza fragile da andare sempre KO per l'Eterelama del Samurott add, così non prende di mira un Empoleon.",
+    "Prima di tutto Murkrow usa Spintone su Cobalion, che agirà per ultimo. Poi il Samurott manda KO Murkrow e l'Empoleon add colpisce l'Empoleon di P3 (con le statistiche giuste sopravvive anche a uno Idrovampata critico).",
+    "Gli Idrocannone fanno il danno massimo neutro (3% ciascuno), poi Cobalion colpisce i nostri Empoleon con Spadasolenne: altro danno dal Bitorzolelmo (3% in totale). La Baccaciofo su Murkrow serve ad attirare Spadasolenne sugli Empoleon.",
+    "A fine turno non resta nessuno in campo."
+   ]
+  },
+  {
+   "n": 9,
+   "hp": "~0%",
+   "mosse": {
+    "P1": "—",
+    "P2": "—",
+    "P3": "—",
+    "P4": "Ferrothorn — Protezione"
+   },
+   "note": [
+    "Protezione riduce il danno di Cobalion (25%) e dà tantissimo danno da contatto; gli add non possono superare Protezione.",
+    "Le statistiche di Ferrothorn devono essere giuste: se è troppo resistente il boss non lo tocca. Bastano due colpi di Spineferrate / Bitorzolelmo per vincere."
+   ]
+  }
+ ],
+ "fine": "Cobalion sconfitto! 🎉",
+ "info": [
+  {
+   "titolo": "Requisiti e checklist",
+   "aperto": true,
+   "righe": [
+    "Tutti i giocatori devono avere l'OT Dex completo (leggendari e misteriosi esclusi).",
+    "Niente strumenti doppi, Pokémon doppi o Pokémon della stessa linea evolutiva.",
+    "Trasporto (Ocarina o schiavi MN): Surf, Forza (la prima volta), Flash (facoltativo).",
+    "Controllate EV, mosse (mossa uovo Rapidscambio su Whimsicott), abilità, nature e velocità dove servono — vostri e dei compagni."
+   ]
+  },
+  {
+   "titolo": "Avversario e meccaniche",
+   "righe": [
+    "Luogo: Unima — Guidance Chamber (serve Surf; Forza e Spaccaroccia la prima volta).",
+    "## Cobalion · Giustizia · Abilcintura",
+    "Mosse: Cannonflash, Spadasolenne, Pietrataglio, Eterelama",
+    "PS 910 · Att 180 · Dif 1060 · Att. Sp. 180 · Dif. Sp. 1060 · Vel 315 (tutti +31 IV)",
+    "## Fasi",
+    "100% — 'Gli alleati sono pieni di determinazione': gli add si potenziano al 75%, 50% e 25%.",
+    "85% — Schegge di Metallo: 3 strati di trappola Acciaio (4x debole: 100% · 2x: 1/2 · neutro: 1/4 · resiste: 1/8 · 4x resiste: 1/16). Danno all'entrata e a fine turno.",
+    "76% — Pioggiadanza.",
+    "75% — Add a +1 a tutte le statistiche.",
+    "65% — Cambio di postura: se lo colpite con una mossa da contatto vi risponde con un Sbigoattacco neutro.",
+    "51% — Magnetascesa (immune alle mosse Terra; Gravità lo annulla).",
+    "50% — Add a +2.",
+    "35% — Lucidatura: +2 Velocità a boss e add.",
+    "25% — Add a +3.",
+    "## Add (25 IV, 252 EV Vel)",
+    "Samurott [233] @ Abilcintura — Eterelama, Cascata, Giravvita, Laccioerboso",
+    "Empoleon [213] @ Baccasalak — Idrovampata, Cannonflash, Laccioerboso, Perforbecco"
+   ]
+  },
+  {
+   "titolo": "Build (statistiche esatte)",
+   "righe": [
+    "Calcolatore: https://calc.pokemonshowdown.com/",
+    "## Darmanitan (P1, P2) · Forzabruta",
+    "Adamant/Lonely/Naughty · 252 Att, 252 Vel · PS 351 o meno, Dif 146 o meno, Att 348+, Vel 258+ · con Jolly/Hasty/Naive: Carbonella al posto della Scarf, Att 316+, Vel 316+",
+    "## Charizard (P1, P2, P3)",
+    "Modest/Mild/Rash (con Solarpotere va bene qualsiasi natura non -Vel) · 252 Att. Sp., 252 Vel · Att. Sp. 334+ (257+ con Solarpotere) · Vel 284+ (P3: 211+)",
+    "## Reuniclus (P1) · Magicscudo",
+    "Qualsiasi natura (con +Dif. Sp.: 24 IV Dif. Sp. o meno) · PS 361, Dif 155–204, Dif. Sp. 218",
+    "## Ampharos · Più (HA)",
+    "P1: Modest/Rash/Quiet · PS 290–321, Dif 244+, Att. Sp. 352+ · P2: Modest/Rash/Quiet · PS 321+, Dif 206, Att. Sp. 352+ · P3: Modest/Quiet · PS 333+, Dif 244+, Att. Sp. 287+, Dif. Sp. 273+ · P4: Modest/Quiet · PS 321, Dif 238+, Att. Sp. 287+, Dif. Sp. 216",
+    "## Lucario (P1, P3, P4)",
+    "Modest/Mild/Rash/Quiet · 252 Att. Sp. · Att. Sp. 352+",
+    "## Empoleon (P1, P2, P3)",
+    "P1/P2: Modest/Rash/Quiet · PS 311, Dif 214, Att. Sp. 339+ · P3: Modest/Mild/Quiet · PS 315+, Att. Sp. 339+, Dif. Sp. 244+",
+    "## Nidoking · Forzabruta (HA)",
+    "P2: Modest/Mild/Quiet · 0 EV Vel · Dif 146+, Att. Sp. 290+, Dif. Sp. 218, Vel 212 o meno (più lento dell'Empoleon add) · P4: 252 PS, 252 Att. Sp. · PS 335+, Att. Sp. 290+",
+    "## Kingdra (P2)",
+    "Modest/Rash/Quiet · PS 291, Dif 226, Att. Sp. 311+",
+    "## Ninetales (P3) · Siccità (HA)",
+    "Modest/Mild/Rash · 252 Att. Sp., 252 Vel · Att. Sp. 282+, Vel 284+",
+    "## Whimsicott (P3) · Burla",
+    "Qualsiasi natura tranne +Dif. Sp. · 252 PS · PS 305+, Dif. Sp. 186 · mossa uovo Rapidscambio",
+    "## Jirachi (P4) · Leggiadro",
+    "IV 31 PS / 31 Dif / 31 Dif. Sp. / 31 Vel · EV 252 PS, 36 Dif, 208 Vel · PS 404, Dif 220, Dif. Sp. 236, Vel 316+",
+    "## Murkrow (P4) · Burla (HA)",
+    "Qualsiasi natura tranne +Dif. Sp. · 0 EV PS/Dif. Sp. · PS 255 o meno, Dif. Sp. 114 o meno",
+    "## Ferrothorn (P4) · Spineferrate",
+    "Qualsiasi natura tranne -Dif · PS 321, Dif 330"
+   ]
+  },
+  {
+   "titolo": "Crediti",
+   "righe": [
+    "Strategia creata da Jejgunz per The Council. Mantenuta da Jejgunz e Chaz. Modello del documento di HeyMrHope.",
+    "https://docs.google.com/document/d/1_7yp0ggdwed19wfiPGT6ZTathfqTlBnRqgCKNGkzyUU"
+   ]
+  }
+ ]
+}

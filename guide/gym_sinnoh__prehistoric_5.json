@@ -1,0 +1,191 @@
+{
+ "id": "gym_sinnoh",
+ "title": "Palestre — Sinnoh",
+ "groupPrompt": "Scegli la palestra:",
+ "groups": [
+  {
+   "name": "Rupepoli",
+   "portrait": "maylene",
+   "entries": [
+    {
+     "label": "Rupepoli",
+     "nodeId": "veilstone",
+     "portrait": "maylene"
+    }
+   ]
+  },
+  {
+   "name": "Evopoli",
+   "portrait": "gardenia",
+   "entries": [
+    {
+     "label": "Evopoli",
+     "nodeId": "eterna",
+     "portrait": "gardenia"
+    }
+   ]
+  },
+  {
+   "name": "Arenipoli",
+   "portrait": "volkner",
+   "entries": [
+    {
+     "label": "Arenipoli",
+     "nodeId": "sunyshore",
+     "portrait": "volkner"
+    }
+   ]
+  },
+  {
+   "name": "Pratopoli",
+   "portrait": "crasherwake",
+   "entries": [
+    {
+     "label": "Pratopoli",
+     "nodeId": "pastoria",
+     "portrait": "crasherwake"
+    }
+   ]
+  }
+ ],
+ "nodes": {
+  "veilstone": {
+   "id": "veilstone",
+   "title": "",
+   "leadHint": "{rock:Archeops} e {red:Typhlosion}",
+   "steps": [
+    {
+     "id": "s1",
+     "kind": "action",
+     "text": "FRANA + ERUZIONE"
+    },
+    {
+     "id": "s2",
+     "kind": "note",
+     "text": "{rock:Archeops} potrebbe subire danni. Continua, oppure curati per sicurezza o se è KO"
+    },
+    {
+     "id": "fly",
+     "kind": "fly",
+     "text": "VOLA A: EVOPOLI",
+     "flyTo": "Eterna"
+    }
+   ],
+   "branch": null
+  },
+  "eterna": {
+   "id": "eterna",
+   "title": "",
+   "leadHint": "{rock:Archeops} e {orange:Heatran}",
+   "steps": [
+    {
+     "id": "s1",
+     "kind": "action",
+     "text": "FRANA + ERUZIONE"
+    },
+    {
+     "id": "s2",
+     "kind": "note",
+     "text": "Se {rock:Archeops} è sotto il 50%, curati dopo. Fai entrare {red:Typhlosion} se serve"
+    },
+    {
+     "id": "fly",
+     "kind": "fly",
+     "text": "VOLA A: ARENIPOLI",
+     "flyTo": "Sunyshore"
+    }
+   ],
+   "branch": null
+  },
+  "sunyshore": {
+   "id": "sunyshore",
+   "title": "",
+   "leadHint": "{rock:Archeops} e {blue:Blastoise}",
+   "steps": [
+    {
+     "id": "s1",
+     "kind": "action",
+     "text": "FRANA + ZAMPILLO"
+    },
+    {
+     "id": "fly",
+     "kind": "fly",
+     "text": "VOLA A: PRATOPOLI",
+     "flyTo": "Pastoria"
+    }
+   ],
+   "branch": {
+    "kind": "choice",
+    "options": [
+     {
+      "label": "vs LANTURN:",
+      "nodeId": "sunyshore_lanturn"
+     }
+    ]
+   }
+  },
+  "sunyshore_lanturn": {
+   "id": "sunyshore_lanturn",
+   "title": "",
+   "steps": [
+    {
+     "id": "s1",
+     "kind": "setup",
+     "text": "Lead con Lanturn"
+    },
+    {
+     "id": "s2",
+     "kind": "action",
+     "text": "scambia {blue:Blastoise} ➔ {yellow:Torkoal} → {@Torkoal:ALTRUISMO}"
+    },
+    {
+     "id": "s3",
+     "kind": "action",
+     "text": "Fai entrare {red:Typhlosion} appena possibile"
+    },
+    {
+     "id": "s4",
+     "kind": "action",
+     "text": "Quando esce **Galvantula**: EXPLOSION con {yellow:Torkoal}"
+    },
+    {
+     "id": "s5",
+     "kind": "warning",
+     "text": "Se succede, salta la prossima palestra, oppure curati e falla se hai tempo"
+    },
+    {
+     "id": "fly",
+     "kind": "fly",
+     "text": "VOLA A: PRATOPOLI",
+     "flyTo": "Pastoria"
+    }
+   ],
+   "branch": null
+  },
+  "pastoria": {
+   "id": "pastoria",
+   "title": "",
+   "leadHint": "{yellow:Torkoal} e {rock:Archeops}",
+   "steps": [
+    {
+     "id": "s1",
+     "kind": "action",
+     "text": "Turno 1: ESPLOSIONE + FRANA"
+    },
+    {
+     "id": "s2",
+     "kind": "action",
+     "text": "Poi entrano {orange:Heatran} + {red:Typhlosion}: {@Heatran:LAVASBUFFO} + ERUZIONE"
+    }
+   ],
+   "branch": null,
+   "notesAfter": [
+    {
+     "id": "n1",
+     "kind": "note",
+     "text": "PC RESET (~10 min di charm) e vai a KANTO"
+    }
+   ]
+  }
+ }
+}

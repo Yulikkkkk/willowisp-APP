@@ -1,0 +1,331 @@
+{
+ "titolo": "Virizion ★6 — Bird Up 3.0",
+ "boss": "Virizion",
+ "lead": "Strategia Bird Up 3.0 di The Council (Jejgunz). Con le build corrette l'RNG è quasi zero. Leggete tutta la guida e controllate i Pokémon dei compagni prima di entrare.",
+ "avviso": "Molti Pokémon non hanno bisogno degli spread esatti della Pokepaste: controllate le statistiche esatte nella sezione Build.",
+ "giocatori": {
+  "P1": {
+   "team": [
+    "Jynx",
+    "Skarmory",
+    "Staraptor",
+    "Gliscor",
+    "Metagross",
+    "Garchomp"
+   ],
+   "ruolo": "Fortuncanto, Baldeali, Prepotenza",
+   "paste": "https://pokepast.es/af8a0388587ea3c5"
+  },
+  "P2": {
+   "team": [
+    "Jynx",
+    "Skarmory",
+    "Staraptor",
+    "Gliscor",
+    "Metagross",
+    "Garchomp"
+   ],
+   "ruolo": "Riflesso, Baldeali, Prepotenza",
+   "paste": "https://pokepast.es/f8ab928d25847c5"
+  },
+  "P3": {
+   "team": [
+    "Jynx",
+    "Skarmory",
+    "Staraptor",
+    "Gliscor",
+    "Illumise",
+    "Garchomp"
+   ],
+   "ruolo": "Raggiro, Breccia, Fascino",
+   "paste": "https://pokepast.es/a354a9f597c57c35"
+  },
+  "P4": {
+   "team": [
+    "Toxicroak",
+    "Skarmory",
+    "Staraptor",
+    "Jynx",
+    "Metagross",
+    "Garchomp"
+   ],
+   "ruolo": "Aeroassalto, Fortuncanto, Raggiro",
+   "paste": "https://pokepast.es/e47f22044139c662"
+  }
+ },
+ "turni": [
+  {
+   "n": 1,
+   "hp": "~96,4%",
+   "mosse": {
+    "P1": "Jynx — Fortuncanto",
+    "P2": "Jynx — Riflesso",
+    "P3": "Jynx — Raggiro",
+    "P4": "Toxicroak — Aeroassalto"
+   },
+   "note": [
+    "Tutti i Jynx devono andare KO; Toxicroak viene colpito solo dal Nottesferza di Farfetch'd. Controllate che i Jynx abbiano Indifferenza."
+   ]
+  },
+  {
+   "n": 2,
+   "hp": "~80,7%",
+   "mosse": {
+    "P1": "Skarmory — Baldeali",
+    "P2": "Skarmory — Baldeali",
+    "P3": "Skarmory — Baldeali",
+    "P4": "Toxicroak — Aeroassalto"
+   },
+   "note": [
+    "Toxicroak deve essere più veloce di Farfetch'd: viene preso di mira da Virizion, attacca e poi va KO per Farfetch'd.",
+    "Skarmory dovrebbe subire solo un attacco di Gallade più contraccolpo / Assorbisfera."
+   ]
+  },
+  {
+   "n": 3,
+   "hp": "~64,1%",
+   "mosse": {
+    "P1": "Skarmory — Baldeali",
+    "P2": "Skarmory — Baldeali",
+    "P3": "Skarmory — Baldeali",
+    "P4": "Skarmory — Baldeali"
+   },
+   "note": [
+    "Lo Skarmory di P4 viene concentrato; a fine turno sono tutti vivi e tutti gli Skarmory fanno il danno massimo."
+   ]
+  },
+  {
+   "n": 4,
+   "hp": "~63,6%",
+   "mosse": {
+    "P1": "Skarmory va KO",
+    "P2": "Skarmory va KO",
+    "P3": "Skarmory va KO",
+    "P4": "Skarmory va KO"
+   },
+   "note": [
+    "Vanno tutti KO senza attaccare e non c'è niente da fare: scegliete una mossa qualsiasi.",
+    "Se uno Skarmory sopravvive, non ha la Assorbisfera."
+   ]
+  },
+  {
+   "n": 5,
+   "hp": "~47,1%",
+   "mosse": {
+    "P1": "Staraptor — Baldeali",
+    "P2": "Staraptor — Baldeali",
+    "P3": "Staraptor — Baldeali",
+    "P4": "Staraptor — Baldeali"
+   },
+   "note": [
+    "P1/P2 attivano Prepotenza, P3/P4 no. Se Farfetch'd prende il boost di Agonismo o Virizion non è a -2, le abilità sono sbagliate.",
+    "Il bersaglio è casuale, ma con la Baccaciofo gli Staraptor reggono i colpi.",
+    "Se nel gruppo c'è uno Staraptor Adamant, tutte e 4 le Difese degli Staraptor devono essere uguali (circa 5% di rischio)."
+   ]
+  },
+  {
+   "n": 6,
+   "hp": "~46,6%",
+   "mosse": {
+    "P1": "Staraptor — Azzardo",
+    "P2": "Staraptor — Azzardo",
+    "P3": "Staraptor — Azzardo",
+    "P4": "Staraptor — Azzardo"
+   },
+   "note": [
+    "Tutti devono andare KO. Il danno extra di Azzardo è un bonus, di solito non arriva."
+   ]
+  },
+  {
+   "n": 7,
+   "hp": "~35%",
+   "mosse": {
+    "P1": "Gliscor — Acrobazia",
+    "P2": "Gliscor — Acrobazia",
+    "P3": "Gliscor — Acrobazia",
+    "P4": "Jynx — Fortuncanto"
+   },
+   "note": [
+    "Jynx incassa 2 colpi con la Focalnastro, i Gliscor di P1/P2 incassano gli altri due.",
+    "Se Virizion colpisce il Gliscor di P3, gli EV sono sbagliati.",
+    "Tutti gli Acrobazia fanno il danno massimo con la Bijouvolante anche attraverso Riflesso."
+   ]
+  },
+  {
+   "n": 8,
+   "hp": "~34,4%",
+   "mosse": {
+    "P1": "Gliscor va KO",
+    "P2": "Gliscor va KO",
+    "P3": "Gliscor — Breccia",
+    "P4": "Metagross — Raggiro"
+   },
+   "note": [
+    "I Gliscor di P1/P2 vanno KO, quello di P3 sopravvive e usa Breccia. P1/P2 incassano 3 colpi, P3 uno.",
+    "Quello che fa Farfetch'd (Aeroassalto su Gliscor o Lacerazione su Metagross) non cambia nulla. Al Riflesso serve solo un altro colpo per rompersi."
+   ]
+  },
+  {
+   "n": 9,
+   "hp": "~33,3%",
+   "mosse": {
+    "P1": "Metagross — Breccia",
+    "P2": "Metagross — Riflesso",
+    "P3": "Gliscor va KO",
+    "P4": "Metagross va KO"
+   },
+   "note": [
+    "Gliscor di P3 e Metagross di P4 incassano 3 o 4 colpi a seconda dei danni, non importa.",
+    "Il Breccia del Metagross di P1 rompe il Riflesso.",
+    "Metagross di P1 e P2 devono avere la Baccajaba: così Virizion prende di mira il Metagross di P4."
+   ]
+  },
+  {
+   "n": 10,
+   "hp": "~27,8%",
+   "mosse": {
+    "P1": "Metagross — Esplosione",
+    "P2": "Metagross — Esplosione",
+    "P3": "Illumise — Fascino",
+    "P4": "Garchomp — Terremoto"
+   },
+   "note": [
+    "Illumise deve sopravvivere a un colpo e usare Fascino, che dura fino alla fine del turno dopo.",
+    "I Metagross di P1 e P2 usano Esplosione per liberare il campo per i Garchomp: basta che ne parta uno.",
+    "Garchomp usa Terremoto per fare danno extra e mandare KO Farfetch'd. Se avete fatto molto danno extra, Garchomp potrebbe prendere Pietrataglio: nessun problema."
+   ]
+  },
+  {
+   "n": 11,
+   "hp": "~20,8%",
+   "mosse": {
+    "P1": "Garchomp — Fossa",
+    "P2": "Garchomp — Fossa",
+    "P3": "Garchomp — Fossa",
+    "P4": "Garchomp — Fossa"
+   },
+   "note": [
+    "Da qui è semplice: Fossa finché non vincete. I Garchomp sopravvivono a Spadasolenne e Fendifoglia (~7,5% a turno) facendo tantissimo danno.",
+    "Grazie al Fascino del turno prima reggete tutto e Sceptile non potenzia il boss con Nottesferza (-2 → -1 Att invece di 0 → +1)."
+   ]
+  },
+  {
+   "n": 12,
+   "hp": "~12,3%",
+   "mosse": {
+    "P1": "(sotto terra)",
+    "P2": "(sotto terra)",
+    "P3": "(sotto terra)",
+    "P4": "(sotto terra)"
+   },
+   "note": [
+    "Turno di Fossa: guardate gli add che magari colpiscono il boss per danno extra."
+   ]
+  },
+  {
+   "n": 13,
+   "hp": "~4,8%",
+   "mosse": {
+    "P1": "Garchomp — Fossa",
+    "P2": "Garchomp — Fossa",
+    "P3": "Garchomp — Fossa",
+    "P4": "Garchomp — Fossa"
+   },
+   "note": [
+    "Di nuovo Fossa. Fortuncanto finisce, ma i Garchomp hanno così tanti PS che il boss dovrebbe fare un brutto colpo con ogni attacco."
+   ]
+  },
+  {
+   "n": 14,
+   "hp": "~1,3%",
+   "mosse": {
+    "P1": "(sotto terra)",
+    "P2": "(sotto terra)",
+    "P3": "(sotto terra)",
+    "P4": "(sotto terra)"
+   },
+   "note": [
+    "Quasi finito."
+   ]
+  },
+  {
+   "n": 15,
+   "hp": "0%",
+   "mosse": {
+    "P1": "Garchomp — Fossa",
+    "P2": "Garchomp — Fossa",
+    "P3": "Garchomp — Fossa",
+    "P4": "Garchomp — Fossa"
+   },
+   "note": [
+    "Scegliete una mossa qualsiasi: vincete in questo turno con il danno di Bitorzolelmo / Cartavetro."
+   ]
+  }
+ ],
+ "fine": "Virizion sconfitto! 🎉",
+ "info": [
+  {
+   "titolo": "Checklist",
+   "aperto": true,
+   "righe": [
+    "Abilità: Jynx (Indifferenza), Toxicroak (NON Velenopunto), Staraptor (Prepotenza per P1/P2, Temerarietà per P3/P4), Illumise (Indifferenza), Garchomp (Cartavetro).",
+    "Natura, EV/IV e mosse di ogni Pokémon.",
+    "Strumenti di ogni Pokémon (le Baccajaba ci devono essere!).",
+    "Abilità nascoste: Garchomp (Cartavetro), Staraptor (Temerarietà per P3/P4). Nessuna mossa uovo."
+   ]
+  },
+  {
+   "titolo": "Avversario e meccaniche",
+   "righe": [
+    "Luogo: Unima — Rumination Field (si raggiunge dal Bosco Girandola).",
+    "## Virizion · Giustizia · Baccalici",
+    "Mosse: Spadasolenne (108), Fendifoglia (108), Pietrataglio (130), Forbice X (104)",
+    "PS 910 · Att 180 · Dif 720 · Att. Sp. 180 · Dif. Sp. 1290 · Vel 315 (tutti +31 IV)",
+    "## Fasi",
+    "100% — 'Virizion danza con grazia': il boss si muove sempre per primo, a meno che il vostro Pokémon non abbia Indifferenza (non vale per gli add); anche con Indifferenza dovete essere più veloci.",
+    "86% — Schermoluce (servono due Breccia / Scacciabruma).",
+    "76% — Dal turno dopo l'efficacia dei tipi alterna normale e invertita a ogni turno.",
+    "61% — Danzaspada.",
+    "41% — Riflesso (servono due Breccia / Scacciabruma).",
+    "26% — Virizion ha 5 azioni a turno invece di 4.",
+    "## Add (25 IV, 252 EV Vel)",
+    "Gallade (Affilama) @ Abilcintura · Vel 253 — Spadasolenne, Nottesferza, Forbice X, Psicotaglio",
+    "Farfetch'd (Agonismo) @ Gambo · Vel 213 — Lacerazione, Aeroassalto, Fendifoglia, Nottesferza",
+    "Sceptile (Erbaiuto) @ Focalnastro · Vel 333 — Nottesferza, Forbice X, Fendifoglia, Velenocroce",
+    "Samurott (Acquaiuto) @ Bijouacqua · Vel 233 — Eterelama, Conchilama, Spadasolenne, Forbice X",
+    "Scyther (Tecnico) @ Argenpolvere · Vel 303 — Psicotaglio, Aeroassalto, Nottesferza, Forbice X",
+    "Absol (Supersorte) @ Assorbisfera · Vel 243 — Psicotaglio, Nottesferza, Aeroassalto, Forbice X"
+   ]
+  },
+  {
+   "titolo": "Build (statistiche esatte)",
+   "righe": [
+    "Inserite le statistiche esatte del vostro Pokémon nel calcolatore di Showdown e cambiate gli EV finché non rientrate nel range: https://calc.pokemonshowdown.com/",
+    "## Jynx · Indifferenza",
+    "P1/P4: qualsiasi natura non -Vel, 252 EV Vel, 0 PS/Dif · Vel 284+ · P2/P3: Timid, Jolly, Hasty o Naive, 30+ IV Vel · Vel 316+",
+    "## Skarmory",
+    "P1/P2/P3: Impish/Lax/Relaxed · 252 PS, 252 Dif · PS 331–334, Dif 413–416 · P4: PS 331–334, Att 205+, Dif 347",
+    "## Staraptor",
+    "P1/P2: Prepotenza · P3/P4: Temerarietà (HA) · Impish/Lax/Relaxed · 252 PS, 252 Dif · PS 371–374, Dif 259–262 (oppure 236–239 se nel gruppo c'è uno Staraptor Adamant: in quel caso TUTTI devono avere la stessa Difesa)",
+    "## Gliscor",
+    "P1/P2: Impish/Lax/Relaxed/Adamant/Naughty · PS 351–354, Att 235+, Dif 314 · P3: Impish/Lax/Relaxed · PS 330, Att 235+, Dif 375",
+    "## Metagross · Corpochiaro",
+    "P1/P2: Impish/Lax/Relaxed/Adamant/Naughty · PS 361–364, Att 330+, Dif 356–359 · P4: Impish/Lax/Relaxed · PS 301, Dif 391–394",
+    "## Garchomp · Cartavetro (HA)",
+    "Impish/Lax · 252 PS (se è più lento di 234 senza EV, sposta qualche EV dai PS alla Vel), 252 Dif · PS 417–420, Att 290+, Dif 314–317, Vel 234+",
+    "## Illumise (P3) · Indifferenza",
+    "Timid/Jolly/Naive · 252 Dif, 252 Vel · PS 247+, Dif 225+, Vel 284+",
+    "## Toxicroak (P4) · Pellearsa / Presagio",
+    "Adamant/Naughty · PS 354+, Att 332+, Dif 168, Vel 214 (gli EV in più su Att e poi PS)"
+   ]
+  },
+  {
+   "titolo": "Crediti",
+   "righe": [
+    "Strategia creata da Jejgunz per The Council. Mantenuta da Jejgunz.",
+    "Video: https://www.youtube.com/watch?v=_rZYqPWNNy0",
+    "https://docs.google.com/document/d/1qhd2Pye53d5CVbBzw4BETMieT84Cc8Pq5cpLsLLjA1Y"
+   ]
+  }
+ ]
+}

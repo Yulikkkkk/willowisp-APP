@@ -1,0 +1,526 @@
+{
+ "id": "gym_unova",
+ "title": "Palestre — Unima",
+ "groupPrompt": "Scegli la palestra:",
+ "groups": [
+  {
+   "name": "Austropoli",
+   "portrait": "burgh",
+   "entries": [
+    {
+     "label": "Austropoli",
+     "nodeId": "castelia",
+     "portrait": "burgh"
+    }
+   ]
+  },
+  {
+   "name": "Levantopoli · Chicco",
+   "portrait": "chili",
+   "det": "Capopalestra tipo Fuoco",
+   "entries": [
+    {
+     "label": "Chicco",
+     "nodeId": "striaton_chili",
+     "portrait": "chili"
+    }
+   ]
+  },
+  {
+   "name": "Levantopoli · Spighetto",
+   "portrait": "cilan",
+   "det": "Capopalestra tipo Erba",
+   "entries": [
+    {
+     "label": "Spighetto",
+     "nodeId": "striaton_cilan",
+     "portrait": "cilan"
+    }
+   ]
+  },
+  {
+   "name": "Levantopoli · Maisello",
+   "portrait": "cress",
+   "det": "Capopalestra tipo Acqua",
+   "entries": [
+    {
+     "label": "Maisello",
+     "nodeId": "striaton_cress",
+     "portrait": "cress"
+    }
+   ]
+  },
+  {
+   "name": "Sciroccopoli",
+   "portrait": "elesa",
+   "entries": [
+    {
+     "label": "Sciroccopoli",
+     "nodeId": "nimbasa",
+     "portrait": "elesa"
+    }
+   ]
+  },
+  {
+   "name": "Ponentopoli",
+   "portrait": "skyla",
+   "entries": [
+    {
+     "label": "Ponentopoli",
+     "nodeId": "mistralton",
+     "portrait": "skyla"
+    }
+   ]
+  },
+  {
+   "name": "Boreduopoli",
+   "portrait": "drayden",
+   "entries": [
+    {
+     "label": "Boreduopoli",
+     "nodeId": "opelucid",
+     "portrait": "drayden"
+    }
+   ]
+  },
+  {
+   "name": "Libecciopoli",
+   "portrait": "clay",
+   "entries": [
+    {
+     "label": "Libecciopoli",
+     "nodeId": "driftveil",
+     "portrait": "clay"
+    }
+   ]
+  },
+  {
+   "name": "Zefiropoli",
+   "portrait": "lenora",
+   "entries": [
+    {
+     "label": "Zefiropoli",
+     "nodeId": "nacrene",
+     "portrait": "lenora"
+    }
+   ]
+  }
+ ],
+ "nodes": {
+  "castelia": {
+   "id": "castelia",
+   "title": "",
+   "leadHint": "{blue:Blastoise} e {ice:Vanilluxe}",
+   "steps": [
+    {
+     "id": "a0",
+     "kind": "action",
+     "text": "ZAMPILLO + BORA"
+    }
+   ],
+   "branch": null
+  },
+  "striaton_chili": {
+   "id": "striaton_chili",
+   "title": "",
+   "leadHint": "{blue:Blastoise} e {cream:Togekiss}",
+   "steps": [
+    {
+     "id": "a0",
+     "kind": "action",
+     "text": "ZAMPILLO + GRANVOCE"
+    }
+   ],
+   "branch": null
+  },
+  "striaton_cilan": {
+   "id": "striaton_cilan",
+   "title": "",
+   "leadHint": "{red:Typhlosion} e {cream:Togekiss}",
+   "steps": [
+    {
+     "id": "a0",
+     "kind": "action",
+     "text": "BRUCIATUTTO + GRANVOCE"
+    }
+   ],
+   "branch": {
+    "kind": "choice",
+    "options": [
+     {
+      "label": "vs LEAVANNY:",
+      "nodeId": "striaton_cilan_leavanny"
+     }
+    ]
+   }
+  },
+  "striaton_cilan_leavanny": {
+   "id": "striaton_cilan_leavanny",
+   "title": "",
+   "steps": [
+    {
+     "id": "a0",
+     "kind": "action",
+     "text": "ERUZIONE + GRANVOCE"
+    }
+   ],
+   "branch": null
+  },
+  "striaton_cress": {
+   "id": "striaton_cress",
+   "title": "",
+   "leadHint": "{red:Typhlosion} e {cream:Togekiss}",
+   "steps": [
+    {
+     "id": "a0",
+     "kind": "action",
+     "text": "ERUZIONE + GRANVOCE"
+    }
+   ],
+   "branch": {
+    "kind": "choice",
+    "options": [
+     {
+      "label": "vs FLOATZEL:",
+      "nodeId": "striaton_cress_floatzel"
+     }
+    ]
+   }
+  },
+  "striaton_cress_floatzel": {
+   "id": "striaton_cress_floatzel",
+   "title": "",
+   "steps": [
+    {
+     "id": "a0",
+     "kind": "action",
+     "text": "Turno 1: cambia {red:Typhlosion} con {ice:Vanilluxe} + GRANVOCE"
+    },
+    {
+     "id": "a1",
+     "kind": "action",
+     "text": "Turno 2: doppio GRANVOCE ({ice:Vanilluxe} + {cream:Togekiss})"
+    }
+   ],
+   "branch": null
+  },
+  "nimbasa": {
+   "id": "nimbasa",
+   "title": "",
+   "leadHint": "{blue:Blastoise} e {purple:Weezing}",
+   "steps": [
+    {
+     "id": "a0",
+     "kind": "action",
+     "text": "Turno 1: ZAMPILLO + ESPLOSIONE"
+    },
+    {
+     "id": "n0",
+     "kind": "note",
+     "text": "BRUCIAPELO su **Emolga**"
+    },
+    {
+     "id": "a1",
+     "kind": "action",
+     "text": "Turno 2: ERUZIONE + GRANVOCE"
+    }
+   ],
+   "branch": {
+    "kind": "choice",
+    "options": [
+     {
+      "label": "vs GALVANTULA:",
+      "nodeId": "nimbasa_galvantula"
+     }
+    ]
+   },
+   "notesAfter": [
+    {
+     "id": "nt",
+     "kind": "note",
+     "text": "CURATI!"
+    }
+   ]
+  },
+  "nimbasa_galvantula": {
+   "id": "nimbasa_galvantula",
+   "title": "",
+   "steps": [
+    {
+     "id": "a0",
+     "kind": "action",
+     "text": "Turno 1: BRUCIAPELO su **Galvantula** + ESPLOSIONE"
+    },
+    {
+     "id": "a1",
+     "kind": "action",
+     "text": "Turno 2: COMETE + GRANVOCE"
+    },
+    {
+     "id": "nt",
+     "kind": "note",
+     "text": "CURATI!"
+    }
+   ],
+   "branch": null
+  },
+  "mistralton": {
+   "id": "mistralton",
+   "title": "",
+   "leadHint": "{blue:Blastoise} e {ice:Vanilluxe}",
+   "steps": [],
+   "branch": {
+    "kind": "choice",
+    "options": [
+     {
+      "label": "vs BRAVIARY/MANDIBUZZ:",
+      "nodeId": "mistralton_braviary"
+     },
+     {
+      "label": "vs SWANNA/WHIMSICOTT:",
+      "nodeId": "mistralton_swanna"
+     },
+     {
+      "label": "vs UNFEZANT:",
+      "nodeId": "mistralton_unfezant"
+     }
+    ]
+   }
+  },
+  "mistralton_braviary": {
+   "id": "mistralton_braviary",
+   "title": "",
+   "steps": [
+    {
+     "id": "a0",
+     "kind": "action",
+     "text": "ZAMPILLO + BORA"
+    }
+   ],
+   "branch": null
+  },
+  "mistralton_swanna": {
+   "id": "mistralton_swanna",
+   "title": "",
+   "steps": [
+    {
+     "id": "a0",
+     "kind": "action",
+     "text": "BLIZZARD a ripetizione: {@Blastoise:BORA} + BORA"
+    }
+   ],
+   "branch": null
+  },
+  "mistralton_unfezant": {
+   "id": "mistralton_unfezant",
+   "title": "",
+   "steps": [
+    {
+     "id": "a0",
+     "kind": "action",
+     "text": "Turno 1: BORA + cambia {blue:Blastoise} con {purple:Weezing}"
+    },
+    {
+     "id": "a1",
+     "kind": "action",
+     "text": "Turno 2: BORA + GARANZIA"
+    }
+   ],
+   "branch": null
+  },
+  "opelucid": {
+   "id": "opelucid",
+   "title": "",
+   "leadHint": "{red:Typhlosion} e {ice:Vanilluxe}",
+   "steps": [
+    {
+     "id": "a0",
+     "kind": "action",
+     "text": "ERUZIONE + BORA"
+    }
+   ],
+   "branch": {
+    "kind": "choice",
+    "options": [
+     {
+      "label": "Se EMBOAR sopravvive:",
+      "nodeId": "opelucid_emboar"
+     },
+     {
+      "label": "Se LAPRAS sopravvive:",
+      "nodeId": "opelucid_lapras"
+     },
+     {
+      "label": "Se SAMUROTT sopravvive:",
+      "nodeId": "opelucid_samurott"
+     }
+    ]
+   },
+   "notesAfter": [
+    {
+     "id": "w1",
+     "kind": "warning",
+     "text": "CURATI se serve"
+    }
+   ]
+  },
+  "opelucid_emboar": {
+   "id": "opelucid_emboar",
+   "title": "",
+   "steps": [
+    {
+     "id": "a0",
+     "kind": "action",
+     "text": "Se **Emboar** sopravvive e manda KO {ice:Vanilluxe}, manda in campo {blue:Blastoise} → {@Blastoise:BORA}"
+    },
+    {
+     "id": "w1",
+     "kind": "warning",
+     "text": "CURATI se serve"
+    }
+   ],
+   "branch": null
+  },
+  "opelucid_lapras": {
+   "id": "opelucid_lapras",
+   "title": "",
+   "steps": [
+    {
+     "id": "a0",
+     "kind": "action",
+     "text": "Se **Lapras** sopravvive e manda KO {red:Typhlosion}, manda in campo {blue:Garchomp} → TERREMOTO"
+    },
+    {
+     "id": "w1",
+     "kind": "warning",
+     "text": "CURATI se serve"
+    }
+   ],
+   "branch": null
+  },
+  "opelucid_samurott": {
+   "id": "opelucid_samurott",
+   "title": "",
+   "steps": [
+    {
+     "id": "a0",
+     "kind": "action",
+     "text": "Se **Samurott** sopravvive e manda KO {red:Typhlosion}, manda in campo {cream:Togekiss} → GRANVOCE"
+    },
+    {
+     "id": "w1",
+     "kind": "warning",
+     "text": "CURATI se serve"
+    }
+   ],
+   "branch": null
+  },
+  "driftveil": {
+   "id": "driftveil",
+   "title": "",
+   "leadHint": "{blue:Blastoise} e {purple:Weezing}",
+   "steps": [
+    {
+     "id": "a0",
+     "kind": "action",
+     "text": "ZAMPILLO + PIOGGIADANZA"
+    }
+   ],
+   "branch": {
+    "kind": "choice",
+    "options": [
+     {
+      "label": "vs SABLEYE:",
+      "nodeId": "driftveil_sableye"
+     },
+     {
+      "label": "vs TORTERRA:",
+      "nodeId": "driftveil_torterra"
+     }
+    ]
+   }
+  },
+  "driftveil_sableye": {
+   "id": "driftveil_sableye",
+   "title": "",
+   "steps": [
+    {
+     "id": "a0",
+     "kind": "action",
+     "text": "Turno 1: ESPLOSIONE"
+    },
+    {
+     "id": "a1",
+     "kind": "action",
+     "text": "Turno 2: GRANVOCE + BORA/ERUZIONE/TERREMOTO"
+    }
+   ],
+   "branch": null
+  },
+  "driftveil_torterra": {
+   "id": "driftveil_torterra",
+   "title": "",
+   "steps": [
+    {
+     "id": "a0",
+     "kind": "action",
+     "text": "ZAMPILLO + GARANZIA"
+    }
+   ],
+   "branch": null
+  },
+  "nacrene": {
+   "id": "nacrene",
+   "title": "",
+   "leadHint": "{purple:Weezing} e {blue:Garchomp}",
+   "steps": [
+    {
+     "id": "w0",
+     "kind": "warning",
+     "text": "Solo se ti restano 2:45. Serve che Garchomp vada KO. Servono Weezing e Typhlosion ancora in campo."
+    },
+    {
+     "id": "a0",
+     "kind": "action",
+     "text": "Turno 1: ESPLOSIONE + GIORNODISOLE"
+    },
+    {
+     "id": "a1",
+     "kind": "action",
+     "text": "Turno 2: ERUZIONE + GRANVOCE"
+    }
+   ],
+   "branch": {
+    "kind": "choice",
+    "options": [
+     {
+      "label": "vs STANTLER:",
+      "nodeId": "nacrene_stantler"
+     }
+    ]
+   }
+  },
+  "nacrene_stantler": {
+   "id": "nacrene_stantler",
+   "title": "",
+   "steps": [
+    {
+     "id": "a0",
+     "kind": "action",
+     "text": "Cambia {blue:Garchomp} con {red:Typhlosion}"
+    },
+    {
+     "id": "a1",
+     "kind": "action",
+     "text": "ESPLOSIONE"
+    },
+    {
+     "id": "a2",
+     "kind": "action",
+     "text": "Poi continua con GRANVOCE + TERREMOTO"
+    }
+   ],
+   "branch": null
+  }
+ }
+}

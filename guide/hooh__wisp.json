@@ -1,0 +1,303 @@
+{
+ "id": "hooh_wisp",
+ "title": "Ho-Oh — Rivincita (gilda willØwisp)",
+ "lead": "Boss-fight simile a Giratina e al Gyarados cromatico delle storie, una specie di raid in singolo. Si chiude in 9 turni, meno di 10 minuti contando la salita della torre.",
+ "warning": [
+  "Posiziona i Pokémon esattamente in quest'ordine: Chandelure, Rotom Calore, Lunatone. Nessun altro Pokémon in squadra, solo questi 3.",
+  "Chandelure deve essere il più veloce e Lunatone il più lento della squadra.",
+  "Se al turno 6 Lunatone fa un brutto colpo e manda KO Ho-Oh si perde: è un caso RNG molto raro."
+ ],
+ "info": [
+  {
+   "titolo": "Dove, quando, ricompense",
+   "aperto": true,
+   "righe": [
+    "Dove: Torre Campana ad Amarantopoli, Johto.",
+    "Cooldown: 7 giorni reali, controlla dal menù istanze quando è disponibile.",
+    "Ricompense: 3 Aroma Leggendario e 10 Piuma Arcobaleno.",
+    "Consiglio: usa un Repellente Max per non incontrare Pokémon mentre sali in cima alla Torre Campana."
+   ]
+  },
+  {
+   "titolo": "Legenda",
+   "righe": [
+    "\"Attacca il cane\": attacca Entei o Raikou con Introforza (Terra), oppure Suicune con Fulmine."
+   ]
+  }
+ ],
+ "homePrompt": "Segui la lotta turno per turno",
+ "entryPoints": [
+  {
+   "label": "Turno 1",
+   "nodeId": "t1"
+  }
+ ],
+ "nodes": {
+  "t1": {
+   "id": "t1",
+   "title": "Turno 1",
+   "steps": [
+    {
+     "kind": "action",
+     "text": "Chandelure: Salvaguardia"
+    },
+    {
+     "kind": "action",
+     "text": "Rotom Calore: Congiura"
+    },
+    {
+     "kind": "action",
+     "text": "Lunatone: Protezione"
+    }
+   ],
+   "branch": {
+    "kind": "choice",
+    "options": [
+     {
+      "label": "Turno 2 →",
+      "nodeId": "t2"
+     }
+    ]
+   }
+  },
+  "t2": {
+   "id": "t2",
+   "title": "Turno 2",
+   "steps": [
+    {
+     "kind": "action",
+     "text": "Chandelure: Protezione"
+    },
+    {
+     "kind": "action",
+     "text": "Rotom Calore: Congiura"
+    },
+    {
+     "kind": "action",
+     "text": "Lunatone: Distortozona"
+    }
+   ],
+   "branch": {
+    "kind": "choice",
+    "options": [
+     {
+      "label": "Turno 3 →",
+      "nodeId": "t3"
+     }
+    ]
+   }
+  },
+  "t3": {
+   "id": "t3",
+   "title": "Turno 3",
+   "steps": [
+    {
+     "kind": "action",
+     "text": "Chandelure: cambia posto con Lunatone"
+    },
+    {
+     "kind": "action",
+     "text": "Rotom Calore: attacca il cane"
+    },
+    {
+     "kind": "action",
+     "text": "Lunatone: Psicamisù (clicca su Rotom per copiare i suoi potenziamenti)"
+    }
+   ],
+   "branch": {
+    "kind": "choice",
+    "options": [
+     {
+      "label": "Turno 4 →",
+      "nodeId": "t4"
+     }
+    ]
+   }
+  },
+  "t4": {
+   "id": "t4",
+   "title": "Turno 4",
+   "steps": [
+    {
+     "kind": "action",
+     "text": "Chandelure: cambia posto con Lunatone"
+    },
+    {
+     "kind": "action",
+     "text": "Rotom Calore: attacca il cane"
+    },
+    {
+     "kind": "action",
+     "text": "Lunatone: Gemmoforza"
+    }
+   ],
+   "branch": {
+    "kind": "choice",
+    "options": [
+     {
+      "label": "Turno 5 →",
+      "nodeId": "t5"
+     }
+    ]
+   }
+  },
+  "t5": {
+   "id": "t5",
+   "title": "Turno 5",
+   "steps": [
+    {
+     "kind": "action",
+     "text": "Chandelure: cambia posto con Lunatone"
+    },
+    {
+     "kind": "action",
+     "text": "Rotom Calore: Fulmine"
+    },
+    {
+     "kind": "action",
+     "text": "Lunatone: Gemmoforza"
+    }
+   ],
+   "branch": {
+    "kind": "choice",
+    "options": [
+     {
+      "label": "Turno 6 →",
+      "nodeId": "t6"
+     }
+    ]
+   }
+  },
+  "t6": {
+   "id": "t6",
+   "title": "Turno 6",
+   "steps": [
+    {
+     "kind": "action",
+     "text": "Chandelure: cambia posto con Lunatone"
+    },
+    {
+     "kind": "action",
+     "text": "Rotom Calore: attacca il cane"
+    },
+    {
+     "kind": "action",
+     "text": "Lunatone: Gemmoforza"
+    },
+    {
+     "kind": "warning",
+     "text": "Se Lunatone fa un brutto colpo e manda KO Ho-Oh si perde (raro)."
+    }
+   ],
+   "branch": {
+    "kind": "choice",
+    "options": [
+     {
+      "label": "Turno 7 →",
+      "nodeId": "t7"
+     }
+    ]
+   }
+  },
+  "t7": {
+   "id": "t7",
+   "title": "Turno 7",
+   "steps": [
+    {
+     "kind": "action",
+     "text": "Chandelure: cambia posto con Lunatone"
+    },
+    {
+     "kind": "action",
+     "text": "Rotom Calore: Schermoluce"
+    },
+    {
+     "kind": "action",
+     "text": "Lunatone: Distortozona"
+    }
+   ],
+   "branch": {
+    "kind": "choice",
+    "options": [
+     {
+      "label": "Turno 8 →",
+      "nodeId": "t8"
+     }
+    ]
+   }
+  },
+  "t8": {
+   "id": "t8",
+   "title": "Turno 8",
+   "steps": [
+    {
+     "kind": "action",
+     "text": "Chandelure: Psicamisù (clicca su Rotom per copiare i suoi potenziamenti)"
+    },
+    {
+     "kind": "action",
+     "text": "Rotom Calore: Congiura"
+    },
+    {
+     "kind": "action",
+     "text": "Lunatone: Gemmoforza"
+    }
+   ],
+   "branch": {
+    "kind": "choice",
+    "options": [
+     {
+      "label": "Turno 9 →",
+      "nodeId": "t9"
+     }
+    ]
+   }
+  },
+  "t9": {
+   "id": "t9",
+   "title": "Turno 9",
+   "steps": [
+    {
+     "kind": "action",
+     "text": "Chandelure: Palla Ombra"
+    },
+    {
+     "kind": "action",
+     "text": "Rotom Calore: Fulmine"
+    },
+    {
+     "kind": "action",
+     "text": "Lunatone: Gemmoforza"
+    },
+    {
+     "kind": "note",
+     "text": "Molto probabilmente uno dei tuoi Pokémon va KO: nessun problema, vinci con i 2 rimasti."
+    }
+   ],
+   "branch": {
+    "kind": "choice",
+    "options": [
+     {
+      "label": "Turno 10 →",
+      "nodeId": "t10"
+     }
+    ]
+   }
+  },
+  "t10": {
+   "id": "t10",
+   "title": "Turno 10",
+   "steps": [
+    {
+     "kind": "action",
+     "text": "Attacca con i danni rimasti fino a chiudere."
+    },
+    {
+     "kind": "note",
+     "text": "Team economico: stesso team con IV più bassi e spread EV diverso (in arrivo)."
+    }
+   ],
+   "branch": null
+  }
+ }
+}

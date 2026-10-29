@@ -1,0 +1,295 @@
+{
+ "id": "gym_johto",
+ "title": "Palestre — Johto",
+ "groupPrompt": "Scegli la palestra:",
+ "groups": [
+  {
+   "name": "Violapoli",
+   "portrait": "falkner",
+   "entries": [
+    {
+     "label": "Violapoli",
+     "nodeId": "violet",
+     "portrait": "falkner"
+    }
+   ]
+  },
+  {
+   "name": "Mogania",
+   "portrait": "pryce",
+   "entries": [
+    {
+     "label": "Mogania",
+     "nodeId": "mahogany",
+     "portrait": "pryce"
+    }
+   ]
+  },
+  {
+   "name": "Fiordoropoli",
+   "portrait": "whitney",
+   "entries": [
+    {
+     "label": "Fiordoropoli",
+     "nodeId": "goldenrod",
+     "portrait": "whitney"
+    }
+   ]
+  },
+  {
+   "name": "Azalina",
+   "portrait": "bugsy",
+   "entries": [
+    {
+     "label": "Azalina",
+     "nodeId": "azalea",
+     "portrait": "bugsy"
+    }
+   ]
+  },
+  {
+   "name": "Olivinopoli",
+   "portrait": "jasmine",
+   "entries": [
+    {
+     "label": "Olivinopoli",
+     "nodeId": "olivine",
+     "portrait": "jasmine"
+    }
+   ]
+  },
+  {
+   "name": "Fiorlisopoli",
+   "portrait": "chuck",
+   "entries": [
+    {
+     "label": "Fiorlisopoli",
+     "nodeId": "cianwood",
+     "portrait": "chuck"
+    }
+   ]
+  }
+ ],
+ "nodes": {
+  "violet": {
+   "id": "violet",
+   "title": "",
+   "leadHint": "{orange:Heatran} e {blue:Blastoise}",
+   "steps": [
+    {
+     "id": "s1",
+     "kind": "action",
+     "text": "ERUZIONE + ZAMPILLO"
+    },
+    {
+     "id": "s2",
+     "kind": "note",
+     "text": "{orange:Heatran} e {blue:Blastoise} potrebbero subire danni. Se è così, continua"
+    },
+    {
+     "id": "fly",
+     "kind": "fly",
+     "text": "VOLA A: MOGANIA",
+     "flyTo": "Mahogany"
+    }
+   ],
+   "branch": null
+  },
+  "mahogany": {
+   "id": "mahogany",
+   "title": "",
+   "leadHint": "{orange:Heatran} e {red:Typhlosion}",
+   "steps": [
+    {
+     "id": "s1",
+     "kind": "action",
+     "text": "{@Heatran:LAVASBUFFO} + ERUZIONE"
+    },
+    {
+     "id": "s2",
+     "kind": "note",
+     "text": "Se Bora congela: usa Antigelo nel turno del Pokémon congelato"
+    },
+    {
+     "id": "fly",
+     "kind": "fly",
+     "text": "VOLA A: FIORDOROPOLI",
+     "flyTo": "Goldenrod"
+    }
+   ],
+   "branch": null,
+   "notesAfter": [
+    {
+     "id": "n1",
+     "kind": "note",
+     "text": "PC RESET (~26 min di charm)"
+    }
+   ]
+  },
+  "goldenrod": {
+   "id": "goldenrod",
+   "title": "",
+   "leadHint": "{orange:Heatran} e {blue:Blastoise}",
+   "steps": [
+    {
+     "id": "s1",
+     "kind": "setup",
+     "text": "{orange:Heatran} a sinistra (sopra {blue:Blastoise} nell'ordine della squadra)"
+    },
+    {
+     "id": "s2",
+     "kind": "action",
+     "text": "ERUZIONE + ZAMPILLO"
+    },
+    {
+     "id": "s3",
+     "kind": "note",
+     "text": "{orange:Heatran} potrebbe subire danni. Se è così, continua"
+    },
+    {
+     "id": "fly",
+     "kind": "fly",
+     "text": "VOLA A: AZALINA",
+     "flyTo": "Azalea"
+    }
+   ],
+   "branch": null
+  },
+  "azalea": {
+   "id": "azalea",
+   "title": "",
+   "leadHint": "{orange:Heatran} e {red:Typhlosion}",
+   "steps": [
+    {
+     "id": "s1",
+     "kind": "action",
+     "text": "ERUZIONE + {@Typhlosion:LAVASBUFFO}"
+    },
+    {
+     "id": "s2",
+     "kind": "action",
+     "text": "Se compare la tempesta di sabbia: scambia {red:Typhlosion} ➔ {yellow:Torkoal} → {@Torkoal:ALTRUISMO}"
+    },
+    {
+     "id": "s3",
+     "kind": "note",
+     "text": "{orange:Heatran} potrebbe subire danni. Se è così, continua"
+    },
+    {
+     "id": "fly",
+     "kind": "fly",
+     "text": "VOLA A: OLIVINOPOLI",
+     "flyTo": "Olivine"
+    }
+   ],
+   "branch": null
+  },
+  "olivine": {
+   "id": "olivine",
+   "title": "",
+   "leadHint": "{orange:Heatran} e {red:Typhlosion}",
+   "steps": [
+    {
+     "id": "s1",
+     "kind": "warning",
+     "text": "L'autore consiglia di saltare Olivinopoli: dall'aggiornamento Shiny War 2025 il Blastoise della capopalestra usa sempre Ricarica totale"
+    },
+    {
+     "id": "s2",
+     "kind": "action",
+     "text": "{@Heatran:LAVASBUFFO} + ERUZIONE"
+    }
+   ],
+   "branch": {
+    "kind": "choice",
+    "options": [
+     {
+      "label": "Se esce BLASTOISE:",
+      "nodeId": "olivine_blastoise"
+     },
+     {
+      "label": "Se esce RAPIDASH:",
+      "nodeId": "olivine_rapidash"
+     }
+    ]
+   }
+  },
+  "olivine_blastoise": {
+   "id": "olivine_blastoise",
+   "title": "",
+   "steps": [
+    {
+     "id": "s1",
+     "kind": "action",
+     "text": "scambia {orange:Heatran} ➔ {yellow:Torkoal} → {@Torkoal:ALTRUISMO}"
+    },
+    {
+     "id": "fly",
+     "kind": "fly",
+     "text": "VOLA A: FIORLISOPOLI",
+     "flyTo": "Cianwood"
+    }
+   ],
+   "branch": null
+  },
+  "olivine_rapidash": {
+   "id": "olivine_rapidash",
+   "title": "",
+   "steps": [
+    {
+     "id": "s1",
+     "kind": "action",
+     "text": "scambia {orange:Heatran} ➔ {yellow:Torkoal} → ESPLOSIONE"
+    },
+    {
+     "id": "s2",
+     "kind": "warning",
+     "text": "Se usi Esplosione, curati prima della prossima palestra o saltala"
+    },
+    {
+     "id": "fly",
+     "kind": "fly",
+     "text": "VOLA A: FIORLISOPOLI",
+     "flyTo": "Cianwood"
+    }
+   ],
+   "branch": null
+  },
+  "cianwood": {
+   "id": "cianwood",
+   "title": "",
+   "leadHint": "{yellow:Torkoal} e {blue:Blastoise}",
+   "steps": [
+    {
+     "id": "s1",
+     "kind": "action",
+     "text": "Turno 1: ESPLOSIONE + ZAMPILLO"
+    },
+    {
+     "id": "s2",
+     "kind": "action",
+     "text": "Poi entrano {orange:Heatran} + {red:Typhlosion}: {@Heatran:LAVASBUFFO} + ERUZIONE"
+    },
+    {
+     "id": "s3",
+     "kind": "note",
+     "text": "Qui i tentennamenti da Frana al turno 1 possono dare fastidio"
+    },
+    {
+     "id": "fly",
+     "kind": "fly",
+     "text": "VOLA A OLIVINOPOLI E VAI A SINNOH",
+     "flyTo": "Olivine"
+    }
+   ],
+   "branch": null,
+   "notesAfter": [
+    {
+     "id": "n1",
+     "kind": "note",
+     "text": "PC RESET (~18 min di charm) e vai a SINNOH"
+    }
+   ]
+  }
+ }
+}

@@ -1,0 +1,672 @@
+{
+ "id": "gym_kanto",
+ "title": "Palestre — Kanto",
+ "groupPrompt": "Scegli la palestra:",
+ "groups": [
+  {
+   "name": "Aranciopoli",
+   "portrait": "ltsurge",
+   "entries": [
+    {
+     "label": "Aranciopoli",
+     "nodeId": "vermilion",
+     "portrait": "ltsurge"
+    }
+   ]
+  },
+  {
+   "name": "Zafferanopoli",
+   "portrait": "sabrina",
+   "entries": [
+    {
+     "label": "Zafferanopoli",
+     "nodeId": "saffron",
+     "portrait": "sabrina"
+    }
+   ]
+  },
+  {
+   "name": "Azzurropoli",
+   "portrait": "erika",
+   "entries": [
+    {
+     "label": "Azzurropoli",
+     "nodeId": "celadon",
+     "portrait": "erika"
+    }
+   ]
+  },
+  {
+   "name": "Fucsiapoli",
+   "portrait": "koga",
+   "entries": [
+    {
+     "label": "Fucsiapoli",
+     "nodeId": "fuchsia",
+     "portrait": "koga"
+    }
+   ]
+  },
+  {
+   "name": "Plumbeopoli",
+   "portrait": "brock",
+   "entries": [
+    {
+     "label": "Plumbeopoli",
+     "nodeId": "pewter",
+     "portrait": "brock"
+    }
+   ]
+  },
+  {
+   "name": "Celestopoli",
+   "portrait": "misty",
+   "entries": [
+    {
+     "label": "Celestopoli",
+     "nodeId": "cerulean",
+     "portrait": "misty"
+    }
+   ]
+  }
+ ],
+ "nodes": {
+  "vermilion": {
+   "id": "vermilion",
+   "title": "",
+   "leadHint": "{#FF9A40:Heatran} e {#E58FC4:Meloetta}",
+   "steps": [
+    {
+     "id": "s1",
+     "kind": "action",
+     "text": "{@Heatran:ERUZIONE} + {@Meloetta:GRANVOCE}"
+    },
+    {
+     "id": "s2",
+     "kind": "action",
+     "text": "Con la pioggia (Piovischio): Turno 1: {#FF9A40:X.Sp. Atk} + {@Meloetta:GRANVOCE} · poi una mossa qualsiasi + {@Meloetta:GRANVOCE}"
+    }
+   ],
+   "branch": null
+  },
+  "saffron": {
+   "id": "saffron",
+   "title": "",
+   "leadHint": "{#FF4A3A:Typhlosion} e {#CDB2FF:Weezing}",
+   "steps": [
+    {
+     "id": "s1",
+     "kind": "warning",
+     "text": "Palestra facoltativa"
+    }
+   ],
+   "branch": {
+    "kind": "choice",
+    "options": [
+     {
+      "label": "vs METAGROSS:",
+      "nodeId": "saffron_metagross"
+     },
+     {
+      "label": "vs SLOWKING/LAPRAS:",
+      "nodeId": "saffron_slowking"
+     },
+     {
+      "label": "vs SCIZOR:",
+      "nodeId": "saffron_scizor"
+     },
+     {
+      "label": "vs SNORLAX:",
+      "nodeId": "saffron_snorlax"
+     }
+    ]
+   },
+   "notesAfter": [
+    {
+     "id": "n1",
+     "kind": "note",
+     "text": "CURATI (#4)"
+    },
+    {
+     "id": "n2",
+     "kind": "warning",
+     "text": "Dai le Lentiscelta a Heatran!"
+    }
+   ]
+  },
+  "saffron_metagross": {
+   "id": "saffron_metagross",
+   "title": "",
+   "steps": [
+    {
+     "id": "s1",
+     "kind": "action",
+     "text": "Turno 1: {@Typhlosion:ERUZIONE} + cambia {#CDB2FF:Weezing} con {#6CC8FF:Blastoise}"
+    },
+    {
+     "id": "s2",
+     "kind": "action",
+     "text": "Turno 2 / 3: {@Typhlosion:ERUZIONE} + {@Blastoise:ZAMPILLO}"
+    }
+   ],
+   "branch": null
+  },
+  "saffron_slowking": {
+   "id": "saffron_slowking",
+   "title": "",
+   "steps": [
+    {
+     "id": "s1",
+     "kind": "action",
+     "text": "{@Typhlosion:ERUZIONE} + {@Weezing:GARANZIA} (4 turns)"
+    }
+   ],
+   "branch": null
+  },
+  "saffron_scizor": {
+   "id": "saffron_scizor",
+   "title": "",
+   "steps": [
+    {
+     "id": "s1",
+     "kind": "action",
+     "text": "Turno 1: {@Typhlosion:ERUZIONE} + cambia {#CDB2FF:Weezing} con {#E58FC4:Meloetta}"
+    },
+    {
+     "id": "s2",
+     "kind": "action",
+     "text": "Turno 2 / 3: {@Typhlosion:ERUZIONE} + {@Meloetta:GRANVOCE}"
+    }
+   ],
+   "branch": null
+  },
+  "saffron_snorlax": {
+   "id": "saffron_snorlax",
+   "title": "",
+   "steps": [
+    {
+     "id": "s1",
+     "kind": "action",
+     "text": "Metodo 1: {@Typhlosion:ERUZIONE} + {#CDB2FF:X.Sp. Atk} · poi {@Typhlosion:ERUZIONE} + {#CDB2FF:X.Speed}"
+    },
+    {
+     "id": "s2",
+     "kind": "action",
+     "text": "Metodo 2: {@Typhlosion:ERUZIONE} + {@Weezing:ESPLOSIONE} · poi {@Meloetta:GRANVOCE} + {@Blastoise:ALTRUISMO}"
+    }
+   ],
+   "branch": null
+  },
+  "celadon": {
+   "id": "celadon",
+   "title": "",
+   "leadHint": "{#FF9A40:Heatran} e {#FF4A3A:Typhlosion}",
+   "steps": [
+    {
+     "id": "s1",
+     "kind": "setup",
+     "text": "Ora Heatran tiene le Lentiscelta"
+    },
+    {
+     "id": "s2",
+     "kind": "action",
+     "text": "Turno 1: {@Heatran:ERUZIONE} + cambia {#FF4A3A:Typhlosion} con {#CDB2FF:Weezing}"
+    },
+    {
+     "id": "s3",
+     "kind": "action",
+     "text": "Turno 2: {@Heatran:ERUZIONE} + {@Weezing:GARANZIA}"
+    }
+   ],
+   "branch": {
+    "kind": "choice",
+    "options": [
+     {
+      "label": "vs DRAGONITE:",
+      "nodeId": "celadon_dragonite"
+     }
+    ]
+   }
+  },
+  "celadon_dragonite": {
+   "id": "celadon_dragonite",
+   "title": "",
+   "steps": [
+    {
+     "id": "s1",
+     "kind": "action",
+     "text": "Turno 1: {@Heatran:ERUZIONE} + {@Typhlosion:LAVASBUFFO}"
+    },
+    {
+     "id": "s2",
+     "kind": "action",
+     "text": "Turno 2: {@Heatran:ERUZIONE} + cambia {#FF4A3A:Typhlosion} con {#CDB2FF:Weezing}"
+    },
+    {
+     "id": "s3",
+     "kind": "action",
+     "text": "Turno 3: {@Heatran:ERUZIONE} + {@Weezing:GARANZIA}"
+    }
+   ],
+   "branch": null
+  },
+  "fuchsia": {
+   "id": "fuchsia",
+   "title": "",
+   "leadHint": "{#FF9A40:Heatran} e {#E58FC4:Meloetta}",
+   "steps": [],
+   "branch": {
+    "kind": "choice",
+    "options": [
+     {
+      "label": "vs ARIADOS/BEEDRILL:",
+      "nodeId": "fuchsia_ariados"
+     },
+     {
+      "label": "vs TENTACRUEL:",
+      "nodeId": "fuchsia_tentacruel"
+     },
+     {
+      "label": "vs NIDOQUEEN:",
+      "nodeId": "fuchsia_nidoqueen"
+     }
+    ]
+   }
+  },
+  "fuchsia_ariados": {
+   "id": "fuchsia_ariados",
+   "title": "",
+   "steps": [
+    {
+     "id": "s1",
+     "kind": "action",
+     "text": "Turno 1: {@Heatran:ERUZIONE} + {@Meloetta:RETROMARCIA} (entra {#CDB2FF:Weezing})"
+    },
+    {
+     "id": "s2",
+     "kind": "action",
+     "text": "Turno 2: {@Heatran:ERUZIONE} + {@Weezing:GARANZIA}"
+    }
+   ],
+   "branch": null
+  },
+  "fuchsia_tentacruel": {
+   "id": "fuchsia_tentacruel",
+   "title": "",
+   "steps": [
+    {
+     "id": "s1",
+     "kind": "action",
+     "text": "Turno 1: {#FF9A40:X.Sp. Atk} + {@Meloetta:GRANVOCE}"
+    },
+    {
+     "id": "s2",
+     "kind": "action",
+     "text": "Turno 2: {@Heatran:ERUZIONE} + {@Meloetta:GRANVOCE}"
+    }
+   ],
+   "branch": null
+  },
+  "fuchsia_nidoqueen": {
+   "id": "fuchsia_nidoqueen",
+   "title": "",
+   "steps": [
+    {
+     "id": "s1",
+     "kind": "action",
+     "text": "Turno 1: {@Heatran:ERUZIONE} + {#E58FC4:X.Speed}"
+    },
+    {
+     "id": "s2",
+     "kind": "action",
+     "text": "Falso (**Zoroark**): {@Heatran:ERUZIONE} + {@Meloetta:GRANVOCE}"
+    },
+    {
+     "id": "s3",
+     "kind": "action",
+     "text": "Vero, contro **Gengar** + **Electrode**: {@Heatran:ERUZIONE} + {@Meloetta:RETROMARCIA} (su Gengar) · poi {@Heatran:ERUZIONE} + {@Vanilluxe:BORA}"
+    },
+    {
+     "id": "s4",
+     "kind": "action",
+     "text": "Vero, contro **Gengar** + un tipo Volante: {@Heatran:ERUZIONE} + {@Meloetta:RETROMARCIA} (su Gengar) · poi {@Typhlosion:LAVASBUFFO}"
+    },
+    {
+     "id": "s5",
+     "kind": "action",
+     "text": "Vero, senza **Gengar**: {@Heatran:ERUZIONE} + {@Meloetta:FULMINE}"
+    }
+   ],
+   "branch": null
+  },
+  "pewter": {
+   "id": "pewter",
+   "title": "",
+   "leadHint": "{#6CC8FF:Blastoise} e {#CDB2FF:Weezing}",
+   "steps": [],
+   "branch": {
+    "kind": "choice",
+    "options": [
+     {
+      "label": "vs TOXICROAK:",
+      "nodeId": "pewter_toxicroak"
+     },
+     {
+      "label": "vs TYRANITAR + GOLEM:",
+      "nodeId": "pewter_tyranitar"
+     },
+     {
+      "label": "vs SWAMPERT:",
+      "nodeId": "pewter_swampert"
+     },
+     {
+      "label": "vs LUDICOLO:",
+      "nodeId": "pewter_ludicolo"
+     },
+     {
+      "label": "vs SLOWBRO:",
+      "nodeId": "pewter_slowbro"
+     }
+    ]
+   }
+  },
+  "pewter_toxicroak": {
+   "id": "pewter_toxicroak",
+   "title": "",
+   "steps": [
+    {
+     "id": "s1",
+     "kind": "action",
+     "text": "{@Blastoise:ZAMPILLO} + {@Weezing:GARANZIA}"
+    }
+   ],
+   "branch": null
+  },
+  "pewter_tyranitar": {
+   "id": "pewter_tyranitar",
+   "title": "",
+   "steps": [
+    {
+     "id": "s1",
+     "kind": "action",
+     "text": "Turno 1: {@Blastoise:ZAMPILLO} + {#CDB2FF:X.Accuracy}"
+    },
+    {
+     "id": "s2",
+     "kind": "action",
+     "text": "Turno 2: {@Blastoise:ZAMPILLO} + {@Weezing:GARANZIA}"
+    }
+   ],
+   "branch": null
+  },
+  "pewter_swampert": {
+   "id": "pewter_swampert",
+   "title": "",
+   "steps": [
+    {
+     "id": "s1",
+     "kind": "action",
+     "text": "{@Blastoise:ZAMPILLO} + {@Weezing:GARANZIA} (priorità **Steelix** > **Crobat**)"
+    }
+   ],
+   "branch": null
+  },
+  "pewter_ludicolo": {
+   "id": "pewter_ludicolo",
+   "title": "",
+   "steps": [
+    {
+     "id": "s1",
+     "kind": "action",
+     "text": "{@Blastoise:ZAMPILLO} + {@Weezing:GARANZIA} (priorità **Kabutops** > pesce)"
+    }
+   ],
+   "branch": null
+  },
+  "pewter_slowbro": {
+   "id": "pewter_slowbro",
+   "title": "",
+   "steps": [
+    {
+     "id": "s1",
+     "kind": "action",
+     "text": "Turno 1: {@Blastoise:ZAMPILLO} + {@Weezing:ESPLOSIONE}"
+    },
+    {
+     "id": "s2",
+     "kind": "action",
+     "text": "Turno 2 (entrano {#BDEFFF:Vanilluxe} e {#E58FC4:Meloetta}): {@Vanilluxe:BORA} + {@Meloetta:GRANVOCE}"
+    }
+   ],
+   "branch": null
+  },
+  "cerulean": {
+   "id": "cerulean",
+   "title": "",
+   "steps": [],
+   "branch": {
+    "kind": "choice",
+    "options": [
+     {
+      "label": "PERCORSO VELOCE (per chi cerca velocità):",
+      "nodeId": "cerulean_fast"
+     },
+     {
+      "label": "PERCORSO RISPARMIO (risparmia medicine):",
+      "nodeId": "cerulean_save"
+     }
+    ]
+   },
+   "notesAfter": [
+    {
+     "id": "n1",
+     "kind": "note",
+     "text": "CURATI (#5) e vai a JOHTO"
+    }
+   ]
+  },
+  "cerulean_fast": {
+   "id": "cerulean_fast",
+   "title": "",
+   "leadHint": "{#E58FC4:Meloetta} e {#CDB2FF:Weezing}",
+   "steps": [
+    {
+     "id": "s1",
+     "kind": "action",
+     "text": "Turno 1: {@Meloetta:GRANVOCE} + {#CDB2FF:X.Sp. Atk}"
+    },
+    {
+     "id": "s2",
+     "kind": "action",
+     "text": "Turno 2: {@Meloetta:GRANVOCE} + {@Weezing:BRUCIATUTTO}"
+    }
+   ],
+   "branch": {
+    "kind": "choice",
+    "options": [
+     {
+      "label": "vs CARRACOSTA:",
+      "nodeId": "cerulean_fast_carracosta"
+     }
+    ]
+   },
+   "notesAfter": [
+    {
+     "id": "n1",
+     "kind": "note",
+     "text": "CURATI (#5) e vai a JOHTO"
+    }
+   ]
+  },
+  "cerulean_fast_carracosta": {
+   "id": "cerulean_fast_carracosta",
+   "title": "",
+   "steps": [
+    {
+     "id": "s1",
+     "kind": "action",
+     "text": "Turno 1: {@Meloetta:FULMINE} (su Carracosta) + {@Weezing:ESPLOSIONE}"
+    },
+    {
+     "id": "s2",
+     "kind": "action",
+     "text": "Turno 2: {@Typhlosion:LAVASBUFFO} + {@Heatran:ERUZIONE}"
+    },
+    {
+     "id": "s3",
+     "kind": "note",
+     "text": "CURATI (#5) e vai a JOHTO"
+    }
+   ],
+   "branch": null
+  },
+  "cerulean_save": {
+   "id": "cerulean_save",
+   "title": "",
+   "leadHint": "{#6CC8FF:Blastoise} e {#CDB2FF:Weezing}",
+   "steps": [],
+   "branch": {
+    "kind": "choice",
+    "options": [
+     {
+      "label": "vs CARRACOSTA:",
+      "nodeId": "cerulean_save_carracosta"
+     },
+     {
+      "label": "vs POLIWRATH:",
+      "nodeId": "cerulean_save_poliwrath"
+     },
+     {
+      "label": "vs KINGDRA:",
+      "nodeId": "cerulean_save_kingdra"
+     },
+     {
+      "label": "vs GOLDUCK:",
+      "nodeId": "cerulean_save_golduck"
+     },
+     {
+      "label": "vs FLOATZEL:",
+      "nodeId": "cerulean_save_floatzel"
+     }
+    ]
+   },
+   "notesAfter": [
+    {
+     "id": "n1",
+     "kind": "note",
+     "text": "CURATI (#5) e vai a JOHTO"
+    }
+   ]
+  },
+  "cerulean_save_carracosta": {
+   "id": "cerulean_save_carracosta",
+   "title": "",
+   "steps": [
+    {
+     "id": "s1",
+     "kind": "action",
+     "text": "Turno 1: {@Blastoise:ZAMPILLO} + {@Weezing:ESPLOSIONE}"
+    },
+    {
+     "id": "s2",
+     "kind": "action",
+     "text": "Turno 2: {@Typhlosion:LAVASBUFFO} + {@Heatran:ERUZIONE}"
+    },
+    {
+     "id": "s3",
+     "kind": "note",
+     "text": "CURATI (#5) e vai a JOHTO"
+    }
+   ],
+   "branch": null
+  },
+  "cerulean_save_poliwrath": {
+   "id": "cerulean_save_poliwrath",
+   "title": "",
+   "steps": [
+    {
+     "id": "s1",
+     "kind": "action",
+     "text": "Turno 1: {@Blastoise:ALTRUISMO} + {@Weezing:ESPLOSIONE}"
+    },
+    {
+     "id": "s2",
+     "kind": "action",
+     "text": "Turno 2: {@Typhlosion:LAVASBUFFO} + {@Heatran:LAVASBUFFO}"
+    },
+    {
+     "id": "s3",
+     "kind": "note",
+     "text": "CURATI (#5) e vai a JOHTO"
+    }
+   ],
+   "branch": null
+  },
+  "cerulean_save_kingdra": {
+   "id": "cerulean_save_kingdra",
+   "title": "",
+   "steps": [
+    {
+     "id": "s1",
+     "kind": "action",
+     "text": "Turno 1: {@Blastoise:ALTRUISMO} + {@Weezing:ESPLOSIONE}"
+    },
+    {
+     "id": "s2",
+     "kind": "action",
+     "text": "Turno 2: {@Vanilluxe:BORA} + {@Meloetta:GRANVOCE}"
+    },
+    {
+     "id": "s3",
+     "kind": "note",
+     "text": "CURATI (#5) e vai a JOHTO"
+    }
+   ],
+   "branch": null
+  },
+  "cerulean_save_golduck": {
+   "id": "cerulean_save_golduck",
+   "title": "",
+   "steps": [
+    {
+     "id": "s1",
+     "kind": "action",
+     "text": "Turno 1: {@Blastoise:ALTRUISMO} + {@Weezing:ESPLOSIONE}"
+    },
+    {
+     "id": "s2",
+     "kind": "action",
+     "text": "Turno 2: {@Typhlosion:LAVASBUFFO} + {@Heatran:ERUZIONE}"
+    },
+    {
+     "id": "s3",
+     "kind": "note",
+     "text": "CURATI (#5) e vai a JOHTO"
+    }
+   ],
+   "branch": null
+  },
+  "cerulean_save_floatzel": {
+   "id": "cerulean_save_floatzel",
+   "title": "",
+   "steps": [
+    {
+     "id": "s1",
+     "kind": "action",
+     "text": "Turno 1: {@Blastoise:BRUCIAPELO} (su Floatzel) + {@Weezing:ESPLOSIONE}"
+    },
+    {
+     "id": "s2",
+     "kind": "action",
+     "text": "Turno 2: {@Meloetta:GRANVOCE} + {@Heatran:ERUZIONE}"
+    },
+    {
+     "id": "s3",
+     "kind": "note",
+     "text": "CURATI (#5) e vai a JOHTO"
+    }
+   ],
+   "branch": null
+  }
+ }
+}

@@ -1,0 +1,200 @@
+{
+ "id": "gym_kanto",
+ "title": "Palestre — Kanto",
+ "groupPrompt": "Scegli la palestra:",
+ "groups": [
+  {
+   "name": "Aranciopoli",
+   "portrait": "ltsurge",
+   "entries": [
+    {
+     "label": "Aranciopoli",
+     "nodeId": "vermillion",
+     "portrait": "ltsurge"
+    }
+   ]
+  },
+  {
+   "name": "Plumbeopoli",
+   "portrait": "brock",
+   "entries": [
+    {
+     "label": "Plumbeopoli",
+     "nodeId": "pewter",
+     "portrait": "brock"
+    }
+   ]
+  },
+  {
+   "name": "Celestopoli",
+   "portrait": "misty",
+   "entries": [
+    {
+     "label": "Celestopoli",
+     "nodeId": "cerulean",
+     "portrait": "misty"
+    }
+   ]
+  },
+  {
+   "name": "Azzurropoli",
+   "portrait": "erika",
+   "entries": [
+    {
+     "label": "Azzurropoli",
+     "nodeId": "celadon",
+     "portrait": "erika"
+    }
+   ]
+  }
+ ],
+ "nodes": {
+  "vermillion": {
+   "id": "vermillion",
+   "title": "",
+   "leadHint": "{orange:Heatran} e {red:Typhlosion}",
+   "steps": [
+    {
+     "id": "s1",
+     "kind": "action",
+     "text": "{@Heatran:LAVASBUFFO} + ERUZIONE"
+    },
+    {
+     "id": "s2",
+     "kind": "action",
+     "text": "Se il lead porta la pioggia: scambia {orange:Heatran} ➔ {yellow:Torkoal} → {@Torkoal:ALTRUISMO}"
+    },
+    {
+     "id": "fly",
+     "kind": "fly",
+     "text": "VOLA A: PLUMBEOPOLI",
+     "flyTo": "Pewter"
+    }
+   ],
+   "branch": {
+    "kind": "choice",
+    "options": [
+     {
+      "label": "vs ELECTRODE:",
+      "nodeId": "vermillion_electrode"
+     }
+    ]
+   }
+  },
+  "vermillion_electrode": {
+   "id": "vermillion_electrode",
+   "title": "",
+   "steps": [
+    {
+     "id": "s1",
+     "kind": "action",
+     "text": "ERUZIONE + {@Typhlosion:LAVASBUFFO}"
+    },
+    {
+     "id": "fly",
+     "kind": "fly",
+     "text": "VOLA A: PLUMBEOPOLI",
+     "flyTo": "Pewter"
+    }
+   ],
+   "branch": null
+  },
+  "pewter": {
+   "id": "pewter",
+   "title": "",
+   "leadHint": "{blue:Blastoise} e {rock:Archeops}",
+   "steps": [
+    {
+     "id": "s1",
+     "kind": "action",
+     "text": "ZAMPILLO + FRANA"
+    },
+    {
+     "id": "s2",
+     "kind": "action",
+     "text": "Se {rock:Archeops} va KO, sostituiscilo con {orange:Heatran}"
+    },
+    {
+     "id": "fly",
+     "kind": "fly",
+     "text": "VOLA A: CELESTOPOLI",
+     "flyTo": "Cerulean"
+    }
+   ],
+   "branch": {
+    "kind": "choice",
+    "options": [
+     {
+      "label": "vs TOXICROAK:",
+      "nodeId": "pewter_toxicroak"
+     }
+    ]
+   }
+  },
+  "pewter_toxicroak": {
+   "id": "pewter_toxicroak",
+   "title": "",
+   "steps": [
+    {
+     "id": "s1",
+     "kind": "action",
+     "text": "Turno 1: scambia {blue:Blastoise} ➔ {orange:Heatran} ({@Heatran:LAVASBUFFO}). {rock:Archeops} potrebbe andare KO"
+    },
+    {
+     "id": "s2",
+     "kind": "action",
+     "text": "Turno 2: {@Heatran:LAVASBUFFO} + {@Typhlosion:LAVASBUFFO}"
+    },
+    {
+     "id": "fly",
+     "kind": "fly",
+     "text": "VOLA A: CELESTOPOLI",
+     "flyTo": "Cerulean"
+    }
+   ],
+   "branch": null
+  },
+  "cerulean": {
+   "id": "cerulean",
+   "title": "",
+   "leadHint": "{yellow:Torkoal} e {rock:Archeops}",
+   "steps": [
+    {
+     "id": "s1",
+     "kind": "action",
+     "text": "Turno 1: ESPLOSIONE + FRANA (oppure lead {yellow:Torkoal} + {blue:Blastoise}: ESPLOSIONE + ZAMPILLO)"
+    },
+    {
+     "id": "s2",
+     "kind": "action",
+     "text": "Poi entrano {orange:Heatran} + {red:Typhlosion}: {@Heatran:LAVASBUFFO} + ERUZIONE"
+    },
+    {
+     "id": "fly",
+     "kind": "fly",
+     "text": "VOLA A: AZZURROPOLI",
+     "flyTo": "Celadon"
+    }
+   ],
+   "branch": null
+  },
+  "celadon": {
+   "id": "celadon",
+   "title": "",
+   "leadHint": "{orange:Heatran} e {red:Typhlosion}",
+   "steps": [
+    {
+     "id": "s1",
+     "kind": "action",
+     "text": "ERUZIONE + {@Typhlosion:LAVASBUFFO}"
+    },
+    {
+     "id": "s2",
+     "kind": "note",
+     "text": "Bonus se hai tempo: vai a Sinnoh e sfida l'allenatore PI Carlos ($9000 con la moneta)"
+    }
+   ],
+   "branch": null
+  }
+ }
+}

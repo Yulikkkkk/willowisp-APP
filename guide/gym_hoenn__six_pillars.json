@@ -1,0 +1,231 @@
+{
+ "id": "gym_hoenn",
+ "title": "Palestre — Hoenn",
+ "groupPrompt": "Scegli la palestra:",
+ "groups": [
+  {
+   "name": "Cuordilava",
+   "portrait": "flannery",
+   "entries": [
+    {
+     "label": "Cuordilava",
+     "nodeId": "lavaridge",
+     "portrait": "flannery"
+    }
+   ]
+  },
+  {
+   "name": "Bluruvia",
+   "portrait": "brawly",
+   "entries": [
+    {
+     "label": "Bluruvia",
+     "nodeId": "dewford",
+     "portrait": "brawly"
+    }
+   ]
+  },
+  {
+   "name": "Forestopoli",
+   "portrait": "winona",
+   "entries": [
+    {
+     "label": "Forestopoli",
+     "nodeId": "fortree",
+     "portrait": "winona"
+    }
+   ]
+  },
+  {
+   "name": "Ciclamipoli",
+   "portrait": "wattson",
+   "entries": [
+    {
+     "label": "Ciclamipoli",
+     "nodeId": "mauville",
+     "portrait": "wattson"
+    }
+   ]
+  },
+  {
+   "name": "Ferrugipoli",
+   "portrait": "roxanne",
+   "entries": [
+    {
+     "label": "Ferrugipoli",
+     "nodeId": "rustboro",
+     "portrait": "roxanne"
+    }
+   ]
+  }
+ ],
+ "nodes": {
+  "lavaridge": {
+   "id": "lavaridge",
+   "title": "",
+   "leadHint": "{blue:Blastoise} e {cream:Togekiss}",
+   "steps": [
+    {
+     "id": "a0",
+     "kind": "action",
+     "text": "ZAMPILLO + ALTRUISMO"
+    }
+   ],
+   "branch": {
+    "kind": "choice",
+    "options": [
+     {
+      "label": "vs HOUNDOOM / ARCANINE LV 85:",
+      "nodeId": "lavaridge_houndoom"
+     }
+    ]
+   }
+  },
+  "lavaridge_houndoom": {
+   "id": "lavaridge_houndoom",
+   "title": "",
+   "steps": [
+    {
+     "id": "a0",
+     "kind": "action",
+     "text": "ZAMPILLO + GRANVOCE"
+    },
+    {
+     "id": "nt",
+     "kind": "note",
+     "text": "Arcanine Lv 85: probabilità molto bassa di chiudere in 4 turni. Cura Blastoise se ha perso PS!"
+    }
+   ],
+   "branch": null
+  },
+  "dewford": {
+   "id": "dewford",
+   "title": "",
+   "leadHint": "{blue:Blastoise} e {ice:Vanilluxe}",
+   "steps": [
+    {
+     "id": "a0",
+     "kind": "action",
+     "text": "ZAMPILLO + BORA"
+    },
+    {
+     "id": "nt",
+     "kind": "note",
+     "text": "Se Vanilluxe va KO: CURATI!"
+    }
+   ],
+   "branch": null
+  },
+  "fortree": {
+   "id": "fortree",
+   "title": "",
+   "leadHint": "{blue:Blastoise} e {purple:Weezing}",
+   "steps": [
+    {
+     "id": "a0",
+     "kind": "action",
+     "text": "Turno 1: ZAMPILLO + ESPLOSIONE"
+    },
+    {
+     "id": "a1",
+     "kind": "action",
+     "text": "Turno 2: ERUZIONE + GRANVOCE"
+    }
+   ],
+   "branch": {
+    "kind": "choice",
+    "options": [
+     {
+      "label": "vs SWELLOW:",
+      "nodeId": "fortree_swellow"
+     }
+    ]
+   }
+  },
+  "fortree_swellow": {
+   "id": "fortree_swellow",
+   "title": "",
+   "steps": [
+    {
+     "id": "a0",
+     "kind": "action",
+     "text": "Turno 1: BRUCIAPELO su **Swellow** + ESPLOSIONE"
+    },
+    {
+     "id": "a1",
+     "kind": "action",
+     "text": "Turno 2: {@Blastoise:BORA} + GRANVOCE"
+    }
+   ],
+   "branch": null
+  },
+  "mauville": {
+   "id": "mauville",
+   "title": "",
+   "leadHint": "{red:Typhlosion} e {blue:Garchomp}",
+   "steps": [
+    {
+     "id": "a0",
+     "kind": "action",
+     "text": "ERUZIONE + DRAGARTIGLI"
+    }
+   ],
+   "branch": {
+    "kind": "choice",
+    "options": [
+     {
+      "label": "vs MANECTRIC + ZEBSTRIKA:",
+      "nodeId": "mauville_manectric"
+     }
+    ]
+   },
+   "notesAfter": [
+    {
+     "id": "nt",
+     "kind": "note",
+     "text": "Curati dopo!"
+    }
+   ]
+  },
+  "mauville_manectric": {
+   "id": "mauville_manectric",
+   "title": "",
+   "steps": [
+    {
+     "id": "a0",
+     "kind": "action",
+     "text": "Turno 1: ERUZIONE + cambia {blue:Garchomp} con {cream:Togekiss}"
+    },
+    {
+     "id": "a1",
+     "kind": "action",
+     "text": "Turno 2: ERUZIONE + GRANVOCE"
+    },
+    {
+     "id": "nt",
+     "kind": "note",
+     "text": "Curati dopo!"
+    }
+   ],
+   "branch": null
+  },
+  "rustboro": {
+   "id": "rustboro",
+   "title": "",
+   "leadHint": "{blue:Blastoise} e {purple:Weezing}",
+   "steps": [
+    {
+     "id": "a0",
+     "kind": "action",
+     "text": "ZAMPILLO + GARANZIA"
+    },
+    {
+     "id": "nt",
+     "kind": "note",
+     "text": "Vai a SINNOH"
+    }
+   ],
+   "branch": null
+  }
+ }
+}

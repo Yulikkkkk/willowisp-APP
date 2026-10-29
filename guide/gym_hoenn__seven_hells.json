@@ -1,0 +1,171 @@
+{
+ "id": "gym_hoenn",
+ "title": "Palestre — Hoenn",
+ "groupPrompt": "Scegli la palestra:",
+ "groups": [
+  {
+   "name": "Cuordilava",
+   "portrait": "flannery",
+   "entries": [
+    {
+     "label": "Cuordilava",
+     "nodeId": "lavaridge",
+     "portrait": "flannery"
+    }
+   ]
+  },
+  {
+   "name": "Ciclamipoli",
+   "portrait": "wattson",
+   "entries": [
+    {
+     "label": "Ciclamipoli",
+     "nodeId": "mauville",
+     "portrait": "wattson"
+    }
+   ]
+  },
+  {
+   "name": "Ferrugipoli",
+   "portrait": "roxanne",
+   "entries": [
+    {
+     "label": "Ferrugipoli",
+     "nodeId": "rustboro",
+     "portrait": "roxanne"
+    }
+   ]
+  },
+  {
+   "name": "Bluruvia",
+   "portrait": "brawly",
+   "entries": [
+    {
+     "label": "Bluruvia",
+     "nodeId": "dewford",
+     "portrait": "brawly"
+    }
+   ]
+  },
+  {
+   "name": "Forestopoli",
+   "portrait": "winona",
+   "entries": [
+    {
+     "label": "Forestopoli",
+     "nodeId": "fortree",
+     "portrait": "winona"
+    }
+   ]
+  }
+ ],
+ "nodes": {
+  "lavaridge": {
+   "id": "lavaridge",
+   "title": "",
+   "leadHint": "{rock:Aerodactyl} e {blue:Blastoise}",
+   "steps": [
+    {
+     "id": "a0",
+     "kind": "action",
+     "text": "FRANA + ZAMPILLO"
+    }
+   ],
+   "branch": null
+  },
+  "mauville": {
+   "id": "mauville",
+   "title": "",
+   "leadHint": "{rock:Aerodactyl} e {red:Typhlosion}",
+   "steps": [
+    {
+     "id": "a0",
+     "kind": "action",
+     "text": "FRANA + ERUZIONE"
+    }
+   ],
+   "branch": null
+  },
+  "rustboro": {
+   "id": "rustboro",
+   "title": "",
+   "leadHint": "{rock:Aerodactyl} e {steel:Excadrill}",
+   "steps": [
+    {
+     "id": "a0",
+     "kind": "action",
+     "text": "FRANA + TERREMOTO"
+    }
+   ],
+   "branch": null
+  },
+  "dewford": {
+   "id": "dewford",
+   "title": "",
+   "leadHint": "{cream:Togekiss} e {blue:Blastoise}",
+   "steps": [
+    {
+     "id": "a0",
+     "kind": "action",
+     "text": "GRANVOCE + ZAMPILLO"
+    }
+   ],
+   "branch": null
+  },
+  "fortree": {
+   "id": "fortree",
+   "title": "",
+   "leadHint": "{rock:Aerodactyl} e {ice:Vanilluxe}",
+   "steps": [
+    {
+     "id": "a0",
+     "kind": "action",
+     "text": "FRANA + BORA"
+    }
+   ],
+   "branch": {
+    "kind": "choice",
+    "options": [
+     {
+      "label": "vs PELIPPER/ALTARIA:",
+      "nodeId": "fortree_pelipper"
+     }
+    ]
+   },
+   "notesAfter": [
+    {
+     "id": "n1",
+     "kind": "note",
+     "text": "Tempo: restano ~51 min dopo questa palestra"
+    },
+    {
+     "id": "n2",
+     "kind": "note",
+     "text": "CURATI e vai a KANTO"
+    }
+   ]
+  },
+  "fortree_pelipper": {
+   "id": "fortree_pelipper",
+   "title": "",
+   "steps": [
+    {
+     "id": "s0",
+     "kind": "setup",
+     "text": "Lead con Pelipper o Altaria"
+    },
+    {
+     "id": "a0",
+     "kind": "action",
+     "text": "FRANA + VENTOGELATO"
+    },
+    {
+     "id": "n2",
+     "kind": "note",
+     "text": "CURATI e vai a KANTO"
+    }
+   ],
+   "branch": null
+  }
+ }
+}

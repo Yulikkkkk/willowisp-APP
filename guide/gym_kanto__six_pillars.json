@@ -1,0 +1,253 @@
+{
+ "id": "gym_kanto",
+ "title": "Palestre — Kanto",
+ "groupPrompt": "Scegli la palestra:",
+ "groups": [
+  {
+   "name": "Aranciopoli",
+   "portrait": "ltsurge",
+   "entries": [
+    {
+     "label": "Aranciopoli",
+     "nodeId": "vermillion",
+     "portrait": "ltsurge"
+    }
+   ]
+  },
+  {
+   "name": "Isola Cannella",
+   "portrait": "blaine",
+   "entries": [
+    {
+     "label": "Isola Cannella",
+     "nodeId": "cinnabar",
+     "portrait": "blaine"
+    }
+   ]
+  },
+  {
+   "name": "Azzurropoli",
+   "portrait": "erika",
+   "entries": [
+    {
+     "label": "Azzurropoli",
+     "nodeId": "celadon",
+     "portrait": "erika"
+    }
+   ]
+  },
+  {
+   "name": "Zafferanopoli",
+   "portrait": "sabrina",
+   "entries": [
+    {
+     "label": "Zafferanopoli",
+     "nodeId": "saffron",
+     "portrait": "sabrina"
+    }
+   ]
+  }
+ ],
+ "nodes": {
+  "vermillion": {
+   "id": "vermillion",
+   "title": "",
+   "leadHint": "{red:Typhlosion} e {blue:Garchomp}",
+   "steps": [
+    {
+     "id": "a0",
+     "kind": "action",
+     "text": "ERUZIONE + DRAGARTIGLI"
+    }
+   ],
+   "branch": {
+    "kind": "choice",
+    "options": [
+     {
+      "label": "vs POLITOED:",
+      "nodeId": "vermillion_politoed"
+     }
+    ]
+   }
+  },
+  "vermillion_politoed": {
+   "id": "vermillion_politoed",
+   "title": "",
+   "steps": [
+    {
+     "id": "a0",
+     "kind": "action",
+     "text": "ERUZIONE + TERREMOTO"
+    },
+    {
+     "id": "a1",
+     "kind": "action",
+     "text": "BORA + TERREMOTO"
+    },
+    {
+     "id": "nt",
+     "kind": "note",
+     "text": "vs POLITOED:: CURATI!!!"
+    }
+   ],
+   "branch": null
+  },
+  "cinnabar": {
+   "id": "cinnabar",
+   "title": "",
+   "leadHint": "{blue:Blastoise} e {purple:Weezing}",
+   "steps": [],
+   "branch": {
+    "kind": "choice",
+    "options": [
+     {
+      "label": "vs ARCANINE/CHARIZARD/TYPHLOSION:",
+      "nodeId": "cinnabar_arcanine"
+     },
+     {
+      "label": "vs FLAREON:",
+      "nodeId": "cinnabar_flareon"
+     },
+     {
+      "label": "vs MOLTRES:",
+      "nodeId": "cinnabar_moltres"
+     }
+    ]
+   }
+  },
+  "cinnabar_arcanine": {
+   "id": "cinnabar_arcanine",
+   "title": "",
+   "steps": [
+    {
+     "id": "a0",
+     "kind": "action",
+     "text": "Turno 1: ZAMPILLO + cambia {purple:Weezing} con {ice:Vanilluxe}"
+    },
+    {
+     "id": "a1",
+     "kind": "action",
+     "text": "Turno 2: ZAMPILLO + BORA"
+    }
+   ],
+   "branch": null
+  },
+  "cinnabar_flareon": {
+   "id": "cinnabar_flareon",
+   "title": "",
+   "steps": [
+    {
+     "id": "a0",
+     "kind": "action",
+     "text": "ZAMPILLO + PIOGGIADANZA"
+    }
+   ],
+   "branch": null
+  },
+  "cinnabar_moltres": {
+   "id": "cinnabar_moltres",
+   "title": "",
+   "steps": [
+    {
+     "id": "a0",
+     "kind": "action",
+     "text": "Turno 1: ZAMPILLO + GARANZIA"
+    },
+    {
+     "id": "a1",
+     "kind": "action",
+     "text": "Turno 2: usa GARANZIA su **Blissey**"
+    }
+   ],
+   "branch": null
+  },
+  "celadon": {
+   "id": "celadon",
+   "title": "",
+   "leadHint": "{blue:Blastoise} e {purple:Weezing}",
+   "steps": [
+    {
+     "id": "a0",
+     "kind": "action",
+     "text": "Turno 1: ZAMPILLO + ESPLOSIONE"
+    },
+    {
+     "id": "a1",
+     "kind": "action",
+     "text": "Turno 2: ERUZIONE + GRANVOCE"
+    }
+   ],
+   "branch": {
+    "kind": "choice",
+    "options": [
+     {
+      "label": "vs VICTREEBEL:",
+      "nodeId": "celadon_victreebel"
+     }
+    ]
+   }
+  },
+  "celadon_victreebel": {
+   "id": "celadon_victreebel",
+   "title": "",
+   "steps": [
+    {
+     "id": "a0",
+     "kind": "action",
+     "text": "Continua con ERUZIONE + DRAGARTIGLI"
+    }
+   ],
+   "branch": null
+  },
+  "saffron": {
+   "id": "saffron",
+   "title": "",
+   "leadHint": "{red:Typhlosion} e {blue:Garchomp}",
+   "steps": [
+    {
+     "id": "a0",
+     "kind": "action",
+     "text": "ERUZIONE + DRAGARTIGLI"
+    }
+   ],
+   "branch": {
+    "kind": "choice",
+    "options": [
+     {
+      "label": "vs ESPEON/WOBBUFFET:",
+      "nodeId": "saffron_espeon"
+     }
+    ]
+   },
+   "notesAfter": [
+    {
+     "id": "nt",
+     "kind": "note",
+     "text": "CURATI A ARANCIOPOLI E VAI A HOENN!"
+    }
+   ]
+  },
+  "saffron_espeon": {
+   "id": "saffron_espeon",
+   "title": "",
+   "steps": [
+    {
+     "id": "a0",
+     "kind": "action",
+     "text": "Turno 1: ERUZIONE + TERREMOTO"
+    },
+    {
+     "id": "a1",
+     "kind": "action",
+     "text": "Turno 2: GRANVOCE + TERREMOTO"
+    },
+    {
+     "id": "nt",
+     "kind": "note",
+     "text": "CURATI A ARANCIOPOLI E VAI A HOENN!"
+    }
+   ],
+   "branch": null
+  }
+ }
+}

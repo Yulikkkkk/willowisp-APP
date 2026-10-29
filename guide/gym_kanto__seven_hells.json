@@ -1,0 +1,179 @@
+{
+ "id": "gym_kanto",
+ "title": "Palestre — Kanto",
+ "groupPrompt": "Scegli la palestra:",
+ "groups": [
+  {
+   "name": "Aranciopoli",
+   "portrait": "ltsurge",
+   "entries": [
+    {
+     "label": "Aranciopoli",
+     "nodeId": "vermillion",
+     "portrait": "ltsurge"
+    }
+   ]
+  },
+  {
+   "name": "Isola Cannella",
+   "portrait": "blaine",
+   "entries": [
+    {
+     "label": "Isola Cannella",
+     "nodeId": "cinnabar",
+     "portrait": "blaine"
+    }
+   ]
+  },
+  {
+   "name": "Plumbeopoli",
+   "portrait": "brock",
+   "entries": [
+    {
+     "label": "Plumbeopoli",
+     "nodeId": "pewter",
+     "portrait": "brock"
+    }
+   ]
+  },
+  {
+   "name": "Zafferanopoli",
+   "portrait": "sabrina",
+   "entries": [
+    {
+     "label": "Zafferanopoli",
+     "nodeId": "saffron",
+     "portrait": "sabrina"
+    }
+   ]
+  },
+  {
+   "name": "Fucsiapoli",
+   "portrait": "koga",
+   "entries": [
+    {
+     "label": "Fucsiapoli",
+     "nodeId": "fuchsia",
+     "portrait": "koga"
+    }
+   ]
+  }
+ ],
+ "nodes": {
+  "vermillion": {
+   "id": "vermillion",
+   "title": "",
+   "leadHint": "{rock:Aerodactyl} e {steel:Excadrill}",
+   "steps": [
+    {
+     "id": "a0",
+     "kind": "action",
+     "text": "FRANA + TERREMOTO"
+    }
+   ],
+   "branch": null
+  },
+  "cinnabar": {
+   "id": "cinnabar",
+   "title": "",
+   "leadHint": "{blue:Blastoise}",
+   "steps": [
+    {
+     "id": "s0",
+     "kind": "setup",
+     "text": "Inizia con {blue:Blastoise} e chiunque altro"
+    },
+    {
+     "id": "a0",
+     "kind": "action",
+     "text": "Turno 1: ci sarà il sole → ZAMPILLO + cambia l'altro Pokémon con {ice:Vanilluxe}"
+    },
+    {
+     "id": "a1",
+     "kind": "action",
+     "text": "Poi: ZAMPILLO + BORA"
+    }
+   ],
+   "branch": {
+    "kind": "choice",
+    "options": [
+     {
+      "label": "Se BLISSEY è in campo:",
+      "nodeId": "cinnabar_blissey"
+     }
+    ]
+   }
+  },
+  "cinnabar_blissey": {
+   "id": "cinnabar_blissey",
+   "title": "",
+   "steps": [
+    {
+     "id": "a0",
+     "kind": "action",
+     "text": "Cambia entrambi i lead con {rock:Aerodactyl} + {steel:Excadrill}"
+    },
+    {
+     "id": "a1",
+     "kind": "action",
+     "text": "FRANA + TERREMOTO"
+    }
+   ],
+   "branch": null
+  },
+  "pewter": {
+   "id": "pewter",
+   "title": "",
+   "leadHint": "{rock:Aerodactyl} e {steel:Excadrill}",
+   "steps": [
+    {
+     "id": "a0",
+     "kind": "action",
+     "text": "FRANA + TERREMOTO"
+    }
+   ],
+   "branch": null
+  },
+  "saffron": {
+   "id": "saffron",
+   "title": "",
+   "leadHint": "{rock:Aerodactyl} e {steel:Excadrill}",
+   "steps": [
+    {
+     "id": "a0",
+     "kind": "action",
+     "text": "FRANA + TERREMOTO"
+    }
+   ],
+   "branch": null
+  },
+  "fuchsia": {
+   "id": "fuchsia",
+   "title": "",
+   "leadHint": "{rock:Aerodactyl} e {red:Typhlosion}",
+   "steps": [
+    {
+     "id": "a0",
+     "kind": "action",
+     "text": "FRANA + ERUZIONE"
+    },
+    {
+     "id": "a1",
+     "kind": "action",
+     "text": "Se {steel:Excadrill} entra per Cartelrosso: usa {@Excadrill:FRANA} (non TERREMOTO, altrimenti manda KO Typhlosion)"
+    },
+    {
+     "id": "n1",
+     "kind": "note",
+     "text": "Tempo: restano ~39 min dopo questa palestra"
+    },
+    {
+     "id": "n2",
+     "kind": "note",
+     "text": "CURATI e vai a SINNOH"
+    }
+   ],
+   "branch": null
+  }
+ }
+}

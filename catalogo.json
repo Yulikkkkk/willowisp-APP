@@ -1,0 +1,1382 @@
+{
+ "elite4": [
+  {
+   "id": "dingxianyou",
+   "nome": "Dingxianyou",
+   "icona": "volcarona",
+   "pokemon": [
+    "Chansey",
+    "Slowbro",
+    "Politoed",
+    "Gengar",
+    "Poliwrath",
+    "Volcarona"
+   ],
+   "pokepaste": "https://pokepast.es/e356ee22f26cf6dc",
+   "codice": "926ABB2E80F357E7B0ACD7AF56CD6BF9",
+   "fonti": null,
+   "guide": [
+    {
+     "regione": "kanto",
+     "guida": "e4_kanto__dingxianyou",
+     "gruppi": [
+      {
+       "nome": "Lorelei",
+       "ritratto": "lorelei"
+      },
+      {
+       "nome": "Bruno",
+       "ritratto": "bruno"
+      },
+      {
+       "nome": "Agatha",
+       "ritratto": "agatha"
+      },
+      {
+       "nome": "Lance",
+       "ritratto": "lance"
+      },
+      {
+       "nome": "Blu",
+       "ritratto": "gary"
+      }
+     ]
+    },
+    {
+     "regione": "hoenn",
+     "guida": "e4_hoenn__dingxianyou",
+     "gruppi": [
+      {
+       "nome": "Fosco",
+       "ritratto": "sidney"
+      },
+      {
+       "nome": "Ester",
+       "ritratto": "phoebe"
+      },
+      {
+       "nome": "Frida",
+       "ritratto": "glacia"
+      },
+      {
+       "nome": "Drake",
+       "ritratto": "drake"
+      },
+      {
+       "nome": "Adriano",
+       "ritratto": "wallace"
+      }
+     ]
+    },
+    {
+     "regione": "unova",
+     "guida": "e4_unova__dingxianyou",
+     "gruppi": [
+      {
+       "nome": "Antemia",
+       "ritratto": "shauntal"
+      },
+      {
+       "nome": "Mirton",
+       "ritratto": "grimsley"
+      },
+      {
+       "nome": "Catlina",
+       "ritratto": "caitlin"
+      },
+      {
+       "nome": "Marzio",
+       "ritratto": "marshal"
+      },
+      {
+       "nome": "Nardo",
+       "ritratto": "alder"
+      }
+     ]
+    },
+    {
+     "regione": "sinnoh",
+     "guida": "e4_sinnoh__dingxianyou",
+     "gruppi": [
+      {
+       "nome": "Aaron",
+       "ritratto": "aaron"
+      },
+      {
+       "nome": "Terrie",
+       "ritratto": "bertha"
+      },
+      {
+       "nome": "Vulcano",
+       "ritratto": "flint"
+      },
+      {
+       "nome": "Luciano",
+       "ritratto": "lucian"
+      },
+      {
+       "nome": "Camilla",
+       "ritratto": "cynthia"
+      }
+     ]
+    },
+    {
+     "regione": "johto",
+     "guida": "e4_johto__dingxianyou",
+     "gruppi": [
+      {
+       "nome": "Pino",
+       "ritratto": "will"
+      },
+      {
+       "nome": "Koga",
+       "ritratto": "koga"
+      },
+      {
+       "nome": "Bruno",
+       "ritratto": "bruno"
+      },
+      {
+       "nome": "Karen",
+       "ritratto": "karen"
+      },
+      {
+       "nome": "Lance",
+       "ritratto": "lance"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "shadow_scale",
+   "nome": "Shadow Scale",
+   "icona": "dragonite",
+   "pokemon": [
+    "Chansey",
+    "Heatran",
+    "Gengar",
+    "Scrafty",
+    "Dragonite",
+    "Toxicroak"
+   ],
+   "pokepaste": "https://pokepast.es/fd3af5008999ab56",
+   "codice": "ABBBD90F8429CB9D0F0A43BC8383BD40",
+   "fonti": [
+    "https://pokepast.es/fd3af5008999ab56"
+   ],
+   "guide": [
+    {
+     "regione": "kanto",
+     "guida": "e4_kanto__shadow_scale",
+     "gruppi": [
+      {
+       "nome": "Lorelei",
+       "ritratto": "lorelei"
+      },
+      {
+       "nome": "Bruno",
+       "ritratto": "bruno"
+      },
+      {
+       "nome": "Agatha",
+       "ritratto": "agatha"
+      },
+      {
+       "nome": "Lance",
+       "ritratto": "lance"
+      },
+      {
+       "nome": "Blu",
+       "ritratto": "gary"
+      }
+     ]
+    },
+    {
+     "regione": "hoenn",
+     "guida": "e4_hoenn__shadow_scale",
+     "gruppi": [
+      {
+       "nome": "Fosco",
+       "ritratto": "sidney"
+      },
+      {
+       "nome": "Ester",
+       "ritratto": "phoebe"
+      },
+      {
+       "nome": "Frida",
+       "ritratto": "glacia"
+      },
+      {
+       "nome": "Drake",
+       "ritratto": "drake"
+      },
+      {
+       "nome": "Adriano",
+       "ritratto": "wallace"
+      }
+     ]
+    },
+    {
+     "regione": "unova",
+     "guida": "e4_unova__shadow_scale",
+     "gruppi": [
+      {
+       "nome": "Antemia",
+       "ritratto": "shauntal"
+      },
+      {
+       "nome": "Mirton",
+       "ritratto": "grimsley"
+      },
+      {
+       "nome": "Catlina",
+       "ritratto": "caitlin"
+      },
+      {
+       "nome": "Marzio",
+       "ritratto": "marshal"
+      },
+      {
+       "nome": "Nardo",
+       "ritratto": "alder"
+      }
+     ]
+    },
+    {
+     "regione": "sinnoh",
+     "guida": "e4_sinnoh__shadow_scale",
+     "gruppi": [
+      {
+       "nome": "Aaron",
+       "ritratto": "aaron"
+      },
+      {
+       "nome": "Terrie",
+       "ritratto": "bertha"
+      },
+      {
+       "nome": "Vulcano",
+       "ritratto": "flint"
+      },
+      {
+       "nome": "Luciano",
+       "ritratto": "lucian"
+      },
+      {
+       "nome": "Camilla",
+       "ritratto": "cynthia"
+      }
+     ]
+    },
+    {
+     "regione": "johto",
+     "guida": "e4_johto__shadow_scale",
+     "gruppi": [
+      {
+       "nome": "Pino",
+       "ritratto": "will"
+      },
+      {
+       "nome": "Koga",
+       "ritratto": "koga"
+      },
+      {
+       "nome": "Bruno",
+       "ritratto": "bruno"
+      },
+      {
+       "nome": "Karen",
+       "ritratto": "karen"
+      },
+      {
+       "nome": "Lance",
+       "ritratto": "lance"
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "palestre": [
+  {
+   "id": "six_pillars",
+   "nome": "6 Pillars",
+   "gruppo": null,
+   "variante": null,
+   "icona": "typhlosion",
+   "pokemon": [
+    "Typhlosion",
+    "Blastoise",
+    "Togekiss",
+    "Garchomp",
+    "Weezing",
+    "Vanilluxe"
+   ],
+   "pokepaste": "https://pokepast.es/f00df8948e58939c",
+   "fonti": [
+    "https://pokepast.es/f00df8948e58939c",
+    "https://docs.google.com/document/d/1XnFfsSVh1x5sEBLzvkletNfBuKY5ymSL_UHKNjoDaeE/edit?pli=1&tab=t.0"
+   ],
+   "guide": [
+    {
+     "regione": "kanto",
+     "guida": "gym_kanto__six_pillars",
+     "gruppi": [
+      {
+       "nome": "Aranciopoli",
+       "ritratto": "ltsurge"
+      },
+      {
+       "nome": "Isola Cannella",
+       "ritratto": "blaine"
+      },
+      {
+       "nome": "Azzurropoli",
+       "ritratto": "erika"
+      },
+      {
+       "nome": "Zafferanopoli",
+       "ritratto": "sabrina"
+      }
+     ]
+    },
+    {
+     "regione": "hoenn",
+     "guida": "gym_hoenn__six_pillars",
+     "gruppi": [
+      {
+       "nome": "Cuordilava",
+       "ritratto": "flannery"
+      },
+      {
+       "nome": "Bluruvia",
+       "ritratto": "brawly"
+      },
+      {
+       "nome": "Forestopoli",
+       "ritratto": "winona"
+      },
+      {
+       "nome": "Ciclamipoli",
+       "ritratto": "wattson"
+      },
+      {
+       "nome": "Ferrugipoli",
+       "ritratto": "roxanne"
+      }
+     ]
+    },
+    {
+     "regione": "sinnoh",
+     "guida": "gym_sinnoh__six_pillars",
+     "gruppi": [
+      {
+       "nome": "Pratopoli",
+       "ritratto": "crasherwake"
+      },
+      {
+       "nome": "Evopoli",
+       "ritratto": "gardenia"
+      },
+      {
+       "nome": "Rupepoli",
+       "ritratto": "maylene"
+      },
+      {
+       "nome": "Mineropoli",
+       "ritratto": "roark"
+      }
+     ]
+    },
+    {
+     "regione": "johto",
+     "guida": "gym_johto__six_pillars",
+     "gruppi": [
+      {
+       "nome": "Violapoli",
+       "ritratto": "falkner"
+      },
+      {
+       "nome": "Ebanopoli",
+       "ritratto": "clair"
+      },
+      {
+       "nome": "Fiorlisopoli",
+       "ritratto": "chuck"
+      },
+      {
+       "nome": "Fiordoropoli",
+       "ritratto": "whitney"
+      },
+      {
+       "nome": "Olivinopoli",
+       "ritratto": "jasmine"
+      },
+      {
+       "nome": "Azalina",
+       "ritratto": "bugsy"
+      },
+      {
+       "nome": "Mogania",
+       "ritratto": "pryce"
+      }
+     ]
+    },
+    {
+     "regione": "unova",
+     "guida": "gym_unova__six_pillars",
+     "gruppi": [
+      {
+       "nome": "Austropoli",
+       "ritratto": "burgh"
+      },
+      {
+       "nome": "Levantopoli · Chicco",
+       "ritratto": "chili"
+      },
+      {
+       "nome": "Levantopoli · Spighetto",
+       "ritratto": "cilan"
+      },
+      {
+       "nome": "Levantopoli · Maisello",
+       "ritratto": "cress"
+      },
+      {
+       "nome": "Sciroccopoli",
+       "ritratto": "elesa"
+      },
+      {
+       "nome": "Ponentopoli",
+       "ritratto": "skyla"
+      },
+      {
+       "nome": "Boreduopoli",
+       "ritratto": "drayden"
+      },
+      {
+       "nome": "Libecciopoli",
+       "ritratto": "clay"
+      },
+      {
+       "nome": "Zefiropoli",
+       "ritratto": "lenora"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "seven_hells",
+   "nome": "7 Hells (Multi-Devices)",
+   "gruppo": "7 Hells",
+   "variante": "Multi-Devices",
+   "icona": "aerodactyl",
+   "pokemon": [
+    "Aerodactyl",
+    "Excadrill",
+    "Blastoise",
+    "Typhlosion",
+    "Togekiss",
+    "Vanilluxe"
+   ],
+   "pokepaste": "https://pokepast.es/08b181627204bba0",
+   "fonti": [
+    "https://pokepast.es/08b181627204bba0",
+    "https://docs.google.com/document/d/14vrMW-L8blZOxYpGTrRUswsCsuwybWR00Kr1dPmxpz0/edit?tab=t.0"
+   ],
+   "guide": [
+    {
+     "regione": "hoenn",
+     "guida": "gym_hoenn__seven_hells",
+     "gruppi": [
+      {
+       "nome": "Cuordilava",
+       "ritratto": "flannery"
+      },
+      {
+       "nome": "Ciclamipoli",
+       "ritratto": "wattson"
+      },
+      {
+       "nome": "Ferrugipoli",
+       "ritratto": "roxanne"
+      },
+      {
+       "nome": "Bluruvia",
+       "ritratto": "brawly"
+      },
+      {
+       "nome": "Forestopoli",
+       "ritratto": "winona"
+      }
+     ]
+    },
+    {
+     "regione": "kanto",
+     "guida": "gym_kanto__seven_hells",
+     "gruppi": [
+      {
+       "nome": "Aranciopoli",
+       "ritratto": "ltsurge"
+      },
+      {
+       "nome": "Isola Cannella",
+       "ritratto": "blaine"
+      },
+      {
+       "nome": "Plumbeopoli",
+       "ritratto": "brock"
+      },
+      {
+       "nome": "Zafferanopoli",
+       "ritratto": "sabrina"
+      },
+      {
+       "nome": "Fucsiapoli",
+       "ritratto": "koga"
+      }
+     ]
+    },
+    {
+     "regione": "sinnoh",
+     "guida": "gym_sinnoh__seven_hells",
+     "gruppi": [
+      {
+       "nome": "Rupepoli",
+       "ritratto": "maylene"
+      },
+      {
+       "nome": "Evopoli",
+       "ritratto": "gardenia"
+      },
+      {
+       "nome": "Mineropoli",
+       "ritratto": "roark"
+      },
+      {
+       "nome": "Arenipoli",
+       "ritratto": "volkner"
+      }
+     ]
+    },
+    {
+     "regione": "unova",
+     "guida": "gym_unova__seven_hells",
+     "gruppi": [
+      {
+       "nome": "Austropoli",
+       "ritratto": "burgh"
+      },
+      {
+       "nome": "Levantopoli · Chicco",
+       "ritratto": "chili"
+      },
+      {
+       "nome": "Levantopoli · Spighetto",
+       "ritratto": "cilan"
+      },
+      {
+       "nome": "Levantopoli · Maisello",
+       "ritratto": "cress"
+      },
+      {
+       "nome": "Boreduopoli",
+       "ritratto": "drayden"
+      },
+      {
+       "nome": "Mistralopoli",
+       "ritratto": "brycen"
+      },
+      {
+       "nome": "Ponentopoli",
+       "ritratto": "skyla"
+      },
+      {
+       "nome": "Sciroccopoli",
+       "ritratto": "elesa"
+      }
+     ]
+    },
+    {
+     "regione": "johto",
+     "guida": "gym_johto__seven_hells",
+     "gruppi": [
+      {
+       "nome": "Fiordoropoli",
+       "ritratto": "whitney"
+      },
+      {
+       "nome": "Azalina",
+       "ritratto": "bugsy"
+      },
+      {
+       "nome": "Violapoli",
+       "ritratto": "falkner"
+      },
+      {
+       "nome": "Mogania",
+       "ritratto": "pryce"
+      },
+      {
+       "nome": "Fiorlisopoli",
+       "ritratto": "chuck"
+      },
+      {
+       "nome": "Olivinopoli",
+       "ritratto": "jasmine"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "lucky_girl",
+   "nome": "7 Hells (Lucky Girl)",
+   "gruppo": "7 Hells",
+   "variante": "Lucky Girl",
+   "icona": "meloetta",
+   "pokemon": [
+    "Aerodactyl",
+    "Blastoise",
+    "Typhlosion",
+    "Meloetta",
+    "Vanilluxe",
+    "Excadrill"
+   ],
+   "pokepaste": "https://pokepast.es/1c5d9427775213d5",
+   "fonti": [
+    "https://pokepast.es/1c5d9427775213d5",
+    "https://docs.google.com/document/d/1PINJU34XcRW0hsQ5U9TPkbihCMZFkclspFo4HFHu9XE/edit?tab=t.0#heading=h.pgvz79xqi64"
+   ],
+   "guide": [
+    {
+     "regione": "hoenn",
+     "guida": "gym_hoenn__lucky_girl",
+     "gruppi": [
+      {
+       "nome": "Cuordilava",
+       "ritratto": "flannery"
+      },
+      {
+       "nome": "Bluruvia",
+       "ritratto": "brawly"
+      },
+      {
+       "nome": "Ciclamipoli",
+       "ritratto": "wattson"
+      },
+      {
+       "nome": "Ferrugipoli",
+       "ritratto": "roxanne"
+      },
+      {
+       "nome": "Forestopoli",
+       "ritratto": "winona"
+      }
+     ]
+    },
+    {
+     "regione": "kanto",
+     "guida": "gym_kanto__lucky_girl",
+     "gruppi": [
+      {
+       "nome": "Aranciopoli",
+       "ritratto": "ltsurge"
+      },
+      {
+       "nome": "Isola Cannella",
+       "ritratto": "blaine"
+      },
+      {
+       "nome": "Plumbeopoli",
+       "ritratto": "brock"
+      },
+      {
+       "nome": "Zafferanopoli",
+       "ritratto": "sabrina"
+      },
+      {
+       "nome": "Azzurropoli",
+       "ritratto": "erika"
+      },
+      {
+       "nome": "Fucsiapoli",
+       "ritratto": "koga"
+      }
+     ]
+    },
+    {
+     "regione": "sinnoh",
+     "guida": "gym_sinnoh__lucky_girl",
+     "gruppi": [
+      {
+       "nome": "Pratopoli",
+       "ritratto": "crasherwake"
+      },
+      {
+       "nome": "Rupepoli",
+       "ritratto": "maylene"
+      },
+      {
+       "nome": "Evopoli",
+       "ritratto": "gardenia"
+      },
+      {
+       "nome": "Mineropoli",
+       "ritratto": "roark"
+      },
+      {
+       "nome": "Arenipoli",
+       "ritratto": "volkner"
+      }
+     ]
+    },
+    {
+     "regione": "unova",
+     "guida": "gym_unova__lucky_girl",
+     "gruppi": [
+      {
+       "nome": "Austropoli",
+       "ritratto": "burgh"
+      },
+      {
+       "nome": "Levantopoli · Chicco",
+       "ritratto": "chili"
+      },
+      {
+       "nome": "Levantopoli · Spighetto",
+       "ritratto": "cilan"
+      },
+      {
+       "nome": "Levantopoli · Maisello",
+       "ritratto": "cress"
+      },
+      {
+       "nome": "Boreduopoli",
+       "ritratto": "drayden"
+      },
+      {
+       "nome": "Mistralopoli",
+       "ritratto": "brycen"
+      },
+      {
+       "nome": "Ponentopoli",
+       "ritratto": "skyla"
+      },
+      {
+       "nome": "Sciroccopoli",
+       "ritratto": "elesa"
+      }
+     ]
+    },
+    {
+     "regione": "johto",
+     "guida": "gym_johto__lucky_girl",
+     "gruppi": [
+      {
+       "nome": "Fiordoropoli",
+       "ritratto": "whitney"
+      },
+      {
+       "nome": "Azalina",
+       "ritratto": "bugsy"
+      },
+      {
+       "nome": "Violapoli",
+       "ritratto": "falkner"
+      },
+      {
+       "nome": "Mogania",
+       "ritratto": "pryce"
+      },
+      {
+       "nome": "Fiorlisopoli",
+       "ritratto": "chuck"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "prehistoric_5",
+   "nome": "Prehistoric 5",
+   "gruppo": null,
+   "variante": null,
+   "icona": "archeops",
+   "pokemon": [
+    "Typhlosion",
+    "Heatran",
+    "Blastoise",
+    "Archeops",
+    "Torkoal"
+   ],
+   "pokepaste": "https://pokepast.es/61837e2f18d99656",
+   "fonti": [
+    "https://pokepast.es/61837e2f18d99656",
+    "https://docs.google.com/document/d/1u1StjaIvNBfTbBLCFejGAQvmSXaZJoXukfZ_Y9fMuoU/edit?tab=t.0"
+   ],
+   "guide": [
+    {
+     "regione": "hoenn",
+     "guida": "gym_hoenn__prehistoric_5",
+     "gruppi": [
+      {
+       "nome": "Cuordilava",
+       "ritratto": "flannery"
+      },
+      {
+       "nome": "Ciclamipoli",
+       "ritratto": "wattson"
+      },
+      {
+       "nome": "Forestopoli",
+       "ritratto": "winona"
+      },
+      {
+       "nome": "Bluruvia",
+       "ritratto": "brawly"
+      },
+      {
+       "nome": "Petalipoli",
+       "ritratto": "norman"
+      }
+     ]
+    },
+    {
+     "regione": "unova",
+     "guida": "gym_unova__prehistoric_5",
+     "gruppi": [
+      {
+       "nome": "Austropoli",
+       "ritratto": "burgh"
+      },
+      {
+       "nome": "Sciroccopoli",
+       "ritratto": "elesa"
+      },
+      {
+       "nome": "Libecciopoli",
+       "ritratto": "clay"
+      },
+      {
+       "nome": "Levantopoli · Chicco",
+       "ritratto": "chili"
+      },
+      {
+       "nome": "Levantopoli · Spighetto",
+       "ritratto": "cilan"
+      },
+      {
+       "nome": "Levantopoli · Maisello",
+       "ritratto": "cress"
+      },
+      {
+       "nome": "Ponentopoli",
+       "ritratto": "skyla"
+      },
+      {
+       "nome": "Mistralopoli",
+       "ritratto": "brycen"
+      },
+      {
+       "nome": "Boreduopoli",
+       "ritratto": "drayden"
+      }
+     ]
+    },
+    {
+     "regione": "johto",
+     "guida": "gym_johto__prehistoric_5",
+     "gruppi": [
+      {
+       "nome": "Violapoli",
+       "ritratto": "falkner"
+      },
+      {
+       "nome": "Mogania",
+       "ritratto": "pryce"
+      },
+      {
+       "nome": "Fiordoropoli",
+       "ritratto": "whitney"
+      },
+      {
+       "nome": "Azalina",
+       "ritratto": "bugsy"
+      },
+      {
+       "nome": "Olivinopoli",
+       "ritratto": "jasmine"
+      },
+      {
+       "nome": "Fiorlisopoli",
+       "ritratto": "chuck"
+      }
+     ]
+    },
+    {
+     "regione": "sinnoh",
+     "guida": "gym_sinnoh__prehistoric_5",
+     "gruppi": [
+      {
+       "nome": "Rupepoli",
+       "ritratto": "maylene"
+      },
+      {
+       "nome": "Evopoli",
+       "ritratto": "gardenia"
+      },
+      {
+       "nome": "Arenipoli",
+       "ritratto": "volkner"
+      },
+      {
+       "nome": "Pratopoli",
+       "ritratto": "crasherwake"
+      }
+     ]
+    },
+    {
+     "regione": "kanto",
+     "guida": "gym_kanto__prehistoric_5",
+     "gruppi": [
+      {
+       "nome": "Aranciopoli",
+       "ritratto": "ltsurge"
+      },
+      {
+       "nome": "Plumbeopoli",
+       "ritratto": "brock"
+      },
+      {
+       "nome": "Celestopoli",
+       "ritratto": "misty"
+      },
+      {
+       "nome": "Azzurropoli",
+       "ritratto": "erika"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "stellar_dance",
+   "nome": "Stellar Dance",
+   "gruppo": null,
+   "variante": null,
+   "icona": "meloetta",
+   "pokemon": [
+    "Vanilluxe",
+    "Blastoise",
+    "Heatran",
+    "Meloetta",
+    "Typhlosion",
+    "Weezing"
+   ],
+   "pokepaste": "https://pokepast.es/981af348541f712e",
+   "fonti": [
+    "https://pokepast.es/981af348541f712e",
+    "https://docs.google.com/document/d/1KHYxs7DhZQmLlCbk0azVLH3kGW-9HU9fYNNGtiP0Ml4/edit?tab=t.hz27vyajc988"
+   ],
+   "guide": [
+    {
+     "regione": "hoenn",
+     "guida": "gym_hoenn__stellar_dance",
+     "gruppi": [
+      {
+       "nome": "Cuordilava",
+       "ritratto": "flannery"
+      },
+      {
+       "nome": "Ciclamipoli",
+       "ritratto": "wattson"
+      },
+      {
+       "nome": "Bluruvia",
+       "ritratto": "brawly"
+      },
+      {
+       "nome": "Ferrugipoli",
+       "ritratto": "roxanne"
+      },
+      {
+       "nome": "Petalipoli",
+       "ritratto": "norman"
+      },
+      {
+       "nome": "Forestopoli",
+       "ritratto": "winona"
+      }
+     ]
+    },
+    {
+     "regione": "unova",
+     "guida": "gym_unova__stellar_dance",
+     "gruppi": [
+      {
+       "nome": "Austropoli",
+       "ritratto": "burgh"
+      },
+      {
+       "nome": "Sciroccopoli",
+       "ritratto": "elesa"
+      },
+      {
+       "nome": "Libecciopoli",
+       "ritratto": "clay"
+      },
+      {
+       "nome": "Ponentopoli",
+       "ritratto": "skyla"
+      },
+      {
+       "nome": "Mistralopoli",
+       "ritratto": "brycen"
+      },
+      {
+       "nome": "Levantopoli · Chicco",
+       "ritratto": "chili"
+      },
+      {
+       "nome": "Levantopoli · Spighetto",
+       "ritratto": "cilan"
+      },
+      {
+       "nome": "Levantopoli · Maisello",
+       "ritratto": "cress"
+      },
+      {
+       "nome": "Zefiropoli",
+       "ritratto": "lenora"
+      },
+      {
+       "nome": "Boreduopoli",
+       "ritratto": "drayden"
+      }
+     ]
+    },
+    {
+     "regione": "kanto",
+     "guida": "gym_kanto__stellar_dance",
+     "gruppi": [
+      {
+       "nome": "Aranciopoli",
+       "ritratto": "ltsurge"
+      },
+      {
+       "nome": "Zafferanopoli",
+       "ritratto": "sabrina"
+      },
+      {
+       "nome": "Azzurropoli",
+       "ritratto": "erika"
+      },
+      {
+       "nome": "Fucsiapoli",
+       "ritratto": "koga"
+      },
+      {
+       "nome": "Plumbeopoli",
+       "ritratto": "brock"
+      },
+      {
+       "nome": "Celestopoli",
+       "ritratto": "misty"
+      }
+     ]
+    },
+    {
+     "regione": "johto",
+     "guida": "gym_johto__stellar_dance",
+     "gruppi": [
+      {
+       "nome": "Olivinopoli",
+       "ritratto": "jasmine"
+      },
+      {
+       "nome": "Fiordoropoli",
+       "ritratto": "whitney"
+      },
+      {
+       "nome": "Azalina",
+       "ritratto": "bugsy"
+      },
+      {
+       "nome": "Mogania",
+       "ritratto": "pryce"
+      },
+      {
+       "nome": "Fiorlisopoli",
+       "ritratto": "chuck"
+      },
+      {
+       "nome": "Violapoli",
+       "ritratto": "falkner"
+      },
+      {
+       "nome": "Ebanopoli",
+       "ritratto": "clair"
+      }
+     ]
+    },
+    {
+     "regione": "sinnoh",
+     "guida": "gym_sinnoh__stellar_dance",
+     "gruppi": [
+      {
+       "nome": "Mineropoli",
+       "ritratto": "roark"
+      },
+      {
+       "nome": "Rupepoli",
+       "ritratto": "maylene"
+      },
+      {
+       "nome": "Arenipoli",
+       "ritratto": "volkner"
+      },
+      {
+       "nome": "Evopoli",
+       "ritratto": "gardenia"
+      },
+      {
+       "nome": "Cuoripoli",
+       "ritratto": "fantina"
+      },
+      {
+       "nome": "Pratopoli",
+       "ritratto": "crasherwake"
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "red": [
+  {
+   "id": "red",
+   "nome": "Red (dopo il nerf degli strumenti Scelta)",
+   "icona": "infernape",
+   "pokemon": [
+    "Infernape",
+    "Jolteon",
+    "Bisharp",
+    "Breloom",
+    "Weavile",
+    "Gliscor"
+   ],
+   "pokepaste": "https://pokepast.es/8a207ad044e70c5a",
+   "fonti": [
+    "https://pokepast.es/8a207ad044e70c5a",
+    "https://docs.google.com/document/d/1dXaJNGqA2xjUACgcCshcIktBlCjcZgTT839O-Q1pGoA/edit?tab=t.0#heading=h.d7a63fss3hg"
+   ],
+   "guida": "red"
+  },
+  {
+   "id": "red_colored",
+   "nome": "Red (Colorato)",
+   "icona": "blissey",
+   "pokemon": [
+    "Blissey",
+    "Honchkrow",
+    "Golduck",
+    "Breloom",
+    "Gliscor",
+    "Lapras"
+   ],
+   "pokepaste": "https://pokepast.es/433ccc371e07d52c",
+   "fonti": [
+    "https://pokepast.es/433ccc371e07d52c",
+    "https://docs.google.com/document/d/1hcpaFvBere2nWb0C61PVqteTeouoNiMMsmln3YLmFk8/edit?tab=t.5yraixkmzxy1"
+   ],
+   "guida": "red_colored"
+  },
+  {
+   "id": "red_ribbons",
+   "nome": "Red — Karu (Fiocco)",
+   "icona": "crobat",
+   "pokemon": [
+    "Crobat",
+    "Garchomp",
+    "Conkeldurr",
+    "Glaceon",
+    "Ferrothorn"
+   ],
+   "pokepaste": null,
+   "fonti": [
+    "https://docs.google.com/document/d/1s7jx7bImY0VFIcqlPa46bq7N7U5Agw5OY92Qm5s1d2w/edit"
+   ],
+   "guida": "red_ribbons"
+  }
+ ],
+ "hooh": [
+  {
+   "id": "hooh_wisp",
+   "nome": "Gilda willØwisp",
+   "icona": "chandelure",
+   "pokemon": [
+    "Chandelure",
+    "Rotom Calore",
+    "Lunatone"
+   ],
+   "pokepaste": "https://pokepast.es/acafc156d5eb4d90",
+   "fonti": [
+    "https://docs.google.com/document/d/1KJ-TMeVl6Az85e4zTgfrT9z3aDWs5o0TovrhYGKV-Vk"
+   ],
+   "guida": "hooh__wisp",
+   "gilda": true
+  },
+  {
+   "id": "allen_yatsura",
+   "nome": "Allen-Yatsura",
+   "icona": "shuckle",
+   "pokemon": [
+    "Shuckle",
+    "Rotom Calore",
+    "Ducklett"
+   ],
+   "pokepaste": "https://pokepast.es/95c7ab2b67af6a1a",
+   "fonti": [
+    "https://pokepast.es/95c7ab2b67af6a1a",
+    "https://www.youtube.com/watch?v=TR-8IkhyRJE"
+   ],
+   "guida": "hooh__allen_yatsura"
+  }
+ ],
+ "raid": [
+  {
+   "id": "heatran",
+   "boss": "Heatran",
+   "icona": "heatran",
+   "stelle": 6,
+   "luogo": "Sinnoh — Monte Ostile",
+   "strategie": [
+    {
+     "id": "heatran_octillery",
+     "nome": "Strategia Octillery",
+     "det": "Gilda willØwisp · in italiano",
+     "icona": "octillery",
+     "autori": "Traduzione e adattamento di Masongod",
+     "fonti": [
+      "https://docs.google.com/document/d/1yVEjkQpBCzHQDoTTINUm9fZ1gfFKjNoRWtVYUTPPkDQ"
+     ]
+    },
+    {
+     "id": "heatran_cloud_five",
+     "nome": "Cloud Five",
+     "det": "The Council · v0.74 · 11 turni",
+     "icona": "kingdra",
+     "autori": "Cadoiz (The Council)",
+     "fonti": [
+      "https://docs.google.com/document/d/1FCZxveUusrDXNs1IoU7bOykB8Qy3cAE52h0jT5lwOkw"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "cresselia",
+   "boss": "Cresselia",
+   "icona": "cresselia",
+   "stelle": 6,
+   "luogo": "Sinnoh — Isola Lunapiena",
+   "strategie": [
+    {
+     "id": "cresselia_three_musketeers",
+     "nome": "The Three Musketeers",
+     "det": "The Council · v2.1 · 11 turni",
+     "icona": "bisharp",
+     "autori": "Cadoiz (The Council)",
+     "fonti": [
+      "https://docs.google.com/document/d/1l8tvdnHcUmxoba-HcSqEGGRS3cKntAVs7sKlSXpJ2Zg"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "meloetta",
+   "boss": "Meloetta",
+   "icona": "meloetta",
+   "stelle": 6,
+   "luogo": "Raid leggendario",
+   "strategie": [
+    {
+     "id": "meloetta_starfall",
+     "nome": "Starfall (ottimizzata)",
+     "det": "Guida di iPhobos · 11 turni",
+     "icona": "slowbro",
+     "autori": "AYYA, MOVE, ASUS, iboki, gsboading · rivista da RogueMaster (Phoebe)",
+     "fonti": [
+      "https://drive.google.com/file/d/1Z0EYmFpaU-v12VNT249Fe1uW5NG8uin2/view"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "cobalion",
+   "boss": "Cobalion",
+   "icona": "cobalion",
+   "stelle": 6,
+   "luogo": "Unima — Guidance Chamber",
+   "strategie": [
+    {
+     "id": "cobalion_goat",
+     "nome": "GOAT of All Time",
+     "det": "The Council · 9 turni",
+     "icona": "ampharos",
+     "autori": "Jejgunz (The Council)",
+     "fonti": [
+      "https://docs.google.com/document/d/1_7yp0ggdwed19wfiPGT6ZTathfqTlBnRqgCKNGkzyUU"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "terrakion",
+   "boss": "Terrakion",
+   "icona": "terrakion",
+   "stelle": 6,
+   "luogo": "Unima — Via Vittoria",
+   "strategie": [
+    {
+     "id": "terrakion_lucid_clay",
+     "nome": "Lucid Clay",
+     "det": "The Council · 13 turni",
+     "icona": "claydol",
+     "autori": "Jejgunz, Chaz, Veldmuus, Rainer (The Council)",
+     "fonti": [
+      "https://docs.google.com/document/d/1igAP4U_x9Bkq-Mdi7CACFfW3UG6tZPgC7nPNPw27JFQ"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "virizion",
+   "boss": "Virizion",
+   "icona": "virizion",
+   "stelle": 6,
+   "luogo": "Unima — Rumination Field",
+   "strategie": [
+    {
+     "id": "virizion_bird_up",
+     "nome": "Bird Up 3.0",
+     "det": "The Council · 15 turni",
+     "icona": "staraptor",
+     "autori": "Jejgunz (The Council)",
+     "fonti": [
+      "https://docs.google.com/document/d/1qhd2Pye53d5CVbBzw4BETMieT84Cc8Pq5cpLsLLjA1Y"
+     ]
+    }
+   ]
+  }
+ ],
+ "titoli": {
+  "e4": [
+   "Superquattrp",
+   "Scegli la regione per vedere i passaggi"
+  ]
+ }
+}

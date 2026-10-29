@@ -1,0 +1,413 @@
+{
+ "id": "gym_hoenn",
+ "title": "Palestre — Hoenn",
+ "groupPrompt": "Scegli la palestra:",
+ "groups": [
+  {
+   "name": "Cuordilava",
+   "portrait": "flannery",
+   "entries": [
+    {
+     "label": "Cuordilava",
+     "nodeId": "lavaridge",
+     "portrait": "flannery"
+    }
+   ]
+  },
+  {
+   "name": "Ciclamipoli",
+   "portrait": "wattson",
+   "entries": [
+    {
+     "label": "Ciclamipoli",
+     "nodeId": "mauville",
+     "portrait": "wattson"
+    }
+   ]
+  },
+  {
+   "name": "Bluruvia",
+   "portrait": "brawly",
+   "entries": [
+    {
+     "label": "Bluruvia",
+     "nodeId": "dewford",
+     "portrait": "brawly"
+    }
+   ]
+  },
+  {
+   "name": "Ferrugipoli",
+   "portrait": "roxanne",
+   "entries": [
+    {
+     "label": "Ferrugipoli",
+     "nodeId": "rustboro",
+     "portrait": "roxanne"
+    }
+   ]
+  },
+  {
+   "name": "Petalipoli",
+   "portrait": "norman",
+   "entries": [
+    {
+     "label": "Petalipoli",
+     "nodeId": "petalburg",
+     "portrait": "norman"
+    }
+   ]
+  },
+  {
+   "name": "Forestopoli",
+   "portrait": "winona",
+   "entries": [
+    {
+     "label": "Forestopoli",
+     "nodeId": "fortree",
+     "portrait": "winona"
+    }
+   ]
+  }
+ ],
+ "nodes": {
+  "lavaridge": {
+   "id": "lavaridge",
+   "title": "",
+   "leadHint": "{#6CC8FF:Blastoise} e {#BDEFFF:Vanilluxe}",
+   "steps": [
+    {
+     "id": "s1",
+     "kind": "setup",
+     "text": "Zaino: 21 strumenti X (2 Precisione X + 1 Velocità X + il resto Att. Speciale X)"
+    },
+    {
+     "id": "s2",
+     "kind": "action",
+     "text": "{@Vanilluxe:PIOGGIADANZA} + {@Blastoise:ZAMPILLO}"
+    }
+   ],
+   "branch": {
+    "kind": "choice",
+    "options": [
+     {
+      "label": "vs HOUNDOOM:",
+      "nodeId": "lavaridge_houndoom"
+     },
+     {
+      "label": "vs ARCANINE LV 85:",
+      "nodeId": "lavaridge_arcanine"
+     }
+    ]
+   }
+  },
+  "lavaridge_houndoom": {
+   "id": "lavaridge_houndoom",
+   "title": "",
+   "steps": [
+    {
+     "id": "s1",
+     "kind": "action",
+     "text": "{@Blastoise:ZAMPILLO} + {@Vanilluxe:GRANVOCE}"
+    }
+   ],
+   "branch": null
+  },
+  "lavaridge_arcanine": {
+   "id": "lavaridge_arcanine",
+   "title": "",
+   "steps": [
+    {
+     "id": "s1",
+     "kind": "action",
+     "text": "Turno 1: {@Blastoise:ZAMPILLO} + {@Vanilluxe:PIOGGIADANZA}"
+    },
+    {
+     "id": "s2",
+     "kind": "action",
+     "text": "Turno 2: {@Blastoise:ZAMPILLO} + {#BDEFFF:X.Sp. Atk} su {#6CC8FF:Blastoise}"
+    },
+    {
+     "id": "s3",
+     "kind": "action",
+     "text": "Turno 3: {@Blastoise:ZAMPILLO} + {@Vanilluxe:PIOGGIADANZA}"
+    }
+   ],
+   "branch": null
+  },
+  "mauville": {
+   "id": "mauville",
+   "title": "",
+   "leadHint": "{#FF9A40:Heatran} e {#E58FC4:Meloetta}",
+   "steps": [
+    {
+     "id": "s1",
+     "kind": "action",
+     "text": "{@Heatran:ERUZIONE} + {@Meloetta:GRANVOCE}"
+    }
+   ],
+   "branch": null
+  },
+  "dewford": {
+   "id": "dewford",
+   "title": "",
+   "leadHint": "{#6CC8FF:Blastoise} e {#BDEFFF:Vanilluxe}",
+   "steps": [
+    {
+     "id": "s1",
+     "kind": "action",
+     "text": "{@Blastoise:ZAMPILLO} + {@Vanilluxe:BORA}"
+    }
+   ],
+   "branch": {
+    "kind": "choice",
+    "options": [
+     {
+      "label": "vs STARAPTOR + HITMONTOP:",
+      "nodeId": "dewford_staraptor"
+     }
+    ]
+   },
+   "notesAfter": [
+    {
+     "id": "n1",
+     "kind": "note",
+     "text": "CURATI (#1) o usa una Baccamela su Zampillo"
+    }
+   ]
+  },
+  "dewford_staraptor": {
+   "id": "dewford_staraptor",
+   "title": "",
+   "steps": [
+    {
+     "id": "s1",
+     "kind": "action",
+     "text": "Turno 1: {#6CC8FF:X.Sp. Atk} + {@Vanilluxe:BORA}"
+    },
+    {
+     "id": "s2",
+     "kind": "action",
+     "text": "Turno 2 / 3: {@Blastoise:ZAMPILLO} + {@Vanilluxe:BORA}"
+    },
+    {
+     "id": "s3",
+     "kind": "note",
+     "text": "CURATI (#1) o usa una Baccamela su Zampillo"
+    }
+   ],
+   "branch": null
+  },
+  "rustboro": {
+   "id": "rustboro",
+   "title": "",
+   "leadHint": "{#6CC8FF:Blastoise} e {#CDB2FF:Weezing}",
+   "steps": [
+    {
+     "id": "s1",
+     "kind": "action",
+     "text": "{@Blastoise:ZAMPILLO} + {@Weezing:GARANZIA}"
+    }
+   ],
+   "branch": null
+  },
+  "petalburg": {
+   "id": "petalburg",
+   "title": "",
+   "leadHint": "{#FF9A40:Heatran} e {#FF4A3A:Typhlosion}",
+   "steps": [
+    {
+     "id": "s1",
+     "kind": "warning",
+     "text": "Palestra facoltativa"
+    }
+   ],
+   "branch": {
+    "kind": "choice",
+    "options": [
+     {
+      "label": "vs SPINDA/BLISSEY:",
+      "nodeId": "petalburg_spinda"
+     },
+     {
+      "label": "vs CHANSEY:",
+      "nodeId": "petalburg_chansey"
+     },
+     {
+      "label": "vs KECLEON:",
+      "nodeId": "petalburg_kecleon"
+     },
+     {
+      "label": "vs STANTLER:",
+      "nodeId": "petalburg_stantler"
+     }
+    ]
+   }
+  },
+  "petalburg_spinda": {
+   "id": "petalburg_spinda",
+   "title": "",
+   "steps": [
+    {
+     "id": "s1",
+     "kind": "action",
+     "text": "{@Heatran:ERUZIONE} + {@Typhlosion:LAVASBUFFO}"
+    }
+   ],
+   "branch": null
+  },
+  "petalburg_chansey": {
+   "id": "petalburg_chansey",
+   "title": "",
+   "steps": [
+    {
+     "id": "s1",
+     "kind": "action",
+     "text": "Turno 1: {@Heatran:ERUZIONE} + {#FF4A3A:X.Sp. Atk}"
+    },
+    {
+     "id": "s2",
+     "kind": "action",
+     "text": "Turno 2 / 3 / 4: {@Heatran:ERUZIONE} + {@Typhlosion:LAVASBUFFO}"
+    }
+   ],
+   "branch": null
+  },
+  "petalburg_kecleon": {
+   "id": "petalburg_kecleon",
+   "title": "",
+   "steps": [
+    {
+     "id": "s1",
+     "kind": "action",
+     "text": "Turno 1: {@Heatran:ERUZIONE} + {#FF4A3A:X.Sp. Atk}"
+    },
+    {
+     "id": "s2",
+     "kind": "action",
+     "text": "Turno 2 / 3: {@Heatran:ERUZIONE} + {@Typhlosion:LAVASBUFFO}"
+    }
+   ],
+   "branch": null
+  },
+  "petalburg_stantler": {
+   "id": "petalburg_stantler",
+   "title": "",
+   "steps": [
+    {
+     "id": "s1",
+     "kind": "action",
+     "text": "{@Heatran:LAVASBUFFO} + {@Typhlosion:LAVASBUFFO}"
+    }
+   ],
+   "branch": null
+  },
+  "fortree": {
+   "id": "fortree",
+   "title": "",
+   "leadHint": "{#6CC8FF:Blastoise} e {#CDB2FF:Weezing}",
+   "steps": [
+    {
+     "id": "s1",
+     "kind": "action",
+     "text": "Turno 1: {@Blastoise:ZAMPILLO} + {@Weezing:ESPLOSIONE}"
+    },
+    {
+     "id": "s2",
+     "kind": "action",
+     "text": "Turno 2 (entrano {#E58FC4:Meloetta} e {#BDEFFF:Vanilluxe}): {@Meloetta:GRANVOCE} + {@Vanilluxe:BORA}"
+    }
+   ],
+   "branch": {
+    "kind": "choice",
+    "options": [
+     {
+      "label": "vs PELIPPER:",
+      "nodeId": "fortree_pelipper"
+     },
+     {
+      "label": "vs SWELLOW:",
+      "nodeId": "fortree_swellow"
+     },
+     {
+      "label": "vs MASQUERAIN:",
+      "nodeId": "fortree_masquerain"
+     }
+    ]
+   },
+   "notesAfter": [
+    {
+     "id": "n1",
+     "kind": "note",
+     "text": "CURATI (#2) e vai a UNIMA"
+    }
+   ]
+  },
+  "fortree_pelipper": {
+   "id": "fortree_pelipper",
+   "title": "",
+   "steps": [
+    {
+     "id": "s1",
+     "kind": "action",
+     "text": "Turno 1: {@Blastoise:ALTRUISMO} + {@Weezing:ESPLOSIONE}"
+    },
+    {
+     "id": "s2",
+     "kind": "action",
+     "text": "Turno 2: {@Vanilluxe:BORA} + {@Meloetta:GRANVOCE}"
+    },
+    {
+     "id": "s3",
+     "kind": "note",
+     "text": "CURATI (#2) e vai a UNIMA"
+    }
+   ],
+   "branch": null
+  },
+  "fortree_swellow": {
+   "id": "fortree_swellow",
+   "title": "",
+   "steps": [
+    {
+     "id": "s1",
+     "kind": "action",
+     "text": "Turno 1: {@Blastoise:BRUCIAPELO} + {@Weezing:ESPLOSIONE}"
+    },
+    {
+     "id": "s2",
+     "kind": "action",
+     "text": "Turno 2: {@Vanilluxe:BORA} + {@Meloetta:GRANVOCE}"
+    },
+    {
+     "id": "s3",
+     "kind": "note",
+     "text": "CURATI (#2) e vai a UNIMA"
+    }
+   ],
+   "branch": null
+  },
+  "fortree_masquerain": {
+   "id": "fortree_masquerain",
+   "title": "",
+   "steps": [
+    {
+     "id": "s1",
+     "kind": "action",
+     "text": "Turno 1: {@Blastoise:ALTRUISMO} + {@Weezing:ESPLOSIONE}"
+    },
+    {
+     "id": "s2",
+     "kind": "action",
+     "text": "Turno 2: {@Meloetta:GRANVOCE} + {@Vanilluxe:GELORAGGIO} (su **Altaria** / **Noctowl**)"
+    },
+    {
+     "id": "s3",
+     "kind": "note",
+     "text": "CURATI (#2) e vai a UNIMA"
+    }
+   ],
+   "branch": null
+  }
+ }
+}

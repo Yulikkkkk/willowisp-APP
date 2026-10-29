@@ -1,0 +1,504 @@
+{
+ "id": "red_ribbons",
+ "title": "Red — Karu (Fiocco)",
+ "team": {
+  "id": "red_ribbons",
+  "name": "Karu (Fiocco)",
+  "icon": "crobat",
+  "pokemon": [
+   "Crobat",
+   "Garchomp",
+   "Conkeldurr",
+   "Glaceon",
+   "Ferrothorn"
+  ],
+  "credits": [
+   "https://docs.google.com/document/d/1s7jx7bImY0VFIcqlPa46bq7N7U5Agw5OY92Qm5s1d2w/edit"
+  ]
+ },
+ "lead": "Metti Crobat primo in squadra — e porta sempre un 6° Pokémon da sacrificare (≥ livello 50) per il Fiocco Leggenda.",
+ "homePrompt": "Con cosa ha iniziato Red?",
+ "legend": [
+  {
+   "term": "T1M (mossa del turno 1)",
+   "meaning": "Ogni Pokémon di Red usa una mossa gratis QUANDO entra (potenziamento, depotenziamento, disturbo o meteo). È previsto."
+  },
+  {
+   "term": "Sacrificio",
+   "meaning": "Lascia che Red mandi KO di proposito un Pokémon che ha già fatto il suo lavoro, per far entrare il prossimo in sicurezza. Anche il 6° Pokémon da sacrificare (≥ livello 50) ottiene il Fiocco Leggenda — anche se è andato KO."
+  },
+  {
+   "term": "Retromarcia / Invertivolt",
+   "meaning": "Mosse pivot: esci in sicurezza e fai entrare il prossimo Pokémon (sfuggono anche a Blocco)."
+  },
+  {
+   "term": "Nomi in italiano",
+   "meaning": "Mosse e strumenti hanno i nomi italiani, come nel tuo PokeMMO."
+  }
+ ],
+ "doc": "https://docs.google.com/document/d/1s7jx7bImY0VFIcqlPa46bq7N7U5Agw5OY92Qm5s1d2w/edit",
+ "entryPoints": [
+  {
+   "label": "Blastoise",
+   "nodeId": "kanto"
+  },
+  {
+   "label": "Charizard",
+   "nodeId": "kanto"
+  },
+  {
+   "label": "Emboar",
+   "nodeId": "unova"
+  },
+  {
+   "label": "Espeon",
+   "nodeId": "kanto"
+  },
+  {
+   "label": "Excadrill",
+   "nodeId": "unova"
+  },
+  {
+   "label": "Gliscor",
+   "nodeId": "johto"
+  },
+  {
+   "label": "Hydreigon",
+   "nodeId": "unova"
+  },
+  {
+   "label": "Pikachu",
+   "nodeId": "pikachu"
+  },
+  {
+   "label": "Samurott",
+   "nodeId": "unova"
+  },
+  {
+   "label": "Serperior",
+   "nodeId": "unova"
+  },
+  {
+   "label": "Snorlax",
+   "nodeId": "kanto"
+  },
+  {
+   "label": "Staraptor",
+   "nodeId": "sinnoh"
+  },
+  {
+   "label": "Swampert",
+   "nodeId": "hoenn"
+  },
+  {
+   "label": "Venusaur",
+   "nodeId": "kanto"
+  }
+ ],
+ "nodes": {
+  "kanto": {
+   "id": "kanto",
+   "title": "Kanto",
+   "steps": [
+    {
+     "id": "kanto_lead",
+     "kind": "note",
+     "text": "Sei qui perché Red ha iniziato con un Pokémon di Kanto (il suo lead è casuale). Inizi con Crobat."
+    },
+    {
+     "id": "kanto_sack",
+     "kind": "note",
+     "text": "Regola del sacrificio: un Pokémon che ha fatto il suo lavoro si sacrifica per far entrare gratis il prossimo."
+    },
+    {
+     "id": "kanto_tbl",
+     "kind": "conditional",
+     "table": {
+      "title": "Risposta al Pokémon di Red in campo",
+      "rows": [
+       {
+        "move": "Garchomp — Terremoto",
+        "targets": [
+         "Espeon"
+        ]
+       },
+       {
+        "move": "Crobat — Baldeali",
+        "targets": [
+         "Venusaur"
+        ]
+       },
+       {
+        "move": "Conkeldurr — Breccia",
+        "targets": [
+         "Snorlax"
+        ]
+       },
+       {
+        "move": "Glaceon — Introforza Roccia",
+        "targets": [
+         "Charizard"
+        ]
+       },
+       {
+        "move": "Crobat — Velenocroce",
+        "targets": [
+         "Pikachu"
+        ]
+       },
+       {
+        "move": "Ferrothorn — Vigorcolpo",
+        "targets": [
+         "Blastoise"
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "id": "kanto_venu",
+     "kind": "note",
+     "text": "Venusaur: col sole non è un cambio sicuro; altrimenti sì."
+    },
+    {
+     "id": "kanto_zard",
+     "kind": "note",
+     "text": "Charizard: nessun cambio sicuro — dopo, Glaceon si può sacrificare. Se Charizard è il LEAD di Red: sacrifica il 6° Pokémon, fai entrare Glaceon, poi passa subito a Conkeldurr (Red cambia quasi sempre con Snorlax)."
+    },
+    {
+     "id": "kanto_safe",
+     "kind": "note",
+     "text": "Sicurezza: Espeon, Charizard e Pikachu non hanno un cambio sicuro (il Pokémon usato si può sacrificare). Snorlax è un cambio sicuro. Blastoise: Vigorcolpo di Ferrothorn fallisce solo nel range del brutto colpo."
+    }
+   ],
+   "branch": null
+  },
+  "johto": {
+   "id": "johto",
+   "title": "Johto",
+   "steps": [
+    {
+     "id": "johto_lead",
+     "kind": "note",
+     "text": "Red ha iniziato con Gliscor — il lead fisso di Johto (Levitoroccia). Rispondi con Glaceon (Geloraggio). Tieni comunque Crobat come primo della squadra."
+    },
+    {
+     "id": "johto_sack",
+     "kind": "note",
+     "text": "Regola del sacrificio: un Pokémon che ha fatto il suo lavoro si sacrifica per far entrare gratis il prossimo."
+    },
+    {
+     "id": "johto_tbl",
+     "kind": "conditional",
+     "table": {
+      "title": "Ordine principale (Johto)",
+      "rows": [
+       {
+        "move": "Glaceon — Geloraggio",
+        "targets": [
+         "Gliscor"
+        ]
+       },
+       {
+        "move": "Garchomp — Terremoto",
+        "targets": [
+         "Typhlosion"
+        ]
+       },
+       {
+        "move": "Ferrothorn — Vigorcolpo",
+        "targets": [
+         "Feraligatr"
+        ]
+       },
+       {
+        "move": "Conkeldurr — Pugnorapido",
+        "targets": [
+         "Tyranitar"
+        ]
+       },
+       {
+        "move": "Crobat — Baldeali",
+        "targets": [
+         "Meganium"
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "id": "johto_safe",
+     "kind": "note",
+     "text": "Sicurezza: Gliscor = cambio sicuro. Typhlosion e Feraligatr = nessun cambio sicuro (vanno sacrificati). Tyranitar = cambio sicuro, e CAMBIA davvero (Conkeldurr resta in campo)."
+    },
+    {
+     "id": "johto_end",
+     "kind": "note",
+     "text": "Fine di Johto: Pikachu userà Breccia. Chiudi con le mosse prioritarie — Pugnorapido di Conkeldurr + Geloscheggia di Glaceon; Spineferrate di Ferrothorn copre i danni bassi. Se Meganium sopravvive, usa Codadrago — reagisci con priorità/cambio in base a chi esce."
+    }
+   ],
+   "branch": null
+  },
+  "hoenn": {
+   "id": "hoenn",
+   "title": "Hoenn",
+   "steps": [
+    {
+     "id": "hoenn_lead",
+     "kind": "note",
+     "text": "Red ha iniziato con Swampert — il lead fisso di Hoenn (Levitoroccia). Tieni comunque Crobat come primo della squadra."
+    },
+    {
+     "id": "hoenn_var",
+     "kind": "note",
+     "text": "Hoenn è la più variabile — Red può mandare i Pokémon fuori dall'ordine previsto."
+    },
+    {
+     "id": "hoenn_sack",
+     "kind": "note",
+     "text": "Regola del sacrificio: un Pokémon che ha fatto il suo lavoro si sacrifica per far entrare gratis il prossimo."
+    },
+    {
+     "id": "hoenn_ver",
+     "kind": "note",
+     "text": "Ci sono 2 versioni: (1) Swampert cambia subito con Metagross, (2) Swampert resta. Se cambia, Retromarcia su Crobat per reagire."
+    },
+    {
+     "id": "hoenn_tbl",
+     "kind": "conditional",
+     "table": {
+      "title": "Risposta al Pokémon di Red in campo (Hoenn)",
+      "rows": [
+       {
+        "move": "Ferrothorn — Punte, poi Vigorcolpo / Ferrothorn — Punte, poi Vigorcolpo",
+        "targets": [
+         "Swampert"
+        ]
+       },
+       {
+        "move": "Conkeldurr — Gelopugno",
+        "targets": [
+         "Salamence"
+        ]
+       },
+       {
+        "move": "Garchomp — Terremoto",
+        "targets": [
+         "Blaziken"
+        ]
+       },
+       {
+        "move": "Garchomp — Terremoto / Glaceon — Palla Ombra",
+        "targets": [
+         "Metagross"
+        ]
+       },
+       {
+        "move": "Crobat — Velenocroce / Retromarcia",
+        "targets": [
+         "Sceptile"
+        ]
+       },
+       {
+        "move": "Crobat — Velenocroce",
+        "targets": [
+         "Pikachu"
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "id": "hoenn_swampert",
+     "kind": "note",
+     "text": "Swampert: usa Ferrothorn per piazzare Punte. NON sostituire Punte con Levitoroccia — cambia cosa manda Red e blocca la lotta. Solo il Pikachu di questo team sopravvive a Velenocroce; Punte risolve il problema."
+    },
+    {
+     "id": "hoenn_meta",
+     "kind": "note",
+     "text": "Metagross: NON lasciare che Garchomp subisca danni da lui prima che Blaziken sia KO. Prima di Blaziken: Glaceon Palla Ombra → Garchomp Terremoto. Dopo Blaziken: Garchomp Terremoto → Glaceon Palla Ombra."
+    },
+    {
+     "id": "hoenn_scept",
+     "kind": "note",
+     "text": "Sceptile: NON deve fare danni a Crobat. Se Metagross non è ancora uscito, usa Retromarcia; se Metagross è KO, usa Velenocroce."
+    },
+    {
+     "id": "hoenn_blaz",
+     "kind": "note",
+     "text": "Blaziken: l'IA usa Introforza Ghiaccio su Garchomp; Corpetto assalto lo fa passare a Zuffa. Tieni Garchomp in salute se Blaziken esce per 5°."
+    }
+   ],
+   "branch": null
+  },
+  "sinnoh": {
+   "id": "sinnoh",
+   "title": "Sinnoh",
+   "steps": [
+    {
+     "id": "sinnoh_lead",
+     "kind": "note",
+     "text": "Red ha iniziato con Staraptor — il lead fisso di Sinnoh. Usa Turbine e forza il cambio, ma l'IA di Red lo gestisce da sola, quindi questa lotta è una delle più affidabili. Tieni comunque Crobat come primo della squadra."
+    },
+    {
+     "id": "sinnoh_sack",
+     "kind": "note",
+     "text": "Regola del sacrificio: un Pokémon che ha fatto il suo lavoro si sacrifica per far entrare gratis il prossimo."
+    },
+    {
+     "id": "sinnoh_tbl",
+     "kind": "conditional",
+     "table": {
+      "title": "Ordine principale (Sinnoh)",
+      "rows": [
+       {
+        "move": "Glaceon — Geloraggio",
+        "targets": [
+         "Staraptor",
+         "Garchomp",
+         "Torterra"
+        ]
+       },
+       {
+        "move": "Crobat — Baldeali",
+        "targets": [
+         "Infernape"
+        ]
+       },
+       {
+        "move": "Conkeldurr — Breccia",
+        "targets": [
+         "Empoleon"
+        ]
+       },
+       {
+        "move": "Crobat — Velenocroce",
+        "targets": [
+         "Pikachu"
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "id": "sinnoh_safe",
+     "kind": "note",
+     "text": "Sicurezza: solo Empoleon è un cambio sicuro (Conkeldurr). Tutto il resto va sacrificato — compreso Ferrothorn contro Infernape e il 6° Pokémon contro Staraptor. Tanti sacrifici: è previsto."
+    },
+    {
+     "id": "sinnoh_conk",
+     "kind": "note",
+     "text": "Conkeldurr è pensato per Empoleon: 1 punto di Velocità in più e abbastanza resistenza da uscire dal range del brutto colpo — per questo puoi sacrificare tanto e mandarlo comunque KO senza subirne uno."
+    }
+   ],
+   "branch": null
+  },
+  "unova": {
+   "id": "unova",
+   "title": "Unima",
+   "steps": [
+    {
+     "id": "unova_lead",
+     "kind": "note",
+     "text": "Sei qui perché Red ha iniziato con un Pokémon di Unima (lead casuale, come Kanto). Inizi con Crobat."
+    },
+    {
+     "id": "unova_sack",
+     "kind": "note",
+     "text": "Regola del sacrificio: un Pokémon che ha fatto il suo lavoro si sacrifica per far entrare gratis il prossimo."
+    },
+    {
+     "id": "unova_t1",
+     "kind": "note",
+     "text": "Sacrifica il 6° Pokémon al turno 1 se Red inizia con Excadrill, Hydreigon o Emboar (e Garchomp non è ancora entrato)."
+    },
+    {
+     "id": "unova_tbl",
+     "kind": "conditional",
+     "table": {
+      "title": "Risposta al Pokémon di Red in campo (Unima)",
+      "rows": [
+       {
+        "move": "Conkeldurr — Pugnorapido",
+        "targets": [
+         "Excadrill"
+        ]
+       },
+       {
+        "move": "Crobat — Baldeali",
+        "targets": [
+         "Serperior"
+        ]
+       },
+       {
+        "move": "Glaceon — Geloraggio",
+        "targets": [
+         "Hydreigon"
+        ]
+       },
+       {
+        "move": "Garchomp — Terremoto",
+        "targets": [
+         "Emboar"
+        ]
+       },
+       {
+        "move": "Crobat — Velenocroce",
+        "targets": [
+         "Pikachu"
+        ]
+       },
+       {
+        "move": "Ferrothorn — Vigorcolpo",
+        "targets": [
+         "Samurott"
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "id": "unova_safe",
+     "kind": "note",
+     "text": "Sicurezza: Serperior e Samurott = cambio sicuro (attento a Blocco di Samurott). Tutto il resto va sacrificato."
+    },
+    {
+     "id": "unova_exca",
+     "kind": "note",
+     "text": "Excadrill: fai in modo che mandi KO un Pokémon sacrificato PRIMA che entri Conkeldurr — così, dopo Pugnorapido, va KO per il contraccolpo di Assorbisfera."
+    },
+    {
+     "id": "unova_samu",
+     "kind": "note",
+     "text": "Samurott: Blocco può intrappolare Crobat prima che arrivi a Pikachu + Serperior. Samurott ha Geloraggio ed esce prima se Crobat usa Velenocroce su Serperior — usa Baldeali per evitarlo. Tieni il 6° Pokémon ≥ livello 50 (altrimenti l'IA cambia in modo strano)."
+    }
+   ],
+   "branch": null
+  },
+  "pikachu": {
+   "id": "pikachu",
+   "title": "Pikachu",
+   "steps": [
+    {
+     "id": "pikachu_1",
+     "kind": "action",
+     "text": "Rispondi a Pikachu con Crobat (Velenocroce). Pikachu inizia solo a Kanto o Unima — la risposta è la stessa; riconosci la regione dai prossimi Pokémon di Red."
+    }
+   ],
+   "branch": {
+    "kind": "choice",
+    "prompt": "Che regione è? (guarda i prossimi Pokémon di Red)",
+    "options": [
+     {
+      "label": "Kanto (es.. Venusaur, Snorlax, Charizard)",
+      "nodeId": "kanto"
+     },
+     {
+      "label": "Unima (es.. Serperior, Emboar, Samurott)",
+      "nodeId": "unova"
+     }
+    ]
+   }
+  }
+ }
+}

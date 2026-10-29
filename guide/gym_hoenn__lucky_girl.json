@@ -1,0 +1,308 @@
+{
+ "id": "gym_hoenn",
+ "title": "Palestre — Hoenn",
+ "groupPrompt": "Scegli la palestra:",
+ "groups": [
+  {
+   "name": "Cuordilava",
+   "portrait": "flannery",
+   "entries": [
+    {
+     "label": "Cuordilava",
+     "nodeId": "lavaridge",
+     "portrait": "flannery"
+    }
+   ]
+  },
+  {
+   "name": "Bluruvia",
+   "portrait": "brawly",
+   "entries": [
+    {
+     "label": "Bluruvia",
+     "nodeId": "dewford",
+     "portrait": "brawly"
+    }
+   ]
+  },
+  {
+   "name": "Ciclamipoli",
+   "portrait": "wattson",
+   "entries": [
+    {
+     "label": "Ciclamipoli",
+     "nodeId": "mauville",
+     "portrait": "wattson"
+    }
+   ]
+  },
+  {
+   "name": "Ferrugipoli",
+   "portrait": "roxanne",
+   "entries": [
+    {
+     "label": "Ferrugipoli",
+     "nodeId": "rustboro",
+     "portrait": "roxanne"
+    }
+   ]
+  },
+  {
+   "name": "Forestopoli",
+   "portrait": "winona",
+   "entries": [
+    {
+     "label": "Forestopoli",
+     "nodeId": "fortree",
+     "portrait": "winona"
+    }
+   ]
+  }
+ ],
+ "nodes": {
+  "lavaridge": {
+   "id": "lavaridge",
+   "title": "",
+   "leadHint": "{cream:Meloetta} e {blue:Blastoise}",
+   "steps": [
+    {
+     "id": "s1",
+     "kind": "setup",
+     "text": "Meloetta inizia il percorso con Stolascelta"
+    },
+    {
+     "id": "s2",
+     "kind": "action",
+     "text": "ALTRUISMO + ZAMPILLO"
+    }
+   ],
+   "branch": {
+    "kind": "choice",
+    "options": [
+     {
+      "label": "vs TORKOAL + HOUNDOOM:",
+      "nodeId": "lavaridge_torkoal"
+     },
+     {
+      "label": "vs ARCANINE LV 85:",
+      "nodeId": "lavaridge_arcanine"
+     }
+    ]
+   }
+  },
+  "lavaridge_torkoal": {
+   "id": "lavaridge_torkoal",
+   "title": "",
+   "steps": [
+    {
+     "id": "s1",
+     "kind": "action",
+     "text": "GRANVOCE + ZAMPILLO"
+    }
+   ],
+   "branch": null
+  },
+  "lavaridge_arcanine": {
+   "id": "lavaridge_arcanine",
+   "title": "",
+   "steps": [
+    {
+     "id": "s1",
+     "kind": "action",
+     "text": "Turno 1: Att. Speciale X su {blue:Blastoise} + ZAMPILLO"
+    },
+    {
+     "id": "s2",
+     "kind": "action",
+     "text": "Poi: GRANVOCE + ZAMPILLO"
+    }
+   ],
+   "branch": null
+  },
+  "dewford": {
+   "id": "dewford",
+   "title": "",
+   "leadHint": "{cream:Meloetta} e {blue:Blastoise}",
+   "steps": [
+    {
+     "id": "s1",
+     "kind": "action",
+     "text": "GRANVOCE + ZAMPILLO"
+    }
+   ],
+   "branch": null
+  },
+  "mauville": {
+   "id": "mauville",
+   "title": "",
+   "leadHint": "{cream:Meloetta} e {red:Typhlosion}",
+   "steps": [
+    {
+     "id": "s1",
+     "kind": "action",
+     "text": "GRANVOCE + ERUZIONE"
+    }
+   ],
+   "branch": {
+    "kind": "choice",
+    "options": [
+     {
+      "label": "vs ELECTRODE:",
+      "nodeId": "mauville_electrode"
+     }
+    ]
+   }
+  },
+  "mauville_electrode": {
+   "id": "mauville_electrode",
+   "title": "",
+   "steps": [
+    {
+     "id": "s1",
+     "kind": "action",
+     "text": "Velocità X su {red:Typhlosion} + ERUZIONE"
+    }
+   ],
+   "branch": null
+  },
+  "rustboro": {
+   "id": "rustboro",
+   "title": "",
+   "leadHint": "{rock:Aerodactyl} e {steel:Excadrill}",
+   "steps": [
+    {
+     "id": "s1",
+     "kind": "action",
+     "text": "FRANA + TERREMOTO"
+    }
+   ],
+   "branch": {
+    "kind": "choice",
+    "options": [
+     {
+      "label": "vs TYRANITAR + PROBOPASS:",
+      "nodeId": "rustboro_tyranitar"
+     },
+     {
+      "label": "vs TYRANITAR + RELICANTH:",
+      "nodeId": "rustboro_tyranitar"
+     }
+    ]
+   }
+  },
+  "rustboro_tyranitar": {
+   "id": "rustboro_tyranitar",
+   "title": "",
+   "steps": [
+    {
+     "id": "s1",
+     "kind": "action",
+     "text": "Velocità X su {steel:Excadrill} + TERREMOTO"
+    }
+   ],
+   "branch": null
+  },
+  "fortree": {
+   "id": "fortree",
+   "title": "",
+   "leadHint": "{rock:Aerodactyl} e {ice:Vanilluxe}",
+   "steps": [
+    {
+     "id": "s1",
+     "kind": "action",
+     "text": "FRANA + BORA"
+    }
+   ],
+   "branch": {
+    "kind": "choice",
+    "options": [
+     {
+      "label": "vs ALTARIA:",
+      "nodeId": "fortree_altaria"
+     },
+     {
+      "label": "vs PELIPPER:",
+      "nodeId": "fortree_pelipper"
+     },
+     {
+      "label": "vs MASQUERAIN + GYARADOS:",
+      "nodeId": "fortree_masquerain"
+     }
+    ]
+   },
+   "notesAfter": [
+    {
+     "id": "n1",
+     "kind": "note",
+     "text": "CURATI e vai a KANTO"
+    }
+   ]
+  },
+  "fortree_altaria": {
+   "id": "fortree_altaria",
+   "title": "",
+   "steps": [
+    {
+     "id": "s1",
+     "kind": "action",
+     "text": "Precisione X + BORA"
+    },
+    {
+     "id": "s2",
+     "kind": "note",
+     "text": "CURATI e vai a KANTO"
+    }
+   ],
+   "branch": null
+  },
+  "fortree_pelipper": {
+   "id": "fortree_pelipper",
+   "title": "",
+   "steps": [
+    {
+     "id": "s1",
+     "kind": "action",
+     "text": "Turno 1: FRANA + VENTOGELATO"
+    },
+    {
+     "id": "s2",
+     "kind": "action",
+     "text": "Turno 2: FRANA + Attacco X su {rock:Aerodactyl}"
+    },
+    {
+     "id": "s3",
+     "kind": "action",
+     "text": "Turno 3: FRANA + Precisione X su {rock:Aerodactyl}"
+    },
+    {
+     "id": "s4",
+     "kind": "note",
+     "text": "CURATI e vai a KANTO"
+    }
+   ],
+   "branch": null
+  },
+  "fortree_masquerain": {
+   "id": "fortree_masquerain",
+   "title": "",
+   "steps": [
+    {
+     "id": "s1",
+     "kind": "action",
+     "text": "Turno 1: Att. Speciale X + BORA"
+    },
+    {
+     "id": "s2",
+     "kind": "action",
+     "text": "Turno 2: Precisione X + BORA"
+    },
+    {
+     "id": "s3",
+     "kind": "note",
+     "text": "CURATI e vai a KANTO"
+    }
+   ],
+   "branch": null
+  }
+ }
+}

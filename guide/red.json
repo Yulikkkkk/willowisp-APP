@@ -1,0 +1,1154 @@
+{
+ "id": "red",
+ "title": "Red (dopo il nerf degli strumenti Scelta)",
+ "team": {
+  "id": "red",
+  "name": "Dopo il nerf degli strumenti Scelta",
+  "icon": "infernape",
+  "pokemon": [
+   "Infernape",
+   "Jolteon",
+   "Bisharp",
+   "Breloom",
+   "Weavile",
+   "Gliscor"
+  ],
+  "credits": [
+   "https://pokepast.es/8a207ad044e70c5a",
+   "https://docs.google.com/document/d/1dXaJNGqA2xjUACgcCshcIktBlCjcZgTT839O-Q1pGoA/edit?tab=t.0#heading=h.d7a63fss3hg"
+  ]
+ },
+ "lead": "Inizia sempre con Infernape!",
+ "pokepaste": "https://pokepast.es/8a207ad044e70c5a",
+ "doc": "https://docs.google.com/document/d/1dXaJNGqA2xjUACgcCshcIktBlCjcZgTT839O-Q1pGoA/edit",
+ "homePrompt": "Cosa ha mandato in campo Red?",
+ "legend": [
+  {
+   "term": "sacrifica",
+   "meaning": "Lascia che Red mandi KO il tuo Pokémon di proposito (es. usa una mossa come Danzaspada e incassa il colpo)."
+  },
+  {
+   "term": "Cambia",
+   "meaning": "Cambia Pokémon a mano, oppure scegliendo chi far entrare con Invertivolt/Retromarcia."
+  },
+  {
+   "term": "Manda in campo",
+   "meaning": "Manda in campo il Pokémon dopo un KO."
+  },
+  {
+   "term": "Chiudi",
+   "meaning": "Spazza il resto della squadra di Red con il Pokémon potenziato."
+  },
+  {
+   "term": "Nomi in italiano",
+   "meaning": "Mosse e strumenti hanno i nomi italiani, come nel tuo PokeMMO."
+  }
+ ],
+ "entryPoints": [
+  {
+   "label": "Blastoise",
+   "nodeId": "blastoise"
+  },
+  {
+   "label": "Charizard",
+   "nodeId": "charizard"
+  },
+  {
+   "label": "Emboar",
+   "nodeId": "emboar"
+  },
+  {
+   "label": "Espeon",
+   "nodeId": "espeon"
+  },
+  {
+   "label": "Excadrill",
+   "nodeId": "excadrill"
+  },
+  {
+   "label": "Gliscor",
+   "nodeId": "gliscor"
+  },
+  {
+   "label": "Hydreigon",
+   "nodeId": "hydreigon"
+  },
+  {
+   "label": "Pikachu",
+   "nodeId": "pikachu"
+  },
+  {
+   "label": "Samurott",
+   "nodeId": "samurott"
+  },
+  {
+   "label": "Serperior",
+   "nodeId": "serperior"
+  },
+  {
+   "label": "Snorlax",
+   "nodeId": "snorlax"
+  },
+  {
+   "label": "Staraptor",
+   "nodeId": "staraptor"
+  },
+  {
+   "label": "Swampert",
+   "nodeId": "swampert"
+  },
+  {
+   "label": "Venusaur",
+   "nodeId": "venusaur"
+  }
+ ],
+ "nodes": {
+  "pikachu": {
+   "id": "pikachu",
+   "title": "Pikachu",
+   "steps": [
+    {
+     "id": "pika_1",
+     "kind": "action",
+     "text": "usa Zuffa"
+    }
+   ],
+   "branch": {
+    "kind": "choice",
+    "prompt": "Cosa ha mandato in campo Red?",
+    "options": [
+     {
+      "label": "è entrato Venusaur",
+      "nodeId": "pika_venusaur"
+     },
+     {
+      "label": "è entrato Charizard",
+      "nodeId": "pika_charizard"
+     },
+     {
+      "label": "è entrato Espeon",
+      "nodeId": "espeon"
+     },
+     {
+      "label": "è entrato Samurott",
+      "nodeId": "samurott"
+     }
+    ]
+   }
+  },
+  "pika_venusaur": {
+   "id": "pika_venusaur",
+   "title": "Pikachu → Venusaur",
+   "steps": [
+    {
+     "id": "pikave_1",
+     "kind": "action",
+     "text": "Cambia con Weavile e sacrificalo (lascia che Red lo mandi KO)"
+    }
+   ],
+   "branch": {
+    "kind": "goto",
+    "nodeId": "jolteon_yawn_branch"
+   }
+  },
+  "pika_charizard": {
+   "id": "pika_charizard",
+   "title": "Pikachu → Charizard",
+   "steps": [
+    {
+     "id": "pikach_1",
+     "kind": "action",
+     "text": "Usa Zuffa e sacrifica Infernape"
+    }
+   ],
+   "branch": {
+    "kind": "goto",
+    "nodeId": "charizard_post_sack"
+   }
+  },
+  "venusaur": {
+   "id": "venusaur",
+   "title": "Venusaur",
+   "steps": [
+    {
+     "id": "venu_1",
+     "kind": "action",
+     "text": "Usa Ripeti e sacrifica Infernape (lascia che Red lo mandi KO)"
+    }
+   ],
+   "branch": {
+    "kind": "goto",
+    "nodeId": "jolteon_yawn_branch"
+   }
+  },
+  "charizard": {
+   "id": "charizard",
+   "title": "Charizard",
+   "steps": [
+    {
+     "id": "char_1",
+     "kind": "action",
+     "text": "Usa Ripeti e sacrifica Infernape"
+    }
+   ],
+   "branch": {
+    "kind": "goto",
+    "nodeId": "charizard_post_sack"
+   }
+  },
+  "charizard_post_sack": {
+   "id": "charizard_post_sack",
+   "title": "Charizard",
+   "steps": [
+    {
+     "id": "charps_1",
+     "kind": "action",
+     "text": "manda in campo Jolteon"
+    },
+    {
+     "id": "charps_2",
+     "kind": "action",
+     "text": "usa Invertivolt"
+    }
+   ],
+   "branch": {
+    "kind": "choice",
+    "prompt": "Cosa è successo a Charizard?",
+    "options": [
+     {
+      "label": "Charizard è andato KO",
+      "nodeId": "charizard_dead"
+     },
+     {
+      "label": "Charizard ha cambiato con Snorlax",
+      "nodeId": "snorlax"
+     }
+    ]
+   }
+  },
+  "charizard_dead": {
+   "id": "charizard_dead",
+   "title": "Chiudi con Bisharp",
+   "steps": [
+    {
+     "id": "chard_1",
+     "kind": "action",
+     "text": "Manda in campo Breloom e sacrificalo"
+    },
+    {
+     "id": "chard_2",
+     "kind": "action",
+     "text": "manda in campo Bisharp"
+    },
+    {
+     "id": "chard_3",
+     "kind": "action",
+     "text": "usa Danzaspada"
+    },
+    {
+     "id": "chard_4",
+     "kind": "conditional",
+     "table": {
+      "title": "Mossa di Bisharp per chiudere",
+      "rows": [
+       {
+        "move": "Colpo Basso",
+        "targets": [
+         "Snorlax"
+        ]
+       },
+       {
+        "move": "Sbigoattacco",
+        "targets": [
+         "tutti gli altri"
+        ]
+       }
+      ]
+     }
+    }
+   ],
+   "branch": null
+  },
+  "espeon": {
+   "id": "espeon",
+   "title": "Espeon",
+   "steps": [
+    {
+     "id": "esp_1",
+     "kind": "action",
+     "text": "cambia con Bisharp"
+    },
+    {
+     "id": "esp_2",
+     "kind": "action",
+     "text": "usa Danzaspada"
+    },
+    {
+     "id": "esp_3",
+     "kind": "conditional",
+     "table": {
+      "title": "Mossa di Bisharp per chiudere",
+      "rows": [
+       {
+        "move": "Colpo Basso",
+        "targets": [
+         "Snorlax"
+        ]
+       },
+       {
+        "move": "Sbigoattacco",
+        "targets": [
+         "tutti gli altri"
+        ]
+       }
+      ]
+     }
+    }
+   ],
+   "branch": null
+  },
+  "blastoise": {
+   "id": "blastoise",
+   "title": "Blastoise",
+   "steps": [
+    {
+     "id": "blas_1",
+     "kind": "action",
+     "text": "usa Zuffa"
+    },
+    {
+     "id": "blas_2",
+     "kind": "action",
+     "text": "Manda in campo Breloom (dopo il KO)"
+    },
+    {
+     "id": "blas_3",
+     "kind": "action",
+     "text": "cambia con Jolteon"
+    },
+    {
+     "id": "blas_4",
+     "kind": "action",
+     "text": "usa Invertivolt"
+    }
+   ],
+   "branch": {
+    "kind": "choice",
+    "prompt": "Cosa è successo a Charizard?",
+    "options": [
+     {
+      "label": "Charizard è andato KO",
+      "nodeId": "charizard_dead"
+     },
+     {
+      "label": "Charizard ha cambiato con Snorlax",
+      "nodeId": "snorlax"
+     }
+    ]
+   }
+  },
+  "snorlax": {
+   "id": "snorlax",
+   "title": "Snorlax",
+   "steps": [
+    {
+     "id": "snor_1",
+     "kind": "action",
+     "text": "cambia con Breloom"
+    },
+    {
+     "id": "snor_2",
+     "kind": "action",
+     "text": "usa Breccia"
+    }
+   ],
+   "branch": {
+    "kind": "choice",
+    "prompt": "Snorlax è sopravvissuto a Breccia?",
+    "options": [
+     {
+      "label": "No, Snorlax è KO",
+      "nodeId": "snorlax_dead"
+     },
+     {
+      "label": "Sì, Snorlax è ancora in campo",
+      "nodeId": "snorlax_alive"
+     }
+    ]
+   }
+  },
+  "snorlax_dead": {
+   "id": "snorlax_dead",
+   "title": "Snorlax è andato KO",
+   "steps": [
+    {
+     "id": "snord_1",
+     "kind": "action",
+     "text": "sacrifica Breloom"
+    }
+   ],
+   "branch": {
+    "kind": "goto",
+    "nodeId": "jolteon_yawn_branch"
+   }
+  },
+  "snorlax_alive": {
+   "id": "snorlax_alive",
+   "title": "Snorlax ancora in campo",
+   "steps": [
+    {
+     "id": "snora_1",
+     "kind": "action",
+     "text": "manda in campo Bisharp"
+    },
+    {
+     "id": "snora_2",
+     "kind": "action",
+     "text": "usa Colpo Basso"
+    },
+    {
+     "id": "snora_3",
+     "kind": "action",
+     "text": "Cambia con Weavile e sacrificalo"
+    }
+   ],
+   "branch": {
+    "kind": "goto",
+    "nodeId": "jolteon_yawn_branch"
+   }
+  },
+  "jolteon_yawn_branch": {
+   "id": "jolteon_yawn_branch",
+   "title": "Jolteon: Sbadiglio",
+   "steps": [
+    {
+     "id": "jyb_1",
+     "kind": "action",
+     "text": "manda in campo Jolteon"
+    },
+    {
+     "id": "jyb_2",
+     "kind": "action",
+     "text": "usa Sbadiglio"
+    }
+   ],
+   "branch": {
+    "kind": "choice",
+    "prompt": "Jolteon è sopravvissuto?",
+    "options": [
+     {
+      "label": "No, Jolteon è KO",
+      "nodeId": "jolteon_dead_bisharp"
+     },
+     {
+      "label": "Sì, Jolteon è ancora in campo",
+      "nodeId": "jolteon_alive_bisharp"
+     }
+    ]
+   }
+  },
+  "jolteon_dead_bisharp": {
+   "id": "jolteon_dead_bisharp",
+   "title": "Chiudi con Bisharp",
+   "steps": [
+    {
+     "id": "jdb_1",
+     "kind": "action",
+     "text": "manda in campo Bisharp"
+    },
+    {
+     "id": "jdb_2",
+     "kind": "action",
+     "text": "usa Protezione"
+    },
+    {
+     "id": "jdb_3",
+     "kind": "action",
+     "text": "usa Danzaspada"
+    },
+    {
+     "id": "jdb_4",
+     "kind": "conditional",
+     "table": {
+      "title": "Mossa di Bisharp per chiudere",
+      "rows": [
+       {
+        "move": "Colpo Basso",
+        "targets": [
+         "Snorlax"
+        ]
+       },
+       {
+        "move": "Sbigoattacco",
+        "targets": [
+         "tutti gli altri"
+        ]
+       }
+      ]
+     }
+    }
+   ],
+   "branch": null
+  },
+  "jolteon_alive_bisharp": {
+   "id": "jolteon_alive_bisharp",
+   "title": "Chiudi con Bisharp",
+   "steps": [
+    {
+     "id": "jab_1",
+     "kind": "action",
+     "text": "Usa Sbadiglio e sacrifica Jolteon"
+    },
+    {
+     "id": "jab_2",
+     "kind": "action",
+     "text": "manda in campo Bisharp"
+    },
+    {
+     "id": "jab_3",
+     "kind": "action",
+     "text": "usa Danzaspada"
+    },
+    {
+     "id": "jab_4",
+     "kind": "conditional",
+     "table": {
+      "title": "Mossa di Bisharp per chiudere",
+      "rows": [
+       {
+        "move": "Colpo Basso",
+        "targets": [
+         "Snorlax"
+        ]
+       },
+       {
+        "move": "Sbigoattacco",
+        "targets": [
+         "tutti gli altri"
+        ]
+       }
+      ]
+     }
+    }
+   ],
+   "branch": null
+  },
+  "emboar": {
+   "id": "emboar",
+   "title": "Emboar (Boato)",
+   "steps": [
+    {
+     "id": "emb_0",
+     "kind": "note",
+     "text": "Boato di Emboar ti costringe a cambiare con un Pokémon a caso."
+    }
+   ],
+   "branch": {
+    "kind": "choice",
+    "prompt": "Con quale Pokémon ti ha fatto cambiare Boato?",
+    "options": [
+     {
+      "label": "Su Jolteon",
+      "nodeId": "emboar_jolteon"
+     },
+     {
+      "label": "Su qualsiasi altro",
+      "nodeId": "emboar_other"
+     }
+    ]
+   }
+  },
+  "emboar_jolteon": {
+   "id": "emboar_jolteon",
+   "title": "Emboar → Jolteon",
+   "steps": [
+    {
+     "id": "embj_1",
+     "kind": "action",
+     "text": "usa Sbadiglio"
+    },
+    {
+     "id": "embj_2",
+     "kind": "note",
+     "text": "Se Jolteon è ancora in campo: usa Sbadiglio e sacrificalo, e salta il Protezione successivo."
+    },
+    {
+     "id": "embj_3",
+     "kind": "action",
+     "text": "manda in campo Breloom"
+    },
+    {
+     "id": "embj_4",
+     "kind": "action",
+     "text": "usa Protezione"
+    },
+    {
+     "id": "embj_5",
+     "kind": "action",
+     "text": "usa Danzaspada"
+    },
+    {
+     "id": "embj_6",
+     "kind": "conditional",
+     "table": {
+      "title": "Mossa di Breloom per chiudere",
+      "rows": [
+       {
+        "move": "Breccia",
+        "targets": [
+         "Samurott"
+        ]
+       },
+       {
+        "move": "Pugnorapido",
+        "targets": [
+         "tutti gli altri"
+        ]
+       }
+      ]
+     }
+    }
+   ],
+   "branch": null
+  },
+  "emboar_other": {
+   "id": "emboar_other",
+   "title": "Emboar → altro",
+   "steps": [
+    {
+     "id": "embo_1",
+     "kind": "action",
+     "text": "Cambia con Weavile e sacrificalo"
+    },
+    {
+     "id": "embo_2",
+     "kind": "action",
+     "text": "manda in campo Jolteon"
+    },
+    {
+     "id": "embo_3",
+     "kind": "action",
+     "text": "usa Sbadiglio"
+    },
+    {
+     "id": "embo_4",
+     "kind": "note",
+     "text": "Se Jolteon è ancora in campo: usa Sbadiglio e sacrificalo, e salta il Protezione successivo."
+    },
+    {
+     "id": "embo_5",
+     "kind": "action",
+     "text": "manda in campo Breloom"
+    },
+    {
+     "id": "embo_6",
+     "kind": "action",
+     "text": "usa Protezione"
+    },
+    {
+     "id": "embo_7",
+     "kind": "action",
+     "text": "usa Danzaspada"
+    },
+    {
+     "id": "embo_8",
+     "kind": "conditional",
+     "table": {
+      "title": "Mossa di Breloom per chiudere",
+      "rows": [
+       {
+        "move": "Breccia",
+        "targets": [
+         "Samurott"
+        ]
+       },
+       {
+        "move": "Pugnorapido",
+        "targets": [
+         "tutti gli altri"
+        ]
+       }
+      ]
+     }
+    }
+   ],
+   "branch": null
+  },
+  "serperior": {
+   "id": "serperior",
+   "title": "Serperior",
+   "steps": [
+    {
+     "id": "serp_1",
+     "kind": "action",
+     "text": "Usa Retromarcia e fai entrare Bisharp"
+    }
+   ],
+   "branch": {
+    "kind": "choice",
+    "prompt": "Cosa ha fatto Serperior?",
+    "options": [
+     {
+      "label": "Colpito Verdebufera",
+      "nodeId": "serperior_hit"
+     },
+     {
+      "label": "Ha mancato Verdebufera o ha usato Parassiseme",
+      "nodeId": "serperior_miss"
+     }
+    ]
+   }
+  },
+  "serperior_hit": {
+   "id": "serperior_hit",
+   "title": "Serperior (a segno)",
+   "steps": [
+    {
+     "id": "serph_1",
+     "kind": "action",
+     "text": "usa Sbigoattacco"
+    },
+    {
+     "id": "serph_2",
+     "kind": "action",
+     "text": "manda in campo Infernape"
+    },
+    {
+     "id": "serph_3",
+     "kind": "action",
+     "text": "Usa Retromarcia e fai entrare Breloom"
+    },
+    {
+     "id": "serph_4",
+     "kind": "note",
+     "text": "Entrerà Emboar e userà Boato."
+    }
+   ],
+   "branch": {
+    "kind": "goto",
+    "nodeId": "emboar"
+   }
+  },
+  "serperior_miss": {
+   "id": "serperior_miss",
+   "title": "Serperior (mancato)",
+   "steps": [
+    {
+     "id": "serpm_1",
+     "kind": "action",
+     "text": "Usa Sbigoattacco due volte"
+    },
+    {
+     "id": "serpm_2",
+     "kind": "note",
+     "text": "Entrerà Emboar e userà Boato."
+    }
+   ],
+   "branch": {
+    "kind": "goto",
+    "nodeId": "emboar"
+   }
+  },
+  "hydreigon": {
+   "id": "hydreigon",
+   "title": "Hydreigon",
+   "steps": [
+    {
+     "id": "hyd_1",
+     "kind": "action",
+     "text": "usa Zuffa"
+    },
+    {
+     "id": "hyd_2",
+     "kind": "note",
+     "text": "Entrerà Samurott."
+    },
+    {
+     "id": "hyd_3",
+     "kind": "action",
+     "text": "Usa Zuffa e sacrifica Infernape"
+    },
+    {
+     "id": "hyd_4",
+     "kind": "action",
+     "text": "manda in campo Bisharp"
+    },
+    {
+     "id": "hyd_5",
+     "kind": "action",
+     "text": "usa Sbigoattacco"
+    },
+    {
+     "id": "hyd_6",
+     "kind": "note",
+     "text": "Entrerà Emboar e userà Boato."
+    }
+   ],
+   "branch": {
+    "kind": "goto",
+    "nodeId": "emboar"
+   }
+  },
+  "excadrill": {
+   "id": "excadrill",
+   "title": "Excadrill",
+   "steps": [
+    {
+     "id": "exc_1",
+     "kind": "action",
+     "text": "usa Zuffa"
+    },
+    {
+     "id": "exc_2",
+     "kind": "note",
+     "text": "Entrerà Samurott."
+    },
+    {
+     "id": "exc_3",
+     "kind": "action",
+     "text": "Usa Zuffa e sacrifica Infernape"
+    },
+    {
+     "id": "exc_4",
+     "kind": "action",
+     "text": "manda in campo Bisharp"
+    },
+    {
+     "id": "exc_5",
+     "kind": "action",
+     "text": "usa Sbigoattacco"
+    },
+    {
+     "id": "exc_6",
+     "kind": "note",
+     "text": "Entrerà Emboar e userà Boato."
+    }
+   ],
+   "branch": {
+    "kind": "goto",
+    "nodeId": "emboar"
+   }
+  },
+  "samurott": {
+   "id": "samurott",
+   "title": "Samurott",
+   "steps": [
+    {
+     "id": "sam_1",
+     "kind": "action",
+     "text": "Usa Zuffa e sacrifica Infernape"
+    },
+    {
+     "id": "sam_2",
+     "kind": "action",
+     "text": "manda in campo Bisharp"
+    },
+    {
+     "id": "sam_3",
+     "kind": "action",
+     "text": "usa Sbigoattacco"
+    },
+    {
+     "id": "sam_4",
+     "kind": "note",
+     "text": "Entrerà Emboar e userà Boato."
+    }
+   ],
+   "branch": {
+    "kind": "goto",
+    "nodeId": "emboar"
+   }
+  },
+  "staraptor": {
+   "id": "staraptor",
+   "title": "Staraptor (Turbine)",
+   "steps": [
+    {
+     "id": "star_0",
+     "kind": "note",
+     "text": "Turbine di Staraptor ti costringe a cambiare con un Pokémon a caso."
+    }
+   ],
+   "branch": {
+    "kind": "choice",
+    "prompt": "Con quale Pokémon ti ha fatto cambiare Turbine?",
+    "options": [
+     {
+      "label": "Su Jolteon",
+      "nodeId": "staraptor_jolteon"
+     },
+     {
+      "label": "Su qualsiasi altro",
+      "nodeId": "staraptor_other"
+     }
+    ]
+   }
+  },
+  "staraptor_jolteon": {
+   "id": "staraptor_jolteon",
+   "title": "Staraptor → Jolteon",
+   "steps": [
+    {
+     "id": "starj_1",
+     "kind": "action",
+     "text": "Usa Invertivolt e fai entrare Bisharp"
+    },
+    {
+     "id": "starj_2",
+     "kind": "action",
+     "text": "Usa Sbigoattacco e sacrifica Bisharp"
+    },
+    {
+     "id": "starj_3",
+     "kind": "action",
+     "text": "manda in campo Jolteon"
+    },
+    {
+     "id": "starj_4",
+     "kind": "action",
+     "text": "usa Sbadiglio"
+    },
+    {
+     "id": "starj_5",
+     "kind": "action",
+     "text": "manda in campo Weavile"
+    },
+    {
+     "id": "starj_6",
+     "kind": "action",
+     "text": "usa Protezione"
+    },
+    {
+     "id": "starj_7",
+     "kind": "action",
+     "text": "usa Danzaspada"
+    },
+    {
+     "id": "starj_8",
+     "kind": "conditional",
+     "table": {
+      "title": "Mossa di Weavile per chiudere",
+      "rows": [
+       {
+        "move": "Gelolancia",
+        "targets": [
+         "Pikachu",
+         "Garchomp",
+         "Torterra"
+        ]
+       },
+       {
+        "move": "Breccia",
+        "targets": [
+         "Infernape",
+         "Empoleon"
+        ]
+       }
+      ]
+     }
+    }
+   ],
+   "branch": null
+  },
+  "staraptor_other": {
+   "id": "staraptor_other",
+   "title": "Staraptor → altro",
+   "steps": [
+    {
+     "id": "staro_1",
+     "kind": "action",
+     "text": "Cambia con Infernape e sacrificalo (usa Ripeti se è ancora in campo)"
+    },
+    {
+     "id": "staro_2",
+     "kind": "action",
+     "text": "manda in campo Jolteon"
+    },
+    {
+     "id": "staro_3",
+     "kind": "action",
+     "text": "Usa Invertivolt e fai entrare Bisharp"
+    },
+    {
+     "id": "staro_4",
+     "kind": "action",
+     "text": "Usa Sbigoattacco e sacrifica Bisharp"
+    },
+    {
+     "id": "staro_5",
+     "kind": "action",
+     "text": "manda in campo Jolteon"
+    },
+    {
+     "id": "staro_6",
+     "kind": "action",
+     "text": "usa Sbadiglio"
+    },
+    {
+     "id": "staro_7",
+     "kind": "action",
+     "text": "manda in campo Weavile"
+    },
+    {
+     "id": "staro_8",
+     "kind": "action",
+     "text": "usa Protezione"
+    },
+    {
+     "id": "staro_9",
+     "kind": "action",
+     "text": "usa Danzaspada"
+    },
+    {
+     "id": "staro_10",
+     "kind": "conditional",
+     "table": {
+      "title": "Mossa di Weavile per chiudere",
+      "rows": [
+       {
+        "move": "Gelolancia",
+        "targets": [
+         "Pikachu",
+         "Garchomp",
+         "Torterra"
+        ]
+       },
+       {
+        "move": "Breccia",
+        "targets": [
+         "Infernape",
+         "Empoleon"
+        ]
+       }
+      ]
+     }
+    }
+   ],
+   "branch": null
+  },
+  "gliscor": {
+   "id": "gliscor",
+   "title": "Gliscor",
+   "steps": [
+    {
+     "id": "gli_1",
+     "kind": "action",
+     "text": "Cambia con Jolteon e sacrificalo"
+    },
+    {
+     "id": "gli_2",
+     "kind": "action",
+     "text": "manda in campo Infernape"
+    },
+    {
+     "id": "gli_3",
+     "kind": "action",
+     "text": "usa Ripeti"
+    },
+    {
+     "id": "gli_4",
+     "kind": "action",
+     "text": "manda in campo Gliscor"
+    },
+    {
+     "id": "gli_5",
+     "kind": "action",
+     "text": "Usa Danzaspada due volte"
+    },
+    {
+     "id": "gli_6",
+     "kind": "action",
+     "text": "usa Lucidatura"
+    },
+    {
+     "id": "gli_7",
+     "kind": "conditional",
+     "table": {
+      "title": "Mossa di Gliscor per chiudere",
+      "rows": [
+       {
+        "move": "Acrobazia",
+        "targets": [
+         "Gliscor",
+         "Feraligatr",
+         "Meganium"
+        ]
+       },
+       {
+        "move": "Terremoto",
+        "targets": [
+         "Pikachu",
+         "Tyranitar",
+         "Typhlosion"
+        ]
+       }
+      ]
+     }
+    }
+   ],
+   "branch": null
+  },
+  "swampert": {
+   "id": "swampert",
+   "title": "Swampert",
+   "steps": [
+    {
+     "id": "swa_1",
+     "kind": "action",
+     "text": "Cambia con Jolteon e sacrificalo"
+    },
+    {
+     "id": "swa_2",
+     "kind": "action",
+     "text": "manda in campo Infernape"
+    },
+    {
+     "id": "swa_3",
+     "kind": "action",
+     "text": "usa Ripeti"
+    },
+    {
+     "id": "swa_4",
+     "kind": "action",
+     "text": "manda in campo Gliscor"
+    },
+    {
+     "id": "swa_5",
+     "kind": "action",
+     "text": "usa Danzaspada"
+    },
+    {
+     "id": "swa_6",
+     "kind": "action",
+     "text": "usa Lucidatura"
+    },
+    {
+     "id": "swa_7",
+     "kind": "conditional",
+     "table": {
+      "title": "Mossa di Gliscor per chiudere",
+      "rows": [
+       {
+        "move": "Acrobazia",
+        "targets": [
+         "Swampert",
+         "Salamence",
+         "Sceptile"
+        ]
+       },
+       {
+        "move": "Terremoto",
+        "targets": [
+         "Pikachu",
+         "Blaziken",
+         "Metagross"
+        ]
+       }
+      ]
+     }
+    }
+   ],
+   "branch": null
+  }
+ }
+}

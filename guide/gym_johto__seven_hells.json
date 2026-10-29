@@ -1,0 +1,228 @@
+{
+ "id": "gym_johto",
+ "title": "Palestre — Johto",
+ "groupPrompt": "Scegli la palestra:",
+ "groups": [
+  {
+   "name": "Fiordoropoli",
+   "portrait": "whitney",
+   "entries": [
+    {
+     "label": "Fiordoropoli",
+     "nodeId": "goldenrod",
+     "portrait": "whitney"
+    }
+   ]
+  },
+  {
+   "name": "Azalina",
+   "portrait": "bugsy",
+   "entries": [
+    {
+     "label": "Azalina",
+     "nodeId": "azalea",
+     "portrait": "bugsy"
+    }
+   ]
+  },
+  {
+   "name": "Violapoli",
+   "portrait": "falkner",
+   "entries": [
+    {
+     "label": "Violapoli",
+     "nodeId": "violet",
+     "portrait": "falkner"
+    }
+   ]
+  },
+  {
+   "name": "Mogania",
+   "portrait": "pryce",
+   "entries": [
+    {
+     "label": "Mogania",
+     "nodeId": "mahogany",
+     "portrait": "pryce"
+    }
+   ]
+  },
+  {
+   "name": "Fiorlisopoli",
+   "portrait": "chuck",
+   "entries": [
+    {
+     "label": "Fiorlisopoli",
+     "nodeId": "cianwood",
+     "portrait": "chuck"
+    }
+   ]
+  },
+  {
+   "name": "Olivinopoli",
+   "portrait": "jasmine",
+   "entries": [
+    {
+     "label": "Olivinopoli",
+     "nodeId": "olivine",
+     "portrait": "jasmine"
+    }
+   ]
+  }
+ ],
+ "nodes": {
+  "goldenrod": {
+   "id": "goldenrod",
+   "title": "",
+   "leadHint": "{cream:Togekiss} e {red:Typhlosion}",
+   "steps": [
+    {
+     "id": "a0",
+     "kind": "action",
+     "text": "GRANVOCE + ERUZIONE"
+    }
+   ],
+   "branch": {
+    "kind": "choice",
+    "options": [
+     {
+      "label": "Se BLISSEY è in campo:",
+      "nodeId": "goldenrod_blissey"
+     }
+    ]
+   }
+  },
+  "goldenrod_blissey": {
+   "id": "goldenrod_blissey",
+   "title": "",
+   "steps": [
+    {
+     "id": "a0",
+     "kind": "action",
+     "text": "Cambia entrambi i lead con {rock:Aerodactyl} + {steel:Excadrill}"
+    },
+    {
+     "id": "a1",
+     "kind": "action",
+     "text": "FRANA + TERREMOTO"
+    }
+   ],
+   "branch": null
+  },
+  "azalea": {
+   "id": "azalea",
+   "title": "",
+   "leadHint": "{rock:Aerodactyl} e {red:Typhlosion}",
+   "steps": [
+    {
+     "id": "a0",
+     "kind": "action",
+     "text": "FRANA + ERUZIONE"
+    },
+    {
+     "id": "a1",
+     "kind": "action",
+     "text": "Se c'è la tempesta di sabbia: cambia {rock:Aerodactyl} con {ice:Vanilluxe}"
+    }
+   ],
+   "branch": null
+  },
+  "violet": {
+   "id": "violet",
+   "title": "",
+   "leadHint": "{rock:Aerodactyl} e {ice:Vanilluxe}",
+   "steps": [
+    {
+     "id": "a0",
+     "kind": "action",
+     "text": "FRANA + BORA"
+    },
+    {
+     "id": "a1",
+     "kind": "action",
+     "text": "Con la pioggia attiva: usa {ice:Vanilluxe} VENTOGELATO"
+    },
+    {
+     "id": "w1",
+     "kind": "warning",
+     "text": "Dopo Violapoli, usa le mosse secondarie (BRUCIATUTTO, AERASOIO)"
+    }
+   ],
+   "branch": null
+  },
+  "mahogany": {
+   "id": "mahogany",
+   "title": "",
+   "leadHint": "{rock:Aerodactyl} e {red:Typhlosion}",
+   "steps": [
+    {
+     "id": "a0",
+     "kind": "action",
+     "text": "Turno 1: GIORNODISOLE + BRUCIATUTTO"
+    },
+    {
+     "id": "a1",
+     "kind": "action",
+     "text": "Poi: FRANA + BRUCIATUTTO"
+    }
+   ],
+   "branch": null
+  },
+  "cianwood": {
+   "id": "cianwood",
+   "title": "",
+   "leadHint": "{cream:Togekiss} e {steel:Excadrill}",
+   "steps": [
+    {
+     "id": "a0",
+     "kind": "action",
+     "text": "AERASOIO + TERREMOTO"
+    }
+   ],
+   "branch": {
+    "kind": "choice",
+    "options": [
+     {
+      "label": "vs GRANBULL:",
+      "nodeId": "cianwood_granbull"
+     }
+    ]
+   }
+  },
+  "cianwood_granbull": {
+   "id": "cianwood_granbull",
+   "title": "",
+   "steps": [
+    {
+     "id": "s0",
+     "kind": "setup",
+     "text": "Lead con doppio Prepotenza"
+    },
+    {
+     "id": "a0",
+     "kind": "action",
+     "text": "scambia {steel:Excadrill} → {ice:Vanilluxe} → {steel:Excadrill}"
+    }
+   ],
+   "branch": null
+  },
+  "olivine": {
+   "id": "olivine",
+   "title": "",
+   "leadHint": "{cream:Togekiss} e {red:Typhlosion}",
+   "steps": [
+    {
+     "id": "a0",
+     "kind": "action",
+     "text": "GRANVOCE + BRUCIATUTTO"
+    },
+    {
+     "id": "a1",
+     "kind": "action",
+     "text": "Se {red:Typhlosion} va KO, fai entrare {steel:Excadrill}"
+    }
+   ],
+   "branch": null
+  }
+ }
+}

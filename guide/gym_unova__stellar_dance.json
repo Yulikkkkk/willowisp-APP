@@ -1,0 +1,758 @@
+{
+ "id": "gym_unova",
+ "title": "Palestre — Unima",
+ "groupPrompt": "Scegli la palestra:",
+ "groups": [
+  {
+   "name": "Austropoli",
+   "portrait": "burgh",
+   "entries": [
+    {
+     "label": "Austropoli",
+     "nodeId": "castelia",
+     "portrait": "burgh"
+    }
+   ]
+  },
+  {
+   "name": "Sciroccopoli",
+   "portrait": "elesa",
+   "entries": [
+    {
+     "label": "Sciroccopoli",
+     "nodeId": "nimbasa",
+     "portrait": "elesa"
+    }
+   ]
+  },
+  {
+   "name": "Libecciopoli",
+   "portrait": "clay",
+   "entries": [
+    {
+     "label": "Libecciopoli",
+     "nodeId": "driftveil",
+     "portrait": "clay"
+    }
+   ]
+  },
+  {
+   "name": "Ponentopoli",
+   "portrait": "skyla",
+   "entries": [
+    {
+     "label": "Ponentopoli",
+     "nodeId": "mistralton",
+     "portrait": "skyla"
+    }
+   ]
+  },
+  {
+   "name": "Mistralopoli",
+   "portrait": "brycen",
+   "entries": [
+    {
+     "label": "Mistralopoli",
+     "nodeId": "icirrus",
+     "portrait": "brycen"
+    }
+   ]
+  },
+  {
+   "name": "Levantopoli · Chicco",
+   "portrait": "chili",
+   "det": "Capopalestra tipo Fuoco",
+   "entries": [
+    {
+     "label": "Chicco",
+     "nodeId": "striaton_chili",
+     "portrait": "chili"
+    }
+   ]
+  },
+  {
+   "name": "Levantopoli · Spighetto",
+   "portrait": "cilan",
+   "det": "Capopalestra tipo Erba",
+   "entries": [
+    {
+     "label": "Spighetto",
+     "nodeId": "striaton_cilan",
+     "portrait": "cilan"
+    }
+   ]
+  },
+  {
+   "name": "Levantopoli · Maisello",
+   "portrait": "cress",
+   "det": "Capopalestra tipo Acqua",
+   "entries": [
+    {
+     "label": "Maisello",
+     "nodeId": "striaton_cress",
+     "portrait": "cress"
+    }
+   ]
+  },
+  {
+   "name": "Zefiropoli",
+   "portrait": "lenora",
+   "entries": [
+    {
+     "label": "Zefiropoli",
+     "nodeId": "nacrene",
+     "portrait": "lenora"
+    }
+   ]
+  },
+  {
+   "name": "Boreduopoli",
+   "portrait": "drayden",
+   "entries": [
+    {
+     "label": "Boreduopoli",
+     "nodeId": "opelucid",
+     "portrait": "drayden"
+    }
+   ]
+  }
+ ],
+ "nodes": {
+  "castelia": {
+   "id": "castelia",
+   "title": "",
+   "leadHint": "{#FF9A40:Heatran} e {#6CC8FF:Blastoise}",
+   "steps": [
+    {
+     "id": "s1",
+     "kind": "action",
+     "text": "{@Heatran:ERUZIONE} + {@Blastoise:ZAMPILLO}"
+    }
+   ],
+   "branch": {
+    "kind": "choice",
+    "options": [
+     {
+      "label": "vs GLISCOR:",
+      "nodeId": "castelia_gliscor"
+     },
+     {
+      "label": "vs SHUCKLE/VOLCARONA:",
+      "nodeId": "castelia_shuckle"
+     }
+    ]
+   }
+  },
+  "castelia_gliscor": {
+   "id": "castelia_gliscor",
+   "title": "",
+   "steps": [
+    {
+     "id": "s1",
+     "kind": "action",
+     "text": "{@Heatran:ERUZIONE} + {@Blastoise:BOLLA}"
+    }
+   ],
+   "branch": null
+  },
+  "castelia_shuckle": {
+   "id": "castelia_shuckle",
+   "title": "",
+   "steps": [
+    {
+     "id": "s1",
+     "kind": "action",
+     "text": "{@Heatran:BRUCIATUTTO} + {@Blastoise:ZAMPILLO}"
+    }
+   ],
+   "branch": null
+  },
+  "nimbasa": {
+   "id": "nimbasa",
+   "title": "",
+   "leadHint": "{#6CC8FF:Blastoise} e {#E58FC4:Meloetta}",
+   "steps": [
+    {
+     "id": "s1",
+     "kind": "action",
+     "text": "{@Blastoise:ZAMPILLO} + {@Meloetta:GRANVOCE} (Galvantula / 2x Prepotenza)"
+    }
+   ],
+   "branch": {
+    "kind": "choice",
+    "options": [
+     {
+      "label": "vs MILOTIC:",
+      "nodeId": "nimbasa_milotic"
+     },
+     {
+      "label": "vs EMOLGA:",
+      "nodeId": "nimbasa_emolga"
+     },
+     {
+      "label": "vs STUNFISK:",
+      "nodeId": "nimbasa_stunfisk"
+     }
+    ]
+   },
+   "notesAfter": [
+    {
+     "id": "n1",
+     "kind": "note",
+     "text": "Usa una Baccamela su Zampillo"
+    }
+   ]
+  },
+  "nimbasa_milotic": {
+   "id": "nimbasa_milotic",
+   "title": "",
+   "steps": [
+    {
+     "id": "s1",
+     "kind": "action",
+     "text": "Turno 1: {#6CC8FF:X.Sp. Atk} + {@Meloetta:GRANVOCE}"
+    },
+    {
+     "id": "s2",
+     "kind": "action",
+     "text": "Turno 2: cambia {#6CC8FF:Blastoise} con {#FF4A3A:Typhlosion} + {@Meloetta:GRANVOCE}"
+    },
+    {
+     "id": "s3",
+     "kind": "action",
+     "text": "Turno 3: {@Typhlosion:ERUZIONE} + {@Meloetta:GRANVOCE}"
+    }
+   ],
+   "branch": null
+  },
+  "nimbasa_emolga": {
+   "id": "nimbasa_emolga",
+   "title": "",
+   "steps": [
+    {
+     "id": "s1",
+     "kind": "action",
+     "text": "Turno 1: {@Blastoise:ZAMPILLO} + {@Meloetta:GRANVOCE}"
+    },
+    {
+     "id": "s2",
+     "kind": "action",
+     "text": "Turno 2: {@Blastoise:ZAMPILLO} + {#E58FC4:X.Sp. Atk}"
+    },
+    {
+     "id": "s3",
+     "kind": "action",
+     "text": "Turno 3: {@Blastoise:ZAMPILLO} + {@Meloetta:GRANVOCE}"
+    }
+   ],
+   "branch": null
+  },
+  "nimbasa_stunfisk": {
+   "id": "nimbasa_stunfisk",
+   "title": "",
+   "steps": [
+    {
+     "id": "s1",
+     "kind": "action",
+     "text": "Turno 1: {@Blastoise:ZAMPILLO} + cambia {#E58FC4:Meloetta} con {#BDEFFF:Vanilluxe}"
+    },
+    {
+     "id": "s2",
+     "kind": "action",
+     "text": "Turno 2 / 3: {@Blastoise:ZAMPILLO} + {@Vanilluxe:GRANVOCE}"
+    }
+   ],
+   "branch": null
+  },
+  "driftveil": {
+   "id": "driftveil",
+   "title": "",
+   "leadHint": "{#BDEFFF:Vanilluxe} e {#6CC8FF:Blastoise}",
+   "steps": [],
+   "branch": {
+    "kind": "choice",
+    "options": [
+     {
+      "label": "vs SANDSLASH:",
+      "nodeId": "driftveil_sandslash"
+     },
+     {
+      "label": "vs STEELIX:",
+      "nodeId": "driftveil_steelix"
+     },
+     {
+      "label": "vs TORTERRA:",
+      "nodeId": "driftveil_torterra"
+     },
+     {
+      "label": "vs EXCADRILL:",
+      "nodeId": "driftveil_excadrill"
+     },
+     {
+      "label": "vs SEISMITOAD:",
+      "nodeId": "driftveil_seismitoad"
+     }
+    ]
+   },
+   "notesAfter": [
+    {
+     "id": "n1",
+     "kind": "warning",
+     "text": "Attenzione: cura Blastoise al massimo dei PS (Zampillo)"
+    }
+   ]
+  },
+  "driftveil_sandslash": {
+   "id": "driftveil_sandslash",
+   "title": "",
+   "steps": [
+    {
+     "id": "s1",
+     "kind": "action",
+     "text": "{@Vanilluxe:PIOGGIADANZA} + {@Blastoise:ZAMPILLO}"
+    }
+   ],
+   "branch": null
+  },
+  "driftveil_steelix": {
+   "id": "driftveil_steelix",
+   "title": "",
+   "steps": [
+    {
+     "id": "s1",
+     "kind": "action",
+     "text": "Turno 1: cambia {#BDEFFF:Vanilluxe} con {#CDB2FF:Weezing} + {@Blastoise:ZAMPILLO}"
+    },
+    {
+     "id": "s2",
+     "kind": "action",
+     "text": "Turno 2 / 3: {@Weezing:GARANZIA} + {@Blastoise:ZAMPILLO}"
+    }
+   ],
+   "branch": null
+  },
+  "driftveil_torterra": {
+   "id": "driftveil_torterra",
+   "title": "",
+   "steps": [
+    {
+     "id": "s1",
+     "kind": "action",
+     "text": "Turno 1: {@Vanilluxe:BORA} + {@Blastoise:ZAMPILLO}"
+    },
+    {
+     "id": "s2",
+     "kind": "action",
+     "text": "Turno 2: cambia {#BDEFFF:Vanilluxe} con {#E58FC4:Meloetta} + {@Blastoise:ZAMPILLO}"
+    },
+    {
+     "id": "s3",
+     "kind": "action",
+     "text": "Turno 3: {@Meloetta:GRANVOCE} + {@Blastoise:ZAMPILLO}"
+    }
+   ],
+   "branch": null
+  },
+  "driftveil_excadrill": {
+   "id": "driftveil_excadrill",
+   "title": "",
+   "steps": [
+    {
+     "id": "s1",
+     "kind": "action",
+     "text": "Turno 1: cambia {#BDEFFF:Vanilluxe} con {#CDB2FF:Weezing} + {@Blastoise:ZAMPILLO}"
+    },
+    {
+     "id": "s2",
+     "kind": "action",
+     "text": "Turno 2, contro **Flygon**: {#CDB2FF:X.Sp. Atk} + {@Blastoise:ZAMPILLO}"
+    },
+    {
+     "id": "s3",
+     "kind": "action",
+     "text": "Turno 2, senza **Flygon**: {@Weezing:PIOGGIADANZA} + {@Blastoise:ZAMPILLO}"
+    }
+   ],
+   "branch": null
+  },
+  "driftveil_seismitoad": {
+   "id": "driftveil_seismitoad",
+   "title": "",
+   "steps": [
+    {
+     "id": "s1",
+     "kind": "action",
+     "text": "Turno 1: {@Vanilluxe:BORA} + {#6CC8FF:X.Sp. Atk}"
+    },
+    {
+     "id": "s2",
+     "kind": "action",
+     "text": "Turno 2 / 3: {@Vanilluxe:BORA} + {@Blastoise:BOLLA}"
+    }
+   ],
+   "branch": null
+  },
+  "mistralton": {
+   "id": "mistralton",
+   "title": "",
+   "leadHint": "{#BDEFFF:Vanilluxe} e {#6CC8FF:Blastoise}",
+   "steps": [
+    {
+     "id": "s1",
+     "kind": "action",
+     "text": "{@Vanilluxe:BORA} + {@Blastoise:ZAMPILLO}"
+    }
+   ],
+   "branch": {
+    "kind": "choice",
+    "options": [
+     {
+      "label": "vs UNFEZANT:",
+      "nodeId": "mistralton_unfezant"
+     }
+    ]
+   }
+  },
+  "mistralton_unfezant": {
+   "id": "mistralton_unfezant",
+   "title": "",
+   "steps": [
+    {
+     "id": "s1",
+     "kind": "action",
+     "text": "{@Vanilluxe:GRANVOCE} + {@Blastoise:ZAMPILLO}"
+    },
+    {
+     "id": "s2",
+     "kind": "action",
+     "text": "Con **Pelipper** + **Swanna**: {@Vanilluxe:GRANVOCE} + {@Blastoise:ZAMPILLO} (se si attiva la Cartelrosso: mossa ad area + {@Blastoise:ZAMPILLO})"
+    },
+    {
+     "id": "s3",
+     "kind": "action",
+     "text": "Altrimenti: {#BDEFFF:X.Sp. Atk} + {@Blastoise:ZAMPILLO}"
+    }
+   ],
+   "branch": null
+  },
+  "icirrus": {
+   "id": "icirrus",
+   "title": "",
+   "leadHint": "{#FF4A3A:Typhlosion} e {#FF9A40:Heatran}",
+   "steps": [
+    {
+     "id": "s1",
+     "kind": "action",
+     "text": "Turno 1: {@Typhlosion:LAVASBUFFO} + {#FF9A40:X.Accuracy}"
+    },
+    {
+     "id": "s2",
+     "kind": "action",
+     "text": "Turno 2 / 3: {@Typhlosion:LAVASBUFFO} + {@Heatran:LAVASBUFFO}"
+    },
+    {
+     "id": "s3",
+     "kind": "note",
+     "text": "Senza usare strumenti (rischioso): {@Typhlosion:LAVASBUFFO} + {@Heatran:LAVASBUFFO}"
+    },
+    {
+     "id": "s4",
+     "kind": "warning",
+     "text": "Tieni d'occhio i PP di Heatran"
+    }
+   ],
+   "branch": {
+    "kind": "choice",
+    "options": [
+     {
+      "label": "vs BEARTIC:",
+      "nodeId": "icirrus_beartic"
+     }
+    ]
+   }
+  },
+  "icirrus_beartic": {
+   "id": "icirrus_beartic",
+   "title": "",
+   "steps": [
+    {
+     "id": "s1",
+     "kind": "action",
+     "text": "Turno 1: {@Typhlosion:LAVASBUFFO} + {@Heatran:ERUZIONE}"
+    },
+    {
+     "id": "s2",
+     "kind": "action",
+     "text": "Turno 2: {#FF4A3A:X.Accuracy} + {@Heatran:ERUZIONE}"
+    },
+    {
+     "id": "s3",
+     "kind": "action",
+     "text": "Turno 3: {@Typhlosion:LAVASBUFFO} + {@Heatran:ERUZIONE}"
+    }
+   ],
+   "branch": null
+  },
+  "striaton_cilan": {
+   "id": "striaton_cilan",
+   "title": "",
+   "leadHint": "{#FF4A3A:Typhlosion} e {#CDB2FF:Weezing}",
+   "steps": [
+    {
+     "id": "s1",
+     "kind": "action",
+     "text": "{@Typhlosion:ERUZIONE} + {@Weezing:BRUCIATUTTO}"
+    }
+   ],
+   "branch": null
+  },
+  "striaton_cress": {
+   "id": "striaton_cress",
+   "title": "",
+   "leadHint": "{#FF4A3A:Typhlosion} e {#CDB2FF:Weezing}",
+   "steps": [
+    {
+     "id": "s1",
+     "kind": "action",
+     "text": "Turno 1: {@Typhlosion:ERUZIONE} + {#CDB2FF:X.Sp. Atk}"
+    },
+    {
+     "id": "s2",
+     "kind": "action",
+     "text": "Turno 2 / 3: {@Typhlosion:ERUZIONE} + {@Weezing:GARANZIA}"
+    }
+   ],
+   "branch": {
+    "kind": "choice",
+    "options": [
+     {
+      "label": "vs SLOWBRO:",
+      "nodeId": "striaton_cress_slowbro"
+     }
+    ]
+   }
+  },
+  "striaton_cress_slowbro": {
+   "id": "striaton_cress_slowbro",
+   "title": "",
+   "steps": [
+    {
+     "id": "s1",
+     "kind": "action",
+     "text": "Turno 1: {@Typhlosion:BRUCIATUTTO} + {@Weezing:ESPLOSIONE}"
+    },
+    {
+     "id": "s2",
+     "kind": "action",
+     "text": "Turno 2 / 3 (entrano {#6CC8FF:Blastoise} e {#E58FC4:Meloetta}): {@Blastoise:ALTRUISMO} + {@Meloetta:GRANVOCE}"
+    }
+   ],
+   "branch": null
+  },
+  "striaton_chili": {
+   "id": "striaton_chili",
+   "title": "",
+   "leadHint": "{#BDEFFF:Vanilluxe} e {#6CC8FF:Blastoise}",
+   "steps": [
+    {
+     "id": "s1",
+     "kind": "action",
+     "text": "Turno 1: {@Vanilluxe:PIOGGIADANZA} + {@Blastoise:ZAMPILLO}"
+    },
+    {
+     "id": "s2",
+     "kind": "action",
+     "text": "Turno 2: Baccamela su Zampillo (nel turno di {#BDEFFF:Vanilluxe}) + {@Blastoise:ZAMPILLO}"
+    }
+   ],
+   "branch": null
+  },
+  "nacrene": {
+   "id": "nacrene",
+   "title": "",
+   "leadHint": "{#FF4A3A:Typhlosion} e {#CDB2FF:Weezing}",
+   "steps": [
+    {
+     "id": "s1",
+     "kind": "warning",
+     "text": "Palestra facoltativa"
+    }
+   ],
+   "branch": {
+    "kind": "choice",
+    "options": [
+     {
+      "label": "vs EXEGGUTOR + EXEGGUTOR:",
+      "nodeId": "nacrene_egg"
+     },
+     {
+      "label": "vs STANTLER/DRAGONITE/BRAVIARY:",
+      "nodeId": "nacrene_stantler"
+     },
+     {
+      "label": "vs SNORLAX:",
+      "nodeId": "nacrene_snorlax"
+     }
+    ]
+   }
+  },
+  "nacrene_egg": {
+   "id": "nacrene_egg",
+   "title": "",
+   "steps": [
+    {
+     "id": "s1",
+     "kind": "action",
+     "text": "Turno 1: {@Typhlosion:ERUZIONE} + {@Weezing:ESPLOSIONE}"
+    },
+    {
+     "id": "s2",
+     "kind": "action",
+     "text": "Turno 2 / 3 (entrano {#6CC8FF:Blastoise} e {#BDEFFF:Vanilluxe}): {@Blastoise:ZAMPILLO} + {@Vanilluxe:BORA}"
+    }
+   ],
+   "branch": null
+  },
+  "nacrene_stantler": {
+   "id": "nacrene_stantler",
+   "title": "",
+   "steps": [
+    {
+     "id": "s1",
+     "kind": "action",
+     "text": "{@Typhlosion:ERUZIONE} + {@Weezing:GARANZIA}"
+    }
+   ],
+   "branch": null
+  },
+  "nacrene_snorlax": {
+   "id": "nacrene_snorlax",
+   "title": "",
+   "steps": [
+    {
+     "id": "s1",
+     "kind": "action",
+     "text": "Turno 1: {@Typhlosion:ERUZIONE} + {#CDB2FF:X.Sp. Atk}"
+    },
+    {
+     "id": "s2",
+     "kind": "action",
+     "text": "Turno 2 / 3: {@Typhlosion:ERUZIONE} + {@Weezing:GARANZIA}"
+    }
+   ],
+   "branch": null
+  },
+  "opelucid": {
+   "id": "opelucid",
+   "title": "",
+   "leadHint": "{#BDEFFF:Vanilluxe} e {#E58FC4:Meloetta}",
+   "steps": [],
+   "branch": {
+    "kind": "choice",
+    "options": [
+     {
+      "label": "vs SERPERIOR/DRAGONITE:",
+      "nodeId": "opelucid_serperior"
+     },
+     {
+      "label": "vs AGGRON:",
+      "nodeId": "opelucid_aggron"
+     },
+     {
+      "label": "vs DRUDDIGON:",
+      "nodeId": "opelucid_druddigon"
+     },
+     {
+      "label": "vs HYDREIGON:",
+      "nodeId": "opelucid_hydreigon"
+     }
+    ]
+   },
+   "notesAfter": [
+    {
+     "id": "n1",
+     "kind": "note",
+     "text": "CURATI (#3) e vai a KANTO"
+    }
+   ]
+  },
+  "opelucid_serperior": {
+   "id": "opelucid_serperior",
+   "title": "",
+   "steps": [
+    {
+     "id": "s1",
+     "kind": "action",
+     "text": "{@Vanilluxe:BORA} + {@Meloetta:GRANVOCE}"
+    },
+    {
+     "id": "s2",
+     "kind": "note",
+     "text": "CURATI (#3) e vai a KANTO"
+    }
+   ],
+   "branch": null
+  },
+  "opelucid_aggron": {
+   "id": "opelucid_aggron",
+   "title": "",
+   "steps": [
+    {
+     "id": "s1",
+     "kind": "action",
+     "text": "{@Vanilluxe:BORA} + {@Meloetta:PSICHICO}"
+    },
+    {
+     "id": "s2",
+     "kind": "note",
+     "text": "CURATI (#3) e vai a KANTO"
+    }
+   ],
+   "branch": null
+  },
+  "opelucid_druddigon": {
+   "id": "opelucid_druddigon",
+   "title": "",
+   "steps": [
+    {
+     "id": "s1",
+     "kind": "action",
+     "text": "Turno 1: {#BDEFFF:X.Sp. Atk} + {@Meloetta:GRANVOCE}"
+    },
+    {
+     "id": "s2",
+     "kind": "action",
+     "text": "Turno 2 / 3: {@Vanilluxe:BORA} + {@Meloetta:GRANVOCE}"
+    },
+    {
+     "id": "s3",
+     "kind": "note",
+     "text": "CURATI (#3) e vai a KANTO"
+    }
+   ],
+   "branch": null
+  },
+  "opelucid_hydreigon": {
+   "id": "opelucid_hydreigon",
+   "title": "",
+   "steps": [
+    {
+     "id": "s1",
+     "kind": "action",
+     "text": "Metodo 1: {@Vanilluxe:BORA} + {@Meloetta:FULMINE} (prioritize **Aggron** + **Haxorus**)"
+    },
+    {
+     "id": "s2",
+     "kind": "action",
+     "text": "Metodo 2: Turno 1: {@Vanilluxe:BORA} + cambia {#E58FC4:Meloetta} con {#FF4A3A:Typhlosion} · Turno 2: {@Vanilluxe:BORA} + {@Typhlosion:ERUZIONE}"
+    },
+    {
+     "id": "s3",
+     "kind": "note",
+     "text": "CURATI (#3) e vai a KANTO"
+    }
+   ],
+   "branch": null
+  }
+ }
+}

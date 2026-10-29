@@ -1,0 +1,267 @@
+{
+ "titolo": "Meloetta ★6 — Starfall (ottimizzata)",
+ "boss": "Meloetta",
+ "lead": "Strategia Starfall ottimizzata (guida di iPhobos). Creata da AYYA, MOVE, ASUS, iboki e gsboading; versione rivista da RogueMaster (Phoebe) / Nhien. In questo raid i giocatori si chiamano PJ1–PJ4: qui li trovi come P1–P4.",
+ "avviso": "Ogni turno ha una condizione di reset: se succede, ricominciate. Gli Slowbro devono avere l'ordine di Velocità giusto (vedi Build).",
+ "giocatori": {
+  "P1": {
+   "team": [
+    "Raichu",
+    "Heracross",
+    "Suicune",
+    "Crawdaunt",
+    "Slowbro",
+    "Conkeldurr"
+   ],
+   "ruolo": "Fortuncanto, Urlorabbia, Spintone, Slowbro bersaglio"
+  },
+  "P2": {
+   "team": [
+    "Mr. Mime",
+    "Krookodile",
+    "Arcanine",
+    "Escavalier",
+    "Dusclops",
+    "Slowbro"
+   ],
+   "ruolo": "Raggiro (Scarf su Chimecho), Urlorabbia"
+  },
+  "P3": {
+   "team": [
+    "Krookodile",
+    "Scolipede",
+    "Volcarona",
+    "Crawdaunt",
+    "Reuniclus",
+    "Slowbro"
+   ],
+   "ruolo": "Riflesso, Salvaguardia, Distortozona"
+  },
+  "P4": {
+   "team": [
+    "Jirachi",
+    "Honchkrow",
+    "Escavalier",
+    "Musharna",
+    "Reuniclus",
+    "Slowbro"
+   ],
+   "ruolo": "Gravità, Ferrostrido, Fascino"
+  }
+ },
+ "turni": [
+  {
+   "n": 1,
+   "hp": "96,4%",
+   "mosse": {
+    "P1": "Raichu — Fortuncanto",
+    "P2": "Mr. Mime — Raggiro (su Chimecho)",
+    "P3": "Krookodile — Lancio",
+    "P4": "Jirachi — Gravità"
+   },
+   "reset": [
+    "Reset se, per qualsiasi motivo, Meloetta prende di mira Jirachi invece di Raichu."
+   ]
+  },
+  {
+   "n": 2,
+   "hp": "84,4%",
+   "mosse": {
+    "P1": "Heracross — Megacorno",
+    "P2": "Krookodile — Garanzia",
+    "P3": "Scolipede — Megacorno",
+    "P4": "Jirachi — Salvaguardia"
+   },
+   "reset": [
+    "Reset se Chimecho confonde Krookodile e questo si colpisce da solo."
+   ]
+  },
+  {
+   "n": 3,
+   "hp": "76,2%",
+   "mosse": {
+    "P1": "Suicune — Urlorabbia",
+    "P2": "Arcanine — Urlorabbia",
+    "P3": "Volcarona — Ronzio",
+    "P4": "Jirachi — Ferrostrido"
+   },
+   "reset": [
+    "Reset se Meloetta non manda KO Jirachi in due colpi con Raggioscossa."
+   ]
+  },
+  {
+   "n": 4,
+   "hp": "65,5%",
+   "mosse": {
+    "P1": "Suicune — Spintone",
+    "P2": "Escavalier — Megacorno",
+    "P3": "Volcarona — Ronzio",
+    "P4": "Honchkrow — Garanzia"
+   },
+   "reset": [
+    "Reset se Escavalier va KO."
+   ]
+  },
+  {
+   "n": 5,
+   "hp": "49,9%",
+   "mosse": {
+    "P1": "Crawdaunt — Lancio",
+    "P2": "Escavalier — Coleomorso",
+    "P3": "Crawdaunt — Lancio",
+    "P4": "Escavalier — Megacorno"
+   },
+   "note": [
+    "Ordine di Velocità (con Ferropalla): Crawdaunt P1 51 · Escavalier P2 52 · Crawdaunt P3 53 · Escavalier P4 89+ (per essere più veloce di Meloetta sotto Distortozona)."
+   ],
+   "reset": [
+    "Reset se Meloetta non cambia forma con almeno +4 in Att. Sp."
+   ]
+  },
+  {
+   "n": 6,
+   "hp": "44,5%",
+   "mosse": {
+    "P1": "Slowbro — Psicamisù (su Meloetta)",
+    "P2": "Dusclops — Lancio (su Meloetta)",
+    "P3": "Reuniclus — Riflesso",
+    "P4": "Musharna — Fortuncanto"
+   },
+   "reset": [
+    "Reset se, per qualsiasi motivo, Meloetta manda KO Reuniclus."
+   ]
+  },
+  {
+   "n": 7,
+   "hp": "38,8%",
+   "mosse": {
+    "P1": "Slowbro — Psichico",
+    "P2": "Slowbro — Psicamisù (su Meloetta)",
+    "P3": "Reuniclus — Salvaguardia",
+    "P4": "Musharna — Gravità"
+   },
+   "note": [
+    "Lo Slowbro di P2 deve essere PIÙ LENTO di quello di P1."
+   ]
+  },
+  {
+   "n": 8,
+   "hp": "26,2%",
+   "mosse": {
+    "P1": "Slowbro — Psichico",
+    "P2": "Slowbro — Focalcolpo",
+    "P3": "Slowbro — Distortozona",
+    "P4": "Reuniclus — Fascino"
+   },
+   "note": [
+    "Reuniclus deve essere più lento degli Slowbro di P1 e P2."
+   ]
+  },
+  {
+   "n": 9,
+   "hp": "22,2%",
+   "mosse": {
+    "P1": "Slowbro — Ferroscudo",
+    "P2": "Slowbro — Focalcolpo",
+    "P3": "Slowbro — Psicamisù (su P2)",
+    "P4": "Slowbro — Psicamisù (su P3)"
+   },
+   "note": [
+    "Meloetta dovrebbe prendere di mira lo Slowbro di P4."
+   ]
+  },
+  {
+   "n": 10,
+   "hp": "11,9%",
+   "mosse": {
+    "P1": "Slowbro — Pigro",
+    "P2": "Slowbro — Psicamisù (su chiunque)",
+    "P3": "Slowbro — Psichico",
+    "P4": "Slowbro — Focalcolpo"
+   },
+   "note": [
+    "In questo turno Meloetta si accanisce su P1 e lascia libero P4."
+   ]
+  },
+  {
+   "n": 11,
+   "hp": "→ 0%",
+   "mosse": {
+    "P1": "Conkeldurr — Zuffa",
+    "P2": "Slowbro — Psichico",
+    "P3": "Slowbro — Focalcolpo",
+    "P4": "Slowbro — Psichico"
+   }
+  }
+ ],
+ "fine": "Meloetta sconfitta! 🎉 Se Meloetta arriva a +4 e i vostri Slowbro hanno meno di 25 IV in Att. Sp., valutate se rischiare.",
+ "info": [
+  {
+   "titolo": "Note importanti",
+   "aperto": true,
+   "righe": [
+    "## P1",
+    "Non dimenticate la mossa uovo Fortuncanto su Raichu!",
+    "Dif. Sp. dello Slowbro tra 20 e 25 IV; per Suicune 20 è obbligatorio.",
+    "Lo Slowbro non deve per forza avere 5 di Velocità, ma deve essere più veloce di quello di P2.",
+    "Indifferenza sullo Slowbro serve a manipolare l'IA di Chimecho: l'IA attacca Slowbro perché pensa sia più facile da confondere, ma con Salvaguardia attivo Slowbro è immune alla confusione e resta il bersaglio.",
+    "## P2",
+    "Lo Slowbro deve essere il più lento dei quattro, con Dif. Sp. 29+ IV.",
+    "Mr. Mime deve scambiare per forza una Stolascelta: uno strumento diverso cambia il comportamento dell'IA. Gli EV in PS di Mr. Mime probabilmente non servono.",
+    "Dusclops: va bene qualsiasi natura che non aumenta la Difesa.",
+    "Al posto di Arcanine si può usare Entei (Baccaroam, Pressione, natura neutra/Mild, IV 31 PS / 15 Dif. Sp. / 31 Vel, EV 176 Vel, Urlorabbia).",
+    "## P3",
+    "Scolipede: IV 20+ (non per forza 25) in PS e Dif. Sp.",
+    "Slowbro con Dif. Sp. bassa (20–25 IV) per costringere Exploud ad attaccarlo; Velocità più alta dello Slowbro di P2 e più bassa di quello di P4.",
+    "Crawdaunt con 4+ IV in Vel è già più veloce del Crawdaunt di P1 e dell'Escavalier di P2 anche senza EV.",
+    "## P4",
+    "Reuniclus deve avere 0 IV in Velocità ed essere più lento di tutti gli Slowbro della squadra (natura Relaxed).",
+    "Musharna non deve per forza avere 0 Vel; lo Slowbro non deve per forza avere 20 Vel.",
+    "Slowbro: 31 IV in Dif. Sp. perché Exploud non lo attacchi mai, 242 EV in PS perché Meloetta lo scelga come bersaglio.",
+    "Jirachi: SOLO gli EV indicati (120 Dif. Sp.). Non aggiungerne altri: cambierebbe il funzionamento di tutta la strategia."
+   ]
+  },
+  {
+   "titolo": "Build (Pokepaste)",
+   "righe": [
+    "Formato IV/EV: PS / Att / Dif / Att. Sp. / Dif. Sp. / Vel · x = non importa",
+    "## P1",
+    "Raichu @ Baccaroam · Parafulmine (HA) · Calm/Careful · IV 31/x/x/x/31/31 · EV 252/x/x/x/80/98 · Fortuncanto (mossa uovo)",
+    "Heracross @ Bendascelta · Jolly/Hasty · IV x/31/x/x/x/31 · EV x/252/x/x/x/196 · Megacorno",
+    "Suicune @ Anonimanto · Timid/Hasty · IV 31/x/x/x/20/31 · EV 6/x/x/x/x/204 · Urlorabbia, Spintone",
+    "Crawdaunt @ Ferropalla · Adattabilità (HA) · Brave · IV x/31/x/x/x/0 · EV x/252/x/x/x/x · Lancio",
+    "Slowbro @ Bitorzolelmo · Indifferenza · Relaxed · IV 31/x/31/29+/20–25/10 · EV 252/x/252/6/x/x · Psicamisù, Psichico, Ferroscudo, Pigro",
+    "Conkeldurr @ Assorbisfera · Brave · IV x/31/x/x/x/0 · EV x/252/x/x/x/x · Zuffa",
+    "## P2",
+    "Mr. Mime @ Stolascelta · Antisuono · neutra · IV 31/x/x/x/31/31 · EV 106/x/x/x/x/x · Raggiro",
+    "Krookodile @ Bendascelta · Prepotenza · Adamant/Lonely · IV x/31/x/x/x/31 · EV x/252/x/x/x/252 · Garanzia",
+    "Arcanine @ Baccaroam · neutra · IV 29+/x/x/x/29+/31 · EV x/x/x/x/x/216 · Urlorabbia",
+    "Escavalier @ Focalnastro · Aiutinsetto · Brave · IV x/31/x/x/15/0 · EV x/252/x/x/200/52 · Megacorno, Coleomorso",
+    "Dusclops @ Fiammosfera · Pressione · neutra · IV 31/x/0/x/x/x · EV 44/x/112/x/x/x · Lancio",
+    "Slowbro @ Bitorzolelmo · Mente Locale · Relaxed · IV 31/x/31/29+/29+/5 · EV 252/x/252/6/x/x · Psicamisù, Focalcolpo, Psichico",
+    "## P3",
+    "Krookodile @ Velenaculeo · Prepotenza · Adamant/Lonely · IV x/31/x/x/x/31 · EV x/252/x/x/x/252 · Lancio",
+    "Scolipede @ Bendascelta · Adamant/Lonely · IV 20–25/31/x/x/20–25/31 · EV 80/252/x/x/80/96 · Megacorno",
+    "Volcarona @ Lentiscelta · Corpodifuoco · Modest · IV 31/x/x/31/29+/31 · EV x/x/x/252/70/182 · Ronzio",
+    "Crawdaunt @ Ferropalla · Adattabilità (HA) · Brave · IV x/31/x/x/x/0–16 · EV x/252/x/x/x/32 · Lancio",
+    "Reuniclus @ Bitorzolelmo · Magicscudo · Relaxed/Bold · IV 31/x/31/x/31/0 · EV 252/x/192/x/46/x · Riflesso, Salvaguardia",
+    "Slowbro @ Baccacitrus · Mente Locale · Relaxed · IV 31/x/31/29+/20–25/15 · EV 252/x/252/6/x/x · Distortozona, Psicamisù, Focalcolpo, Psichico",
+    "## P4",
+    "Jirachi @ Anonimanto · Calm/Careful · IV 31/x/x/x/31/31 · EV 0/x/x/x/120/196 · Gravità, Salvaguardia, Ferrostrido",
+    "Honchkrow @ Assorbisfera · Supersorte · Adamant/Lonely · IV 29+/31/31/x/29+/31 · EV x/252/x/x/44/212 · Garanzia",
+    "Escavalier @ Focalnastro · Aiutinsetto · Brave/Adamant · IV 15/31/x/x/15/0 · EV x/252/x/x/x/216 (Vel 89+) · Megacorno",
+    "Musharna @ Baccajaba · Sincronismo · Bold/Relaxed · IV 31/x/31/x/31/0 · EV 252/x/252/x/x/x · Fortuncanto, Gravità",
+    "Reuniclus @ Bitorzolelmo · Copricapo · Relaxed (obbligatoria) · IV 31/x/31/x/31/0 · EV 252/x/252/x/x/x · Fascino",
+    "Slowbro @ Baccapaia · Mente Locale · Relaxed/Bold · IV 31/x/31/29+/31/20 · EV 242/x/252/x/16/x · Psicamisù, Psichico, Focalcolpo"
+   ]
+  },
+  {
+   "titolo": "Crediti",
+   "righe": [
+    "Guida di iPhobos (aggiornata il 14/05/2026). Strategia di AYYA, MOVE, ASUS, iboki, gsboading; versione rivista da RogueMaster (Phoebe) / Nhien.",
+    "Video: https://www.youtube.com/watch?v=LQBGZtezIVY",
+    "https://drive.google.com/file/d/1Z0EYmFpaU-v12VNT249Fe1uW5NG8uin2/view"
+   ]
+  }
+ ]
+}

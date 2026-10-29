@@ -1,0 +1,295 @@
+{
+ "titolo": "Cresselia ★6 — The Three Musketeers (v2.1)",
+ "boss": "Cresselia",
+ "lead": "Strategia The Three Musketeers di The Council (creata da Cadoiz). Con le build corrette non c'è RNG. Durata stimata ~18 minuti.",
+ "avviso": "Specchio Vincolante: Pokémon della stessa specie nel gruppo si indeboliscono a vicenda e vanno KO insieme. Se sostituite un Pokémon, scegliete una specie diversa da quelle degli altri giocatori.",
+ "giocatori": {
+  "P1": {
+   "team": [
+    "Hippowdon",
+    "Whimsicott",
+    "Durant",
+    "Braviary",
+    "Milotic",
+    "Empoleon"
+   ],
+   "ruolo": "Incanto, Schermoluce, Nebbia / Trespolo",
+   "paste": "https://pokepast.es/ba7f9a92c59730d5"
+  },
+  "P2": {
+   "team": [
+    "Weavile",
+    "Bisharp",
+    "Sharpedo",
+    "Braviary",
+    "Milotic",
+    "Empoleon"
+   ],
+   "ruolo": "Lancio, Sbigoattacco, Acquadisale",
+   "paste": "https://pokepast.es/540dc45c32ae0fd6"
+  },
+  "P3": {
+   "team": [
+    "Breloom",
+    "Bisharp",
+    "Crobat",
+    "Gothitelle",
+    "Crawdaunt",
+    "Tyranitar"
+   ],
+   "ruolo": "Salvaguardia, Acidobomba, Incanto",
+   "paste": "https://pokepast.es/b62faf467ea6cf3e"
+  },
+  "P4": {
+   "team": [
+    "Xatu",
+    "Bisharp",
+    "Gengar",
+    "Gothitelle",
+    "Jynx",
+    "Krookodile"
+   ],
+   "ruolo": "Fortuncanto, Sciagura (Distortozona)",
+   "paste": "https://pokepast.es/38a7c9f16ea9eccf"
+  }
+ },
+ "turni": [
+  {
+   "n": 1,
+   "hp": "~99%",
+   "mosse": {
+    "P1": "Hippowdon — Incanto",
+    "P2": "Weavile — Lancio",
+    "P3": "Breloom — Salvaguardia",
+    "P4": "Xatu — Fortuncanto"
+   },
+   "ordine": "P2 / P3 / P4 → Lanciafiamme di Ninetales su P2 → Palla Clima di Lilligant su P4 → Cresselia x3 (KO a P2, P3, P4) → P1 → Psichico di Cresselia su P1",
+   "note": [
+    "P2 e P4 attirano in sicurezza Ninetales e Lilligant. Dopo il loro danno Cresselia manda KO sicuro P2, P3 e P4.",
+    "Hippowdon deve essere abbastanza veloce (188 Vel) da muoversi prima del quarto attacco di Cresselia, così Incanto arriva prima che subisca danni."
+   ]
+  },
+  {
+   "n": 2,
+   "hp": "~86%",
+   "mosse": {
+    "P1": "Hippowdon — qualsiasi mossa",
+    "P2": "Bisharp — Sbigoattacco",
+    "P3": "Bisharp — Sbigoattacco",
+    "P4": "Bisharp — Sbigoattacco"
+   },
+   "ordine": "P2 / P3 / P4 → Ninetales Lanciafiamme su P2 → Lilligant Palla Clima su P3 → Psichico x2 su P1 → Fulmine x2 su P3",
+   "note": [
+    "P2 attira Ninetales, P3 attira il Palla Clima di Lilligant. P1 attira il Psichico di Cresselia, va KO e lo attira di nuovo; poi P3 attira due Fulmine."
+   ]
+  },
+  {
+   "n": 3,
+   "hp": "~73%",
+   "mosse": {
+    "P1": "Whimsicott — Schermoluce",
+    "P2": "Bisharp — Sbigoattacco",
+    "P3": "Bisharp — Sbigoattacco",
+    "P4": "Bisharp — Sbigoattacco"
+   },
+   "ordine": "P2 / P3 / P4 → Ninetales Lanciafiamme su P1/P2 → Lilligant WB su P3 (possibile KO) → Cresselia x1 su P3 (KO) → Cresselia x3 su P1",
+   "note": [
+    "Le varianti possibili portano tutte a un buon risultato: basta che P1 vada KO con gli ultimi tre attacchi di Cresselia e che l'ultimo lo mandi KO sicuro anche con il danno della tempesta di sabbia.",
+    "Fasi: SP x2 → Calmamente (80%) → SP x1 → alternanza del tipo di attacco (75%)."
+   ]
+  },
+  {
+   "n": 4,
+   "hp": "~64%",
+   "mosse": {
+    "P1": "Durant — Forbice X",
+    "P2": "Sharpedo — Garanzia",
+    "P3": "Crobat — Acidobomba",
+    "P4": "Gengar — Sciagura"
+   },
+   "ordine": "P3 → Ninetales Lanciafiamme su P1 → P2 → Lilligant Palla Clima su P3 → P4 (attiva Distortozona al 66%) → P1 → Cresselia x4 (KO a P1–P4)",
+   "note": [
+    "P1 attira Ninetales, P3 attira il Palla Clima di Lilligant. Dopo il danno degli add Cresselia manda KO sicuro P1–P4.",
+    "Il Gengar di P4 può attivare Corpofunesto: deve attirare il Psichico di Cresselia."
+   ],
+   "reset": [
+    "Se l'ordine P3 → P2 / add → P4 → Distortozona → P1 → Cresselia non viene rispettato, controllate le build e riprovate il raid."
+   ]
+  },
+  {
+   "n": 5,
+   "hp": "~45%",
+   "mosse": {
+    "P1": "Braviary — Garanzia",
+    "P2": "Braviary — Garanzia",
+    "P3": "Gothitelle — Palla Ombra",
+    "P4": "Gothitelle — Palla Ombra"
+   },
+   "ordine": "P3 → P2 → P4 → alternanza del tipo di danno (50%) → P1 → Fulmine x2 su P1 → Palla Ombra x2 su P4",
+   "note": [
+    "P1 attira i primi due attacchi di Cresselia (attenti alla Baccaroam), P4 gli ultimi due. Cresselia manda KO sicuro P1 al 2° attacco e P4 al 4°."
+   ]
+  },
+  {
+   "n": 6,
+   "hp": "~39%",
+   "mosse": {
+    "P1": "Milotic — Salvaguardia",
+    "P2": "Milotic — Acquadisale",
+    "P3": "Crawdaunt — Lancio",
+    "P4": "Jynx — Fortuncanto"
+   },
+   "ordine": "P1 → P2 → P3 → P4 → Cresselia x2 su P3 → Cresselia x2 su P4 → Lilligant carica Solarraggio → Ninetales Lanciafiamme su P1/P2",
+   "note": [
+    "P3 attira due attacchi di Cresselia, P4 gli altri due (attenti alla Baccaroam). Cresselia manda KO sicuro P3 al 2° e P4 al 4° attacco."
+   ]
+  },
+  {
+   "n": 7,
+   "hp": "~32%",
+   "mosse": {
+    "P1": "Milotic — Fangata",
+    "P2": "Milotic — Acquadisale",
+    "P3": "Tyranitar — Incanto",
+    "P4": "Krookodile — Garanzia"
+   },
+   "ordine": "P1 → P3 → P2 → P4 → Fulmine x1 su P1/P2 → Psichico x3 su P1/P2 → Lilligant Solarraggio su P3 → Ninetales Ripicca su P1/P2",
+   "note": [
+    "P1 / P2 attirano in sicurezza tutti e 4 gli attacchi di Cresselia."
+   ]
+  },
+  {
+   "n": 8,
+   "hp": "~21%",
+   "mosse": {
+    "P1": "Milotic — Acquadisale",
+    "P2": "Milotic — Acquadisale",
+    "P3": "Tyranitar — Garanzia",
+    "P4": "Krookodile — Garanzia"
+   },
+   "ordine": "P1 → P3 → P2 → Calmamente (25%) → P4 → Psichico x4 su P1/P2 → Lilligant carica Solarraggio → Ninetales Ripicca su P1/P2",
+   "note": [
+    "P1 / P2 attirano da 1 a 4 attacchi di Cresselia e vanno KO (compreso il danno della tempesta di sabbia a fine turno). Se restano attacchi, P3 attira in sicurezza Gemmoforza."
+   ]
+  },
+  {
+   "n": 9,
+   "hp": "~14%",
+   "mosse": {
+    "P1": "Empoleon — Nebbia",
+    "P2": "Empoleon — Acquadisale",
+    "P3": "Tyranitar — Incanto",
+    "P4": "Krookodile — Garanzia"
+   },
+   "ordine": "P1 → P3 → P2 → P4 → Fulmine / Psichico x4 su P1 → Lilligant Solarraggio su P3/P4 → Ninetales Lanciafiamme su P1",
+   "note": [
+    "P1 attira in sicurezza Cresselia e Ninetales."
+   ]
+  },
+  {
+   "n": 10,
+   "hp": "~7%",
+   "mosse": {
+    "P1": "Empoleon — Trespolo",
+    "P2": "Empoleon — Acquadisale",
+    "P3": "Tyranitar — Fulmisguardo",
+    "P4": "Krookodile — Garanzia"
+   },
+   "ordine": "P1 → P3 → P2 → P4 → Fulmine / Psichico x4 su P1 → Lilligant carica Solarraggio → Ninetales Lanciafiamme su P1",
+   "note": [
+    "P1 attira in sicurezza Cresselia e Ninetales."
+   ]
+  },
+  {
+   "n": 11,
+   "hp": "~0%",
+   "mosse": {
+    "P1": "Empoleon — Acquadisale",
+    "P2": "Empoleon — Acquadisale",
+    "P3": "Tyranitar — Garanzia",
+    "P4": "Krookodile — Garanzia"
+   },
+   "ordine": "P1 → P3 → P2 → P4"
+  }
+ ],
+ "fine": "Cresselia sconfitta! Se qualcosa va storto, chiedete in #cresselia-chat del server Discord Raid Den con lo screenshot del registro di lotta (stringhe disattivate).",
+ "info": [
+  {
+   "titolo": "Checklist prima del raid",
+   "aperto": true,
+   "righe": [
+    "Disattivate le stringhe di lotta, soprattutto le prime volte.",
+    "## P1",
+    "Abilità: Braviary (Agonismo), Milotic ed Empoleon (Tenacia). Braviary più veloce del Gothitelle di P4 di almeno 2 punti. Durant 268 Vel o meno. Empoleon con Nebbia, Trespolo, Acquadisale.",
+    "## P2",
+    "Weavile con Velenaculeo (NON Tossicsfera). Abilità: Bisharp (Agonismo), Braviary (Agonismo), Milotic ed Empoleon (Tenacia). Braviary con Velocità tra i due Gothitelle di P3 e P4 (più di 1 punto di differenza). Sharpedo più veloce del Gengar di P4. Empoleon 160+ Vel.",
+    "## P3",
+    "Bisharp 198–200 Dif. Sp. Abilità: Bisharp (Agonismo), Tyranitar (Sabbiafiume). Crobat più veloce dello Sharpedo di P2. Tyranitar con Incanto, Garanzia, Fulmisguardo.",
+    "## P4",
+    "Abilità: Bisharp (Agonismo). Gengar con Velocità 270–272. Jynx 268 Vel o meno. Krookodile con 252 EV in Dif. Sp. (non in Vel).",
+    "Cromamuleto se volete."
+   ]
+  },
+  {
+   "titolo": "Luogo, requisiti e meccaniche",
+   "righe": [
+    "Sinnoh — Isola Lunapiena (da Canalipoli). Non servono MN.",
+    "Arrivare al Monte Argento (5 regioni completate e 602 voci del Pokédex verdi, leggendari esclusi), completare il Pokédex di Sinnoh visto e parlare con il professore a Sabbiafine.",
+    "Missione di Cresselia: andate nella casa vicino al marinaio, parlate con il bambino malato e poi con il marinaio, che vi porta all'Isola Lunapiena.",
+    "## Avversari",
+    "Ninetales @ Grandelente · Siccità · 294 Vel — Lanciafiamme, Ripicca, Solarraggio (Ipnosi)",
+    "Cresselia @ Abilcintura · Levitazione · 269 Vel — Psichico, Gemmoforza, Fulmine, Palla Ombra",
+    "Lilligant @ Focalnastro · Clorofilla · 273 Vel — Solarraggio, Palla Clima (Sonnifero) (Schermoluce)",
+    "Cresselia: 2541 PS / 2236 Dif / 336 Att. Sp. / 2436 Dif. Sp. / 269 Vel · tetto di danno 101 (4% superefficace), 76 (3% normale) · tutte le mosse +20 di potenza. Add: 25 IV, natura neutra, 252 EV Vel.",
+    "## Fasi",
+    "100% — Specchio Vincolante: per ogni copia della stessa specie nel gruppo -1 Att, -1 Att. Sp. e -2 Vel (fino a -3/-3/-6 con 4 copie). Se uno va KO porta con sé le sue copie, anche se sono in squadra. Il calo avviene una sola volta per lotta.",
+    "80,9% — Calmamente.",
+    "75,9% — Alternanza del tipo di attacco: bisogna alternare mosse fisiche e speciali per fare danno (il danno passivo non conta).",
+    "66,9% — Distortozona.",
+    "50,9% — Alternanza del tipo di danno: non si può colpire Cresselia con lo stesso tipo (es. Buio) due volte di fila.",
+    "25,9% — Calmamente."
+   ]
+  },
+  {
+   "titolo": "Build (statistiche finali)",
+   "righe": [
+    "✧ = sostituibile. Le sostituzioni suggerite usano specie diverse per ogni posizione, così non scatta lo Specchio Vincolante.",
+    "## P1",
+    "Hippowdon: PS 357 · Dif almeno 10 punti più alta dell'Att · Dif. Sp. 203 · Vel 189+ (il sesso non conta: Incanto funziona comunque nei raid)",
+    "Whimsicott ✧: Dif. Sp. 204 o meno (sostituti: Scyther, Volcarona, Sableye senza EV in PS e Dif. Sp.; mantenere Vel 294+ o Burla)",
+    "Durant ✧: PS 284–288 · Att 326+ · Dif. Sp. 139–143 · Vel 268 o meno (sostituti: Darmanitan Bendascelta con Fuococarica, Honchkrow con Garanzia, Scyther Bendascelta Tecnico con Coleomorso)",
+    "Braviary: PS 316–342 · Att 368+ · Dif. Sp. 160–186 · Vel 230+",
+    "Milotic: PS 320+ · Att. Sp. 326+ · Dif. Sp. 349 · Vel 157 o meno",
+    "Empoleon: PS 372 · Att. Sp. 352+ · Dif. Sp. 238 · Vel 157 o meno",
+    "## P2",
+    "Weavile ✧: PS 253–285 · Att 343+ (305+ se Jolly) · Dif. Sp. 175–206 · Vel 294+ (sostituto: Sneasel PS 253–285 / Att 305+ / Dif. Sp. 175–206)",
+    "Bisharp: Att 368+ · Dif. Sp. 239",
+    "Sharpedo: PS 281 o meno · Att 356+ · Dif 77+ · Dif. Sp. 150 o meno · Vel 271+",
+    "Braviary: Att 368+ · Dif. Sp. 196+ · Vel 168–196 (con 250+ Dif. Sp. e Att basso usate Occhialineri)",
+    "Milotic: PS 320+ · Att. Sp. 326+ · Dif. Sp. 349 · Vel 160+",
+    "Empoleon: Att. Sp. 352+ · Dif. Sp. 297+ · Vel 160+",
+    "## P3",
+    "Breloom ✧: Dif. Sp. 124–171 · Vel 180+ (sostituti: Alakazam/Kadabra PS 251 o meno, Dif. Sp. 168–226; Smeargle PS 251, Dif. Sp. 134; Vel 270+ con la Scarf)",
+    "Bisharp: PS 303–334 · Att 322+ · Dif. Sp. 198",
+    "Crobat ✧: PS 313–336 · Dif. Sp. 198–221 · Vel 290+",
+    "Gothitelle: PS 280+ · Att. Sp. 317+ · Dif. Sp. 317+ · Vel 166 o meno",
+    "Crawdaunt: PS 256+ · Att 343+ · Dif. Sp. 198+",
+    "Tyranitar: PS 341+ · Att 400+ · Dif. Sp. 269 · Vel 158 · tenete una mossa speciale non Buio (es. Gemmoforza) per sicurezza",
+    "## P4",
+    "Xatu ✧: PS 289–317 · Dif. Sp. 148–176 · Vel 196+ (se è troppo fragile: Xatu veloce 294+ con Focalnastro)",
+    "Bisharp: Att 368+ · Dif. Sp. 239",
+    "Gengar ✧: PS 255–286 · Att. Sp. 385+ · Dif. Sp. 180–211 · Vel 270 (sostituto: Haunter PS 231 / Att. Sp. 361+ / Dif. Sp. 146)",
+    "Gothitelle: PS 281 o meno · Att. Sp. 317+ · Dif. Sp. 256 o meno · Vel 198–229",
+    "Jynx ✧: PS 272 o meno · Dif. Sp. 226 o meno · Vel 268 o meno",
+    "Krookodile: PS 331+ · Att 356+ · Dif. Sp. 239 · Vel 268 o meno"
+   ]
+  },
+  {
+   "titolo": "Crediti",
+   "righe": [
+    "Strategia creata da Cadoiz per The Council. Mantenuta da Cadoiz, RogueMaster (Phoebe), TFastest e OhKaibaBoy.",
+    "https://docs.google.com/document/d/1l8tvdnHcUmxoba-HcSqEGGRS3cKntAVs7sKlSXpJ2Zg"
+   ]
+  }
+ ]
+}

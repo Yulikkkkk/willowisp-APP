@@ -1,0 +1,334 @@
+{
+ "titolo": "Terrakion ★6 — Lucid Clay",
+ "boss": "Terrakion",
+ "lead": "Strategia Lucid Clay di The Council (Jejgunz, Chaz, Veldmuus, Rainer). Con le build corrette non c'è RNG. Leggete tutta la guida e controllate i Pokémon dei compagni prima di entrare.",
+ "avviso": "Abilità nascoste: Sableye (Burla), Torterra (Guscioscudo), Murkrow (Burla), Garchomp (Cartavetro). Mosse uovo: Torterra (Bodyguard e Solletico; Solletico non serve a P1 ma può tornare utile).",
+ "giocatori": {
+  "P1": {
+   "team": [
+    "Stantler",
+    "Samurott",
+    "Poliwrath",
+    "Claydol",
+    "Sableye",
+    "Torterra"
+   ],
+   "ruolo": "Riflesso, Panciamburo, Spintone",
+   "paste": "https://pokepast.es/45663f018876e25a"
+  },
+  "P2": {
+   "team": [
+    "Stantler",
+    "Samurott",
+    "Claydol",
+    "Ferrothorn",
+    "Sableye",
+    "Torterra"
+   ],
+   "ruolo": "Raggiro, Claydol a +6, Fuocofatuo",
+   "paste": "https://pokepast.es/ad948da20a26848e"
+  },
+  "P3": {
+   "team": [
+    "Murkrow",
+    "Samurott",
+    "Claydol",
+    "Ferrothorn",
+    "Medicham",
+    "Garchomp"
+   ],
+   "ruolo": "Ventoincoda, Distortozona",
+   "paste": "https://pokepast.es/08de267ec3f5a1ec"
+  },
+  "P4": {
+   "team": [
+    "Pelipper",
+    "Jirachi",
+    "Claydol",
+    "Smeargle",
+    "Gallade",
+    "Conkeldurr"
+   ],
+   "ruolo": "Scacciabruma, Desiderio, Gravità, Anticipo",
+   "paste": "https://pokepast.es/07b8bdbaf0b296f6"
+  }
+ },
+ "turni": [
+  {
+   "n": 1,
+   "hp": "~100%",
+   "mosse": {
+    "P1": "Stantler — Riflesso",
+    "P2": "Stantler — Raggiro",
+    "P3": "Murkrow — Ventoincoda",
+    "P4": "Pelipper — Scacciabruma"
+   },
+   "note": [
+    "Tutti usano la mossa e vanno KO."
+   ]
+  },
+  {
+   "n": 2,
+   "hp": "~86%",
+   "mosse": {
+    "P1": "Samurott — Idropompa",
+    "P2": "Samurott — Idropompa",
+    "P3": "Samurott — Idropompa",
+    "P4": "Jirachi — Fortuncanto"
+   },
+   "note": [
+    "Il Samurott di P3 deve essere il più veloce dei tre, perché P1 e P2 finiranno nel range di Acquaiuto al turno dopo.",
+    "A fine turno il boss deve essere ancora a -2 Attacco."
+   ]
+  },
+  {
+   "n": 3,
+   "hp": "~74%",
+   "mosse": {
+    "P1": "Samurott — Idrocannone",
+    "P2": "Samurott — Idrocannone",
+    "P3": "Samurott — Idrocannone",
+    "P4": "Jirachi — Desiderio"
+   },
+   "note": [
+    "P3 si muove per primo e P1/P2 devono essere sotto il 33,3% per il boost di Acquaiuto.",
+    "Jirachi usa Desiderio per curare il Claydol al turno dopo.",
+    "Danzaspada scatta dopo il secondo Idrocannone ma viene annullato dagli Prepotenza del turno 1. Allo Stoutland a +2 ci si pensa al turno dopo."
+   ]
+  },
+  {
+   "n": 4,
+   "hp": "~72,5%",
+   "mosse": {
+    "P1": "Poliwrath — Panciamburo",
+    "P2": "Claydol — Psicamisù (su P1)",
+    "P3": "Claydol — Distortozona",
+    "P4": "Claydol — Barattoforza (su Stoutland)"
+   },
+   "note": [
+    "Poliwrath deve essere il più veloce e il Claydol di P2 copia il suo Panciamburo con Psicamisù.",
+    "Poliwrath può andare KO in uno o due colpi: non cambia nulla, perché il danno sul Claydol di P4 viene coperto da Desiderio.",
+    "Il Claydol di P4 usa Barattoforza su STOUTLAND e prende il suo +2 in Attacco.",
+    "A fine turno il Claydol di P2 deve essere a +6 e Stoutland senza potenziamenti."
+   ]
+  },
+  {
+   "n": 5,
+   "hp": "~68%",
+   "mosse": {
+    "P1": "Claydol — Psicamisù (su P2)",
+    "P2": "Claydol — Cozzata Zen",
+    "P3": "Claydol — Psicamisù (su P2)",
+    "P4": "Claydol — Salvaguardia"
+   },
+   "note": [
+    "I Claydol di P1 e P3 copiano il Claydol di P2 con Psicamisù.",
+    "Si usa Cozzata Zen prima di Giravvita per evitare tentennamenti indesiderati al turno 7.",
+    "Salvaguardia evita i Velenpuntura a bersaglio casuale (tranne il primo) e impedisce che Ferrothorn venga scottato più avanti.",
+    "A fine turno i Claydol di P1 e P3 devono essere a +6."
+   ]
+  },
+  {
+   "n": 6,
+   "hp": "~57%",
+   "mosse": {
+    "P1": "Claydol — Riflesso",
+    "P2": "Claydol — Cozzata Zen",
+    "P3": "Claydol — Cozzata Zen",
+    "P4": "Claydol — Gravità"
+   },
+   "note": [
+    "P4 usa Gravità per rendere tutte le mosse precise al 100%: deve muoversi per primo sotto Distortozona.",
+    "Gravità aiuta anche a far perdere PS ai Claydol così vanno KO al turno dopo. Si usano ancora Cozzata Zen per evitare tentennamenti."
+   ]
+  },
+  {
+   "n": 7,
+   "hp": "~48%",
+   "mosse": {
+    "P1": "Claydol — Giravvita",
+    "P2": "Claydol — Giravvita",
+    "P3": "Claydol — Giravvita",
+    "P4": "Smeargle — Fortuncanto"
+   },
+   "note": [
+    "A fine turno scatta la raffica (Flurry).",
+    "Ormai il Claydol di P2 ha perso il boost ma fa comunque ~1%: deve attaccare per ultimo sotto Distortozona. Ordine dei Claydol: P1, poi P3, poi P2.",
+    "A fine turno devono essere tutti KO."
+   ]
+  },
+  {
+   "n": 8,
+   "hp": "~39%",
+   "mosse": {
+    "P1": "Sableye — Solletico",
+    "P2": "Ferrothorn — Vortexpalla",
+    "P3": "Ferrothorn — Vortexpalla",
+    "P4": "Gallade — Anticipo"
+   },
+   "note": [
+    "Uno dei turni più importanti: la raffica ci aiuta. Con Anticipo (Protezione contro le mosse prioritarie) ogni mossa fa solo il 25% del danno.",
+    "Se un Ferrothorn o Sableye è più fragile del range indicato, può essere preso di mira invece di due Terremoto e creare problemi."
+   ]
+  },
+  {
+   "n": 9,
+   "hp": "~29,5%",
+   "mosse": {
+    "P1": "Sableye — Spintone",
+    "P2": "Ferrothorn — Vortexpalla",
+    "P3": "Ferrothorn — Vortexpalla",
+    "P4": "Gallade — Distortozona"
+   },
+   "note": [
+    "Con Spintone si riesce a rimettere Distortozona prima che Terrakion agisca: basta reggere il danno degli add.",
+    "Dopo i due attacchi dei Ferrothorn scatta Protezione, che dovrebbe finire a fine turno se il boss usa attacchi singoli (3 azioni).",
+    "Se usa Terremoto qualcosa è andato storto. Gallade deve essere vivo a fine turno."
+   ]
+  },
+  {
+   "n": 10,
+   "hp": "~18%",
+   "mosse": {
+    "P1": "Torterra — Mazzuolegno",
+    "P2": "Sableye — Fuocofatuo",
+    "P3": "Medicham — Zuffa",
+    "P4": "Gallade — Zuffa"
+   },
+   "note": [
+    "Dopo l'ultimo attacco scatta il Bruciapelo, ma in questo turno non colpisce nessuno.",
+    "Zuffa serve a far andare KO sicuro Medicham e Gallade per far entrare gli ultimi Pokémon."
+   ]
+  },
+  {
+   "n": 11,
+   "hp": "~9,5%",
+   "mosse": {
+    "P1": "Torterra — Bodyguard",
+    "P2": "Torterra — Solletico",
+    "P3": "Garchomp — Altruismo (su chiunque)",
+    "P4": "Conkeldurr — Colpo Basso"
+   },
+   "note": [
+    "Altruismo va bene su chiunque, perché Garchomp tentennerà: Altruismo ha priorità +5 e Bodyguard +3, così si prendono gratis due colpi di Bitorzolelmo + Cartavetro (1,5% + 1,5%).",
+    "Bodyguard riduce le mosse ad area al 25%: il boss userà Terremoto una volta senza fare quasi danno. Tutti sopravvivono."
+   ]
+  },
+  {
+   "n": 12,
+   "hp": "~0,7%",
+   "mosse": {
+    "P1": "Torterra — Mazzuolegno",
+    "P2": "Torterra — Mazzuolegno",
+    "P3": "Garchomp — Altruismo (su chiunque)",
+    "P4": "Conkeldurr — Colpo Basso"
+   },
+   "note": [
+    "Tutto il danno possibile: potreste vincere qui. Se no, Torterra e Garchomp hanno PS in abbondanza e il Bitorzolelmo fa il resto. Conkeldurr potrebbe arrivare al turno dopo."
+   ]
+  },
+  {
+   "n": 13,
+   "hp": "0%",
+   "mosse": {
+    "P1": "Torterra — Mazzuolegno",
+    "P2": "Torterra — Mazzuolegno",
+    "P3": "Garchomp — Altruismo (su chiunque)",
+    "P4": "—"
+   },
+   "note": [
+    "Il boss non dovrebbe avere quasi più PS: Bitorzolelmo + Cartavetro bastano, Mazzuolegno chiude.",
+    "Se ancora non è finito, i Bitorzolelmo possono fare altro danno."
+   ]
+  },
+  {
+   "n": 14,
+   "hp": "0%",
+   "mosse": {
+    "P1": "Torterra — Mazzuolegno",
+    "P2": "—",
+    "P3": "—",
+    "P4": "—"
+   },
+   "note": [
+    "Se siete ancora qui qualcosa è andato storto. Magari il Bitorzolelmo vi salva?"
+   ]
+  }
+ ],
+ "fine": "Terrakion sconfitto! 🎉",
+ "info": [
+  {
+   "titolo": "Checklist",
+   "aperto": true,
+   "righe": [
+    "Abilità: Stantler (Prepotenza), Pelipper (Piovischio), Samurott di P1/P2 (Acquaiuto), Sableye (Burla), Torterra (Guscioscudo), Murkrow (Burla), Conkeldurr (Dentistretti), Garchomp (Cartavetro).",
+    "Natura di ogni Pokémon · EV e IV / statistiche esatte · mosse (soprattutto le mosse uovo) · strumenti."
+   ]
+  },
+  {
+   "titolo": "Avversario e meccaniche",
+   "righe": [
+    "Luogo: Unima — Via Vittoria.",
+    "## Terrakion · Giustizia · Baccaprugna",
+    "Mosse: Terremoto (130), Spadasolenne (117), Pietrataglio (130), Velenpuntura (104)",
+    "PS 910 · Att 256 · Dif 900 · Att. Sp. 144 · Dif. Sp. 900 · Vel 315 (tutti +31 IV)",
+    "## Fasi",
+    "100% — Scudo progressivo: usare attacchi dello stesso tipo dà al boss uno scudo del 9% di resistenza per ogni attacco.",
+    "80,9% — Danzaspada.",
+    "66,9% — Tempesta di sabbia permanente.",
+    "50,9% — Raffica: tutte le azioni del boss hanno priorità +1 al turno dopo.",
+    "33,9% — Protezione (dura 3 azioni del boss).",
+    "20,9% — Il primo Pokémon che si muove subisce un Bruciapelo senza tipo (2 la prima volta se scatta dopo che si è mosso il 4° alleato).",
+    "## Add (25 IV, 252 EV Vel)",
+    "Excadrill [269|538] @ Sabbia Soffice (Remasabbia) — Terremoto, Forbice X, Frana, Metaltestata",
+    "Gigalith [143] @ Bijounormale (Silicoforza) — Terremoto, Esplosione, Pietrataglio, Troppoforte",
+    "Hippowdon [187] @ Lastrageo (Silicoforza) — Fulmindenti, Terremoto, Pietrataglio, Sgranocchio",
+    "Sandslash [223|446] @ Bijouterra (Remasabbia) — Terremoto, Sanguisuga, Movim. Sismico, Pietrataglio",
+    "Dugtrio [333] @ Bijoubuio (Silicoforza) — Ripicca, Terremoto, Pietrataglio, Nottesferza",
+    "Stoutland [253|506] @ Sciarpa Seta (Remasabbia) — Rogodenti, Sprizzalampo, Ritorno, Sgranocchio"
+   ]
+  },
+  {
+   "titolo": "Build (statistiche esatte)",
+   "righe": [
+    "Calcolatore: https://calc.pokemonshowdown.com/",
+    "## P1",
+    "Stantler · Prepotenza · qualsiasi natura, 0 EV PS/Dif · Vel 158+ (sostituibile con Gyarados o Arcanine con Prepotenza e 0 EV PS/Dif)",
+    "Samurott · Acquaiuto · Modest/Mild/Rash · PS 300–331, Dif 185–206, Att. Sp. 346, Vel 158–176 (più lento del Samurott di P3)",
+    "Poliwrath · qualsiasi · 252 Vel · PS sotto 322, Dif sotto 249, Vel 189+ (più veloce del Claydol di P2)",
+    "Claydol · Levitazione · Impish/Lax/Relaxed · 0 IV Vel · PS 292–295, Att 205, Dif 336–339, Vel 156 o meno",
+    "Sableye · Burla (HA) · natura non -Dif · 252 PS, 252 Dif · PS 288+, Dif 233+",
+    "Torterra · Guscioscudo · Adamant/Naughty/Brave · 252 Att, 252 Dif · PS 325+, Att 348, Dif 303+",
+    "## P2",
+    "Stantler · Prepotenza (non sostituibile) · Vel 158+",
+    "Samurott · Acquaiuto · Modest/Mild/Rash · PS 300–331, Dif 185–206, Att. Sp. 346, Vel 158–176",
+    "Claydol · Levitazione · Impish/Lax · PS 258–261, Att 239, Dif 325, Vel 158+ (più veloce di tutti i Claydol e di Terrakion con Ventoincoda)",
+    "Ferrothorn · Spineferrate · Brave/Adamant/Naughty · PS 305+, Att 292+, Dif 355+, Vel 53 o meno",
+    "Sableye · Burla (HA) · 0 EV PS/Dif · PS 241 o meno, Dif 204 o meno",
+    "Torterra · Guscioscudo · Adamant/Naughty/Brave · PS 325+, Att 348, Dif 303+",
+    "## P3",
+    "Murkrow · Burla (HA) · qualsiasi",
+    "Samurott · Modest/Mild/Rash · PS 300–331, Dif 185–206, Att. Sp. 346, Vel 177+ (più veloce dei Samurott di P1 e P2)",
+    "Claydol · Levitazione · Impish/Lax · PS 258–261, Att 238, Dif 336–339, Vel 157",
+    "Ferrothorn · Spineferrate · Brave/Adamant/Naughty · PS 305+, Att 292+, Dif 355+, Vel 53 o meno",
+    "Medicham · Forzapura · Adamant/Naughty/Lonely · PS 230–261, Att 213+, Dif 155–186",
+    "Garchomp · Cartavetro (HA) · natura non -Dif · 252 PS, 252 Dif · PS 389+, Dif 258+",
+    "## P4",
+    "Pelipper · Piovischio · qualsiasi",
+    "Jirachi · Leggiadro · natura non -Dif · PS 341, Dif 260–299",
+    "Claydol · Levitazione · Impish/Lax/Relaxed · PS 321–324, Dif 312, Vel 155 o meno (il più lento di tutti i Claydol)",
+    "Smeargle · tutto indifferente",
+    "Gallade · Adamant/Naughty · 252 Att, 252 Dif · PS 246+, Att 383, Dif 198+",
+    "Conkeldurr · Dentistretti · Adamant/Brave/Naughty · 252 PS, 252 Att · PS 403+, Att 416, Dif 215–226"
+   ]
+  },
+  {
+   "titolo": "Crediti",
+   "righe": [
+    "Strategia di Jejgunz, Chaz, Veldmuus e Rainer per The Council. Mantenuta da Chaz e Jejgunz.",
+    "Video: https://www.youtube.com/watch?v=cp7R45vLliU",
+    "https://docs.google.com/document/d/1igAP4U_x9Bkq-Mdi7CACFfW3UG6tZPgC7nPNPw27JFQ"
+   ]
+  }
+ ]
+}

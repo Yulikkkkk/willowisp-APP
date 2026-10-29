@@ -1,0 +1,255 @@
+{
+ "id": "gym_johto",
+ "title": "Palestre — Johto",
+ "groupPrompt": "Scegli la palestra:",
+ "groups": [
+  {
+   "name": "Fiordoropoli",
+   "portrait": "whitney",
+   "entries": [
+    {
+     "label": "Fiordoropoli",
+     "nodeId": "goldenrod",
+     "portrait": "whitney"
+    }
+   ]
+  },
+  {
+   "name": "Azalina",
+   "portrait": "bugsy",
+   "entries": [
+    {
+     "label": "Azalina",
+     "nodeId": "azalea",
+     "portrait": "bugsy"
+    }
+   ]
+  },
+  {
+   "name": "Violapoli",
+   "portrait": "falkner",
+   "entries": [
+    {
+     "label": "Violapoli",
+     "nodeId": "violet",
+     "portrait": "falkner"
+    }
+   ]
+  },
+  {
+   "name": "Mogania",
+   "portrait": "pryce",
+   "entries": [
+    {
+     "label": "Mogania",
+     "nodeId": "mahogany",
+     "portrait": "pryce"
+    }
+   ]
+  },
+  {
+   "name": "Fiorlisopoli",
+   "portrait": "chuck",
+   "entries": [
+    {
+     "label": "Fiorlisopoli",
+     "nodeId": "cianwood",
+     "portrait": "chuck"
+    }
+   ]
+  }
+ ],
+ "nodes": {
+  "goldenrod": {
+   "id": "goldenrod",
+   "title": "",
+   "leadHint": "{cream:Meloetta} e {red:Typhlosion}",
+   "steps": [
+    {
+     "id": "s1",
+     "kind": "action",
+     "text": "GRANVOCE + ERUZIONE"
+    }
+   ],
+   "branch": {
+    "kind": "choice",
+    "options": [
+     {
+      "label": "vs MINCCINO + MILTANK:",
+      "nodeId": "goldenrod_minccino"
+     }
+    ]
+   }
+  },
+  "goldenrod_minccino": {
+   "id": "goldenrod_minccino",
+   "title": "",
+   "steps": [
+    {
+     "id": "s1",
+     "kind": "action",
+     "text": "Cambia entrambi i lead con {rock:Aerodactyl} + {steel:Excadrill}"
+    },
+    {
+     "id": "s2",
+     "kind": "action",
+     "text": "FRANA + TERREMOTO"
+    }
+   ],
+   "branch": null
+  },
+  "azalea": {
+   "id": "azalea",
+   "title": "",
+   "leadHint": "{rock:Aerodactyl} e {red:Typhlosion}",
+   "steps": [
+    {
+     "id": "s1",
+     "kind": "action",
+     "text": "FRANA + BRUCIATUTTO"
+    }
+   ],
+   "branch": {
+    "kind": "choice",
+    "options": [
+     {
+      "label": "vs YANMEGA/BUTTERFREE:",
+      "nodeId": "azalea_yanmega"
+     },
+     {
+      "label": "vs BEEDRILL/FORRETRESS:",
+      "nodeId": "azalea_beedrill"
+     }
+    ]
+   }
+  },
+  "azalea_yanmega": {
+   "id": "azalea_yanmega",
+   "title": "",
+   "steps": [
+    {
+     "id": "s1",
+     "kind": "note",
+     "text": "Team con Quagsire"
+    },
+    {
+     "id": "s2",
+     "kind": "action",
+     "text": "FRANA + ERUZIONE"
+    }
+   ],
+   "branch": null
+  },
+  "azalea_beedrill": {
+   "id": "azalea_beedrill",
+   "title": "",
+   "steps": [
+    {
+     "id": "s1",
+     "kind": "action",
+     "text": "Cambia entrambi i lead con {rock:Aerodactyl} + {steel:Excadrill}"
+    },
+    {
+     "id": "s2",
+     "kind": "action",
+     "text": "FRANA + TERREMOTO"
+    }
+   ],
+   "branch": null
+  },
+  "violet": {
+   "id": "violet",
+   "title": "",
+   "leadHint": "{blue:Blastoise} e {ice:Vanilluxe}",
+   "steps": [
+    {
+     "id": "s1",
+     "kind": "action",
+     "text": "ZAMPILLO + BORA"
+    }
+   ],
+   "branch": {
+    "kind": "choice",
+    "options": [
+     {
+      "label": "vs PELIPPER/ZAPDOS:",
+      "nodeId": "violet_pelipper"
+     }
+    ]
+   }
+  },
+  "violet_pelipper": {
+   "id": "violet_pelipper",
+   "title": "",
+   "steps": [
+    {
+     "id": "s1",
+     "kind": "action",
+     "text": "Att. Speciale X su {blue:Blastoise} + ZAMPILLO"
+    }
+   ],
+   "branch": null
+  },
+  "mahogany": {
+   "id": "mahogany",
+   "title": "",
+   "leadHint": "{rock:Aerodactyl} e {red:Typhlosion}",
+   "steps": [
+    {
+     "id": "s1",
+     "kind": "action",
+     "text": "Turno 1: GIORNODISOLE + ERUZIONE"
+    },
+    {
+     "id": "s2",
+     "kind": "action",
+     "text": "Poi: FRANA + ERUZIONE"
+    }
+   ],
+   "branch": null
+  },
+  "cianwood": {
+   "id": "cianwood",
+   "title": "",
+   "leadHint": "{cream:Meloetta} e {red:Typhlosion}",
+   "steps": [
+    {
+     "id": "s1",
+     "kind": "action",
+     "text": "Turno 1: SEMPRE Att. Speciale X + ERUZIONE (garantisce il KO in un colpo su ogni variante)"
+    },
+    {
+     "id": "s2",
+     "kind": "action",
+     "text": "Poi: ALTRUISMO + ERUZIONE (se **Donphan** e **Rhyperior** non sono in campo)"
+    }
+   ],
+   "branch": {
+    "kind": "choice",
+    "options": [
+     {
+      "label": "vs MACHAMP/HITMONTOP:",
+      "nodeId": "cianwood_machamp"
+     }
+    ]
+   }
+  },
+  "cianwood_machamp": {
+   "id": "cianwood_machamp",
+   "title": "",
+   "steps": [
+    {
+     "id": "s1",
+     "kind": "action",
+     "text": "Turno 1: GRANVOCE + Att. Speciale X"
+    },
+    {
+     "id": "s2",
+     "kind": "action",
+     "text": "Turno 2: GRANVOCE + ERUZIONE"
+    }
+   ],
+   "branch": null
+  }
+ }
+}

@@ -1,0 +1,292 @@
+{
+ "id": "gym_kanto",
+ "title": "Palestre — Kanto",
+ "groupPrompt": "Scegli la palestra:",
+ "groups": [
+  {
+   "name": "Aranciopoli",
+   "portrait": "ltsurge",
+   "entries": [
+    {
+     "label": "Aranciopoli",
+     "nodeId": "vermillion",
+     "portrait": "ltsurge"
+    }
+   ]
+  },
+  {
+   "name": "Isola Cannella",
+   "portrait": "blaine",
+   "entries": [
+    {
+     "label": "Isola Cannella",
+     "nodeId": "cinnabar",
+     "portrait": "blaine"
+    }
+   ]
+  },
+  {
+   "name": "Plumbeopoli",
+   "portrait": "brock",
+   "entries": [
+    {
+     "label": "Plumbeopoli",
+     "nodeId": "pewter",
+     "portrait": "brock"
+    }
+   ]
+  },
+  {
+   "name": "Zafferanopoli",
+   "portrait": "sabrina",
+   "entries": [
+    {
+     "label": "Zafferanopoli",
+     "nodeId": "saffron",
+     "portrait": "sabrina"
+    }
+   ]
+  },
+  {
+   "name": "Azzurropoli",
+   "portrait": "erika",
+   "entries": [
+    {
+     "label": "Azzurropoli",
+     "nodeId": "celadon",
+     "portrait": "erika"
+    }
+   ]
+  },
+  {
+   "name": "Fucsiapoli",
+   "portrait": "koga",
+   "entries": [
+    {
+     "label": "Fucsiapoli",
+     "nodeId": "fuchsia",
+     "portrait": "koga"
+    }
+   ]
+  }
+ ],
+ "nodes": {
+  "vermillion": {
+   "id": "vermillion",
+   "title": "",
+   "leadHint": "{cream:Meloetta} e {red:Typhlosion}",
+   "steps": [
+    {
+     "id": "s1",
+     "kind": "action",
+     "text": "GRANVOCE + BRUCIATUTTO"
+    }
+   ],
+   "branch": {
+    "kind": "choice",
+    "options": [
+     {
+      "label": "vs ELECTRODE:",
+      "nodeId": "vermillion_electrode"
+     }
+    ]
+   },
+   "notesAfter": [
+    {
+     "id": "n1",
+     "kind": "note",
+     "text": "Se c'è la pioggia: HYPER VOICE + X Sp. Atk"
+    }
+   ]
+  },
+  "vermillion_electrode": {
+   "id": "vermillion_electrode",
+   "title": "",
+   "steps": [
+    {
+     "id": "s1",
+     "kind": "action",
+     "text": "GRANVOCE + Att. Speciale X"
+    }
+   ],
+   "branch": null
+  },
+  "cinnabar": {
+   "id": "cinnabar",
+   "title": "",
+   "leadHint": "{rock:Aerodactyl} e {blue:Blastoise}",
+   "steps": [
+    {
+     "id": "s1",
+     "kind": "action",
+     "text": "Turno 1: scambia {rock:Aerodactyl} » {ice:Vanilluxe} + ZAMPILLO"
+    },
+    {
+     "id": "s2",
+     "kind": "action",
+     "text": "Poi: BORA + ZAMPILLO"
+    }
+   ],
+   "branch": {
+    "kind": "choice",
+    "options": [
+     {
+      "label": "vs TORKOAL + MOLTRES:",
+      "nodeId": "cinnabar_torkoal"
+     }
+    ]
+   }
+  },
+  "cinnabar_torkoal": {
+   "id": "cinnabar_torkoal",
+   "title": "",
+   "steps": [
+    {
+     "id": "s1",
+     "kind": "action",
+     "text": "Turno 1: Att. Speciale X + ZAMPILLO"
+    },
+    {
+     "id": "s2",
+     "kind": "action",
+     "text": "Turno 2: FRANA + Attacco X"
+    }
+   ],
+   "branch": null
+  },
+  "pewter": {
+   "id": "pewter",
+   "title": "",
+   "leadHint": "{rock:Aerodactyl} e {steel:Excadrill}",
+   "steps": [
+    {
+     "id": "s1",
+     "kind": "action",
+     "text": "FRANA + TERREMOTO"
+    }
+   ],
+   "branch": null
+  },
+  "saffron": {
+   "id": "saffron",
+   "title": "",
+   "leadHint": "{rock:Aerodactyl} e {steel:Excadrill}",
+   "steps": [
+    {
+     "id": "s1",
+     "kind": "setup",
+     "text": "{rock:Aerodactyl} deve avere tutti i PS"
+    },
+    {
+     "id": "s2",
+     "kind": "action",
+     "text": "FRANA + TERREMOTO"
+    },
+    {
+     "id": "s3",
+     "kind": "note",
+     "text": "Furret può usare Protezione"
+    }
+   ],
+   "branch": null
+  },
+  "celadon": {
+   "id": "celadon",
+   "title": "",
+   "leadHint": "{rock:Aerodactyl} e {red:Typhlosion}",
+   "steps": [
+    {
+     "id": "s1",
+     "kind": "action",
+     "text": "Turno 1: Att. Speciale X (con {rock:Aerodactyl}) + ERUZIONE"
+    },
+    {
+     "id": "s2",
+     "kind": "action",
+     "text": "Poi: FRANA + ERUZIONE"
+    }
+   ],
+   "branch": {
+    "kind": "choice",
+    "options": [
+     {
+      "label": "vs DRAGONITE/WHIMSICOTT:",
+      "nodeId": "celadon_dragonite"
+     }
+    ]
+   }
+  },
+  "celadon_dragonite": {
+   "id": "celadon_dragonite",
+   "title": "",
+   "steps": [
+    {
+     "id": "s1",
+     "kind": "action",
+     "text": "Lascia andare KO {rock:Aerodactyl}, entra con {ice:Vanilluxe}"
+    }
+   ],
+   "branch": null
+  },
+  "fuchsia": {
+   "id": "fuchsia",
+   "title": "",
+   "leadHint": "{rock:Aerodactyl} e {red:Typhlosion}",
+   "steps": [
+    {
+     "id": "s1",
+     "kind": "action",
+     "text": "FRANA + ERUZIONE"
+    },
+    {
+     "id": "s2",
+     "kind": "action",
+     "text": "Se {steel:Excadrill} entra per Cartelrosso: usa {@Excadrill:FRANA} (non TERREMOTO, altrimenti manda KO Typhlosion)"
+    }
+   ],
+   "branch": {
+    "kind": "choice",
+    "options": [
+     {
+      "label": "Se MELOETTA entra per Cartelrosso:",
+      "nodeId": "fuchsia_meloetta"
+     }
+    ]
+   },
+   "notesAfter": [
+    {
+     "id": "n1",
+     "kind": "warning",
+     "text": "Dopo Kanto, dai a Meloetta le Lentiscelta e non cambiarle più"
+    },
+    {
+     "id": "n2",
+     "kind": "note",
+     "text": "CURATI e vai a SINNOH"
+    }
+   ]
+  },
+  "fuchsia_meloetta": {
+   "id": "fuchsia_meloetta",
+   "title": "",
+   "steps": [
+    {
+     "id": "s1",
+     "kind": "action",
+     "text": "Con **Gengar** in campo: SHADOW BALL o PSYCHIC su **Gengar** + ERUPTION"
+    },
+    {
+     "id": "s2",
+     "kind": "warning",
+     "text": "Dopo Kanto, dai a Meloetta le Lentiscelta e non cambiarle più"
+    },
+    {
+     "id": "s3",
+     "kind": "note",
+     "text": "CURATI e vai a SINNOH"
+    }
+   ],
+   "branch": null
+  }
+ }
+}
