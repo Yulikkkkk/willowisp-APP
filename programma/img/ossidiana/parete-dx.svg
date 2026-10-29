@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 110 520" width="110" height="520">
+  <!-- parete destra: come parete.svg, specchiata e con un profilo diverso (le due pareti non sono gemelle) -->
+  <defs>
+    <linearGradient id="r1" x1="1" y1="0" x2="0" y2="0"><stop offset="0" stop-color="#060a18"/><stop offset="1" stop-color="#0d1533"/></linearGradient>
+    <linearGradient id="r2" x1="1" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#121c44"/><stop offset="1" stop-color="#0a1130"/></linearGradient>
+  </defs>
+  <g transform="translate(110 0) scale(-1 1)">
+    <path d="M0 0 H54 L66 70 L44 140 L70 214 L48 290 L76 360 L52 430 L62 486 L54 520 H0 Z" fill="url(#r1)"/>
+    <path d="M66 70 L44 140 L30 104 Z M70 214 L48 290 L32 250 Z M76 360 L52 430 L36 392 Z" fill="url(#r2)"/>
+    <path d="M66 70 L44 140 L70 214 L48 290 L76 360 L52 430 L62 486" fill="none" stroke="#2f4590" stroke-width="1.2" opacity=".85"/>
+  </g>
+</svg>

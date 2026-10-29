@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 140 90" width="140" height="90">
+  <!-- roccia che scende dall'alto, solo agli angoli (a destra è specchiata dal CSS): il centro resta aperto alla luce -->
+  <defs><linearGradient id="r" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0c1322"/><stop offset=".5" stop-color="#090e1a"/><stop offset="1" stop-color="#06090f"/></linearGradient></defs>
+  <path d="M0 0 H128 L118 18 L104 22 L96 46 L84 40 L70 70 L58 52 L40 88 L30 60 L14 74 L0 64 Z" fill="url(#r)"/>
+  <path d="M128 0 L118 18 L104 22 L96 46 L84 40 L70 70" fill="none" stroke="#1c2640" stroke-width="1"/>
+</svg>

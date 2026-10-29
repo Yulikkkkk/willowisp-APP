@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>willowisp app</title>
+<link rel="icon" href="img/cristallo.png" sizes="256x256" type="image/png">
+<link rel="stylesheet" href="stile.css">
+<link rel="stylesheet" href="ossidiana.css">
+</head>
+<body class="ossidiana">
+<div class="sfondo" aria-hidden="true"></div>
+<header class="barra">
+  <div class="logo">
+    <button class="logo-cristallo" id="btn-cristallo" title="Home" aria-label="Home"><img id="logo-img" src="img/cristallo.png" alt="" width="30" height="30"></button>
+    <a class="logo-testo" href="#/" title="Home">willowisp <b>app</b></a>
+  </div>
+  <div class="barra-azioni">
+    <button class="icona pennetta" id="btn-modifica" title="Modalità modifica (solo admin)" aria-label="Modalità modifica" hidden>
+      <svg viewBox="0 0 24 24"><path d="M4 20l4.2-1 10.6-10.6a2.2 2.2 0 0 0-3.2-3.2L5 15.8 4 20z"/><path d="M14.2 6.6l3.2 3.2"/></svg>
+    </button>
+    <button class="interruttore" id="btn-lingua" title="Nomi di mosse, strumenti, Pokémon e allenatori">IT</button>
+    <button class="icona chiudi" id="btn-chiudi" title="Chiudi willowisp app" aria-label="Chiudi willowisp app" hidden>
+      <svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg>
+    </button>
+  </div>
+</header>
+<nav class="briciole" id="briciole"></nav>
+<main id="vista" tabindex="-1"></main>
+<nav class="navi" id="navi">
+  <a class="navi-b" id="btn-home" href="#/" title="Home" aria-label="Home"><svg viewBox="0 0 24 24"><path d="M4 11l8-7 8 7M6 9.5V20h4.5v-6h3v6H18V9.5"/></svg></a>
+</nav>
+
+<script>window.WISP = {};</script>
+<script src="dati/catalogo-battguide.js"></script>
+<script src="dati/mappe.js"></script>
+<script src="dati/raid.js"></script>
+<script src="dati/paste.js"></script>
+<script src="dati/nomi-en.js"></script>
+<script src="dati/tipi.js"></script>
+<script src="dati/elenco-img.js"></script>
+<script src="app.js"></script>
+<script src="modifica.js"></script>
+</body>
+</html>

@@ -1,0 +1,298 @@
+/* willowisp app — stile «grotta di ossidiana».
+   Roccia blu notte, cristalli ametista e azzurri; il rosso rubino (Mega Sableye) è il dettaglio della gilda.
+   Il fondo resta scuro e poco saturo, così i colori dei Pokémon e delle mosse si leggono bene.
+   Vale per tutta l'app (body.ossidiana): ridefinisce le variabili di stile.css e rifinisce i componenti.
+   La grotta è un'illustrazione in .sfondo (img/sfondi/grotta-cristalli.webp, 920×1680): testi e comandi restano HTML sopra. */
+body.ossidiana {
+  /* palette (design reference/README-willowisp-background.txt) */
+  --abisso: #070B18; --notte: #10182B; --pannello-a: #151E34; --pannello-b: #10182B; --filo: #2a3560; --filo-forte: #3a4a86;
+  --ghiaccio: #F3F6FD; --corpo: #E7EAF7; --nebbia: #A8B3D2; --cenere: #8792B8;
+  --viola: #7960D9; --viola-chiaro: #A28CF3; --azzurro: #75D6F3; --azzurro-chiaro: #a6e6f8;
+  --rubino: #E73555; --rubino-chiaro: #FF627A; --oro: #ffd27a;
+  --serif: "Sitka Display", "Sitka Heading", Cambria, Georgia, serif;
+  --etichetta: "Bahnschrift SemiCondensed", "Bahnschrift", "Segoe UI", sans-serif;
+  --raggio: 12px;
+  --velo-scelta: linear-gradient(100deg, rgba(128, 104, 242, .22), rgba(95, 176, 255, .07) 58%, rgba(95, 176, 255, .02));
+  --pannello: linear-gradient(180deg, var(--pannello-a), var(--pannello-b));
+  --ombra-morbida: 0 10px 22px rgba(0, 0, 0, .45), 0 2px 3px rgba(0, 0, 0, .35);
+  --spigolo: inset 0 1px 0 rgba(170, 195, 255, .12);
+  /* le variabili di stile.css, rimappate sulla nuova palette */
+  --inchiostro: var(--filo); --fondo: var(--abisso); --carta: #121a3c; --carta-2: #172150; --carta-3: #1d2960; --riga: rgba(150, 175, 255, .14);
+  --testo: var(--ghiaccio); --tenue: var(--nebbia); --accento: var(--azzurro-chiaro); --lavanda: var(--viola-chiaro);
+  --cristallo: var(--rubino); --cristallo-chiaro: var(--rubino-chiaro); --cristallo-scuro: rgba(255, 59, 92, .14); --ok: #8fe6b6;
+  --ombra: var(--ombra-morbida); --ombra-su: 0 14px 28px rgba(0, 0, 0, .5), 0 2px 3px rgba(0, 0, 0, .35); --luce: var(--spigolo);
+  --forma: var(--raggio); --trama: linear-gradient(transparent, transparent); --gemma: url("img/ossidiana/cristallo-mini.svg");
+  background: var(--abisso); color: var(--corpo);
+}
+/* niente ombre «a inchiostro» sotto i testi: il contrasto lo dà il fondo scuro */
+body.ossidiana *:not(.mossa) { text-shadow: none; }
+
+/* ======================= la grotta: un'illustrazione ferma dietro a tutto (solo ambiente) ======================= */
+body.ossidiana .sfondo { background: var(--abisso); }
+body.ossidiana .sfondo > * { display: none; }
+body.ossidiana .sfondo::before, body.ossidiana .sfondo::after { content: ""; position: absolute; inset: 0; }
+/* finestra normale, verticale (~460×840): l'immagine intera nelle sue proporzioni, ancorata in basso.
+   Se la finestra si allarga un po' si taglia solo il soffitto; i cristalli (rubino a sinistra, azzurri a destra) restano. */
+body.ossidiana .sfondo::before { background: url("img/sfondi/grotta-cristalli.webp") center bottom / cover no-repeat; }
+/* oscuramento mirato: una fascia al centro, dove stanno testi e pannelli, e un velo sotto l'intestazione;
+   i lati con i cristalli restano liberi */
+body.ossidiana .sfondo::after { background:
+    linear-gradient(90deg, transparent 3%, rgba(5, 8, 20, .45) 28%, rgba(5, 8, 20, .45) 72%, transparent 97%),
+    linear-gradient(180deg, rgba(5, 8, 20, .55) 0, rgba(5, 8, 20, 0) 24%, rgba(5, 8, 20, 0) 74%, rgba(5, 8, 20, .3) 100%); }
+
+/* finestra larga, massimizzata o a schermo intero: l'immagine è verticale, allargarla a tutto schermo la sgranerebbe
+   e lascerebbe solo l'acqua. Si divide in due: la metà sinistra (cristalli rubino) sul bordo sinistro e la metà destra
+   (cristalli azzurri) sul bordo destro, alte quanto la finestra e mai deformate; in mezzo, dietro alla colonna dei
+   contenuti, il blu notte della grotta. Le due metà sfumano verso il centro. */
+@media (min-aspect-ratio: 4/5) {
+  body.ossidiana .sfondo { background:
+      radial-gradient(40% 28% at 50% 104%, rgba(90, 80, 210, .16), transparent 72%),
+      radial-gradient(34% 62% at 50% 28%, rgba(40, 54, 140, .2), transparent 70%),
+      linear-gradient(180deg, #0b1028 0%, #080d20 55%, #060914 100%); }
+  body.ossidiana .sfondo::before, body.ossidiana .sfondo::after { width: calc(100vh * 460 / 1680);
+    -webkit-mask-image: var(--sfuma); mask-image: var(--sfuma); }
+  body.ossidiana .sfondo::before { right: auto; --sfuma: linear-gradient(90deg, #000 58%, transparent);
+    background: url("img/sfondi/grotta-cristalli.webp") left bottom / auto 100% no-repeat; }
+  body.ossidiana .sfondo::after { left: auto; --sfuma: linear-gradient(270deg, #000 58%, transparent);
+    background: url("img/sfondi/grotta-cristalli.webp") right bottom / auto 100% no-repeat; }
+}
+
+/* ======================= intestazione ======================= */
+body.ossidiana .barra { padding: 11px 16px; background: linear-gradient(180deg, #141c33 0%, #0d1424 100%); border-bottom: 0; box-shadow: 0 1px 0 #28336a, 0 8px 18px rgba(0, 0, 0, .5); }
+body.ossidiana .barra::after { display: none; }
+body.ossidiana .logo { gap: 12px; }
+body.ossidiana .logo-cristallo { position: relative; }
+body.ossidiana .logo-cristallo img { width: 30px; height: 33px; filter: drop-shadow(0 0 6px rgba(231, 53, 85, .5)); }
+body.ossidiana .logo-testo { font: 600 19px/1 var(--serif); letter-spacing: .34em; text-transform: uppercase; color: var(--ghiaccio); cursor: pointer; user-select: none; }
+body.ossidiana.in-app .logo-testo, html.in-finestra body.ossidiana .logo-testo { cursor: default; }
+body.ossidiana .logo-testo b { display: none; }
+body.ossidiana .icona, body.ossidiana .interruttore { height: 36px; border-radius: 9px; border: 1px solid #323f7c; background: linear-gradient(180deg, #1a2440, #131b31);
+  box-shadow: var(--spigolo); color: var(--corpo); transition: background .15s, border-color .15s, color .15s; }
+body.ossidiana .icona { width: 36px; }
+body.ossidiana .icona svg { stroke: currentColor; stroke-width: 2; }
+body.ossidiana .interruttore { font: 700 13px var(--etichetta); letter-spacing: 1.4px; }
+body.ossidiana .icona:hover, body.ossidiana .interruttore:hover { transform: none; background: linear-gradient(180deg, #222d60, #18214a); border-color: #4f62b0; color: #fff; }
+body.ossidiana .pennetta.attivo { background: linear-gradient(180deg, #7562f0, #5168e6); border-color: #9a8cff; color: #fff; }
+body.ossidiana .icona.chiudi:hover { background: linear-gradient(180deg, #3d1430, #2a0f22); border-color: #7a2a44; color: var(--rubino-chiaro); }
+
+/* ======================= percorso in alto ======================= */
+body.ossidiana .briciole { padding: 13px 20px 0; font: 500 13px "Segoe UI", system-ui, sans-serif; color: var(--nebbia); align-items: center; gap: 7px; }
+body.ossidiana .briciole:not(:empty)::before { content: ""; width: 11px; height: 11px; margin-right: 2px; background: linear-gradient(160deg, var(--viola-chiaro), var(--azzurro)); clip-path: polygon(50% 0, 100% 50%, 50% 100%, 0 50%); align-self: center; }
+body.ossidiana .briciole a { color: var(--corpo); }
+body.ossidiana .briciole a:hover { color: #fff; }
+body.ossidiana .briciole .sep { opacity: .55; }
+body.ossidiana .briciole span:last-child { color: var(--nebbia); }
+
+/* ======================= titoli e testo ======================= */
+body.ossidiana main { padding-top: 14px; }
+body.ossidiana h1 { font: 600 30px/1.08 var(--serif); letter-spacing: .3px; color: var(--ghiaccio); }
+body.ossidiana h2 { margin: 24px 2px 12px; font: 600 16px "Segoe UI", system-ui, sans-serif; letter-spacing: .2px; text-transform: none; color: var(--ghiaccio); gap: 10px; }
+body.ossidiana h2::before { width: 15px; height: 15px; background: linear-gradient(160deg, var(--viola-chiaro), var(--azzurro)); clip-path: polygon(50% 0, 100% 50%, 50% 100%, 0 50%); }
+body.ossidiana .vuoto { color: var(--nebbia); }
+
+/* ---------- schede delle categorie: linguette con la linea luminosa sotto (come nella reference) ---------- */
+body.ossidiana .schede { gap: 2px; padding: 0; margin: 8px 0 4px; background: none; border: 0; border-bottom: 1px solid #253168; border-radius: 0; box-shadow: none; }
+body.ossidiana .scheda-cat { padding: 12px 4px 13px; border: 0; border-radius: 8px 8px 0 0; color: var(--nebbia); font: 600 13px var(--etichetta); letter-spacing: .6px; text-transform: none; transition: color .15s, background .15s; }
+body.ossidiana .scheda-cat:hover { color: #fff; transform: none; background: rgba(95, 120, 230, .07); }
+body.ossidiana .scheda-cat.attiva { color: #fff; background: linear-gradient(180deg, transparent, rgba(128, 104, 242, .14)); border: 0; box-shadow: none; }
+body.ossidiana .scheda-cat.attiva::after { left: 12%; right: 12%; bottom: -1px; width: auto; height: 3px; margin: 0; border-radius: 3px; background: linear-gradient(90deg, var(--viola), var(--azzurro)); box-shadow: 0 0 10px rgba(128, 104, 242, .8); }
+
+/* ---------- titolone della home ---------- */
+body.ossidiana .titolone { margin: 22px 0 8px; }
+body.ossidiana .titolone h1 { font: 600 32px/1 var(--serif); letter-spacing: .14em; color: #fff; padding: 0 34px; }
+body.ossidiana .titolone h1::before, body.ossidiana .titolone h1::after { width: 13px; height: 32px; margin-top: -17px; background: url("img/ossidiana/cristallo-mini.svg") center / contain no-repeat; filter: drop-shadow(0 0 6px rgba(255, 59, 92, .7)); }
+body.ossidiana .titolone p { margin-top: 10px; font: 500 13px "Segoe UI", system-ui, sans-serif; letter-spacing: .2px; text-transform: none; color: var(--nebbia); }
+body.ossidiana .titolone::after { width: 150px; height: 2px; margin-top: 12px; border-radius: 2px; background: linear-gradient(90deg, transparent, var(--viola), var(--azzurro), transparent); }
+
+/* ======================= pannelli ======================= */
+body.ossidiana .team-attuale, body.ossidiana .nodo, body.ossidiana details.info, body.ossidiana .lead, body.ossidiana .avviso {
+  border: 1px solid var(--filo); border-radius: var(--raggio); background: var(--pannello); box-shadow: var(--spigolo), var(--ombra-morbida); }
+body.ossidiana .team-attuale::before, body.ossidiana .nodo::before { display: none; }
+
+/* team attuale */
+body.ossidiana .team-attuale { padding: 16px; }
+body.ossidiana .team-attuale .etichetta-p { color: var(--azzurro-chiaro); font: 600 11px var(--etichetta); letter-spacing: 1.6px; }
+body.ossidiana .team-attuale .nome { font: 600 23px/1.1 var(--serif); letter-spacing: .3px; text-transform: none; color: #fff; margin-top: 3px; }
+body.ossidiana .team-attuale .cambia { border: 1px solid #3a4c94; border-radius: 9px; background: linear-gradient(180deg, #1c2656, #141c44); box-shadow: var(--spigolo); color: #fff; font: 600 13px var(--etichetta); }
+body.ossidiana .team-attuale .cambia:hover { transform: none; background: linear-gradient(180deg, #7562f0, #5168e6); border-color: #9a8cff; }
+body.ossidiana .palline { gap: 8px; margin-top: 14px; }
+body.ossidiana .pallina { width: 52px; height: 52px; border-radius: 11px; border: 1px solid #2c3a78; background: radial-gradient(80% 70% at 50% 100%, rgba(128, 104, 242, .26), transparent 70%), #0f1736; box-shadow: var(--spigolo); }
+body.ossidiana .pallina:hover { transform: translateY(-2px); }
+body.ossidiana .pallina img { width: 44px; height: 44px; }
+
+/* testa (pagine di guida e passaggio): ritratto incorniciato + nome */
+body.ossidiana .testa { position: relative; gap: 18px; margin: 4px 0 16px; padding: 4px 0; isolation: isolate; }
+body.ossidiana .testa .det { font: 500 14px "Segoe UI", system-ui, sans-serif; color: var(--nebbia); margin-top: 8px; }
+body.ossidiana .ritratto { border: 1px solid #3a4590; border-radius: 14px; box-shadow: 0 8px 18px rgba(0, 0, 0, .5), var(--spigolo);
+  background: radial-gradient(90% 75% at 50% 100%, rgba(128, 104, 242, .5), rgba(95, 176, 255, .08) 70%, transparent), linear-gradient(180deg, #1a2350, #0e1534); }
+body.ossidiana .ritratto.grande { width: 92px; height: 92px; }
+body.ossidiana .ritratto.campione { width: 84px; height: 84px; }
+body.ossidiana .voce:hover .ritratto { transform: none; }
+
+/* lead e avviso della guida */
+body.ossidiana .lead, body.ossidiana .avviso { padding: 12px 14px 12px 18px; font-size: 14.5px; color: var(--corpo); }
+body.ossidiana .lead::before { background: linear-gradient(180deg, var(--azzurro-chiaro), var(--azzurro)); border-radius: 2px; }
+body.ossidiana .avviso { background: linear-gradient(100deg, rgba(255, 59, 92, .14), transparent 70%), var(--pannello); border-color: #5a2a4a; }
+body.ossidiana .avviso::before { background: var(--rubino); }
+
+/* pannelli a scomparsa (Pokepaste, informazioni, legenda) */
+body.ossidiana details.info { margin: 10px 0; }
+body.ossidiana details.info > summary { padding: 14px 16px; font: 600 15.5px "Segoe UI", system-ui, sans-serif; letter-spacing: 0; color: #fff; }
+body.ossidiana details.info > summary::after { content: ""; width: 26px; height: 26px; border: 1px solid #3a4c94; border-radius: 8px; background: #121a3c
+  url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M8 10l4 4 4-4' fill='none' stroke='%23a6b0d2' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center / 18px no-repeat;
+  transition: transform .2s; }
+body.ossidiana details.info[open] > summary::after { content: ""; transform: rotate(180deg); }
+body.ossidiana details.info > summary:hover::after { border-color: #5a6cc0; }
+body.ossidiana details.info .contenuto { color: var(--corpo); }
+body.ossidiana details.info .riga-titolo { color: var(--azzurro-chiaro); font: 600 14px "Segoe UI", system-ui, sans-serif; }
+body.ossidiana .tabella-turni th { color: var(--nebbia); }
+body.ossidiana .tabella-turni th, body.ossidiana .tabella-turni td { border-bottom-color: #233062; }
+
+/* Pokepaste */
+body.ossidiana .set { border: 1px solid #263370; border-radius: 10px; background: linear-gradient(180deg, #121a3e, #0d1432); box-shadow: var(--spigolo); }
+body.ossidiana .set-testa b { font: 600 16px "Segoe UI", system-ui, sans-serif; }
+body.ossidiana .set .riga { color: var(--nebbia); }
+body.ossidiana .set .riga span { color: var(--corpo); }
+body.ossidiana .build-set { background: rgba(95, 176, 255, .08); border-left-color: var(--azzurro); }
+body.ossidiana .build-set p::before { color: var(--azzurro-chiaro); }
+body.ossidiana .nota-build { background: rgba(95, 176, 255, .06); border-color: #2c3a78; color: var(--nebbia); }
+body.ossidiana .nota-build b { color: var(--azzurro-chiaro); }
+body.ossidiana .build { background: #101838; border-color: #2c3a78; }
+body.ossidiana .build-titolo { color: var(--azzurro-chiaro); }
+body.ossidiana .chip { border: 1px solid #33427e; border-radius: 8px; background: #121a3c; color: var(--corpo); }
+body.ossidiana a.chip:hover { border-color: #5a6cc0; color: #fff; }
+
+/* ======================= la lastra del passaggio ======================= */
+body.ossidiana .nodo { position: relative; margin-top: 4px; padding: 16px 44px 14px 16px; border-color: #313f80;
+  background: linear-gradient(105deg, rgba(128, 104, 242, .14), rgba(95, 176, 255, .04) 55%, transparent), var(--pannello); }
+/* il solo cristallo dentro un pannello: un segno nell'angolo della lastra principale */
+body.ossidiana .nodo::after { content: ""; position: absolute; right: 12px; top: 12px; width: 17px; height: 40px; pointer-events: none;
+  background: url("img/ossidiana/cristallo-mini.svg") center / contain no-repeat; filter: drop-shadow(0 0 6px rgba(255, 59, 92, .65)); transform: rotate(10deg); }
+body.ossidiana .nodo-titolo { font: 600 15.5px "Segoe UI", system-ui, sans-serif; color: #fff; margin: 0 0 12px; }
+body.ossidiana .passi { gap: 13px; }
+body.ossidiana .passo { gap: 14px; align-items: center; }
+body.ossidiana .passo .t { color: var(--corpo); line-height: 1.45; }
+body.ossidiana .passo.action .t { font-size: 17px; font-weight: 600; color: #fff; }
+body.ossidiana .passo.mio .t { font-size: 18px; font-weight: 700; color: #fff; }
+body.ossidiana .passo.setup .t, body.ossidiana .passo.note .t { color: var(--nebbia); font-size: 14.5px; }
+body.ossidiana .passo.warning .t { color: var(--rubino-chiaro); font-weight: 600; }
+/* numero del passo: cristallo esagonale viola-azzurro (l'unico esagono della pagina) */
+body.ossidiana .passo .n { width: 34px; height: 38px; border: 0; border-radius: 0; margin: 0; font: 700 15px var(--etichetta); color: #fff; position: relative; isolation: isolate;
+  clip-path: polygon(50% 0, 100% 25%, 100% 75%, 50% 100%, 0 75%, 0 25%); background: linear-gradient(160deg, #c2b4ff, #6d8fff); }
+body.ossidiana .passo .n::before { content: ""; position: absolute; inset: 1.6px; z-index: -1; clip-path: inherit; background: linear-gradient(160deg, #4b3fb8, #1c2466 78%); }
+body.ossidiana .passo.setup .n, body.ossidiana .passo.note .n { width: 34px; height: auto; clip-path: none; background: none; color: var(--cenere); font-size: 13px; }
+body.ossidiana .passo.setup .n::before, body.ossidiana .passo.note .n::before { display: none; }
+body.ossidiana .passo.warning .n, body.ossidiana .passo.mio .n { background: linear-gradient(160deg, #ffc0ca, #ff3b5c); box-shadow: none; }
+body.ossidiana .passo.warning .n::before, body.ossidiana .passo.mio .n::before { background: linear-gradient(160deg, #b0193f, #4e0a1f 78%); }
+body.ossidiana .note-dopo { border-top: 1px solid #25316a; margin-top: 14px; padding-top: 12px; }
+body.ossidiana details.tip summary { color: var(--nebbia); }
+body.ossidiana table.cond td { border-top-color: #25316a; }
+body.ossidiana table.cond caption { color: var(--nebbia); }
+
+/* ======================= domanda e scelte (tutte le liste di voci) ======================= */
+body.ossidiana .domanda { margin: 22px 2px 10px; padding-top: 14px; border-top: 1px solid #1f2a5a; font: 500 15.5px "Segoe UI", system-ui, sans-serif; color: var(--corpo); letter-spacing: 0; }
+body.ossidiana .opzioni { gap: 9px; margin-top: 10px; }
+body.ossidiana .lista { gap: 10px; }
+body.ossidiana .voce { min-height: 58px; padding: 12px 14px 12px 22px; border: 1px solid #2f3c7c; border-radius: var(--raggio);
+  background: var(--velo-scelta), linear-gradient(180deg, #172038, #10182B); box-shadow: var(--spigolo), 0 8px 18px rgba(0, 0, 0, .4); transition: background .18s, border-color .18s, box-shadow .18s; }
+body.ossidiana .voce .titolo { font: 600 17px/1.25 "Segoe UI", system-ui, sans-serif; letter-spacing: 0; color: #fff; }
+body.ossidiana .voce .det { color: var(--nebbia); font-size: 13.5px; }
+body.ossidiana .voce .num { color: var(--cenere); }
+/* il filo a sinistra: viola che sfuma nell'azzurro */
+body.ossidiana .voce::after { content: ""; position: absolute; left: 0; top: -1px; bottom: -1px; width: 5px; border-radius: var(--raggio) 0 0 var(--raggio);
+  background: linear-gradient(180deg, var(--viola-chiaro), var(--azzurro)); box-shadow: 0 0 10px rgba(128, 104, 242, .5); transition: box-shadow .18s; }
+/* sotto il cursore la scelta si accende */
+body.ossidiana .voce:hover, body.ossidiana .voce:focus-visible { transform: none; border-color: #5566c0; outline: none;
+  background: linear-gradient(100deg, rgba(140, 116, 250, .34), rgba(95, 176, 255, .12) 60%, rgba(95, 176, 255, .04)), linear-gradient(180deg, #19224e, #12193c);
+  box-shadow: inset 0 1px 0 rgba(190, 210, 255, .2), 0 8px 18px rgba(0, 0, 0, .4), 0 0 0 1px rgba(128, 104, 242, .18); }
+body.ossidiana .voce:hover::after { box-shadow: 0 0 14px rgba(150, 130, 255, .85); }
+body.ossidiana .voce:active { transform: translateY(1px); }
+body.ossidiana .voce .tasto { margin-left: auto; min-width: 28px; text-align: center; padding: 3px 8px; border: 1px solid #3f4c94; border-radius: 7px; background: rgba(6, 10, 28, .6);
+  font: 600 13px var(--etichetta); color: var(--corpo); }
+body.ossidiana .voce.primaria { background: linear-gradient(100deg, rgba(140, 116, 250, .30), rgba(95, 176, 255, .10) 60%, transparent), linear-gradient(180deg, #161f48, #10173a); }
+body.ossidiana .voce.primaria::before { display: none; }
+body.ossidiana .voce.grande { padding: 14px 14px 14px 22px; }
+body.ossidiana .voce.regione { min-height: 104px; padding: 10px 14px 10px 16px; }
+body.ossidiana .voce.regione .titolo { font: 600 22px/1.1 var(--serif); letter-spacing: .1em; text-transform: uppercase; }
+body.ossidiana .freccia { width: 32px; height: 32px; border: 1px solid #3f4c94; background: rgba(6, 10, 28, .6); box-shadow: none; color: var(--azzurro-chiaro); }
+body.ossidiana .voce:hover .freccia { transform: translateX(2px); background: linear-gradient(160deg, var(--viola), var(--azzurro)); border-color: #9a8cff; color: #fff; }
+body.ossidiana .sprite { filter: drop-shadow(0 3px 4px rgba(0, 0, 0, .55)); }
+/* «Nessuna di queste → prosegui»: scura, con un piccolo cristallo rosso a sinistra */
+body.ossidiana .voce.prosegui { padding-left: 46px; border: 1px solid #28336a; border-style: solid; background: linear-gradient(180deg, #121a2f, #0c1322); box-shadow: var(--spigolo); }
+body.ossidiana .voce.prosegui::after { left: 16px; top: 50%; bottom: auto; width: 14px; height: 30px; margin-top: -15px; border-radius: 0; box-shadow: none;
+  background: url("img/ossidiana/cristallo-mini.svg") center / contain no-repeat; filter: drop-shadow(0 0 5px rgba(255, 59, 92, .6)); }
+body.ossidiana .voce.prosegui .titolo { color: var(--corpo); font-weight: 500; }
+body.ossidiana .voce.prosegui:hover { background: linear-gradient(180deg, #141c44, #0e1534); border-color: #3e4c94; }
+
+/* ricerca */
+body.ossidiana .cerca { padding: 12px 14px; border: 1px solid #33427e; border-radius: var(--raggio); background: rgba(6, 10, 28, .85); color: #fff;
+  box-shadow: inset 0 2px 6px rgba(0, 0, 0, .45); font: 15px "Segoe UI", system-ui, sans-serif; }
+body.ossidiana .cerca::placeholder { color: var(--cenere); }
+body.ossidiana .cerca:focus { outline: none; border-color: #6a7ae0; background: rgba(8, 12, 32, .95); box-shadow: inset 0 2px 6px rgba(0, 0, 0, .45), 0 0 0 2px rgba(95, 176, 255, .25); }
+body.ossidiana .griglia { grid-template-columns: repeat(auto-fill, minmax(min(200px, 100%), 1fr)); gap: 9px; }
+body.ossidiana .griglia .voce { padding: 9px 10px 9px 16px; min-height: 54px; }
+body.ossidiana .griglia .voce .titolo { font-size: 15px; }
+body.ossidiana .griglia .voce .tasto { min-width: 22px; padding: 1px 6px; font-size: 11.5px; }
+
+/* strisce di navigazione (regioni della Gym Rerun, percorso fatto finora) */
+body.ossidiana .regioni { gap: 4px 14px; margin: 0 2px 12px; font: 600 12px var(--etichetta); letter-spacing: 1.2px; }
+body.ossidiana .regioni a { padding: 2px 0 7px; border: 0; border-radius: 0; background: none; color: var(--cenere); box-shadow: none; position: relative; }
+body.ossidiana .regioni a:hover { color: var(--corpo); }
+body.ossidiana .regioni a.attuale { color: #fff; background: none; box-shadow: none; }
+body.ossidiana .regioni a.attuale::after { content: ""; position: absolute; left: -2px; right: -2px; bottom: 0; height: 2px; border-radius: 2px; background: linear-gradient(90deg, var(--viola), var(--azzurro)); box-shadow: 0 0 8px rgba(128, 104, 242, .7); }
+body.ossidiana .regioni .sep { display: none; }
+body.ossidiana .percorso { gap: 5px; margin: 0 0 12px; }
+body.ossidiana .percorso a { padding: 3px 10px; border-radius: 7px; border: 1px solid #2c3a78; background: rgba(18, 26, 60, .8); color: var(--nebbia); font-size: 12.5px; }
+body.ossidiana .percorso a:hover { color: #fff; border-color: #5a6cc0; background: #1a2350; }
+
+/* prossima palestra / mappa */
+body.ossidiana .vola > .grilletto { border: 1px solid #3a5ab0; border-radius: 9px; background: linear-gradient(180deg, #172a5a, #10203f); color: var(--azzurro-chiaro); box-shadow: none; font: 600 13px var(--etichetta); letter-spacing: .4px; }
+body.ossidiana .vola > .popup { border: 1px solid var(--filo); border-radius: var(--raggio); background: #0e1534; box-shadow: 0 16px 40px rgba(0, 0, 0, .6); }
+body.ossidiana .mappa-svg { border: 1px solid var(--filo); border-radius: 8px; }
+body.ossidiana .fine { color: var(--oro); font-family: var(--serif); }
+
+/* pop-up «chi usa la mossa» */
+body.ossidiana .mossa::after { background: #1a2350; color: #fff; border: 1px solid #4a5aa8; border-radius: 7px; box-shadow: 0 6px 14px rgba(0, 0, 0, .6); font: 600 11.5px var(--etichetta); letter-spacing: .4px; }
+
+/* ======================= azioni ======================= */
+body.ossidiana .azioni { gap: 12px; margin-top: 24px; }
+body.ossidiana .bottone { min-height: 52px; padding: 10px 18px; border: 1px solid #36438a; border-radius: var(--raggio); background: linear-gradient(180deg, #172038, #10182B);
+  box-shadow: var(--spigolo); color: var(--corpo); font: 500 16px "Segoe UI", system-ui, sans-serif; display: inline-flex; align-items: center; justify-content: center; gap: 12px; transition: background .15s, border-color .15s; }
+body.ossidiana .bottone:hover { transform: none; background: linear-gradient(180deg, #1b2454, #131a40); border-color: #5566c0; color: #fff; }
+body.ossidiana .bottone:active { transform: translateY(1px); }
+body.ossidiana .paste-azioni .bottone, body.ossidiana .ed-apri { min-height: 38px; font-size: 14px; }
+body.ossidiana .bottone.indietro { flex: 1; }
+body.ossidiana .bottone.indietro svg { stroke: var(--corpo); width: 18px; height: 18px; }
+/* l'unico pulsante pieno della pagina: viola che sfuma nel blu, l'icona in un tassello più scuro come nella reference */
+body.ossidiana .bottone.inizio, body.ossidiana .bottone.primario { border-color: #9a8cff; color: #fff;
+  background: linear-gradient(100deg, #7a62f4, #5a6ef0); box-shadow: inset 0 1px 0 rgba(235, 230, 255, .3), 0 8px 18px rgba(0, 0, 0, .45), 0 0 18px rgba(110, 110, 250, .28); }
+body.ossidiana .bottone.inizio { flex: 1.3; padding: 6px 18px 6px 6px; justify-content: flex-start; }
+body.ossidiana .bottone.inizio svg { box-sizing: content-box; width: 20px; height: 20px; padding: 9px; margin-right: 6px; border-radius: 9px; background: rgba(30, 20, 100, .35); }
+body.ossidiana .bottone.inizio:hover, body.ossidiana .bottone.primario:hover { background: linear-gradient(100deg, #8670fa, #6478f6); border-color: #b0a4ff; color: #fff; }
+
+/* pulsante home */
+body.ossidiana .navi-b { width: 48px; height: 48px; border-radius: var(--raggio); border: 1px solid #36438a; background: linear-gradient(180deg, #19224a, #111940);
+  box-shadow: 0 8px 16px rgba(0, 0, 0, .55), var(--spigolo); }
+body.ossidiana .navi-b:hover { transform: none; background: linear-gradient(180deg, #222d60, #172050); border-color: #5566c0; }
+body.ossidiana .navi-b svg { stroke: var(--corpo); stroke-width: 2; }
+
+/* ======================= avvisi, finestrelle, modalità modifica ======================= */
+body.ossidiana #avviso { border: 1px solid #4a5aa8; border-radius: 10px; background: #141c44; color: #fff; box-shadow: 0 10px 24px rgba(0, 0, 0, .55); font: 600 13.5px "Segoe UI", system-ui, sans-serif; }
+body.ossidiana .finestrella-sfondo { background: rgba(4, 7, 20, .7); }
+body.ossidiana .finestrella { border: 1px solid #3a4890; border-radius: 14px; background: linear-gradient(180deg, #141d44, #0e1536); box-shadow: 0 24px 60px rgba(0, 0, 0, .6), var(--spigolo); }
+body.ossidiana .fs-testa { color: #fff; }
+body.ossidiana .fs-piede { border-top-color: #25316a; }
+body.ossidiana .ed-campo, body.ossidiana .ed-raid input, body.ossidiana .ed-raid textarea { border: 1px solid #33427e; background: #080d22; color: #fff; }
+body.ossidiana .ed-anteprima { background: #080d22; border-color: #2c3a78; }
+body.ossidiana .ed-img, body.ossidiana .ed-nodo, body.ossidiana .ed-giocatore, body.ossidiana .ed-turno { background: #131b40; border-color: #2c3a78; }
+body.ossidiana .ed-t { border: 1px solid #33427e; background: #172050; }
+body.ossidiana #ed-barra { border: 1px solid #3a4890; border-radius: var(--raggio); background: rgba(16, 22, 54, .97); box-shadow: 0 12px 28px rgba(0, 0, 0, .6), var(--spigolo); }
+body.ossidiana #ed-barra .bottone { min-height: 32px; padding: 5px 11px; font: 600 12.5px var(--etichetta); }
+body.ossidiana .ed-b { border: 1px solid #36438a; border-radius: 7px; background: #141c44; box-shadow: none; color: var(--nebbia); }
+body.ossidiana .ed-b:hover { background: var(--rubino); color: #fff; }
+
+/* icona del pulsante «Inizio» (non deve mai diventare enorme) */
+.bottone.inizio svg { width: 18px; height: 18px; flex: none; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linejoin: round; }
+
+/* la finestra dell'app: un filo sottile lungo il bordo arrotondato (gli angoli li taglia il launcher) */
+html.in-finestra::after { content: ""; position: fixed; inset: 0; z-index: 9998; pointer-events: none; border-radius: 16px; box-shadow: inset 0 0 0 1px rgba(150, 170, 240, .16); }

@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 460 60" width="460" height="60">
+  <!-- roccia in primo piano, ripetibile in orizzontale: sagoma netta nero-blu, lo spigolo prende la luce dall'alto -->
+  <defs><linearGradient id="r" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#101729"/><stop offset=".45" stop-color="#0a0f1c"/><stop offset="1" stop-color="#05070d"/></linearGradient></defs>
+  <path d="M0 14 L20 6 L44 18 L70 10 L104 24 L132 18 L170 34 L214 30 L262 40 L300 32 L340 36 L372 24 L404 32 L432 20 L460 14 V60 H0 Z" fill="url(#r)"/>
+  <path d="M0 14 L20 6 L44 18 L70 10 L104 24 L132 18 L170 34 M340 36 L372 24 L404 32 L432 20 L460 14" fill="none" stroke="#1c2640" stroke-width="1"/>
+</svg>

@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 140 90" width="140" height="90">
+  <!-- come stalattiti.svg, specchiata per l'angolo destro -->
+  <defs><linearGradient id="r" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0c1322"/><stop offset=".5" stop-color="#090e1a"/><stop offset="1" stop-color="#06090f"/></linearGradient></defs>
+  <g transform="translate(140 0) scale(-1 1)">
+    <path d="M0 0 H124 L114 14 L100 20 L92 42 L80 36 L66 62 L54 48 L38 80 L26 58 L12 70 L0 60 Z" fill="url(#r)"/>
+    <path d="M124 0 L114 14 L100 20 L92 42 L80 36 L66 62" fill="none" stroke="#1c2640" stroke-width="1"/>
+  </g>
+</svg>

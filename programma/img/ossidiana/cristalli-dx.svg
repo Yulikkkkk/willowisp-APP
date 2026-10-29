@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="310 0 150 440" width="150" height="440">
+  <!-- ammasso di cristalli rossi che cresce dalla parete destra, più basso; base viola-blu -->
+  <defs>
+    <linearGradient id="base" x1="0" y1="0" x2="0" y2="1"><stop offset=".38" stop-color="#5b46d8" stop-opacity="0"/><stop offset=".72" stop-color="#5b46d8" stop-opacity=".45"/><stop offset=".9" stop-color="#2a3a9a" stop-opacity=".75"/><stop offset="1" stop-color="#0c1430" stop-opacity=".95"/></linearGradient>
+    <symbol id="c" viewBox="0 0 40 120">
+      <polygon points="0,30 10,35 10,120 0,114" fill="#ff5a74"/>
+      <polygon points="10,35 30,35 30,120 10,120" fill="#d81f48"/>
+      <polygon points="30,35 40,30 40,114 30,120" fill="#7c0f2c"/>
+      <polygon points="0,30 10,35 20,0" fill="#ffc2cb"/>
+      <polygon points="10,35 30,35 20,0" fill="#ff5d78"/>
+      <polygon points="30,35 40,30 20,0" fill="#b5173b"/>
+      <polyline points="0,30 20,0" fill="none" stroke="#fff0f2" stroke-width="1" opacity=".95"/>
+      <polyline points="10,36 10,92" fill="none" stroke="#ffd6dc" stroke-width=".7" opacity=".5"/>
+      <rect x="0" y="30" width="40" height="90" fill="url(#base)"/>
+    </symbol>
+    <radialGradient id="aura" cx=".5" cy=".74" r=".5"><stop offset="0" stop-color="#ff3b62" stop-opacity=".32"/><stop offset=".5" stop-color="#7a4cf0" stop-opacity=".14"/><stop offset="1" stop-color="#3b5bd9" stop-opacity="0"/></radialGradient>
+  </defs>
+  <ellipse cx="430" cy="368" rx="96" ry="100" fill="url(#aura)"/>
+  <use href="#c" x="418" y="176" width="40" height="196" transform="rotate(9 438 372)"/>
+  <use href="#c" x="390" y="282" width="26" height="92" transform="rotate(-14 403 374)"/>
+  <use href="#c" x="452" y="262" width="28" height="110" transform="rotate(28 466 374)"/>
+  <use href="#c" x="370" y="332" width="16" height="44" transform="rotate(-32 378 376)"/>
+  <use href="#c" x="346" y="352" width="12" height="30" transform="rotate(-48 352 380)"/>
+</svg>

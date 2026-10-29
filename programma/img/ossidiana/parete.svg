@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 110 520" width="110" height="520">
+  <!-- parete di roccia sinistra a strati (come nella reference), ripetibile in verticale: bordo uguale in alto e in basso.
+       Facce blu scure, lo spigolo che guarda la luce ha un filo azzurro. A destra è specchiata (parete-dx.svg). -->
+  <defs>
+    <linearGradient id="r1" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#060a18"/><stop offset="1" stop-color="#0d1533"/></linearGradient>
+    <linearGradient id="r2" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#121c44"/><stop offset="1" stop-color="#0a1130"/></linearGradient>
+  </defs>
+  <path d="M0 0 H58 L48 60 L74 128 L52 196 L80 268 L56 340 L72 412 L50 470 L58 520 H0 Z" fill="url(#r1)"/>
+  <path d="M48 60 L74 128 L52 196 L36 150 Z M80 268 L56 340 L40 300 Z M72 412 L50 470 L34 432 Z" fill="url(#r2)"/>
+  <path d="M48 60 L74 128 L52 196 L80 268 L56 340 L72 412 L50 470" fill="none" stroke="#2f4590" stroke-width="1.2" opacity=".85"/>
+  <path d="M20 110 l14 18 M16 312 l16 10 l-5 14 M24 470 l10 -8" fill="none" stroke="#1d2a5e" stroke-width="1.2"/>
+</svg>

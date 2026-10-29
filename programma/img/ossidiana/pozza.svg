@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 460 110" width="460" height="110" preserveAspectRatio="none">
+  <!-- pozza d'acqua sul fondo della grotta (reference): riflette la luce blu e viola, con qualche riflesso rosso dei cristalli -->
+  <defs>
+    <radialGradient id="p" cx=".5" cy=".6" r=".5"><stop offset="0" stop-color="#3f6bff" stop-opacity=".42"/><stop offset=".5" stop-color="#5b46d8" stop-opacity=".18"/><stop offset="1" stop-color="#5b46d8" stop-opacity="0"/></radialGradient>
+    <linearGradient id="a" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0b1434"/><stop offset="1" stop-color="#060a1c"/></linearGradient>
+  </defs>
+  <ellipse cx="230" cy="70" rx="210" ry="34" fill="url(#a)" opacity=".9"/>
+  <ellipse cx="230" cy="66" rx="230" ry="46" fill="url(#p)"/>
+  <g stroke-linecap="round">
+    <path d="M118 66 H186 M214 74 H272 M296 62 H344 M150 84 H196 M250 88 H300" stroke="#7d9bff" stroke-width="1.6" opacity=".55"/>
+    <path d="M70 76 H96 M360 80 H390" stroke="#ff5d78" stroke-width="1.4" opacity=".45"/>
+  </g>
+</svg>

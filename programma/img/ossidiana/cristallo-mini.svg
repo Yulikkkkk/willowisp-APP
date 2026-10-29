@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 40 120" width="40" height="120">
+  <!-- un solo cristallo rosso (stessa geometria degli ammassi): usato piccolo come segno, mai come riempitivo -->
+  <defs><linearGradient id="base" x1="0" y1="0" x2="0" y2="1"><stop offset=".45" stop-color="#5b46d8" stop-opacity="0"/><stop offset="1" stop-color="#3a4ad0" stop-opacity=".6"/></linearGradient></defs>
+  <polygon points="0,30 10,35 10,120 0,114" fill="#ff5a74"/>
+  <polygon points="10,35 30,35 30,120 10,120" fill="#d81f48"/>
+  <polygon points="30,35 40,30 40,114 30,120" fill="#7c0f2c"/>
+  <polygon points="0,30 10,35 20,0" fill="#ffc2cb"/>
+  <polygon points="10,35 30,35 20,0" fill="#ff5d78"/>
+  <polygon points="30,35 40,30 20,0" fill="#b5173b"/>
+  <rect x="0" y="30" width="40" height="90" fill="url(#base)"/>
+  <polyline points="0,30 20,0" fill="none" stroke="#fff0f2" stroke-width="1.4" opacity=".95"/>
+</svg>
