@@ -1,0 +1,352 @@
+{
+ "id": "gym_sinnoh__starry_dance_no_rng",
+ "title": "Gym — Sinnoh",
+ "nodes": {
+  "veilstone": {
+   "id": "veilstone",
+   "title": "",
+   "steps": [
+    {
+     "kind": "action",
+     "text": "Eruzione + Altruismo",
+     "id": "s1"
+    }
+   ],
+   "leadHint": "Typhlosion e Meloetta",
+   "branch": {
+    "kind": "choice",
+    "options": [
+     {
+      "label": "vs Mienshao",
+      "nodeId": "veilstone_mienshao"
+     },
+     {
+      "label": "vs Infernape",
+      "nodeId": "veilstone_infernape"
+     }
+    ]
+   }
+  },
+  "veilstone_mienshao": {
+   "id": "veilstone_mienshao",
+   "title": "",
+   "steps": [
+    {
+     "kind": "action",
+     "text": "Turno 1: Eruzione + cambia con Vanilluxe",
+     "id": "s1"
+    },
+    {
+     "kind": "action",
+     "text": "Turno 2-3: Eruzione + Granvoce",
+     "id": "s2"
+    }
+   ],
+   "branch": null
+  },
+  "veilstone_infernape": {
+   "id": "veilstone_infernape",
+   "title": "",
+   "steps": [
+    {
+     "kind": "action",
+     "text": "Eruzione + Psicoshock (su Infernape, Dragonite)",
+     "id": "s1"
+    }
+   ],
+   "branch": null
+  },
+  "oreburgh": {
+   "id": "oreburgh",
+   "title": "",
+   "steps": [
+    {
+     "kind": "setup",
+     "text": "Dai Bendascelta a Weezing",
+     "id": "s1"
+    },
+    {
+     "kind": "action",
+     "text": "Garanzia + Zampillo",
+     "id": "s2"
+    }
+   ],
+   "leadHint": "Blastoise e Weezing",
+   "branch": {
+    "kind": "choice",
+    "options": [
+     {
+      "label": "vs Probopass",
+      "nodeId": "oreburgh_probopass"
+     },
+     {
+      "label": "vs Tyranitar e Excadrill",
+      "nodeId": "oreburgh_tyranitareexcadrill"
+     }
+    ]
+   }
+  },
+  "oreburgh_probopass": {
+   "id": "oreburgh_probopass",
+   "title": "",
+   "steps": [
+    {
+     "kind": "action",
+     "text": "Turno 1: Zampillo + cambia con Vanilluxe",
+     "id": "s1"
+    },
+    {
+     "kind": "action",
+     "text": "Turno 2-3: Zampillo + Bora",
+     "id": "s2"
+    }
+   ],
+   "branch": null
+  },
+  "oreburgh_tyranitareexcadrill": {
+   "id": "oreburgh_tyranitareexcadrill",
+   "title": "",
+   "steps": [
+    {
+     "kind": "action",
+     "text": "Turno 1: Att. Speciale X + Zampillo",
+     "id": "s1"
+    },
+    {
+     "kind": "action",
+     "text": "Turno 2-3: Garanzia + Zampillo",
+     "id": "s2"
+    }
+   ],
+   "branch": null
+  },
+  "sunyshore": {
+   "id": "sunyshore",
+   "title": "",
+   "steps": [
+    {
+     "kind": "setup",
+     "text": "Se serve, usa la Baccamela su Blastoise",
+     "id": "s1"
+    },
+    {
+     "kind": "action",
+     "text": "Zampillo + Granvoce",
+     "id": "s2"
+    }
+   ],
+   "leadHint": "Blastoise e Meloetta",
+   "branch": {
+    "kind": "choice",
+    "options": [
+     {
+      "label": "vs Jolteon",
+      "nodeId": "sunyshore_jolteon"
+     },
+     {
+      "label": "vs Lanturn",
+      "nodeId": "sunyshore_lanturn"
+     }
+    ]
+   }
+  },
+  "sunyshore_jolteon": {
+   "id": "sunyshore_jolteon",
+   "title": "",
+   "steps": [
+    {
+     "kind": "action",
+     "text": "Zampillo + Altruismo",
+     "id": "s1"
+    }
+   ],
+   "branch": null
+  },
+  "sunyshore_lanturn": {
+   "id": "sunyshore_lanturn",
+   "title": "",
+   "steps": [
+    {
+     "kind": "action",
+     "text": "Turno 1: Att. Speciale X + Granvoce",
+     "id": "s1"
+    },
+    {
+     "kind": "action",
+     "text": "Turno 2: Zampillo + Granvoce",
+     "id": "s2"
+    },
+    {
+     "kind": "action",
+     "text": "Turno 3: Velocità X (su Meloetta) + Granvoce",
+     "id": "s3"
+    }
+   ],
+   "branch": null
+  },
+  "pastoria": {
+   "id": "pastoria",
+   "title": "",
+   "steps": [
+    {
+     "kind": "note",
+     "text": "Dietro: Typhlosion e Meloetta",
+     "id": "s1"
+    }
+   ],
+   "leadHint": "Weezing e Blastoise",
+   "branch": {
+    "kind": "choice",
+    "options": [
+     {
+      "label": "vs Politoed",
+      "nodeId": "pastoria_politoed"
+     },
+     {
+      "label": "vs Sharpedo",
+      "nodeId": "pastoria_sharpedo"
+     },
+     {
+      "label": "vs Gyarados",
+      "nodeId": "pastoria_gyarados"
+     },
+     {
+      "label": "vs Pelipper",
+      "nodeId": "pastoria_pelipper"
+     }
+    ]
+   }
+  },
+  "pastoria_politoed": {
+   "id": "pastoria_politoed",
+   "title": "",
+   "steps": [
+    {
+     "kind": "action",
+     "text": "Turno 1: Bruciapelo (su uno qualsiasi) + Esplosione",
+     "id": "s1"
+    },
+    {
+     "kind": "action",
+     "text": "Turno 2-3: Bora + Eruzione",
+     "id": "s2"
+    }
+   ],
+   "branch": null
+  },
+  "pastoria_sharpedo": {
+   "id": "pastoria_sharpedo",
+   "title": "",
+   "steps": [
+    {
+     "kind": "action",
+     "text": "Turno 1: Bruciapelo (su Sharpedo) + Esplosione",
+     "id": "s1"
+    },
+    {
+     "kind": "action",
+     "text": "Turno 2: Att. Speciale X + Granvoce",
+     "id": "s2"
+    },
+    {
+     "kind": "action",
+     "text": "Turno 3: Altruismo + Granvoce",
+     "id": "s3"
+    }
+   ],
+   "branch": null
+  },
+  "pastoria_gyarados": {
+   "id": "pastoria_gyarados",
+   "title": "",
+   "steps": [
+    {
+     "kind": "action",
+     "text": "Turno 1: Bruciapelo (su uno qualsiasi) + Esplosione",
+     "id": "s1"
+    },
+    {
+     "kind": "action",
+     "text": "Turno 2-3: Granvoce + Eruzione",
+     "id": "s2"
+    }
+   ],
+   "branch": null
+  },
+  "pastoria_pelipper": {
+   "id": "pastoria_pelipper",
+   "title": "",
+   "steps": [
+    {
+     "kind": "action",
+     "text": "Turno 1: Bruciapelo (su Poliwrath) + Esplosione",
+     "id": "s1"
+    },
+    {
+     "kind": "action",
+     "text": "Turno 2-3: Bruciatutto + Granvoce",
+     "id": "s2"
+    }
+   ],
+   "branch": null
+  }
+ },
+ "groupPrompt": "Scegli la palestra:",
+ "groups": [
+  {
+   "name": "Rupepoli",
+   "portrait": "maylene",
+   "entries": [
+    {
+     "label": "Rupepoli",
+     "nodeId": "veilstone",
+     "portrait": "maylene"
+    }
+   ]
+  },
+  {
+   "name": "Mineropoli",
+   "portrait": "roark",
+   "entries": [
+    {
+     "label": "Mineropoli",
+     "nodeId": "oreburgh",
+     "portrait": "roark"
+    }
+   ]
+  },
+  {
+   "name": "Arenipoli",
+   "portrait": "volkner",
+   "entries": [
+    {
+     "label": "Arenipoli",
+     "nodeId": "sunyshore",
+     "portrait": "volkner"
+    }
+   ]
+  },
+  {
+   "name": "Pratopoli",
+   "portrait": "crasherwake",
+   "entries": [
+    {
+     "label": "Pratopoli",
+     "nodeId": "pastoria",
+     "portrait": "crasherwake"
+    }
+   ]
+  }
+ ],
+ "lead": "Strumenti consigliati: 20 Att. Speciale X, 5 Velocità X, 5 Precisione X, 50 Pozioni, 1 Pozione Max, 1 Baccamela, 2 Stolascelta, 2 Lentiscelta, Lastratimore, Anonimanto, Bitorzolelmo, Ocarina di Taglio e Ocarina di Surf. Un nuovo aggiornamento del gioco potrebbe far cambiare il Pokepaste.",
+ "info": [
+  {
+   "titolo": "Link",
+   "righe": [
+    "Percorso di Vee con meno cambi di strumenti: https://docs.google.com/document/d/e/2PACX-1vTMvXyVHj4gsPRpMyqzflq0m7Cv488AmIqfP13S4KJTVV-pc6gSm3_aao2gXHZRkVJbHoJ_iVedtdQG/pub",
+    "Percorso alternativo di Reiy: https://docs.google.com/document/d/1-fwgVji3ikdJTMx95ocZrMuFdKo57XaKEUI4hGIAH78/edit?tab=t.0",
+    "Percorso in italiano di Lorenzo: https://docs.google.com/document/d/1RmizqlITzSBh4hHODw_RrI99Dg5mbNDodTtCAq4IjOE/edit?tab=t.0"
+   ]
+  }
+ ]
+}

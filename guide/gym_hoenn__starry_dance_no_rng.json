@@ -1,0 +1,450 @@
+{
+ "id": "gym_hoenn__starry_dance_no_rng",
+ "title": "Gym — Hoenn",
+ "nodes": {
+  "fortree": {
+   "id": "fortree",
+   "title": "",
+   "steps": [],
+   "leadHint": "Meloetta e Vanilluxe",
+   "branch": {
+    "kind": "choice",
+    "options": [
+     {
+      "label": "vs Swellow e Tropius",
+      "nodeId": "fortree_swellowetropius"
+     },
+     {
+      "label": "vs Altaria",
+      "nodeId": "fortree_altaria"
+     },
+     {
+      "label": "vs Dragonite",
+      "nodeId": "fortree_dragonite"
+     },
+     {
+      "label": "vs Masquerain",
+      "nodeId": "fortree_masquerain"
+     },
+     {
+      "label": "vs Skarmory",
+      "nodeId": "fortree_skarmory"
+     }
+    ]
+   }
+  },
+  "fortree_swellowetropius": {
+   "id": "fortree_swellowetropius",
+   "title": "",
+   "steps": [
+    {
+     "kind": "action",
+     "text": "Bora + Granvoce",
+     "id": "s1"
+    }
+   ],
+   "branch": null
+  },
+  "fortree_altaria": {
+   "id": "fortree_altaria",
+   "title": "",
+   "steps": [
+    {
+     "kind": "action",
+     "text": "Turno 1: Bora + Precisione X",
+     "id": "s1"
+    },
+    {
+     "kind": "action",
+     "text": "Turno 2-3: Bora + Granvoce",
+     "id": "s2"
+    }
+   ],
+   "branch": null
+  },
+  "fortree_dragonite": {
+   "id": "fortree_dragonite",
+   "title": "",
+   "steps": [
+    {
+     "kind": "action",
+     "text": "Turno 1: Geloraggio (su Dragonite) + Granvoce",
+     "id": "s1"
+    },
+    {
+     "kind": "action",
+     "text": "Turno 2: Att. Speciale X + Granvoce",
+     "id": "s2"
+    },
+    {
+     "kind": "action",
+     "text": "Turno 3: Geloraggio + Granvoce",
+     "id": "s3"
+    }
+   ],
+   "branch": null
+  },
+  "fortree_masquerain": {
+   "id": "fortree_masquerain",
+   "title": "",
+   "steps": [
+    {
+     "kind": "action",
+     "text": "Turno 1: Bora + Granvoce",
+     "id": "s1"
+    },
+    {
+     "kind": "action",
+     "text": "Turno 2: Att. Speciale X + Granvoce",
+     "id": "s2"
+    },
+    {
+     "kind": "action",
+     "text": "Bora + Granvoce",
+     "id": "s3"
+    },
+    {
+     "kind": "note",
+     "text": "Turni 2-3: usa Att. Speciale X quando Skarmory non è in campo",
+     "id": "s4"
+    }
+   ],
+   "branch": null
+  },
+  "fortree_skarmory": {
+   "id": "fortree_skarmory",
+   "title": "",
+   "steps": [
+    {
+     "kind": "action",
+     "text": "Turno 1: Bora + Granvoce",
+     "id": "s1"
+    },
+    {
+     "kind": "action",
+     "text": "Turno 2: Precisione X + Bora",
+     "id": "s2"
+    },
+    {
+     "kind": "action",
+     "text": "Turno 3: Bora + Granvoce",
+     "id": "s3"
+    }
+   ],
+   "branch": null
+  },
+  "rustboro": {
+   "id": "rustboro",
+   "title": "",
+   "steps": [
+    {
+     "kind": "setup",
+     "text": "Curati a Ferrugipoli",
+     "id": "s1"
+    },
+    {
+     "kind": "action",
+     "text": "Zampillo + Garanzia",
+     "id": "s2"
+    }
+   ],
+   "leadHint": "Blastoise e Weezing",
+   "branch": null
+  },
+  "lavaridge": {
+   "id": "lavaridge",
+   "title": "",
+   "steps": [
+    {
+     "kind": "setup",
+     "text": "Dai Lentiscelta a Blastoise",
+     "id": "s1"
+    }
+   ],
+   "leadHint": "Blastoise e Meloetta",
+   "branch": {
+    "kind": "choice",
+    "options": [
+     {
+      "label": "vs Arcanine",
+      "nodeId": "lavaridge_arcanine"
+     },
+     {
+      "label": "vs Houndoom",
+      "nodeId": "lavaridge_houndoom"
+     },
+     {
+      "label": "vs Typhlosion/Charizard",
+      "nodeId": "lavaridge_typhlosioncharizard"
+     }
+    ]
+   }
+  },
+  "lavaridge_arcanine": {
+   "id": "lavaridge_arcanine",
+   "title": "",
+   "steps": [
+    {
+     "kind": "action",
+     "text": "Turno 1: Att. Speciale X + Zampillo",
+     "id": "s1"
+    },
+    {
+     "kind": "action",
+     "text": "Turno 2-3: Zampillo + Altruismo",
+     "id": "s2"
+    }
+   ],
+   "branch": null
+  },
+  "lavaridge_houndoom": {
+   "id": "lavaridge_houndoom",
+   "title": "",
+   "steps": [
+    {
+     "kind": "action",
+     "text": "Zampillo + Granvoce",
+     "id": "s1"
+    }
+   ],
+   "branch": null
+  },
+  "lavaridge_typhlosioncharizard": {
+   "id": "lavaridge_typhlosioncharizard",
+   "title": "",
+   "steps": [
+    {
+     "kind": "action",
+     "text": "Zampillo + Altruismo",
+     "id": "s1"
+    }
+   ],
+   "branch": null
+  },
+  "petalburg": {
+   "id": "petalburg",
+   "title": "",
+   "steps": [
+    {
+     "kind": "setup",
+     "text": "Dai Stolascelta a Blastoise",
+     "id": "s1"
+    },
+    {
+     "kind": "note",
+     "text": "Dietro: Typhlosion e Meloetta",
+     "id": "s2"
+    },
+    {
+     "kind": "action",
+     "text": "Turno 1: Zampillo + Esplosione",
+     "id": "s3"
+    },
+    {
+     "kind": "action",
+     "text": "Turno 2-3: Granvoce + Eruzione",
+     "id": "s4"
+    }
+   ],
+   "leadHint": "Blastoise e Weezing",
+   "branch": {
+    "kind": "choice",
+    "options": [
+     {
+      "label": "vs Spinda",
+      "nodeId": "petalburg_spinda"
+     },
+     {
+      "label": "vs Kecleon",
+      "nodeId": "petalburg_kecleon"
+     }
+    ]
+   }
+  },
+  "petalburg_spinda": {
+   "id": "petalburg_spinda",
+   "title": "",
+   "steps": [
+    {
+     "kind": "action",
+     "text": "Turno 1: Esplosione + Zampillo",
+     "id": "s1"
+    },
+    {
+     "kind": "action",
+     "text": "Turno 2: Psicoshock (su Chansey) + Eruzione",
+     "id": "s2"
+    },
+    {
+     "kind": "action",
+     "text": "Turno 3: Velocità X + Eruzione",
+     "id": "s3"
+    }
+   ],
+   "branch": null
+  },
+  "petalburg_kecleon": {
+   "id": "petalburg_kecleon",
+   "title": "",
+   "steps": [
+    {
+     "kind": "action",
+     "text": "Turno 1: Att. Speciale X + Zampillo",
+     "id": "s1"
+    },
+    {
+     "kind": "action",
+     "text": "Turno 2: Esplosione + Zampillo",
+     "id": "s2"
+    },
+    {
+     "kind": "action",
+     "text": "Turno 3: Psicoshock (su Blissey) + Eruzione",
+     "id": "s3"
+    }
+   ],
+   "branch": null
+  },
+  "mauville": {
+   "id": "mauville",
+   "title": "",
+   "steps": [
+    {
+     "kind": "setup",
+     "text": "Dai Stolascelta a Typhlosion",
+     "id": "s1"
+    },
+    {
+     "kind": "action",
+     "text": "Turno 1-3: Eruzione + Granvoce",
+     "id": "s2"
+    }
+   ],
+   "leadHint": "Typhlosion e Meloetta",
+   "branch": null
+  },
+  "dewford": {
+   "id": "dewford",
+   "title": "",
+   "steps": [
+    {
+     "kind": "setup",
+     "text": "Dai Stolascelta a Meloetta",
+     "id": "s1"
+    },
+    {
+     "kind": "action",
+     "text": "Turno 1-3: Eruzione + Granvoce",
+     "id": "s2"
+    }
+   ],
+   "leadHint": "Typhlosion e Meloetta",
+   "branch": {
+    "kind": "choice",
+    "options": [
+     {
+      "label": "vs Hitmontop e Staraptor",
+      "nodeId": "dewford_hitmontopestaraptor"
+     }
+    ]
+   }
+  },
+  "dewford_hitmontopestaraptor": {
+   "id": "dewford_hitmontopestaraptor",
+   "title": "",
+   "steps": [
+    {
+     "kind": "action",
+     "text": "Turno 1: Att. Speciale X + Granvoce",
+     "id": "s1"
+    },
+    {
+     "kind": "action",
+     "text": "Turno 2-3: Eruzione + Granvoce",
+     "id": "s2"
+    }
+   ],
+   "branch": null
+  }
+ },
+ "groupPrompt": "Scegli la palestra:",
+ "groups": [
+  {
+   "name": "Forestopoli",
+   "portrait": "winona",
+   "entries": [
+    {
+     "label": "Forestopoli",
+     "nodeId": "fortree",
+     "portrait": "winona"
+    }
+   ]
+  },
+  {
+   "name": "Ferrugipoli",
+   "portrait": "roxanne",
+   "entries": [
+    {
+     "label": "Ferrugipoli",
+     "nodeId": "rustboro",
+     "portrait": "roxanne"
+    }
+   ]
+  },
+  {
+   "name": "Cuordilava",
+   "portrait": "flannery",
+   "entries": [
+    {
+     "label": "Cuordilava",
+     "nodeId": "lavaridge",
+     "portrait": "flannery"
+    }
+   ]
+  },
+  {
+   "name": "Petalipoli",
+   "portrait": "norman",
+   "entries": [
+    {
+     "label": "Petalipoli",
+     "nodeId": "petalburg",
+     "portrait": "norman"
+    }
+   ]
+  },
+  {
+   "name": "Ciclamipoli",
+   "portrait": "wattson",
+   "entries": [
+    {
+     "label": "Ciclamipoli",
+     "nodeId": "mauville",
+     "portrait": "wattson"
+    }
+   ]
+  },
+  {
+   "name": "Bluruvia",
+   "portrait": "brawly",
+   "entries": [
+    {
+     "label": "Bluruvia",
+     "nodeId": "dewford",
+     "portrait": "brawly"
+    }
+   ]
+  }
+ ],
+ "lead": "Strumenti consigliati: 20 Att. Speciale X, 5 Velocità X, 5 Precisione X, 50 Pozioni, 1 Pozione Max, 1 Baccamela, 2 Stolascelta, 2 Lentiscelta, Lastratimore, Anonimanto, Bitorzolelmo, Ocarina di Taglio e Ocarina di Surf. Un nuovo aggiornamento del gioco potrebbe far cambiare il Pokepaste.",
+ "info": [
+  {
+   "titolo": "Link",
+   "righe": [
+    "Percorso di Vee con meno cambi di strumenti: https://docs.google.com/document/d/e/2PACX-1vTMvXyVHj4gsPRpMyqzflq0m7Cv488AmIqfP13S4KJTVV-pc6gSm3_aao2gXHZRkVJbHoJ_iVedtdQG/pub",
+    "Percorso alternativo di Reiy: https://docs.google.com/document/d/1-fwgVji3ikdJTMx95ocZrMuFdKo57XaKEUI4hGIAH78/edit?tab=t.0",
+    "Percorso in italiano di Lorenzo: https://docs.google.com/document/d/1RmizqlITzSBh4hHODw_RrI99Dg5mbNDodTtCAq4IjOE/edit?tab=t.0"
+   ]
+  }
+ ]
+}

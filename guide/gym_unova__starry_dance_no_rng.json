@@ -1,0 +1,656 @@
+{
+ "id": "gym_unova__starry_dance_no_rng",
+ "title": "Gym — Unima",
+ "nodes": {
+  "mistralton": {
+   "id": "mistralton",
+   "title": "",
+   "steps": [
+    {
+     "kind": "setup",
+     "text": "Dai Lentiscelta a Meloetta",
+     "id": "s1"
+    },
+    {
+     "kind": "setup",
+     "text": "Curati alla città portuale di Hoenn",
+     "id": "s2"
+    },
+    {
+     "kind": "action",
+     "text": "Turno 1-3: Bora + Zampillo",
+     "id": "s3"
+    }
+   ],
+   "leadHint": "Blastoise e Vanilluxe",
+   "branch": {
+    "kind": "choice",
+    "options": [
+     {
+      "label": "vs Unfezant",
+      "nodeId": "mistralton_unfezant"
+     }
+    ]
+   }
+  },
+  "mistralton_unfezant": {
+   "id": "mistralton_unfezant",
+   "title": "",
+   "steps": [
+    {
+     "kind": "action",
+     "text": "Turno 1: Bora + cambia con Weezing",
+     "id": "s1"
+    },
+    {
+     "kind": "action",
+     "text": "Turno 2: Bora + Att. Speciale X",
+     "id": "s2"
+    },
+    {
+     "kind": "action",
+     "text": "Turno 3: Bora",
+     "id": "s3"
+    }
+   ],
+   "branch": null
+  },
+  "driftveil": {
+   "id": "driftveil",
+   "title": "",
+   "steps": [
+    {
+     "kind": "setup",
+     "text": "Dai Anonimanto a Blastoise",
+     "id": "s1"
+    },
+    {
+     "kind": "action",
+     "text": "Turno 1: Att. Speciale X + Zampillo",
+     "id": "s2"
+    },
+    {
+     "kind": "action",
+     "text": "Turno 2-3: Garanzia + Zampillo",
+     "id": "s3"
+    }
+   ],
+   "leadHint": "Blastoise e Weezing",
+   "branch": null
+  },
+  "icirrus": {
+   "id": "icirrus",
+   "title": "",
+   "steps": [
+    {
+     "kind": "setup",
+     "text": "Dai Lentiscelta a Typhlosion",
+     "id": "s1"
+    },
+    {
+     "kind": "warning",
+     "text": "Curati con le Pozioni se serve",
+     "id": "s2"
+    },
+    {
+     "kind": "action",
+     "text": "Turno 1: Precisione X + Eruzione",
+     "id": "s3"
+    },
+    {
+     "kind": "action",
+     "text": "Turno 2-3: Granvoce + Eruzione",
+     "id": "s4"
+    }
+   ],
+   "leadHint": "Typhlosion e Meloetta",
+   "branch": {
+    "kind": "choice",
+    "options": [
+     {
+      "label": "vs Beartic",
+      "nodeId": "icirrus_beartic"
+     }
+    ]
+   }
+  },
+  "icirrus_beartic": {
+   "id": "icirrus_beartic",
+   "title": "",
+   "steps": [
+    {
+     "kind": "action",
+     "text": "Turno 1: Granvoce + Eruzione",
+     "id": "s1"
+    },
+    {
+     "kind": "action",
+     "text": "Turno 2: Precisione X + Eruzione",
+     "id": "s2"
+    },
+    {
+     "kind": "action",
+     "text": "Turno 3: Granvoce + Eruzione",
+     "id": "s3"
+    }
+   ],
+   "branch": null
+  },
+  "nimbasa": {
+   "id": "nimbasa",
+   "title": "",
+   "steps": [
+    {
+     "kind": "warning",
+     "text": "Curati con le Pozioni se serve",
+     "id": "s1"
+    }
+   ],
+   "leadHint": "Meloetta e Typhlosion",
+   "branch": {
+    "kind": "choice",
+    "options": [
+     {
+      "label": "vs Stunfisk",
+      "nodeId": "nimbasa_stunfisk"
+     },
+     {
+      "label": "vs Manectric",
+      "nodeId": "nimbasa_manectric"
+     },
+     {
+      "label": "vs Milotic",
+      "nodeId": "nimbasa_milotic"
+     },
+     {
+      "label": "vs Emolga",
+      "nodeId": "nimbasa_emolga"
+     },
+     {
+      "label": "vs Luxray",
+      "nodeId": "nimbasa_luxray"
+     }
+    ]
+   }
+  },
+  "nimbasa_stunfisk": {
+   "id": "nimbasa_stunfisk",
+   "title": "",
+   "steps": [
+    {
+     "kind": "action",
+     "text": "Turno 1: Att. Speciale X + Granvoce",
+     "id": "s1"
+    },
+    {
+     "kind": "action",
+     "text": "Turno 2-3: Granvoce + Bruciatutto",
+     "id": "s2"
+    }
+   ],
+   "branch": null
+  },
+  "nimbasa_manectric": {
+   "id": "nimbasa_manectric",
+   "title": "",
+   "steps": [
+    {
+     "kind": "action",
+     "text": "Turno 1-3: Granvoce + Comete",
+     "id": "s1"
+    }
+   ],
+   "branch": null
+  },
+  "nimbasa_milotic": {
+   "id": "nimbasa_milotic",
+   "title": "",
+   "steps": [
+    {
+     "kind": "action",
+     "text": "Turno 1: Att. Speciale X + Granvoce",
+     "id": "s1"
+    },
+    {
+     "kind": "action",
+     "text": "Turno 2-3: Granvoce + Comete",
+     "id": "s2"
+    }
+   ],
+   "branch": null
+  },
+  "nimbasa_emolga": {
+   "id": "nimbasa_emolga",
+   "title": "",
+   "steps": [
+    {
+     "kind": "action",
+     "text": "Turno 1-3: Granvoce + Bruciatutto",
+     "id": "s1"
+    }
+   ],
+   "branch": null
+  },
+  "nimbasa_luxray": {
+   "id": "nimbasa_luxray",
+   "title": "",
+   "steps": [
+    {
+     "kind": "action",
+     "text": "Turno 1: Att. Speciale X + Granvoce",
+     "id": "s1"
+    },
+    {
+     "kind": "action",
+     "text": "Turno 2-3: Granvoce + Comete",
+     "id": "s2"
+    }
+   ],
+   "branch": null
+  },
+  "opelucid": {
+   "id": "opelucid",
+   "title": "",
+   "steps": [
+    {
+     "kind": "setup",
+     "text": "Dai Bitorzolelmo a Blastoise",
+     "id": "s1"
+    },
+    {
+     "kind": "note",
+     "text": "Dietro: Meloetta, Vanilluxe e Blastoise",
+     "id": "s2"
+    }
+   ],
+   "leadHint": "Weezing e Typhlosion",
+   "branch": {
+    "kind": "choice",
+    "options": [
+     {
+      "label": "vs Hydreigon",
+      "nodeId": "opelucid_hydreigon"
+     },
+     {
+      "label": "vs Hydreigon (Fuocobomba mancato)",
+      "nodeId": "opelucid_hydreigonfireblastmancat"
+     },
+     {
+      "label": "vs Aggron",
+      "nodeId": "opelucid_aggron"
+     },
+     {
+      "label": "vs Dragonite",
+      "nodeId": "opelucid_dragonite"
+     },
+     {
+      "label": "vs Druddigon",
+      "nodeId": "opelucid_druddigon"
+     },
+     {
+      "label": "vs Serperior",
+      "nodeId": "opelucid_serperior"
+     }
+    ]
+   }
+  },
+  "opelucid_hydreigon": {
+   "id": "opelucid_hydreigon",
+   "title": "",
+   "steps": [
+    {
+     "kind": "action",
+     "text": "Turno 1: Att. Speciale X + Eruzione",
+     "id": "s1"
+    },
+    {
+     "kind": "action",
+     "text": "Turno 2: Eruzione + cambia con Blastoise",
+     "id": "s2"
+    },
+    {
+     "kind": "action",
+     "text": "Turno 3: Eruzione",
+     "id": "s3"
+    }
+   ],
+   "branch": null
+  },
+  "opelucid_hydreigonfireblastmancat": {
+   "id": "opelucid_hydreigonfireblastmancat",
+   "title": "",
+   "steps": [
+    {
+     "kind": "action",
+     "text": "Turno 1: Att. Speciale X + Eruzione",
+     "id": "s1"
+    },
+    {
+     "kind": "action",
+     "text": "Turno 2: Garanzia + Eruzione",
+     "id": "s2"
+    },
+    {
+     "kind": "action",
+     "text": "Turno 3: Pozione Max + Eruzione",
+     "id": "s3"
+    },
+    {
+     "kind": "warning",
+     "text": "Se Weezing tentenna, usa Pozione Max su Typhlosion e continua con Eruzione",
+     "id": "s4"
+    }
+   ],
+   "branch": null
+  },
+  "opelucid_aggron": {
+   "id": "opelucid_aggron",
+   "title": "",
+   "steps": [
+    {
+     "kind": "action",
+     "text": "Turno 1: Att. Speciale X + Eruzione",
+     "id": "s1"
+    },
+    {
+     "kind": "action",
+     "text": "Turno 2-3: Garanzia + Eruzione",
+     "id": "s2"
+    }
+   ],
+   "branch": null
+  },
+  "opelucid_dragonite": {
+   "id": "opelucid_dragonite",
+   "title": "",
+   "steps": [
+    {
+     "kind": "action",
+     "text": "Turno 1: Eruzione + Esplosione",
+     "id": "s1"
+    },
+    {
+     "kind": "action",
+     "text": "Turno 2-3: Granvoce + Bora",
+     "id": "s2"
+    }
+   ],
+   "branch": null
+  },
+  "opelucid_druddigon": {
+   "id": "opelucid_druddigon",
+   "title": "",
+   "steps": [
+    {
+     "kind": "action",
+     "text": "Turno 1: Eruzione + Esplosione",
+     "id": "s1"
+    },
+    {
+     "kind": "action",
+     "text": "Turno 2-3: Granvoce + Bora",
+     "id": "s2"
+    }
+   ],
+   "branch": null
+  },
+  "opelucid_serperior": {
+   "id": "opelucid_serperior",
+   "title": "",
+   "steps": [
+    {
+     "kind": "action",
+     "text": "Turno 1: Eruzione + Esplosione",
+     "id": "s1"
+    },
+    {
+     "kind": "action",
+     "text": "Turno 2-3: Bora + Granvoce",
+     "id": "s2"
+    }
+   ],
+   "branch": null
+  },
+  "castelia": {
+   "id": "castelia",
+   "title": "",
+   "steps": [
+    {
+     "kind": "setup",
+     "text": "Curati",
+     "id": "s1"
+    },
+    {
+     "kind": "setup",
+     "text": "Dai Stolascelta a Typhlosion e Blastoise",
+     "id": "s2"
+    },
+    {
+     "kind": "warning",
+     "text": "Curati con le Pozioni se serve",
+     "id": "s3"
+    },
+    {
+     "kind": "action",
+     "text": "Turno 1-3: Zampillo + Eruzione",
+     "id": "s4"
+    }
+   ],
+   "leadHint": "Blastoise e Typhlosion",
+   "branch": null
+  },
+  "striaton": {
+   "id": "striaton",
+   "title": "",
+   "steps": [
+    {
+     "kind": "setup",
+     "text": "Dai Lentiscelta a Typhlosion",
+     "id": "s1"
+    },
+    {
+     "kind": "action",
+     "text": "Zampillo + Altruismo",
+     "id": "s2"
+    }
+   ],
+   "leadHint": "Blastoise e Meloetta",
+   "branch": {
+    "kind": "choice",
+    "options": [
+     {
+      "label": "vs Ninetales",
+      "nodeId": "striaton_ninetales"
+     }
+    ]
+   }
+  },
+  "striaton_ninetales": {
+   "id": "striaton_ninetales",
+   "title": "",
+   "steps": [
+    {
+     "kind": "action",
+     "text": "Zampillo + Granvoce",
+     "id": "s1"
+    }
+   ],
+   "branch": null
+  },
+  "striaton_2": {
+   "id": "striaton_2",
+   "title": "",
+   "steps": [
+    {
+     "kind": "action",
+     "text": "Granvoce + Bruciatutto",
+     "id": "s1"
+    }
+   ],
+   "leadHint": "Meloetta e Typhlosion",
+   "branch": null
+  },
+  "striaton_3": {
+   "id": "striaton_3",
+   "title": "",
+   "steps": [
+    {
+     "kind": "action",
+     "text": "Granvoce + Eruzione",
+     "id": "s1"
+    }
+   ],
+   "leadHint": "Meloetta e Typhlosion",
+   "branch": {
+    "kind": "choice",
+    "options": [
+     {
+      "label": "vs Politoed",
+      "nodeId": "striaton_3_politoed"
+     }
+    ]
+   }
+  },
+  "striaton_3_politoed": {
+   "id": "striaton_3_politoed",
+   "title": "",
+   "steps": [
+    {
+     "kind": "action",
+     "text": "Turno 1-3: Granvoce + Altruismo",
+     "id": "s1",
+     "tooltip": "Hydro Pump manca Typhlosion"
+    },
+    {
+     "kind": "action",
+     "text": "Turno 2: Granvoce + cambia con Weezing",
+     "id": "s2"
+    },
+    {
+     "kind": "action",
+     "text": "Turno 3: Granvoce + Garanzia",
+     "id": "s3"
+    },
+    {
+     "kind": "warning",
+     "text": "Se Typhlosion va KO, cambia con Vanilluxe e usa Granvoce",
+     "id": "s4"
+    }
+   ],
+   "branch": null
+  }
+ },
+ "groupPrompt": "Scegli la palestra:",
+ "groups": [
+  {
+   "name": "Ponentopoli",
+   "portrait": "skyla",
+   "entries": [
+    {
+     "label": "Ponentopoli",
+     "nodeId": "mistralton",
+     "portrait": "skyla"
+    }
+   ]
+  },
+  {
+   "name": "Libecciopoli",
+   "portrait": "clay",
+   "entries": [
+    {
+     "label": "Libecciopoli",
+     "nodeId": "driftveil",
+     "portrait": "clay"
+    }
+   ]
+  },
+  {
+   "name": "Mistralopoli",
+   "portrait": "brycen",
+   "entries": [
+    {
+     "label": "Mistralopoli",
+     "nodeId": "icirrus",
+     "portrait": "brycen"
+    }
+   ]
+  },
+  {
+   "name": "Sciroccopoli",
+   "portrait": "elesa",
+   "entries": [
+    {
+     "label": "Sciroccopoli",
+     "nodeId": "nimbasa",
+     "portrait": "elesa"
+    }
+   ]
+  },
+  {
+   "name": "Boreduopoli",
+   "portrait": "iris",
+   "entries": [
+    {
+     "label": "Boreduopoli",
+     "nodeId": "opelucid",
+     "portrait": "iris"
+    }
+   ]
+  },
+  {
+   "name": "Austropoli",
+   "portrait": "burgh",
+   "entries": [
+    {
+     "label": "Austropoli",
+     "nodeId": "castelia",
+     "portrait": "burgh"
+    }
+   ]
+  },
+  {
+   "name": "Levantopoli · Chicco",
+   "portrait": "chili",
+   "entries": [
+    {
+     "label": "Chicco",
+     "nodeId": "striaton",
+     "portrait": "chili"
+    }
+   ]
+  },
+  {
+   "name": "Levantopoli · Spighetto",
+   "portrait": "cilan",
+   "entries": [
+    {
+     "label": "Spighetto",
+     "nodeId": "striaton_2",
+     "portrait": "cilan"
+    }
+   ]
+  },
+  {
+   "name": "Levantopoli · Maisello",
+   "portrait": "cress",
+   "entries": [
+    {
+     "label": "Maisello",
+     "nodeId": "striaton_3",
+     "portrait": "cress"
+    }
+   ]
+  }
+ ],
+ "lead": "Strumenti consigliati: 20 Att. Speciale X, 5 Velocità X, 5 Precisione X, 50 Pozioni, 1 Pozione Max, 1 Baccamela, 2 Stolascelta, 2 Lentiscelta, Lastratimore, Anonimanto, Bitorzolelmo, Ocarina di Taglio e Ocarina di Surf. Un nuovo aggiornamento del gioco potrebbe far cambiare il Pokepaste.",
+ "info": [
+  {
+   "titolo": "Link",
+   "righe": [
+    "Percorso di Vee con meno cambi di strumenti: https://docs.google.com/document/d/e/2PACX-1vTMvXyVHj4gsPRpMyqzflq0m7Cv488AmIqfP13S4KJTVV-pc6gSm3_aao2gXHZRkVJbHoJ_iVedtdQG/pub",
+    "Percorso alternativo di Reiy: https://docs.google.com/document/d/1-fwgVji3ikdJTMx95ocZrMuFdKo57XaKEUI4hGIAH78/edit?tab=t.0",
+    "Percorso in italiano di Lorenzo: https://docs.google.com/document/d/1RmizqlITzSBh4hHODw_RrI99Dg5mbNDodTtCAq4IjOE/edit?tab=t.0"
+   ]
+  }
+ ]
+}

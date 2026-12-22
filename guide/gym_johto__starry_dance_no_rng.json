@@ -1,0 +1,614 @@
+{
+ "id": "gym_johto__starry_dance_no_rng",
+ "title": "Gym — Johto",
+ "nodes": {
+  "olivine": {
+   "id": "olivine",
+   "title": "",
+   "steps": [
+    {
+     "kind": "setup",
+     "text": "Curati a Olivinopoli",
+     "id": "s1"
+    },
+    {
+     "kind": "action",
+     "text": "Eruzione + Garanzia",
+     "id": "s2"
+    }
+   ],
+   "leadHint": "Typhlosion e Weezing",
+   "branch": {
+    "kind": "choice",
+    "options": [
+     {
+      "label": "vs Metagross",
+      "nodeId": "olivine_metagross"
+     }
+    ]
+   }
+  },
+  "olivine_metagross": {
+   "id": "olivine_metagross",
+   "title": "",
+   "steps": [
+    {
+     "kind": "action",
+     "text": "Turno 1: Eruzione + Att. Speciale X",
+     "id": "s1"
+    },
+    {
+     "kind": "action",
+     "text": "Turno 2-3: Eruzione + Garanzia",
+     "id": "s2"
+    }
+   ],
+   "branch": null
+  },
+  "azalea": {
+   "id": "azalea",
+   "title": "",
+   "steps": [
+    {
+     "kind": "action",
+     "text": "Zampillo + Garanzia",
+     "id": "s1"
+    }
+   ],
+   "leadHint": "Blastoise e Weezing",
+   "branch": {
+    "kind": "choice",
+    "options": [
+     {
+      "label": "vs Scyther",
+      "nodeId": "azalea_scyther"
+     }
+    ]
+   }
+  },
+  "azalea_scyther": {
+   "id": "azalea_scyther",
+   "title": "",
+   "steps": [
+    {
+     "kind": "action",
+     "text": "Zampillo + Bruciatutto",
+     "id": "s1"
+    }
+   ],
+   "branch": null
+  },
+  "cianwood": {
+   "id": "cianwood",
+   "title": "",
+   "steps": [],
+   "leadHint": "Blastoise e Meloetta",
+   "branch": {
+    "kind": "choice",
+    "options": [
+     {
+      "label": "vs Poliwrath",
+      "nodeId": "cianwood_poliwrath"
+     },
+     {
+      "label": "vs Hitmonchan",
+      "nodeId": "cianwood_hitmonchan"
+     },
+     {
+      "label": "vs Breloom",
+      "nodeId": "cianwood_breloom"
+     },
+     {
+      "label": "vs Machamp",
+      "nodeId": "cianwood_machamp"
+     },
+     {
+      "label": "vs Granbull",
+      "nodeId": "cianwood_granbull"
+     }
+    ]
+   }
+  },
+  "cianwood_poliwrath": {
+   "id": "cianwood_poliwrath",
+   "title": "",
+   "steps": [
+    {
+     "kind": "action",
+     "text": "Turno 1: Psicoshock (su Poliwrath) + Zampillo",
+     "id": "s1"
+    },
+    {
+     "kind": "action",
+     "text": "Turno 2: Att. Speciale X + Zampillo",
+     "id": "s2"
+    },
+    {
+     "kind": "action",
+     "text": "Turno 3: Psicoshock + Zampillo",
+     "id": "s3"
+    }
+   ],
+   "branch": null
+  },
+  "cianwood_hitmonchan": {
+   "id": "cianwood_hitmonchan",
+   "title": "",
+   "steps": [
+    {
+     "kind": "action",
+     "text": "Turno 1: Att. Speciale X + Zampillo",
+     "id": "s1"
+    },
+    {
+     "kind": "action",
+     "text": "Turno 2-3: Psicoshock (su Poliwrath) + Zampillo",
+     "id": "s2"
+    }
+   ],
+   "branch": null
+  },
+  "cianwood_breloom": {
+   "id": "cianwood_breloom",
+   "title": "",
+   "steps": [
+    {
+     "kind": "action",
+     "text": "Turno 1: Att. Speciale X + Zampillo",
+     "id": "s1"
+    },
+    {
+     "kind": "action",
+     "text": "Turno 2-3: Psicoshock (su Poliwrath) + Zampillo",
+     "id": "s2"
+    }
+   ],
+   "branch": null
+  },
+  "cianwood_machamp": {
+   "id": "cianwood_machamp",
+   "title": "",
+   "steps": [
+    {
+     "kind": "action",
+     "text": "Turno 1: Att. Speciale X + Zampillo",
+     "id": "s1"
+    },
+    {
+     "kind": "action",
+     "text": "Turno 2-3: Psicoshock (su Poliwrath, Donphan) + Zampillo",
+     "id": "s2"
+    }
+   ],
+   "branch": null
+  },
+  "cianwood_granbull": {
+   "id": "cianwood_granbull",
+   "title": "",
+   "steps": [
+    {
+     "kind": "action",
+     "text": "Turno 1: Att. Speciale X + Granvoce",
+     "id": "s1"
+    },
+    {
+     "kind": "action",
+     "text": "Turno 2-3: Granvoce + Altruismo",
+     "id": "s2"
+    }
+   ],
+   "branch": null
+  },
+  "goldenrod": {
+   "id": "goldenrod",
+   "title": "",
+   "steps": [
+    {
+     "kind": "action",
+     "text": "Eruzione + Granvoce",
+     "id": "s1"
+    }
+   ],
+   "leadHint": "Typhlosion e Meloetta",
+   "branch": {
+    "kind": "choice",
+    "options": [
+     {
+      "label": "vs Cinccino",
+      "nodeId": "goldenrod_cinccino"
+     }
+    ]
+   }
+  },
+  "goldenrod_cinccino": {
+   "id": "goldenrod_cinccino",
+   "title": "",
+   "steps": [
+    {
+     "kind": "action",
+     "text": "Turno 1: Eruzione + Retromarcia (Weezing)",
+     "id": "s1"
+    },
+    {
+     "kind": "action",
+     "text": "Turno 2-3: Eruzione + Garanzia",
+     "id": "s2"
+    }
+   ],
+   "branch": null
+  },
+  "blackthorn": {
+   "id": "blackthorn",
+   "title": "",
+   "steps": [
+    {
+     "kind": "action",
+     "text": "Turno 1: Zampillo + Esplosione",
+     "id": "s1"
+    },
+    {
+     "kind": "action",
+     "text": "Turno 2-3: Granvoce + Bora",
+     "id": "s2"
+    }
+   ],
+   "leadHint": "Blastoise e Weezing",
+   "branch": {
+    "kind": "choice",
+    "options": [
+     {
+      "label": "vs Blastoise",
+      "nodeId": "blackthorn_blastoise"
+     }
+    ]
+   }
+  },
+  "blackthorn_blastoise": {
+   "id": "blackthorn_blastoise",
+   "title": "",
+   "steps": [
+    {
+     "kind": "action",
+     "text": "Turno 1: Esplosione + Bruciapelo",
+     "id": "s1"
+    },
+    {
+     "kind": "action",
+     "text": "Turno 2-3: Granvoce + Bora",
+     "id": "s2"
+    }
+   ],
+   "branch": null
+  },
+  "mahogany": {
+   "id": "mahogany",
+   "title": "",
+   "steps": [
+    {
+     "kind": "setup",
+     "text": "Curati a Mogania",
+     "id": "s1"
+    },
+    {
+     "kind": "setup",
+     "text": "Dai Stolascelta a Weezing",
+     "id": "s2"
+    }
+   ],
+   "leadHint": "Typhlosion e Weezing",
+   "branch": {
+    "kind": "choice",
+    "options": [
+     {
+      "label": "vs Froslass",
+      "nodeId": "mahogany_froslass"
+     },
+     {
+      "label": "vs Mamoswine",
+      "nodeId": "mahogany_mamoswine"
+     },
+     {
+      "label": "vs Glalie",
+      "nodeId": "mahogany_glalie"
+     },
+     {
+      "label": "vs Walrein",
+      "nodeId": "mahogany_walrein"
+     },
+     {
+      "label": "vs Articuno",
+      "nodeId": "mahogany_articuno"
+     }
+    ]
+   }
+  },
+  "mahogany_froslass": {
+   "id": "mahogany_froslass",
+   "title": "",
+   "steps": [
+    {
+     "kind": "action",
+     "text": "Turno 1: Eruzione + Garanzia (su Froslass)",
+     "id": "s1"
+    },
+    {
+     "kind": "action",
+     "text": "Turno 2: Att. Speciale X + Eruzione",
+     "id": "s2"
+    },
+    {
+     "kind": "action",
+     "text": "Turno 3: Garanzia + Eruzione",
+     "id": "s3"
+    }
+   ],
+   "branch": null
+  },
+  "mahogany_mamoswine": {
+   "id": "mahogany_mamoswine",
+   "title": "",
+   "steps": [
+    {
+     "kind": "action",
+     "text": "Eruzione + Bruciatutto",
+     "id": "s1"
+    }
+   ],
+   "branch": null
+  },
+  "mahogany_glalie": {
+   "id": "mahogany_glalie",
+   "title": "",
+   "steps": [
+    {
+     "kind": "action",
+     "text": "Turno 1: Att. Speciale X + Eruzione",
+     "id": "s1"
+    },
+    {
+     "kind": "action",
+     "text": "Turno 2-3: Garanzia (su Weavile, Tentacruel) + Eruzione",
+     "id": "s2"
+    }
+   ],
+   "branch": null
+  },
+  "mahogany_walrein": {
+   "id": "mahogany_walrein",
+   "title": "",
+   "steps": [
+    {
+     "kind": "action",
+     "text": "Turno 1: Att. Speciale X + Eruzione",
+     "id": "s1"
+    },
+    {
+     "kind": "action",
+     "text": "Turno 2-3: Garanzia + Eruzione",
+     "id": "s2"
+    }
+   ],
+   "branch": null
+  },
+  "mahogany_articuno": {
+   "id": "mahogany_articuno",
+   "title": "",
+   "steps": [
+    {
+     "kind": "action",
+     "text": "Garanzia + Eruzione",
+     "id": "s1"
+    }
+   ],
+   "branch": null
+  },
+  "violet": {
+   "id": "violet",
+   "title": "",
+   "steps": [
+    {
+     "kind": "setup",
+     "text": "Dai Stolascelta a Blastoise",
+     "id": "s1"
+    }
+   ],
+   "leadHint": "Vanilluxe e Blastoise",
+   "branch": {
+    "kind": "choice",
+    "options": [
+     {
+      "label": "vs Skarmory",
+      "nodeId": "violet_skarmory"
+     },
+     {
+      "label": "vs Articuno",
+      "nodeId": "violet_articuno"
+     },
+     {
+      "label": "vs Staraptor",
+      "nodeId": "violet_staraptor"
+     },
+     {
+      "label": "vs Zapdos",
+      "nodeId": "violet_zapdos"
+     },
+     {
+      "label": "vs Pidgeot",
+      "nodeId": "violet_pidgeot"
+     }
+    ]
+   }
+  },
+  "violet_skarmory": {
+   "id": "violet_skarmory",
+   "title": "",
+   "steps": [
+    {
+     "kind": "action",
+     "text": "Bora + Zampillo",
+     "id": "s1"
+    }
+   ],
+   "branch": null
+  },
+  "violet_articuno": {
+   "id": "violet_articuno",
+   "title": "",
+   "steps": [
+    {
+     "kind": "action",
+     "text": "Turno 1: Zampillo + Bora",
+     "id": "s1"
+    },
+    {
+     "kind": "action",
+     "text": "Turno 2: Velocità X + Bora",
+     "id": "s2"
+    },
+    {
+     "kind": "action",
+     "text": "Turno 3: Zampillo + Bora",
+     "id": "s3"
+    }
+   ],
+   "branch": null
+  },
+  "violet_staraptor": {
+   "id": "violet_staraptor",
+   "title": "",
+   "steps": [
+    {
+     "kind": "action",
+     "text": "Turno 1: Velocità X + Bora",
+     "id": "s1"
+    },
+    {
+     "kind": "action",
+     "text": "Turno 2: Zampillo + Bora",
+     "id": "s2"
+    }
+   ],
+   "branch": null
+  },
+  "violet_zapdos": {
+   "id": "violet_zapdos",
+   "title": "",
+   "steps": [
+    {
+     "kind": "action",
+     "text": "Zampillo + Granvoce",
+     "id": "s1"
+    }
+   ],
+   "branch": null
+  },
+  "violet_pidgeot": {
+   "id": "violet_pidgeot",
+   "title": "",
+   "steps": [
+    {
+     "kind": "action",
+     "text": "Turno 1: Velocità X + Bora",
+     "id": "s1"
+    },
+    {
+     "kind": "action",
+     "text": "Turno 2: Zampillo + Bora",
+     "id": "s2"
+    }
+   ],
+   "branch": null
+  }
+ },
+ "groupPrompt": "Scegli la palestra:",
+ "groups": [
+  {
+   "name": "Olivinopoli",
+   "portrait": "jasmine",
+   "entries": [
+    {
+     "label": "Olivinopoli",
+     "nodeId": "olivine",
+     "portrait": "jasmine"
+    }
+   ]
+  },
+  {
+   "name": "Azalina",
+   "portrait": "bugsy",
+   "entries": [
+    {
+     "label": "Azalina",
+     "nodeId": "azalea",
+     "portrait": "bugsy"
+    }
+   ]
+  },
+  {
+   "name": "Fiorlisopoli",
+   "portrait": "chuck",
+   "entries": [
+    {
+     "label": "Fiorlisopoli",
+     "nodeId": "cianwood",
+     "portrait": "chuck"
+    }
+   ]
+  },
+  {
+   "name": "Fiordoropoli",
+   "portrait": "whitney",
+   "entries": [
+    {
+     "label": "Fiordoropoli",
+     "nodeId": "goldenrod",
+     "portrait": "whitney"
+    }
+   ]
+  },
+  {
+   "name": "Ebanopoli",
+   "portrait": "clair",
+   "entries": [
+    {
+     "label": "Ebanopoli",
+     "nodeId": "blackthorn",
+     "portrait": "clair"
+    }
+   ]
+  },
+  {
+   "name": "Mogania",
+   "portrait": "pryce",
+   "entries": [
+    {
+     "label": "Mogania",
+     "nodeId": "mahogany",
+     "portrait": "pryce"
+    }
+   ]
+  },
+  {
+   "name": "Violapoli",
+   "portrait": "falkner",
+   "entries": [
+    {
+     "label": "Violapoli",
+     "nodeId": "violet",
+     "portrait": "falkner"
+    }
+   ]
+  }
+ ],
+ "lead": "Strumenti consigliati: 20 Att. Speciale X, 5 Velocità X, 5 Precisione X, 50 Pozioni, 1 Pozione Max, 1 Baccamela, 2 Stolascelta, 2 Lentiscelta, Lastratimore, Anonimanto, Bitorzolelmo, Ocarina di Taglio e Ocarina di Surf. Un nuovo aggiornamento del gioco potrebbe far cambiare il Pokepaste.",
+ "info": [
+  {
+   "titolo": "Link",
+   "righe": [
+    "Percorso di Vee con meno cambi di strumenti: https://docs.google.com/document/d/e/2PACX-1vTMvXyVHj4gsPRpMyqzflq0m7Cv488AmIqfP13S4KJTVV-pc6gSm3_aao2gXHZRkVJbHoJ_iVedtdQG/pub",
+    "Percorso alternativo di Reiy: https://docs.google.com/document/d/1-fwgVji3ikdJTMx95ocZrMuFdKo57XaKEUI4hGIAH78/edit?tab=t.0",
+    "Percorso in italiano di Lorenzo: https://docs.google.com/document/d/1RmizqlITzSBh4hHODw_RrI99Dg5mbNDodTtCAq4IjOE/edit?tab=t.0"
+   ]
+  }
+ ]
+}

@@ -1294,6 +1294,178 @@
      ]
     }
    ]
+  },
+  {
+   "id": "starry_dance_no_rng",
+   "nome": "Starry Dance No RNG",
+   "pokemon": [
+    "Typhlosion",
+    "Blastoise",
+    "Weezing",
+    "Meloetta",
+    "Vanilluxe"
+   ],
+   "icona": "typhlosion",
+   "guidaDi": "Lightyerss, Reiy, Vee, Alde, Lorenzo & The Council",
+   "fonti": [
+    "https://docs.google.com/document/d/1hM4T2SLveJGDL5T32VhLXLw8hQoJTj--/edit"
+   ],
+   "guide": [
+    {
+     "regione": "kanto",
+     "guida": "gym_kanto__starry_dance_no_rng",
+     "gruppi": [
+      {
+       "nome": "Isola Cannella",
+       "ritratto": "blaine"
+      },
+      {
+       "nome": "Zafferanopoli",
+       "ritratto": "sabrina"
+      },
+      {
+       "nome": "Azzurropoli",
+       "ritratto": "erika"
+      },
+      {
+       "nome": "Fucsiapoli",
+       "ritratto": "koga"
+      },
+      {
+       "nome": "Aranciopoli",
+       "ritratto": "ltsurge"
+      }
+     ]
+    },
+    {
+     "regione": "johto",
+     "guida": "gym_johto__starry_dance_no_rng",
+     "gruppi": [
+      {
+       "nome": "Olivinopoli",
+       "ritratto": "jasmine"
+      },
+      {
+       "nome": "Azalina",
+       "ritratto": "bugsy"
+      },
+      {
+       "nome": "Fiorlisopoli",
+       "ritratto": "chuck"
+      },
+      {
+       "nome": "Fiordoropoli",
+       "ritratto": "whitney"
+      },
+      {
+       "nome": "Ebanopoli",
+       "ritratto": "clair"
+      },
+      {
+       "nome": "Mogania",
+       "ritratto": "pryce"
+      },
+      {
+       "nome": "Violapoli",
+       "ritratto": "falkner"
+      }
+     ]
+    },
+    {
+     "regione": "sinnoh",
+     "guida": "gym_sinnoh__starry_dance_no_rng",
+     "gruppi": [
+      {
+       "nome": "Rupepoli",
+       "ritratto": "maylene"
+      },
+      {
+       "nome": "Mineropoli",
+       "ritratto": "roark"
+      },
+      {
+       "nome": "Arenipoli",
+       "ritratto": "volkner"
+      },
+      {
+       "nome": "Pratopoli",
+       "ritratto": "crasherwake"
+      }
+     ]
+    },
+    {
+     "regione": "hoenn",
+     "guida": "gym_hoenn__starry_dance_no_rng",
+     "gruppi": [
+      {
+       "nome": "Forestopoli",
+       "ritratto": "winona"
+      },
+      {
+       "nome": "Ferrugipoli",
+       "ritratto": "roxanne"
+      },
+      {
+       "nome": "Cuordilava",
+       "ritratto": "flannery"
+      },
+      {
+       "nome": "Petalipoli",
+       "ritratto": "norman"
+      },
+      {
+       "nome": "Ciclamipoli",
+       "ritratto": "wattson"
+      },
+      {
+       "nome": "Bluruvia",
+       "ritratto": "brawly"
+      }
+     ]
+    },
+    {
+     "regione": "unova",
+     "guida": "gym_unova__starry_dance_no_rng",
+     "gruppi": [
+      {
+       "nome": "Ponentopoli",
+       "ritratto": "skyla"
+      },
+      {
+       "nome": "Libecciopoli",
+       "ritratto": "clay"
+      },
+      {
+       "nome": "Mistralopoli",
+       "ritratto": "brycen"
+      },
+      {
+       "nome": "Sciroccopoli",
+       "ritratto": "elesa"
+      },
+      {
+       "nome": "Boreduopoli",
+       "ritratto": "iris"
+      },
+      {
+       "nome": "Austropoli",
+       "ritratto": "burgh"
+      },
+      {
+       "nome": "Levantopoli · Chicco",
+       "ritratto": "chili"
+      },
+      {
+       "nome": "Levantopoli · Spighetto",
+       "ritratto": "cilan"
+      },
+      {
+       "nome": "Levantopoli · Maisello",
+       "ritratto": "cress"
+      }
+     ]
+    }
+   ]
   }
  ],
  "red": [

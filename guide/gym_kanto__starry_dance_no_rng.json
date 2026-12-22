@@ -1,0 +1,573 @@
+{
+ "id": "gym_kanto__starry_dance_no_rng",
+ "title": "Gym — Kanto",
+ "nodes": {
+  "cinnabar": {
+   "id": "cinnabar",
+   "title": "",
+   "steps": [
+    {
+     "kind": "setup",
+     "text": "All'inizio dai Lastratimore a Weezing e Stolascelta a Blastoise",
+     "id": "s1"
+    },
+    {
+     "kind": "action",
+     "text": "Turno 1: Pioggiadanza + Zampillo",
+     "id": "s2"
+    },
+    {
+     "kind": "action",
+     "text": "Turno 2-3: Zampillo + Garanzia",
+     "id": "s3"
+    }
+   ],
+   "branch": {
+    "kind": "choice",
+    "options": [
+     {
+      "label": "vs Arcanine/Charizard",
+      "nodeId": "cinnabar_arcaninecharizard"
+     }
+    ]
+   }
+  },
+  "cinnabar_arcaninecharizard": {
+   "id": "cinnabar_arcaninecharizard",
+   "title": "",
+   "steps": [
+    {
+     "kind": "action",
+     "text": "Turno 1: Zampillo + cambia con Vanilluxe",
+     "id": "s1"
+    },
+    {
+     "kind": "action",
+     "text": "Turno 2-3: Zampillo + Bora",
+     "id": "s2"
+    }
+   ],
+   "branch": null
+  },
+  "saffron": {
+   "id": "saffron",
+   "title": "",
+   "steps": [
+    {
+     "kind": "setup",
+     "text": "Dai Lentiscelta a Blastoise",
+     "id": "s1"
+    }
+   ],
+   "leadHint": "Typhlosion e Blastoise",
+   "branch": {
+    "kind": "choice",
+    "options": [
+     {
+      "label": "vs Alakazam",
+      "nodeId": "saffron_alakazam"
+     },
+     {
+      "label": "vs Slowking",
+      "nodeId": "saffron_slowking"
+     },
+     {
+      "label": "vs Snorlax",
+      "nodeId": "saffron_snorlax"
+     },
+     {
+      "label": "vs Metagross",
+      "nodeId": "saffron_metagross"
+     },
+     {
+      "label": "vs Lapras",
+      "nodeId": "saffron_lapras"
+     },
+     {
+      "label": "vs Furret e Sandslash",
+      "nodeId": "saffron_furretesandslash"
+     },
+     {
+      "label": "vs Furret e Mr. Mime",
+      "nodeId": "saffron_furretemrmime"
+     }
+    ]
+   }
+  },
+  "saffron_alakazam": {
+   "id": "saffron_alakazam",
+   "title": "",
+   "steps": [
+    {
+     "kind": "action",
+     "text": "Eruzione + Zampillo",
+     "id": "s1"
+    }
+   ],
+   "branch": null
+  },
+  "saffron_slowking": {
+   "id": "saffron_slowking",
+   "title": "",
+   "steps": [
+    {
+     "kind": "action",
+     "text": "Eruzione + Neropulsar",
+     "id": "s1"
+    }
+   ],
+   "branch": null
+  },
+  "saffron_snorlax": {
+   "id": "saffron_snorlax",
+   "title": "",
+   "steps": [
+    {
+     "kind": "action",
+     "text": "Turno 1: Att. Speciale X (su Blastoise) + Zampillo",
+     "id": "s1"
+    },
+    {
+     "kind": "action",
+     "text": "Turno 2: Eruzione + Velocità X (su Typhlosion)",
+     "id": "s2"
+    },
+    {
+     "kind": "action",
+     "text": "Turno 3: Eruzione + Zampillo",
+     "id": "s3"
+    }
+   ],
+   "branch": null
+  },
+  "saffron_metagross": {
+   "id": "saffron_metagross",
+   "title": "",
+   "steps": [
+    {
+     "kind": "action",
+     "text": "Turno 1: Eruzione + Velocità X (su Blastoise)",
+     "id": "s1"
+    },
+    {
+     "kind": "action",
+     "text": "Turno 2-3: Eruzione + Zampillo",
+     "id": "s2"
+    }
+   ],
+   "branch": null
+  },
+  "saffron_lapras": {
+   "id": "saffron_lapras",
+   "title": "",
+   "steps": [
+    {
+     "kind": "action",
+     "text": "Eruzione + Neropulsar",
+     "id": "s1"
+    }
+   ],
+   "branch": null
+  },
+  "saffron_furretesandslash": {
+   "id": "saffron_furretesandslash",
+   "title": "",
+   "steps": [
+    {
+     "kind": "action",
+     "text": "Att. Speciale X (su Blastoise) + Neropulsar (su Sandslash)",
+     "id": "s1"
+    }
+   ],
+   "branch": null
+  },
+  "saffron_furretemrmime": {
+   "id": "saffron_furretemrmime",
+   "title": "",
+   "steps": [
+    {
+     "kind": "action",
+     "text": "cambia con Meloetta + Neropulsar (su Mr. Mime)",
+     "id": "s1"
+    },
+    {
+     "kind": "action",
+     "text": "Granvoce + Neropulsar",
+     "id": "s2"
+    }
+   ],
+   "branch": null
+  },
+  "celadon": {
+   "id": "celadon",
+   "title": "",
+   "steps": [
+    {
+     "kind": "setup",
+     "text": "Dai Bendascelta a Weezing",
+     "id": "s1"
+    },
+    {
+     "kind": "action",
+     "text": "Turno 1: Esplosione + Zampillo",
+     "id": "s2"
+    },
+    {
+     "kind": "action",
+     "text": "Turno 2-3: Granvoce + Eruzione",
+     "id": "s3"
+    }
+   ],
+   "leadHint": "Weezing e Blastoise",
+   "branch": {
+    "kind": "choice",
+    "options": [
+     {
+      "label": "vs Victreebel",
+      "nodeId": "celadon_victreebel"
+     },
+     {
+      "label": "vs Vileplume",
+      "nodeId": "celadon_vileplume"
+     }
+    ]
+   }
+  },
+  "celadon_victreebel": {
+   "id": "celadon_victreebel",
+   "title": "",
+   "steps": [
+    {
+     "kind": "action",
+     "text": "Turno 1: Esplosione + Zampillo",
+     "id": "s1"
+    },
+    {
+     "kind": "action",
+     "text": "Turno 2-3: Psicoshock (su Blissey) + Eruzione",
+     "id": "s2"
+    }
+   ],
+   "branch": null
+  },
+  "celadon_vileplume": {
+   "id": "celadon_vileplume",
+   "title": "",
+   "steps": [
+    {
+     "kind": "action",
+     "text": "Turno 1: Esplosione + Zampillo",
+     "id": "s1"
+    },
+    {
+     "kind": "action",
+     "text": "Turno 2-3: Psicoshock (su Shiftry) + Eruzione",
+     "id": "s2"
+    }
+   ],
+   "branch": null
+  },
+  "fuchsia": {
+   "id": "fuchsia",
+   "title": "",
+   "steps": [
+    {
+     "kind": "note",
+     "text": "Typhlosion va nel primo posto",
+     "id": "s1"
+    }
+   ],
+   "leadHint": "Typhlosion e Meloetta",
+   "branch": {
+    "kind": "choice",
+    "options": [
+     {
+      "label": "vs Weezing e Nidoqueen",
+      "nodeId": "fuchsia_weezingenidoqueen"
+     },
+     {
+      "label": "vs Weezing e Zoroark",
+      "nodeId": "fuchsia_weezingezoroark"
+     },
+     {
+      "label": "vs Beedrill",
+      "nodeId": "fuchsia_beedrill"
+     },
+     {
+      "label": "vs Tentacruel",
+      "nodeId": "fuchsia_tentacruel"
+     },
+     {
+      "label": "vs Ariados",
+      "nodeId": "fuchsia_ariados"
+     }
+    ]
+   }
+  },
+  "fuchsia_weezingenidoqueen": {
+   "id": "fuchsia_weezingenidoqueen",
+   "title": "",
+   "steps": [
+    {
+     "kind": "action",
+     "text": "Turno 1: Eruzione + Velocità X",
+     "id": "s1"
+    },
+    {
+     "kind": "action",
+     "text": "Turno 2: Eruzione + Retromarcia (su Gengar)",
+     "id": "s2"
+    },
+    {
+     "kind": "action",
+     "text": "Turno 3: Bora",
+     "id": "s3"
+    }
+   ],
+   "branch": null
+  },
+  "fuchsia_weezingezoroark": {
+   "id": "fuchsia_weezingezoroark",
+   "title": "",
+   "steps": [
+    {
+     "kind": "action",
+     "text": "Turno 1: Eruzione + Velocità X",
+     "id": "s1"
+    },
+    {
+     "kind": "action",
+     "text": "Turno 2: Eruzione + Granvoce",
+     "id": "s2"
+    },
+    {
+     "kind": "action",
+     "text": "Turno 3: Att. Speciale X + mossa ad area",
+     "id": "s3"
+    }
+   ],
+   "branch": null
+  },
+  "fuchsia_beedrill": {
+   "id": "fuchsia_beedrill",
+   "title": "",
+   "steps": [
+    {
+     "kind": "action",
+     "text": "Eruzione + Psicoshock (su Beedrill, Swalot)",
+     "id": "s1"
+    }
+   ],
+   "branch": null
+  },
+  "fuchsia_tentacruel": {
+   "id": "fuchsia_tentacruel",
+   "title": "",
+   "steps": [
+    {
+     "kind": "action",
+     "text": "Eruzione + Psicoshock (su Tentacruel, Magmortar)",
+     "id": "s1"
+    }
+   ],
+   "branch": null
+  },
+  "fuchsia_ariados": {
+   "id": "fuchsia_ariados",
+   "title": "",
+   "steps": [
+    {
+     "kind": "action",
+     "text": "Eruzione + Psicoshock (su Ariados, Muk)",
+     "id": "s1"
+    }
+   ],
+   "branch": null
+  },
+  "vermillion": {
+   "id": "vermillion",
+   "title": "",
+   "steps": [],
+   "leadHint": "Meloetta e Typhlosion",
+   "branch": {
+    "kind": "choice",
+    "options": [
+     {
+      "label": "vs Jolteon e Dodrio",
+      "nodeId": "vermillion_jolteonedodrio"
+     },
+     {
+      "label": "vs Manectric/Electrode",
+      "nodeId": "vermillion_manectricelectrode"
+     },
+     {
+      "label": "vs Pikachu",
+      "nodeId": "vermillion_pikachu"
+     },
+     {
+      "label": "vs Tangrowth",
+      "nodeId": "vermillion_tangrowth"
+     },
+     {
+      "label": "vs Raichu e Politoed",
+      "nodeId": "vermillion_raichuepolitoed"
+     }
+    ]
+   }
+  },
+  "vermillion_jolteonedodrio": {
+   "id": "vermillion_jolteonedodrio",
+   "title": "",
+   "steps": [
+    {
+     "kind": "action",
+     "text": "Turno 1: Att. Speciale X + Granvoce",
+     "id": "s1"
+    },
+    {
+     "kind": "action",
+     "text": "Turno 2-3: Granvoce + Bruciatutto",
+     "id": "s2"
+    }
+   ],
+   "branch": null
+  },
+  "vermillion_manectricelectrode": {
+   "id": "vermillion_manectricelectrode",
+   "title": "",
+   "steps": [
+    {
+     "kind": "action",
+     "text": "Turno 1: Att. Speciale X + Granvoce",
+     "id": "s1"
+    },
+    {
+     "kind": "action",
+     "text": "Turno 2-3: Granvoce + Bruciatutto",
+     "id": "s2"
+    }
+   ],
+   "branch": null
+  },
+  "vermillion_pikachu": {
+   "id": "vermillion_pikachu",
+   "title": "",
+   "steps": [
+    {
+     "kind": "action",
+     "text": "Turno 1: Att. Speciale X + Granvoce",
+     "id": "s1"
+    },
+    {
+     "kind": "action",
+     "text": "Turno 2-3: Granvoce + Bruciatutto",
+     "id": "s2"
+    }
+   ],
+   "branch": null
+  },
+  "vermillion_tangrowth": {
+   "id": "vermillion_tangrowth",
+   "title": "",
+   "steps": [
+    {
+     "kind": "action",
+     "text": "Turno 1: Att. Speciale X + Granvoce",
+     "id": "s1"
+    },
+    {
+     "kind": "action",
+     "text": "Turno 2-3: Comete + Granvoce",
+     "id": "s2"
+    }
+   ],
+   "branch": null
+  },
+  "vermillion_raichuepolitoed": {
+   "id": "vermillion_raichuepolitoed",
+   "title": "",
+   "steps": [
+    {
+     "kind": "action",
+     "text": "Turno 1: Granvoce + Att. Speciale X",
+     "id": "s1"
+    },
+    {
+     "kind": "action",
+     "text": "Turno 2-3: Granvoce + Comete",
+     "id": "s2"
+    }
+   ],
+   "branch": null
+  }
+ },
+ "groupPrompt": "Scegli la palestra:",
+ "groups": [
+  {
+   "name": "Isola Cannella",
+   "portrait": "blaine",
+   "entries": [
+    {
+     "label": "Isola Cannella",
+     "nodeId": "cinnabar",
+     "portrait": "blaine"
+    }
+   ]
+  },
+  {
+   "name": "Zafferanopoli",
+   "portrait": "sabrina",
+   "entries": [
+    {
+     "label": "Zafferanopoli",
+     "nodeId": "saffron",
+     "portrait": "sabrina"
+    }
+   ]
+  },
+  {
+   "name": "Azzurropoli",
+   "portrait": "erika",
+   "entries": [
+    {
+     "label": "Azzurropoli",
+     "nodeId": "celadon",
+     "portrait": "erika"
+    }
+   ]
+  },
+  {
+   "name": "Fucsiapoli",
+   "portrait": "koga",
+   "entries": [
+    {
+     "label": "Fucsiapoli",
+     "nodeId": "fuchsia",
+     "portrait": "koga"
+    }
+   ]
+  },
+  {
+   "name": "Aranciopoli",
+   "portrait": "ltsurge",
+   "entries": [
+    {
+     "label": "Aranciopoli",
+     "nodeId": "vermillion",
+     "portrait": "ltsurge"
+    }
+   ]
+  }
+ ],
+ "lead": "Strumenti consigliati: 20 Att. Speciale X, 5 Velocità X, 5 Precisione X, 50 Pozioni, 1 Pozione Max, 1 Baccamela, 2 Stolascelta, 2 Lentiscelta, Lastratimore, Anonimanto, Bitorzolelmo, Ocarina di Taglio e Ocarina di Surf. Un nuovo aggiornamento del gioco potrebbe far cambiare il Pokepaste.",
+ "info": [
+  {
+   "titolo": "Link",
+   "righe": [
+    "Percorso di Vee con meno cambi di strumenti: https://docs.google.com/document/d/e/2PACX-1vTMvXyVHj4gsPRpMyqzflq0m7Cv488AmIqfP13S4KJTVV-pc6gSm3_aao2gXHZRkVJbHoJ_iVedtdQG/pub",
+    "Percorso alternativo di Reiy: https://docs.google.com/document/d/1-fwgVji3ikdJTMx95ocZrMuFdKo57XaKEUI4hGIAH78/edit?tab=t.0",
+    "Percorso in italiano di Lorenzo: https://docs.google.com/document/d/1RmizqlITzSBh4hHODw_RrI99Dg5mbNDodTtCAq4IjOE/edit?tab=t.0"
+   ]
+  }
+ ]
+}
