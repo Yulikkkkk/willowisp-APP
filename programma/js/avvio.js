@@ -50,6 +50,16 @@ vista.addEventListener('click', async e => {
   location.hash = primo ? href('g', id, primo.nodeId) : href('g', id);
 });
 
+/* sei qui: un tocco su un turno numerato (vedi segnaQui in passi.js) */
+vista.addEventListener('click', e => {
+  const p = e.target.closest('.nodo > .passi > .numerato');
+  if (!p || MOD || e.target.closest('a, button, summary, .vola') || String(getSelection())) return;
+  const i = segnaQui().indexOf(p);
+  if (i < 0) return;
+  seiQui.set(location.hash, seiQui.get(location.hash) === i ? -1 : i);
+  segnaQui();
+});
+
 /* ---------- tastiera ---------- */
 document.addEventListener('keydown', e => {
   if (e.target.matches('input, textarea, select, [contenteditable]') || e.ctrlKey || e.altKey || e.metaKey) return;
@@ -115,7 +125,7 @@ WISP.app = {
   Dati, CONFIG, campi, contesto, LISTA, REGIONI, CATEGORIE, TITOLI, FAMIGLIE, NOMI_TIPO,
   get CAT() { return CAT; }, get MOD() { return MOD; }, set MOD(v) { MOD = v; },
   esc, slug, href, markup, imgSprite, imgRitratto, fileSprite, avviso, instrada, preparaDati, caricaGuida, docGuida, preparaCatalogo,
-  ospite, aggiornaDaGitHub, coloriCache, espansi, citta,
+  ospite, aggiornaDaGitHub, coloriCache, espansi, citta, SCRITTE, inglesePaste, inglese,
   ridisegna() { coloriCache.clear(); preparaCatalogo(Dati.corrente('catalogo.json')); PASTE = Dati.corrente('paste.json') || {}; instrada(true); }
 };
 (async function avvio() {

@@ -214,13 +214,7 @@
   "gen4": {
    "id": "gen4",
    "title": "Staraptor (Turbine)",
-   "steps": [
-    {
-     "id": "gen4_1",
-     "kind": "note",
-     "text": "Staraptor usa Turbine e ti costringe a cambiare con un Pokémon a caso."
-    }
-   ],
+   "steps": [],
    "branch": {
     "kind": "choice",
     "prompt": "Chi hai dovuto far entrare per Turbine?",
@@ -270,11 +264,6 @@
    "id": "gen4_after",
    "title": "Staraptor KO → Lapras",
    "steps": [
-    {
-     "id": "gen4_after_1",
-     "kind": "note",
-     "text": "Dopo che Staraptor è andato KO:"
-    },
     {
      "id": "gen4_after_2",
      "kind": "action",
@@ -390,11 +379,6 @@
      "id": "gen1_venusaur_2",
      "kind": "action",
      "text": "Manda in campo Honchkrow"
-    },
-    {
-     "id": "gen1_venusaur_3",
-     "kind": "note",
-     "text": "La mossa di Honchkrow dipende dal sole:"
     }
    ],
    "branch": {
@@ -559,7 +543,7 @@
     {
      "id": "gen1_plus1_1",
      "kind": "note",
-     "text": "Honchkrow ha attivato Arroganza (+1 Attacco). Gestisci il prossimo Pokémon di Red:"
+     "text": "Honchkrow ha attivato Arroganza (+1 Attacco)."
     }
    ],
    "branch": {
@@ -618,13 +602,7 @@
   "gen1_p1_venusaur": {
    "id": "gen1_p1_venusaur",
    "title": "Venusaur",
-   "steps": [
-    {
-     "id": "gen1_p1_venusaur_1",
-     "kind": "note",
-     "text": "Dipende dal sole:"
-    }
-   ],
+   "steps": [],
    "branch": {
     "kind": "choice",
     "prompt": "C'è il sole?",
@@ -674,11 +652,6 @@
    "id": "gen1_plus2",
    "title": "Chiudi (Honchkrow +2)",
    "steps": [
-    {
-     "id": "gen1_plus2_1",
-     "kind": "note",
-     "text": "Spazza il resto della squadra (Honchkrow +2):"
-    },
     {
      "id": "gen1_plus2_2",
      "kind": "conditional",
@@ -751,13 +724,7 @@
   "gen5_emboar": {
    "id": "gen5_emboar",
    "title": "Emboar (Boato)",
-   "steps": [
-    {
-     "id": "gen5_emboar_1",
-     "kind": "note",
-     "text": "Emboar usa Boato e ti costringe a cambiare con un Pokémon a caso."
-    }
-   ],
+   "steps": [],
    "branch": {
     "kind": "choice",
     "prompt": "Chi hai dovuto far entrare per Boato?",
@@ -907,13 +874,7 @@
   "gen1_pikachu_who": {
    "id": "gen1_pikachu_who",
    "title": "Pikachu (Gen 1)",
-   "steps": [
-    {
-     "id": "gen1_pikachu_who_1",
-     "kind": "note",
-     "text": "Reagisci al prossimo Pokémon di Red:"
-    }
-   ],
+   "steps": [],
    "branch": {
     "kind": "choice",
     "prompt": "Chi è entrato dopo?",

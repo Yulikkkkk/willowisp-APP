@@ -81,7 +81,7 @@
     {
      "id": "s0",
      "kind": "setup",
-     "text": "Inizia con Blastoise e chiunque altro"
+     "text": "L'altro Pokémon può essere chiunque"
     },
     {
      "id": "a0",
@@ -170,7 +170,7 @@
     {
      "id": "n2",
      "kind": "note",
-     "text": "CURATI e vai a SINNOH"
+     "text": "CURATI"
     }
    ],
    "branch": null

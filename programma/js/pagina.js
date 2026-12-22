@@ -30,7 +30,7 @@ function mostra({ testata = '', corpo = '', sezione = '', casa = false }) {
   vista.innerHTML = testata + `<div class="pagina${testata ? '' : ' senza-testata'}">${corpo}</div>`;
   document.body.classList.toggle('a-casa', casa);
   document.querySelectorAll('#giu a').forEach(a => { const qui = a.dataset.sez === sezione; a.classList.toggle('qui', qui); a.toggleAttribute('aria-current', qui); });
-  marchia(vista); inquadraFacce(vista); creditiApp();
+  scritteFisse(); marchia(vista); inquadraFacce(vista); creditiApp();
   if (restaQui) {
     vista.querySelectorAll('details').forEach((d, i) => { if (aperti[i]) d.open = true; });
     window.scrollTo(0, y);
@@ -47,6 +47,14 @@ function mostra({ testata = '', corpo = '', sezione = '', casa = false }) {
   vista.querySelectorAll('[data-copia]').forEach(b => b.addEventListener('click', () => copia(b)));
   pref.scrivi('ultima', location.hash);
 }
+/* le parole fuori dalle pagine (barra in basso, Indietro, tasti): in index.html hanno data-testo="chiave" */
+function scritteFisse() {
+  document.querySelectorAll('[data-testo]').forEach(e => {
+    const k = e.dataset.testo, t = scritta(k), nav = e.closest('a, button');
+    e.innerHTML = nav ? scrittaMano(k) : scrittaEd(k);
+    if (nav && nav.classList.contains('torna')) nav.setAttribute('aria-label', t);
+  });
+}
 function vistaErrore(msg) {
   mostra({ corpo: `<p class="vuoto">${esc(msg)}</p><div class="azioni">${INDIETRO()}</div>` });
 }
@@ -57,8 +65,8 @@ const salvaPosizione = () => { if (inCaricamento) return; try { history.replaceS
 const segnaScorsa = () => document.body.classList.toggle('scorsa', window.scrollY > 24);
 document.addEventListener('click', e => { if (e.target.closest('a[href^="#"], [data-prossima-regione]')) salvaPosizione(); }, true);
 window.addEventListener('scroll', () => { segnaScorsa(); clearTimeout(attesaScroll); attesaScroll = setTimeout(salvaPosizione, 120); }, { passive: true });
-/* tornare indietro: freccia nell'intestazione e pulsante in fondo alla pagina */
-const INDIETRO = () => Pezzi.pulsante({ testo: 'Indietro', attr: ' data-indietro title="Indietro (Backspace)"' });
+/* tornare indietro: un solo comando, sempre nello stesso posto (in alto a sinistra). INDIETRO è per le pagine d'errore, dove è l'unica cosa da fare */
+const INDIETRO = () => Pezzi.pulsante({ testo: scrittaMano('indietro'), attr: ' data-indietro title="Indietro (Backspace)"' });
 document.addEventListener('click', e => { if (e.target.closest('[data-indietro]')) history.back(); });
 function filtra(input) {
   const q = slug(input.value);
@@ -69,7 +77,7 @@ async function copia(b) {
   try { await navigator.clipboard.writeText(testo); } catch {
     const t = document.createElement('textarea'); t.value = testo; document.body.appendChild(t); t.select(); document.execCommand('copy'); t.remove();
   }
-  const vecchio = b.textContent; b.textContent = 'Copiato'; setTimeout(() => { b.textContent = vecchio; }, 1400);
+  const vecchio = b.innerHTML; b.textContent = scritta('copiato'); setTimeout(() => { b.innerHTML = vecchio; }, 1400);
 }
 /* parti larghe (tabella delle mosse): col mouse si scorrono di lato trascinandole (sul touch scorrono già da sole) */
 let trascino = null;

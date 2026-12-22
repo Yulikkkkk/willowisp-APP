@@ -326,13 +326,7 @@
     }
    ],
    "branch": null,
-   "notesAfter": [
-    {
-     "id": "n1",
-     "kind": "note",
-     "text": "Vai a JOHTO"
-    }
-   ]
+   "notesAfter": []
   }
  }
 }

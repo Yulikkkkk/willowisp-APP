@@ -1,7 +1,7 @@
 {
  "titolo": "Terrakion — Lucid Clay",
  "boss": "Terrakion",
- "lead": "Strategia Lucid Clay di The Council (Jejgunz, Chaz, Veldmuus, Rainer). Con le build corrette non c'è RNG. Leggete tutta la guida e controllate i Pokémon dei compagni prima di entrare.",
+ "lead": "Con le build corrette non c'è RNG. Leggete tutta la guida e controllate i Pokémon dei compagni prima di entrare.",
  "avviso": "Abilità nascoste: Sableye (Burla), Torterra (Guscioscudo), Murkrow (Burla), Garchomp (Cartavetro). Mosse uovo: Torterra (Bodyguard e Solletico; Solletico non serve a P1 ma può tornare utile).",
  "giocatori": {
   "P1": {
@@ -261,7 +261,7 @@
    "titolo": "Checklist",
    "aperto": true,
    "righe": [
-    "Abilità: Stantler (Prepotenza), Pelipper (Piovischio), Samurott di P1/P2 (Acquaiuto), Sableye (Burla), Torterra (Guscioscudo), Murkrow (Burla), Conkeldurr (Dentistretti), Garchomp (Cartavetro).",
+    "Abilità: Stantler (Prepotenza), Pelipper (Piovischio), Samurott di P1/P2 (Acquaiuto), Conkeldurr (Dentistretti), più le abilità nascoste scritte all'inizio.",
     "Natura di ogni Pokémon · EV e IV / statistiche esatte · mosse (soprattutto le mosse uovo) · strumenti."
    ]
   },

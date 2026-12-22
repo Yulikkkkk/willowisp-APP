@@ -45,9 +45,9 @@ function etichetta(x, y, testo, m, k = 1) {
   return `<g class="etichetta"><rect x="${lx}" y="${ly}" width="${w}" height="${alt}" rx="${8 * k}" style="stroke-width:${1.2 * k}"/><text x="${lx + 9 * k}" y="${ly + alt / 2}" style="font-size:${15 * k}px">${esc(testo)}</text></g>`;
 }
 /* la mappa compare solo con il cursore sopra il pulsante e sparisce appena esce */
-function popupMappa(etichettaHtml, svg, legenda) {
+function popupMappa(etichettaHtml, svg, legenda, classe = '') {
   if (!svg) return `<span class="vola"><span class="grilletto">${etichettaHtml}</span></span>`;
-  return `<span class="vola"><span class="grilletto">${etichettaHtml}</span><span class="popup">${svg}${legenda ? `<span class="legenda-mappa">${legenda}</span>` : ''}</span></span>`;
+  return `<span class="vola"><span class="grilletto ${classe}">${etichettaHtml}</span><span class="popup">${svg}${legenda ? `<span class="legenda-mappa">${legenda}</span>` : ''}</span></span>`;
 }
 /* «position: fixed» si misura dalla finestra, a meno che un antenato abbia transform, filter o backdrop-filter
    (i riquadri di vetro): allora si misura da lui. Qui si trova quel riferimento, per compensarlo. */

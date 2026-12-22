@@ -1,11 +1,11 @@
 /* Modalità modifica (la pennetta, solo admin), finestrelle e avvisi */
-.bottone { display: inline-flex; align-items: center; justify-content: center; min-height: 38px; padding: 3px 16px 5px; border: 1px solid var(--bordo); background: #2c1d31; color: var(--chiaro); font-weight: 600; }
+.bottone { display: inline-flex; align-items: center; justify-content: center; min-height: 44px; padding: 3px 16px 5px; border: 1px solid var(--bordo); background: #2c1d31; color: var(--chiaro); font-weight: 600; }
 .bottone:hover { background: #3c2843; }
 .bottone:disabled { opacity: .5; cursor: default; }
 .bottone.primario { background: var(--scelta); border-color: var(--scelta); color: var(--inchiostro); }
 .bottone.primario:hover { background: #c9e6f8; }
 
-#avviso { position: fixed; left: 50%; bottom: 92px; z-index: 600; max-width: min(92vw, 440px); padding: 9px 18px 11px; background: var(--chiaro); color: var(--inchiostro); font-weight: 600; line-height: 1.2; opacity: 0; transform: translate(-50%, 8px); pointer-events: none; transition: opacity .15s, transform .15s; }
+#avviso { position: fixed; left: 50%; top: 54px; z-index: 600; max-width: min(92vw, 440px); padding: 9px 18px 11px; background: var(--chiaro); color: var(--inchiostro); font-weight: 600; line-height: 1.2; opacity: 0; transform: translate(-50%, 8px); pointer-events: none; transition: opacity .15s, transform .15s; }
 #avviso.su { opacity: 1; transform: translate(-50%, 0); }
 
 .finestrella-sfondo { position: fixed; inset: 0; z-index: 500; display: grid; place-items: center; padding: 14px; background: #0a060ddd; }
@@ -32,6 +32,20 @@ body.modifica img[data-ed], body.modifica .ed-vuoto[data-ed], body.modifica .spr
 .ed-b:hover { background: #c9e6f8; }
 .ed-piu { margin: 8px 4px 2px 0; min-height: 36px; padding: 3px 14px 5px; border: 1px dashed #8d7393; background: none; color: var(--chiaro); font-weight: 600; }
 .ed-piu:hover { background: #2c1d31; }
+/* la matitina accanto a un testo che porta altrove, e la freccia per aprire una pagina quando il testo si modifica */
+.ed-mano { display: inline-grid; place-items: center; width: 22px; height: 22px; margin-left: 5px; vertical-align: -3px; background: var(--chiaro); color: var(--inchiostro); font-size: 14px; line-height: 1; cursor: pointer; }
+body.modifica .ed-mano[data-ed] { outline: 0; cursor: pointer; }
+.giu .ed-mano { position: absolute; top: 2px; right: 50%; margin: 0 -40px 0 0; }
+.linguette .ed-mano { width: 17px; height: 19px; margin: 0 -7px 0 4px; font-size: 12px; }
+.scelta .ed-vuoto { border-color: currentColor; color: #27425c; }
+.ed-vai { flex: none; align-self: center; display: grid; place-items: center; width: 32px; height: 32px; margin-left: auto; background: var(--fossa); color: var(--chiaro); font-size: 17px; }
+body.modifica :is(.riga-set, .set-testa, .set li, .build-set)[data-ed] { cursor: pointer; }
+.set .build-set:has(> .ed-vuoto) { border: 0; }
+.ed-scritte { display: grid; gap: 4px; margin-top: 6px; }
+.ed-scritte label { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 3fr); align-items: center; gap: 8px; color: var(--cenere); }
+.ed-scritte label[hidden] { display: none; }
+.ed-scritte input { width: 100%; padding: 5px 9px 6px; background: var(--fossa); border: 1px solid var(--bordo); color: var(--chiaro); }
+.ed-inglese { margin-top: 6px; color: var(--cenere); }
 .ed-riga { display: flex; flex-wrap: wrap; gap: 4px; }
 .ed-apri.ed-grande { display: block; width: 100%; margin: 10px 0; padding: 10px; }
 .ed-blocco { display: grid; gap: 6px; padding: 4px; }

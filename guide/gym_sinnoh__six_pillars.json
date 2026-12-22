@@ -262,13 +262,7 @@
      }
     ]
    },
-   "notesAfter": [
-    {
-     "id": "nt",
-     "kind": "note",
-     "text": "Vai a JOHTO"
-    }
-   ]
+   "notesAfter": []
   },
   "oreburgh_probopass": {
    "id": "oreburgh_probopass",
@@ -283,11 +277,6 @@
      "id": "a1",
      "kind": "action",
      "text": "Turno 2: ZAMPILLO + BORA"
-    },
-    {
-     "id": "nt",
-     "kind": "note",
-     "text": "Vai a JOHTO"
     }
    ],
    "branch": null

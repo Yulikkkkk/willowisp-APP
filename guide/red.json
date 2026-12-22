@@ -536,13 +536,7 @@
   "emboar": {
    "id": "emboar",
    "title": "Emboar (Boato)",
-   "steps": [
-    {
-     "id": "emb_0",
-     "kind": "note",
-     "text": "Boato di Emboar ti costringe a cambiare con un Pokémon a caso."
-    }
-   ],
+   "steps": [],
    "branch": {
     "kind": "choice",
     "prompt": "Con quale Pokémon ti ha fatto cambiare Boato?",
@@ -862,13 +856,7 @@
   "staraptor": {
    "id": "staraptor",
    "title": "Staraptor (Turbine)",
-   "steps": [
-    {
-     "id": "star_0",
-     "kind": "note",
-     "text": "Turbine di Staraptor ti costringe a cambiare con un Pokémon a caso."
-    }
-   ],
+   "steps": [],
    "branch": {
     "kind": "choice",
     "prompt": "Con quale Pokémon ti ha fatto cambiare Turbine?",

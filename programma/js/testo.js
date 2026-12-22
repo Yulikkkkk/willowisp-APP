@@ -5,6 +5,10 @@
 let MOD = false;
 const campi = [];
 const ed = (doc, path, tipo = 'testo', opz) => MOD && doc ? ` data-ed="${campi.push({ doc, path, tipo, ...opz }) - 1}"` : '';
+/* mod: un pezzo di pagina che con la penna si tocca per cambiarlo (senza la penna resta com'è; se è vuoto la penna mostra «＋ …»). mano: la matitina accanto a un testo che porta altrove
+   (linguette, pulsanti): lì il tocco sul testo naviga, quello sulla matita modifica */
+const mod = (doc, path, tipo, html, opz) => MOD && doc ? `<span${ed(doc, path, tipo, opz)}>${html || `<span class="ed-vuoto">＋ ${(opz && opz.vuoto) || 'testo'}</span>`}</span>` : html;
+const mano = (doc, path, tipo = 'riga', opz) => MOD && doc ? `<span class="ed-mano" title="Cambia il testo"${ed(doc, path, tipo, opz)}>✎</span>` : '';
 const AZIONI = { su: ['↑', 'Sposta su'], giu: ['↓', 'Sposta giù'], del: ['🗑', 'Elimina'], tipo: ['⇄', 'Cambia tipo'], dest: ['↪', 'Cambia destinazione'] };
 const az = (doc, path, azioni, opz) => MOD && doc ? `<span class="ed-az">${azioni.split(' ').map(a =>
   `<button type="button" class="ed-b" data-c="${campi.push({ doc, path, tipo: 'az', az: a, ...opz }) - 1}" title="${AZIONI[a][1]}">${AZIONI[a][0]}</button>`).join('')}</span>` : '';
@@ -16,8 +20,8 @@ const fileSprite = nome => ALIAS_SPRITE[slug(nome)] || slug(nome);
 const imgSprite = (nome, cls = 'sprite', attr = '') => nome ? `<img class="${cls}" src="img/sprites/${fileSprite(nome)}.png" alt="" loading="lazy"${attr} onerror="this.style.visibility='hidden'">` : '';
 const imgRitratto = (p, cls = 'ritratto', attr = '') => p ? `<img class="${cls}" src="img/trainers/${esc(p)}.png" alt=""${attr} onerror="this.style.visibility='hidden'">` : '';
 /* versioni modificabili: in modalità modifica un'immagine vuota diventa un riquadro da cliccare */
-const spriteEd = (nome, cls, doc, path) => MOD && doc && !nome ? `<span class="ed-vuoto ${cls}"${ed(doc, path, 'sprite')}>＋</span>` : imgSprite(nome, cls, ed(doc, path, 'sprite'));
-const ritrattoEd = (p, cls, doc, path) => MOD && doc && !p ? `<span class="ed-vuoto ${cls}"${ed(doc, path, 'ritratto')}>＋</span>` : imgRitratto(p, cls, ed(doc, path, 'ritratto'));
+const spriteEd = (nome, cls, doc, path, opz) => MOD && doc && !nome ? `<span class="ed-vuoto ${cls}"${ed(doc, path, 'sprite', opz)}>＋</span>` : imgSprite(nome, cls, ed(doc, path, 'sprite', opz));
+const ritrattoEd = (p, cls, doc, path, opz) => MOD && doc && !p ? `<span class="ed-vuoto ${cls}"${ed(doc, path, 'ritratto', opz)}>＋</span>` : imgRitratto(p, cls, ed(doc, path, 'ritratto', opz));
 
 /* ---------- nomi in inglese ---------- */
 const NOMI_EN = WISP.nomiEN || {};
@@ -37,20 +41,33 @@ function testoPaste(chiave) {
   return linguaEN ? (p.en || inEN(p.it)) : p.it;
 }
 function leggiPaste(testo) {
-  return (testo || '').split(/\n\s*\n/).map(blocco => {
+  return (testo || '').split(/\n\s*\n/).map((blocco, b) => {
     const righe = blocco.split('\n').map(r => r.trim()).filter(Boolean);
     if (!righe.length) return null;
     const [testa, strumento] = righe[0].split(/\s+@\s+/);
     let nome = testa.trim(), specie = nome;
     const m = nome.match(/^(.*?)\s*\(([^)]+)\)\s*(\((?:M|F)\))?$/);
     if (m) specie = /^(M|F)$/.test(m[2]) ? m[1] : m[2];
-    const set = { nome, specie: specie.trim(), strumento: strumento || '', mosse: [], righe: [] };
-    righe.slice(1).forEach(r => {
-      if (r.startsWith('-')) set.mosse.push(r.replace(/^-\s*/, ''));
-      else if (!/^Tera Type/i.test(r)) set.righe.push(r);
+    const set = { nome, specie: specie.trim(), strumento: strumento || '', mosse: [], righe: [], b, nMosse: [], nRighe: [] };   // b, n…: dove stanno nel testo (per la penna)
+    righe.slice(1).forEach((r, i) => {
+      if (r.startsWith('-')) { set.mosse.push(r.replace(/^-\s*/, '')); set.nMosse.push(i + 1); }
+      else if (!/^Tera Type/i.test(r)) { set.righe.push(r); set.nRighe.push(i + 1); }
     });
     return set;
   }).filter(Boolean);
+}
+/* una riga di Pokepaste in inglese, come la scrive pokepast.es: serve quando un admin cambia la riga italiana con la penna */
+const STAT_EN = { ps: 'HP', att: 'Atk', dif: 'Def', atsp: 'SpA', disp: 'SpD', vel: 'Spe' };
+const NOTE_EN = [[/mossa uovo/gi, 'Egg Move'], [/nascosta/gi, 'HA'], [/facoltativ[ao]/gi, 'optional'], [/qualsiasi/gi, 'Any'], [/consigliat[oa]/gi, 'recommended']];
+function inglesePaste(r) {
+  let m;
+  NOTE_EN.forEach(([rx, en]) => { r = r.replace(rx, en); });
+  r = r.replace(/\[(\p{L}+)\]/gu, (x, tipo) => { const k = Object.keys(NOMI_TIPO).find(k => NOMI_TIPO[k].toLowerCase() === tipo.toLowerCase()); return k ? `[${k[0].toUpperCase()}${k.slice(1)}]` : x; });   // Introforza [Ghiaccio]
+  if (/^[EI]Vs?\s*:/i.test(r)) return r.replace(/(?<!\p{L})(AtSp|DiSp|PS|Att|Dif|Vel)(?!\p{L})/giu, s => STAT_EN[s.toLowerCase()]);
+  if ((m = r.match(/^Natura\s*:\s*(.+)$/i))) return m[1].replace(/\p{L}+/gu, w => NATURE_IT[w.toLowerCase()] ? NATURE_IT[w.toLowerCase()].replace(/^./, x => x.toUpperCase()) : w) + ' Nature';
+  if ((m = r.match(/^Abilità\s*:\s*(.+)$/i))) return 'Ability: ' + inEN(m[1]);
+  if ((m = r.match(/^Livello\s*:\s*(.+)$/i))) return 'Level: ' + m[1];
+  return inEN(r);
 }
 const nomeMossa = m => m.replace(/\s*[[(].*$/, '').replace(/\s*\/\s*.*$/, '').trim();
 

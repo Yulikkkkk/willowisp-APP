@@ -19,9 +19,9 @@
 <body>
 <header class="barra">
   <button class="logo-cristallo" id="btn-cristallo" title="Home" aria-label="Home"><img id="logo-img" src="img/cristallo-icona.png" alt="" width="30" height="33"></button>
+  <button class="torna pietra piccola piccola-ossidiana-1" type="button" data-indietro title="Indietro (Backspace)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 4l-8 8 8 8"/></svg><span data-testo="indietro">Indietro</span></button>
   <a class="logo-testo" href="#/" title="Home"><span class="marchio">will<span class="o">Ø</span>wisp</span></a>
   <div class="barra-azioni">
-    <button class="icona torna" type="button" data-indietro title="Indietro (Backspace)" aria-label="Indietro"><svg viewBox="0 0 24 24"><path d="M15 4l-8 8 8 8"/></svg></button>
     <div class="trasparenza" id="trasparenza" hidden>
       <button class="icona" id="btn-trasparenza" title="Trasparenza della finestra" aria-label="Trasparenza della finestra"><svg viewBox="0 0 24 24"><path d="M12 3c4 5 6 8 6 11a6 6 0 0 1-12 0c0-3 2-6 6-11z"/><path d="M12 4v16" class="mezzo"/></svg></button>
       <div class="trasp-pannello" id="trasp-pannello" hidden>
@@ -38,15 +38,15 @@
 <main id="vista" tabindex="-1"></main>
 <footer class="crediti">
   <p><span id="crediti-app"></span> <span id="versione-app"></span></p>
-  <p class="tasti"><kbd>1</kbd>–<kbd>9</kbd> scegli, <kbd>←</kbd> <kbd>→</kbd> turni, <kbd>⌫</kbd> indietro, <kbd>Esc</kbd> cristallo</p>
+  <p class="tasti"><kbd>1</kbd>–<kbd>9</kbd> <span data-testo="tasti.scegli">scegli</span>, <kbd>←</kbd> <kbd>→</kbd> <span data-testo="tasti.turni">turni</span>, <kbd>⌫</kbd> <span data-testo="tasti.indietro">indietro</span>, <kbd>Esc</kbd> <span data-testo="tasti.cristallo">cristallo</span></p>
 </footer>
 <!-- le cinque sezioni, sempre a un tocco -->
 <nav class="giu" id="giu" aria-label="Sezioni">
-  <a href="#/c/e4" data-sez="e4"><img src="grafiche/icone/lega-ametista.webp" alt=""><img class="on" src="grafiche/icone/lega-azzurro.webp" alt="">Lega</a>
-  <a href="#/c/gym" data-sez="gym"><img src="grafiche/icone/gym-ametista.webp" alt=""><img class="on" src="grafiche/icone/gym-azzurro.webp" alt="">Gym</a>
-  <a href="#/c/red" data-sez="red"><img src="grafiche/icone/trainers-ametista.webp" alt=""><img class="on" src="grafiche/icone/trainers-azzurro.webp" alt="">Trainers</a>
-  <a href="#/c/hooh" data-sez="hooh"><img src="grafiche/icone/hooh-ametista.webp" alt=""><img class="on" src="grafiche/icone/hooh-azzurro.webp" alt="">Ho-Oh</a>
-  <a href="#/c/raid" data-sez="raid"><img src="grafiche/icone/raid-ametista.webp" alt=""><img class="on" src="grafiche/icone/raid-azzurro.webp" alt="">Raid</a>
+  <a href="#/c/e4" data-sez="e4"><img src="grafiche/icone/lega-ametista.webp" alt=""><img class="on" src="grafiche/icone/lega-azzurro.webp" alt=""><span data-testo="barra.e4">Lega</span></a>
+  <a href="#/c/gym" data-sez="gym"><img src="grafiche/icone/gym-ametista.webp" alt=""><img class="on" src="grafiche/icone/gym-azzurro.webp" alt=""><span data-testo="barra.gym">Gym</span></a>
+  <a href="#/c/red" data-sez="red"><img src="grafiche/icone/trainers-ametista.webp" alt=""><img class="on" src="grafiche/icone/trainers-azzurro.webp" alt=""><span data-testo="barra.red">Trainers</span></a>
+  <a href="#/c/hooh" data-sez="hooh"><img src="grafiche/icone/hooh-ametista.webp" alt=""><img class="on" src="grafiche/icone/hooh-azzurro.webp" alt=""><span data-testo="barra.hooh">Ho-Oh</span></a>
+  <a href="#/c/raid" data-sez="raid"><img src="grafiche/icone/raid-ametista.webp" alt=""><img class="on" src="grafiche/icone/raid-azzurro.webp" alt=""><span data-testo="barra.raid">Raid</span></a>
 </nav>
 
 <script>window.WISP = {};</script>

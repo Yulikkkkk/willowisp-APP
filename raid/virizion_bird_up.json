@@ -1,8 +1,8 @@
 {
  "titolo": "Virizion — Bird Up 3.0",
  "boss": "Virizion",
- "lead": "Strategia Bird Up 3.0 di The Council (Jejgunz). Con le build corrette l'RNG è quasi zero. Leggete tutta la guida e controllate i Pokémon dei compagni prima di entrare.",
- "avviso": "Molti Pokémon non hanno bisogno degli spread esatti della Pokepaste: controllate le statistiche esatte nella sezione Build.",
+ "lead": "Con le build corrette l'RNG è quasi zero. Leggete tutta la guida e controllate i Pokémon dei compagni prima di entrare.",
+ "avviso": "Molti Pokémon non hanno bisogno degli spread esatti della Pokepaste: controllate le statistiche finali scritte in ogni scheda.",
  "giocatori": {
   "P1": {
    "team": [
@@ -268,10 +268,10 @@
    "titolo": "Checklist",
    "aperto": true,
    "righe": [
-    "Abilità: Jynx (Indifferenza), Toxicroak (NON Velenopunto), Staraptor (Prepotenza per P1/P2, Temerarietà per P3/P4), Illumise (Indifferenza), Garchomp (Cartavetro).",
+    "Abilità: Jynx (Indifferenza), Toxicroak (NON Velenopunto), Staraptor (Prepotenza per P1/P2, Temerarietà, nascosta, per P3/P4), Illumise (Indifferenza), Garchomp (Cartavetro, nascosta).",
     "Natura, EV/IV e mosse di ogni Pokémon.",
     "Strumenti di ogni Pokémon (le Baccajaba ci devono essere!).",
-    "Abilità nascoste: Garchomp (Cartavetro), Staraptor (Temerarietà per P3/P4). Nessuna mossa uovo."
+    "Nessuna mossa uovo."
    ]
   },
   {
@@ -306,7 +306,7 @@
     "## Skarmory",
     "P1/P2/P3: Impish/Lax/Relaxed · 252 PS, 252 Dif · PS 331–334, Dif 413–416 · P4: PS 331–334, Att 205+, Dif 347",
     "## Staraptor",
-    "P1/P2: Prepotenza · P3/P4: Temerarietà (HA) · Impish/Lax/Relaxed · 252 PS, 252 Dif · PS 371–374, Dif 259–262 (oppure 236–239 se nel gruppo c'è uno Staraptor Adamant: in quel caso TUTTI devono avere la stessa Difesa)",
+    "Impish/Lax/Relaxed · 252 PS, 252 Dif · PS 371–374, Dif 259–262 (oppure 236–239 se nel gruppo c'è uno Staraptor con natura Adamant: in quel caso TUTTI devono avere la stessa Difesa)",
     "## Gliscor",
     "P1/P2: Impish/Lax/Relaxed/Adamant/Naughty · PS 351–354, Att 235+, Dif 314 · P3: Impish/Lax/Relaxed · PS 330, Att 235+, Dif 375",
     "## Metagross · Corpochiaro",

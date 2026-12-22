@@ -8,7 +8,14 @@ const inGiro = c => c.sez === 'gym' || c.sez === 'trainer';
 const aRegioni = c => c.sez === 'e4' || inGiro(c);
 /* la voce della barra in basso a cui appartiene una guida */
 const sezioneDi = c => ({ trainer: 'red', allenatore: 'red' }[c.sez] || c.sez || '');
-const nomeRegione = r => L(REGIONI[r] || r);
+const nomeRegione = r => L(REGIONI[r] ? scritta('regione.' + r) : r);
+const regioneEd = r => mod(CC, ['testi', 'regione.' + r], 'scritta', nomeRegione(r));
+const regioneMano = r => nomeRegione(r) + mano(CC, ['testi', 'regione.' + r], 'scritta');
+/* il team e la strategia di una guida, col posto in cui stanno nel catalogo */
+const viaTeam = (c, campo) => [LISTA[c.sotto || c.sez], c.ti, campo];
+const teamEd = (c, titolo) => mod(CC, viaTeam(c, 'nome'), 'riga', esc(titolo ? nomeTeam(c.team.nome, titolo) : L(c.team.nome)));
+const strategiaEd = c => mod(CC, ['raid', c.ri, 'strategie', c.si, 'nome'], 'riga', esc(c.strategia.nome));
+const pokemonEd = (c, html) => mod(CC, viaTeam(c, 'pokemon'), 'squadra', html);
 const spritesTeam = t => `<span class="sprites-team">${(t.pokemon || []).map(p => imgSprite(p, 'pk')).join('')}</span>`;
 
 /* ---------- da dove si entra in una sezione ----------
@@ -33,26 +40,32 @@ async function vistaSezione(cat) {
   if (cat === 'red') return vistaTrainers();
   if (cat === 'raid') return vistaElencoRaid();
   const id = guidaDiSezione(cat);
-  if (!id) return mostra({ testata: Pezzi.testata({ titolo: esc(titoloCat(cat, 0)) }), corpo: gestione(cat) || '<p class="vuoto">Qui non c\'è ancora nessuna guida.</p>', sezione: cat, casa: true });
+  if (!id) return mostra({ testata: Pezzi.testata({ titolo: titoloCatEd(cat, 0) }), corpo: gestione(cat) || `<p class="vuoto">${scrittaEd('vuota')}</p>`, sezione: cat, casa: true });
   return vistaGuida(id, await caricaGuida(id), null, true);
 }
 /* Trainers: una riga per allenatore, tre delle quali portano subito alla guida del team scelto */
 function vistaTrainers() {
   const righe = TRAINERS.map(k => {
     const t = teamAttuale(k), ritr = titoloT(k, 2);
-    return Pezzi.riga({ url: '#/t/' + k, figura: imgRitratto(ritr, 'tr', ritr === 'yulikk' ? ' title="YulikK"' : ''), titolo: esc(titoloT(k, 0)), sotto: esc(titoloT(k, 1)), lato: t ? (t.pokemon || []).slice(0, 2).map(p => imgSprite(p, 'pk')).join('') : '' });
+    return Pezzi.riga({ url: '#/t/' + k, figura: imgRitratto(ritr, 'tr', (ritr === 'yulikk' ? ' title="YulikK"' : '') + ed(CC, ['titoli', 't_' + k, 2], 'ritratto', { base: TITOLI_T[k] })), titolo: titoloTEd(k, 0), sotto: titoloTEd(k, 1), lato: t ? (t.pokemon || []).slice(0, 2).map(p => imgSprite(p, 'pk')).join('') : '' });
   }).join('');
-  mostra({ testata: Pezzi.testata({ titolo: `<span${ed(CC, ['titoli', 'red', 0], 'riga', { base: TITOLI.red })}>${esc(titoloCat('red', 0))}</span>` }), corpo: `<div class="lista opzioni">${righe}</div>`, sezione: 'red', casa: true });
+  mostra({ testata: Pezzi.testata({ titolo: titoloCatEd('red', 0) }), corpo: `<div class="lista opzioni">${righe}</div>`, sezione: 'red', casa: true });
 }
 /* Raid: una riga per boss */
+/* il nome di un team senza ripetere il titolo che ha accanto: «Red (Colorato)» sotto «Red» → «Colorato» */
+function nomeTeam(nome, titolo) {
+  if (MOD) return L(nome);
+  const x = L(nome).replace(new RegExp(`(^|[\\s-])${rxEsc(titolo)}(\\s+strat)?(?=$|[\\s(])`, 'i'), ' ').replace(/^[\s—-]+|[\s—-]+$/g, '').replace(/^\((.*)\)$/, '$1');
+  return x ? x[0].toUpperCase() + x.slice(1) : L(nome);
+}
 const breve = nome => L(nome).split(' · ')[0];   // «Percorso 9 · Centro Commerciale» → «Percorso 9» nei titoli grandi
 const luogo = r => L(r.luogo || '').replace(' — ', ', ');
 function vistaElencoRaid() {
   const righe = RAID.map(r => {
     const n = r.strategie.length;
-    return Pezzi.riga({ url: href('raid', r.id), figura: imgSprite(r.icona || r.boss, 'pk grande'), titolo: esc(r.boss), sotto: esc(luogo(r)), lato: n > 1 ? `<small>${n} strategie</small>` : '' });
+    return Pezzi.riga({ url: href('raid', r.id), figura: imgSprite(r.icona || r.boss, 'pk grande'), titolo: esc(r.boss), sotto: esc(luogo(r)), lato: n > 1 ? `<small>${esc(scritta('raid.quante', { n }))}</small>` : '' });
   }).join('');
-  mostra({ testata: Pezzi.testata({ titolo: esc(titoloCat('raid', 0)), sotto: 'Boss da affrontare in quattro' }), corpo: (MOD ? '' : `<div class="lista opzioni">${righe}</div>`) + gestione('raid'), sezione: 'raid', casa: true });
+  mostra({ testata: Pezzi.testata({ titolo: titoloCatEd('raid', 0), sotto: scrittaEd('raid.sotto') }), corpo: (MOD ? '' : `<div class="lista opzioni">${righe}</div>`) + gestione('raid'), sezione: 'raid', casa: true });
 }
 /* un raid: si entra nella prima strategia (o nell'ultima usata); le altre sono linguette in cima */
 async function vistaRaid(id) {
@@ -70,13 +83,13 @@ function vistaSceltaTeam(cat) {
   const voci = lista.map((t, ti) => Pezzi.riga({
     url: `#/usa/${cat}/${encodeURIComponent(t.id)}`, scelta: !!attuale && t.id === attuale.id, classe: 'riga-team',
     figura: MOD ? spriteEd(t.icona, 'pk', CC, [LISTA[cat], ti, 'icona']) : '',
-    titolo: `<span${ed(CC, [LISTA[cat], ti, 'nome'], 'riga')}>${esc(L(t.nome))}</span>`, sotto: esc(t.det || (t.variante && !t.nome.includes(t.variante) ? t.variante : '')),
-    dentro: spritesTeam(t), fine: az(CC, [LISTA[cat], ti], 'su giu del', { team: true })
+    titolo: `<span${ed(CC, [LISTA[cat], ti, 'nome'], 'riga')}>${esc(nomeTeam(t.nome, nome))}</span>`, sotto: mod(CC, [LISTA[cat], ti, 'det'], 'riga', esc(t.det || (t.variante && !t.nome.includes(t.variante) ? t.variante : '')), { vuoto: 'descrizione' }),
+    dentro: mod(CC, [LISTA[cat], ti, 'pokemon'], 'squadra', spritesTeam(t)), fine: az(CC, [LISTA[cat], ti], 'su giu del', { team: true })
   })).join('');
-  mostra({ testata: Pezzi.testata({ titolo: 'Scegli il team', sotto: esc(nome), bassa: true }), corpo: `<div class="lista opzioni">${voci}</div>${piu(CC, [LISTA[cat]], 'Nuovo team', 'team-' + cat)}<div class="azioni">${INDIETRO()}</div>`, sezione: sezioneDi({ sez: TRAINERS.includes(cat) ? 'allenatore' : cat }) });
+  mostra({ testata: Pezzi.testata({ titolo: scrittaEd('scegliTeam'), sotto: TRAINERS.includes(cat) ? titoloTEd(cat, 0) : titoloCatEd(cat, 0), bassa: true }), corpo: `<div class="lista opzioni">${voci}</div>${piu(CC, [LISTA[cat]], 'Nuovo team', 'team-' + cat)}`, sezione: sezioneDi({ sez: TRAINERS.includes(cat) ? 'allenatore' : cat }) });
 }
 
-/* in modalità modifica le guide dei raid si cambiano dal modulo dei turni (sono generate da lì) */
+/* le pagine dei raid sono generate dal loro documento (raid/<id>.json): la penna ci arriva da lì, con i posti segnati in «via» */
 const docModificabile = id => id.startsWith('raid_') ? null : docGuida(id);
 /* i crediti in fondo alla guida: si cambiano con la penna («crediti» nel catalogo, valgono per tutte le regioni del team). Finché nessuno li ha scritti
    si ricavano da «guidaDi» (chi l'ha creata) e «traduzione» («nessuna» = scritta dalla gilda). Una guida di un autore esterno la gilda l'ha solo tradotta, e si deve capire */
@@ -103,11 +116,13 @@ function creditiApp() {
 }
 /* titolo, sottotitolo e figura della testata di una guida */
 function testataGuida(id, g, c, D) {
-  const eroe = p => imgRitratto(p, 'eroe'), boss = p => imgSprite(p, 'eroe boss');
-  if (c.sez === 'raid') return { titolo: esc(c.raid.boss), sotto: esc(c.strategia.nome), figura: boss(c.raid.icona || c.raid.boss) };
-  if (aRegioni(c)) return { titolo: nomeRegione(c.regione), sotto: esc(L(c.team.nome)), figura: c.sez === 'trainer' ? eroe('yulikk') : c.sez === 'e4' ? eroe(CAMPIONI[c.regione]) : '' };
-  if (c.sez === 'allenatore') return { titolo: esc(titoloT(c.sotto, 0)), sotto: esc(L(c.team.nome)), figura: eroe(titoloT(c.sotto, 2)) };
-  if (c.sez === 'hooh') return { titolo: 'Ho-Oh', sotto: esc(L(c.team.nome)), figura: boss('hooh') };
+  // figure fisse (campione di una regione, Ho-Oh): se si cambiano con la penna stanno fra i «testi» del catalogo
+  const fissa = (k, base, fa) => fa(CAT.testi && CAT.testi[k] || base, 'eroe' + (fa === spriteEd ? ' boss' : ''), CC, ['testi', k], { base: { [k]: base } });
+  if (c.sez === 'raid') return { titolo: mod(CC, ['raid', c.ri, 'boss'], 'riga', esc(c.raid.boss)), sotto: strategiaEd(c), figura: spriteEd(c.raid.icona || c.raid.boss, 'eroe boss', CC, ['raid', c.ri, 'icona']) };
+  const allenatore = k => ritrattoEd(titoloT(k, 2), 'eroe', CC, ['titoli', 't_' + k, 2], { base: TITOLI_T[k] });
+  if (aRegioni(c)) return { titolo: regioneEd(c.regione), sotto: teamEd(c), figura: c.sez === 'trainer' ? allenatore('trainer') : c.sez === 'e4' ? fissa('campione.' + c.regione, CAMPIONI[c.regione], ritrattoEd) : '' };
+  if (c.sez === 'allenatore') return { titolo: titoloTEd(c.sotto, 0), sotto: teamEd(c, titoloT(c.sotto, 0)), figura: allenatore(c.sotto) };
+  if (c.sez === 'hooh') return { titolo: titoloCatEd('hooh', 0), sotto: teamEd(c, 'Ho-Oh'), figura: fissa('figura.hooh', 'hooh', spriteEd) };
   return { titolo: `<span${ed(D, ['title'], 'riga')}>${esc(L(g.title))}</span>` };
 }
 /* appunto in cima a tutta una sezione («queste guide non workano…»): sta nel catalogo, in «avvisi», si cambia o si toglie con la penna e vale per tutti i team */
@@ -117,8 +132,8 @@ function avvisoSezione(k) {
 }
 /* le linguette in cima a una guida: regioni del team, versioni di un allenatore, strategie di un raid */
 function linguetteGuida(id, c) {
-  if (aRegioni(c)) return Pezzi.linguette(c.team.guide.map(g => ({ testo: nomeRegione(g.regione), url: href('g', g.guida), scelta: g.guida === id })), 'uguali');
-  if (c.sez === 'raid') return Pezzi.linguette(c.raid.strategie.map(s => ({ testo: esc(s.nome), url: href('g', 'raid_' + s.id), scelta: 'raid_' + s.id === id })), 'uguali');
+  if (aRegioni(c)) return Pezzi.linguette(c.team.guide.map(g => ({ testo: regioneMano(g.regione), url: href('g', g.guida), scelta: g.guida === id })), 'uguali');
+  if (c.sez === 'raid') return Pezzi.linguette(c.raid.strategie.map((s, si) => ({ testo: esc(s.nome) + mano(CC, ['raid', c.ri, 'strategie', si, 'nome']), url: href('g', 'raid_' + s.id), scelta: 'raid_' + s.id === id })), 'uguali');
   return '';
 }
 
@@ -126,6 +141,7 @@ function linguetteGuida(id, c) {
    gruppo: indice di una palestra o di un allenatore, quando bisogna ancora dire con cosa inizia l'avversario */
 function vistaGuida(id, g, gruppo = null, casa = false) {
   const c = contesto[id] || {}, D = docModificabile(id), k = c.sotto || c.sez;
+  const R = c.sez === 'raid' ? docGuida(id) : null, W = D || R;   // il documento con introduzione, avviso, gruppi: la guida o il raid
   ricorda(id);
   if (c.sez === 'raid') pref.scrivi('strategia.' + c.raid.id, c.strategia.id);
   colAttivo = coloriPer(id);
@@ -135,45 +151,56 @@ function vistaGuida(id, g, gruppo = null, casa = false) {
   const princ = (g.groups || []).filter(gr => !gr.extra && !gr.opzionale);
   if (inGiro(c)) {
     const giro = mappaSVG(c.regione, princ.map(gr => cittaGruppo(c.regione, gr)), 'giro');
-    if (giro) lato.push(popupMappa('Mappa', giro, 'Le tappe nell\'ordine consigliato per questo team.'));
+    if (giro) lato.push(popupMappa(scrittaEd('mappa'), giro, esc(scritta('mappaNota')), Pezzi.piccola()));
   }
-  if (c.team && (listaTeam(k).length > 1 || MOD)) lato.push(Pezzi.pulsante({ url: '#/team/' + k, testo: 'Cambia team' }));
+  if (c.team && (listaTeam(k).length > 1 || MOD)) lato.push(Pezzi.pulsante({ url: '#/team/' + k, testo: scrittaMano('cambiaTeam') }));
   const testata = Pezzi.testata({ ...t, lato: lato.join('') });
 
   let h = (LISTA[k] ? avvisoSezione(k) : '') + linguetteGuida(id, c);
-  if (MOD && !D) h += `<button type="button" class="bottone ed-apri ed-grande" data-raid="${esc(id.slice(5))}">✎ Modifica questo raid (turni, giocatori, testi)</button>`;
-  if (MOD && D && t.titolo && !t.titolo.includes('data-ed')) h += `<p class="ed-aiuto">Titolo della guida: <span${ed(D, ['title'], 'riga')}>${esc(L(g.title))}</span></p>`;
+  if (MOD && !D) h += `<button type="button" class="bottone ed-apri ed-grande" data-raid="${esc(id.slice(5))}">✎ Tutto il raid in una pagina (aggiungere, togliere e spostare i turni)</button>`;
+  if (MOD && D && c.sez) h += `<p class="ed-aiuto">Titolo della guida: <span${ed(D, ['title'], 'riga')}>${esc(L(g.title))}</span></p>`;
   // le frasi di introduzione: nelle sezioni a regioni vengono dopo l'elenco (palestre e allenatori subito in vista), nelle altre prima
   let intro = '';
-  if (g.lead || (MOD && D)) intro += `<div class="lead"${ed(D, ['lead'])}>${g.lead ? markup(g.lead) : '<span class="ed-vuoto">＋ testo introduttivo</span>'}</div>`;
-  if (g.warning) intro += [].concat(g.warning).map((w, i) => `<div class="avviso"${ed(D, Array.isArray(g.warning) ? ['warning', i] : ['warning'])}>${markup(MOD ? w : w.replace(/^\s*⚠️?\s*/, ''))}</div>`).join('');
-  else if (MOD && D) intro += `<div class="avviso"${ed(D, ['warning'])}><span class="ed-vuoto">＋ avviso</span></div>`;
-  if (!aRegioni(c)) h += intro;
+  const avv = R ? 'avviso' : 'warning';
+  if (g.lead || (MOD && W)) intro += `<div class="lead"${ed(W, ['lead'])}>${g.lead ? markup(g.lead) : '<span class="ed-vuoto">＋ testo introduttivo</span>'}</div>`;
+  if (g.warning) intro += [].concat(g.warning).map((w, i) => `<div class="avviso"${ed(W, Array.isArray(g.warning) ? [avv, i] : [avv])}>${markup(MOD ? w : w.replace(/^\s*⚠️?\s*/, ''))}</div>`).join('');
+  else if (MOD && W) intro += `<div class="avviso"${ed(W, [avv])}><span class="ed-vuoto">＋ avviso</span></div>`;
+  const unico = !MOD && !(g.groups && g.groups.length) && g.entryPoints && g.entryPoints.length === 1;
+  if (!aRegioni(c) && !unico) h += intro;
 
   if (g.groups && g.groups.length) {
     // le palestre «extra» (in caso di tempo avanzato) stanno in una sezione a parte, fuori dal percorso consigliato
     // (le «opzionali» restano in elenco al loro posto, ma fuori dalla mappa)
     const voce = (gr, i) => {
       const diretto = gr.entries.length === 1;
-      const det = gr.det || (gr.opzionale ? 'Facoltativa' : diretto || c.sez === 'e4' ? '' : `${gr.entries.length} possibili inizi`);
+      const base = gr.opzionale ? scritta('facoltativa') : diretto || c.sez === 'e4' ? '' : scritta('possibiliInizi', { n: gr.entries.length });
+      const det = gr.det || base;
+      if (R) {   // una posizione del raid (P1…P4) o «Tutti»
+        const p = ['giocatori', gr.posto], tutti = gr.posto === 'TUTTI';
+        return Pezzi.riga({
+          url: diretto ? href('g', id, gr.entries[0].nodeId) : href('g', id), attr: ` data-cerca="${slug(gr.name)}"`, titolo: scrittaEd(posto(gr.posto)),
+          sotto: tutti ? scrittaEd('raid.tuttiDet') : gr.det || MOD ? mod(R, [...p, 'ruolo'], 'riga', esc(gr.det), { vuoto: 'ruolo' }) : '',
+          lato: tutti ? '' : mod(R, [...p, 'team'], 'squadra', (gr.pokemon || []).slice(0, 3).map(x => imgSprite(x, 'pk')).join(''), { vuoto: 'team' })
+        });
+      }
       const amici = diretto ? pokemonLead(g, gr.entries[0].nodeId) : [];
       return Pezzi.riga({
         url: diretto && !MOD ? href('g', id, gr.entries[0].nodeId) : href('g', id, '@' + i), attr: ` data-cerca="${slug(gr.name)}"`,
         figura: ritrattoEd(gr.portrait, 'tr', D, ['groups', i, 'portrait']),
         titolo: `<span${ed(D, ['groups', i, 'name'], 'riga')}>${esc(L(gr.name))}</span>`,
-        sotto: det || MOD ? `<span${ed(D, ['groups', i, 'det'], 'riga')}>${esc(det || '＋ descrizione')}</span>` : '',
-        lato: (gr.pokemon || amici).slice(0, c.sez === 'raid' ? 3 : 2).map(p => imgSprite(p, 'pk')).join(''), fine: az(D, ['groups', i], 'su giu del')
+        sotto: det || MOD ? `<span${ed(D, ['groups', i, 'det'], 'riga', { base: { det: base } })}>${esc(det || '＋ descrizione')}</span>` : '',
+        lato: (gr.pokemon || amici).slice(0, 2).map(p => imgSprite(p, 'pk')).join(''), fine: az(D, ['groups', i], 'su giu del')
       });
     };
     const domanda = L(g.groupPrompt || '');
-    if (c.sez === 'raid') h += `<h2>${esc(domanda)}</h2>`;
+    if (R) h += `<h2>${scrittaEd('raid.posizione')}</h2>`;
     else if (MOD && D) h += `<h2${ed(D, ['groupPrompt'], 'riga')}>${esc(domanda || 'Scegli')}</h2>`;
     h += `<div class="lista opzioni">${g.groups.map((gr, i) => gr.extra ? '' : voce(gr, i)).join('')}</div>`;
-    if (princ.length < g.groups.length && g.groups.some(gr => gr.extra)) h += `<h2>Se ti avanza tempo</h2><div class="lista opzioni">${g.groups.map((gr, i) => gr.extra ? voce(gr, i) : '').join('')}</div>`;
+    if (princ.length < g.groups.length && g.groups.some(gr => gr.extra)) h += `<h2>${scrittaEd('avanzaTempo')}</h2><div class="lista opzioni">${g.groups.map((gr, i) => gr.extra ? voce(gr, i) : '').join('')}</div>`;
     h += piu(D, ['groups'], c.sez === 'gym' ? 'Palestra' : c.sez === 'e4' ? 'Membro' : 'Gruppo', 'gruppo');
   } else if (g.entryPoints) {
-    h += `<h2${ed(D, ['homePrompt'], 'riga')}>${esc(L(g.homePrompt || 'Scegli'))}</h2>`;
-    h += g.entryPoints.length === 1 && !MOD ? `<div class="lista opzioni">${Pezzi.riga({ url: href('g', id, g.entryPoints[0].nodeId), titolo: esc(L(g.entryPoints[0].label)).replace(/^Turno/, 'Inizia dal turno'), lato: (c.team && c.team.pokemon || []).slice(0, 3).map(p => imgSprite(p, 'pk')).join('') })}</div>` : grigliaIngressi(id, g.entryPoints, null, D, ['entryPoints']);
+    if (!unico) h += `<h2${ed(D, ['homePrompt'], 'riga')}>${esc(L(g.homePrompt || 'Scegli'))}</h2>`;
+    h += unico ? `<div class="lista opzioni">${Pezzi.riga({ url: href('g', id, g.entryPoints[0].nodeId), titolo: esc(L(g.entryPoints[0].label)).replace(/^Turno/, () => esc(scritta('iniziaTurno'))), lato: (c.team && c.team.pokemon || []).slice(0, 3).map(p => imgSprite(p, 'pk')).join('') })}</div>${intro}` : grigliaIngressi(id, g.entryPoints, null, D, ['entryPoints']);
     h += piu(D, ['entryPoints'], 'Punto di partenza', 'ingresso');
   }
 
@@ -181,13 +208,13 @@ function vistaGuida(id, g, gruppo = null, casa = false) {
   let sotto = aRegioni(c) ? intro : '';
   if (c.sez === 'raid') sotto += sezioniRaid(id, g);
   else {
-    if (c.team) sotto += pannelloPaste(c.team.id, c.team.pokepaste, `<span class="squadra-titolo">Squadra${spritesTeam(c.team)}</span>`);
+    if (c.team) sotto += pannelloPaste(c.team.id, c.team.pokepaste, `<span class="squadra-titolo">${scrittaEd('squadra')}${pokemonEd(c, spritesTeam(c.team))}</span>`, '', {}, c);
     if (g.info) sotto += g.info.map((s, i) => sezioneInfo(s, D, i)).join('');
     if (MOD && D) sotto += piu(D, ['info'], 'Sezione informativa', 'info');
   }
-  if (g.legend) sotto += Pezzi.pannello({ titolo: 'Legenda', aperto: MOD, contenuto: `${g.legend.map((l, i) => `<p><b${ed(D, ['legend', i, 'term'])}>${markup(l.term)}</b>: <span${ed(D, ['legend', i, 'meaning'])}>${markup(l.meaning)}</span>${az(D, ['legend', i], 'del')}</p>`).join('')}${piu(D, ['legend'], 'Voce della legenda', 'legenda')}` });
-  if (sotto) h += `<section class="consulta"><h2>Prima di partire</h2>${sotto}</section>`;
-  if (casa) h += gestione(k); else h += `<div class="azioni">${INDIETRO()}</div>`;
+  if (g.legend) sotto += Pezzi.pannello({ titolo: scrittaEd('legenda'), aperto: MOD, contenuto: `${g.legend.map((l, i) => `<p><b${ed(D, ['legend', i, 'term'])}>${markup(l.term)}</b>: <span${ed(D, ['legend', i, 'meaning'])}>${markup(l.meaning)}</span>${az(D, ['legend', i], 'del')}</p>`).join('')}${piu(D, ['legend'], 'Voce della legenda', 'legenda')}` });
+  if (sotto) h += `<section class="consulta"><h2>${scrittaEd('prima')}</h2>${sotto}</section>`;
+  if (casa) h += gestione(k);
   h += firmaGuida(c);
   mostra({ testata, corpo: h, sezione: sezioneDi(c), casa });
 }
@@ -199,21 +226,22 @@ function pokemonLead(g, nid) {
 /* «Con cosa inizia l'avversario?»: una carta per ogni Pokémon possibile */
 function vistaLead(id, g, gruppo, c, D) {
   const gr = g.groups[gruppo], p = ['groups', gruppo, 'entries'];
-  const testata = Pezzi.testata({ titolo: `<span${ed(D, ['groups', gruppo, 'name'], 'riga')}>${esc(L(gr.name))}</span>`, sotto: sottotitolo(id, g, c), figura: ritrattoEd(gr.portrait, 'eroe', D, ['groups', gruppo, 'portrait']) });
-  mostra({ testata, corpo: tappeGuida(id, g, gruppo, c) + `<h2>Con cosa inizia?</h2>` + grigliaIngressi(id, gr.entries, null, D, p) + piu(D, p, 'Lead dell\'avversario', 'ingresso') + `<div class="azioni">${INDIETRO()}</div>` + firmaGuida(c), sezione: sezioneDi(c) });
+  const testata = Pezzi.testata({ titolo: `<span${ed(D, ['groups', gruppo, 'name'], 'riga')}>${esc(L(gr.name))}</span>`, sotto: sottotitolo(id, g, c), figura: ritrattoEd(gr.portrait, 'eroe', D, ['groups', gruppo, 'portrait']), lotta: true });
+  mostra({ testata, corpo: tappeGuida(id, g, gruppo, c) + `<h2>${scrittaEd('conCosaInizia')}</h2>` + grigliaIngressi(id, gr.entries, null, D, p) + piu(D, p, 'Lead dell\'avversario', 'ingresso') + firmaGuida(c), sezione: sezioneDi(c) });
 }
 /* «Hoenn, 7 Hells»: porta all'elenco della regione */
 function sottotitolo(id, g, c) {
-  const testo = c.sez === 'raid' ? c.strategia.nome : aRegioni(c) ? `${nomeRegione(c.regione)}, ${L(c.team.nome)}` : c.team ? L(c.team.nome) : L(g.title);
-  return `<a href="${href('g', id)}">${esc(testo)}</a>`;
+  const testo = c.sez === 'raid' ? strategiaEd(c) : aRegioni(c) ? `${regioneEd(c.regione)}, ${teamEd(c)}` : c.team ? teamEd(c, c.sez === 'allenatore' ? titoloT(c.sotto, 0) : 'Ho-Oh') : esc(L(g.title));
+  return `<a href="${href('g', id)}">${testo}</a>`;
 }
 /* le altre palestre (o gli altri membri) della stessa guida, sempre a un tocco */
 function tappeGuida(id, g, gi, c) {
   if (!g.groups || !aRegioni(c) || !g.groups.some(x => x.portrait)) return '';
   return Pezzi.tappe(g.groups.map((gr, i) => ({ ritratto: gr.portrait, nome: L(gr.name), scelta: i === gi, extra: gr.extra, url: gr.entries.length === 1 && !MOD ? href('g', id, gr.entries[0].nodeId) : href('g', id, '@' + i) })).filter(x => !x.extra || x.scelta));
 }
+const CERCA = () => `<input class="cerca" type="search" placeholder="${esc(scritta('cerca'))}" aria-label="${esc(scritta('cerca'))}">`;
 function grigliaIngressi(id, voci, base, D, p) {
-  return (voci.length > 8 ? '<input class="cerca" type="search" placeholder="Cerca un Pokémon" aria-label="Cerca un Pokémon">' : '')
+  return (voci.length > 8 ? CERCA() : '')
     + `<div class="griglia opzioni">${voci.map((e, i) => Pezzi.carta({
       url: href('g', id, base ? base + '~' + e.nodeId : e.nodeId), attr: ` data-cerca="${slug(e.label)}"`,
       figura: e.portrait ? ritrattoEd(e.portrait, 'tr', D, p && [...p, i, 'portrait']) : SPRITE_NOTI.has(fileSprite(primoPokemon(e.label))) ? imgSprite(primoPokemon(e.label), 'pk') : '',
@@ -246,5 +274,5 @@ function vistaStrategie(r) {
   const ri = RAID.indexOf(r);
   const voci = r.strategie.map((s, si) => Pezzi.riga({ url: href('g', 'raid_' + s.id), figura: spriteEd(s.icona, 'pk grande', CC, ['raid', ri, 'strategie', si, 'icona']),
     titolo: `<span${ed(CC, ['raid', ri, 'strategie', si, 'nome'], 'riga')}>${esc(s.nome)}</span>`, sotto: `<span${ed(CC, ['raid', ri, 'strategie', si, 'det'], 'riga')}>${esc(s.det || '＋ descrizione')}</span>`, fine: az(CC, ['raid', ri, 'strategie', si], 'su giu del', { raid: s.id }) })).join('');
-  mostra({ testata: Pezzi.testata({ titolo: esc(r.boss), sotto: esc(L(r.luogo || '')), figura: imgSprite(r.icona || r.boss, 'eroe boss') }), corpo: `<h2>Strategie</h2><div class="lista opzioni">${voci}</div>${piu(CC, ['raid', ri, 'strategie'], 'Strategia', 'strategia')}<div class="azioni">${INDIETRO()}</div>`, sezione: 'raid' });
+  mostra({ testata: Pezzi.testata({ titolo: mod(CC, ['raid', ri, 'boss'], 'riga', esc(r.boss)), sotto: mod(CC, ['raid', ri, 'luogo'], 'riga', esc(L(r.luogo || '')), { vuoto: 'luogo' }), figura: spriteEd(r.icona || r.boss, 'eroe boss', CC, ['raid', ri, 'icona']) }), corpo: `<h2>${scrittaEd('raid.strategie')}</h2><div class="lista opzioni">${voci}</div>${piu(CC, ['raid', ri, 'strategie'], 'Strategia', 'strategia')}`, sezione: 'raid' });
 }

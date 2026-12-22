@@ -3,6 +3,9 @@
    La pagina officina/catalogo.html li mostra tutti con il loro nome. */
 'use strict';
 
+/* con la penna il tocco su un testo lo cambia: per aprire la pagina c'è questa freccia (o il resto della pietra) */
+const VAI = () => MOD ? '<span class="ed-vai" title="Apri questa pagina">➜</span>' : '';
+
 const Pezzi = {
   giro: 0,
   /* classi della pietra d'ossidiana: tre lastre diverse a rotazione, così due righe vicine non sono mai uguali */
@@ -10,10 +13,11 @@ const Pezzi = {
   piccola(scelta) { return `pietra piccola ${scelta ? 'scelta piccola-azzurro-1' : `piccola-ossidiana-${this.giro++ % 3 + 1}`}`; },
 
   /* TESTATA: il sigillo col fuoco fatuo, il titolo grande e la figura a destra.
-     titolo, sotto: html · figura: html di un'immagine con classe «eroe» · lato: pulsantini accanto al sottotitolo */
-  testata({ titolo, sotto = '', figura = '', lato = '', bassa = false }) {
+     titolo, sotto: html · figura: html di un'immagine con classe «eroe» · lato: pulsantini accanto al sottotitolo
+     lotta: durante un combattimento è bassa, così mosse e scelte si vedono senza scorrere */
+  testata({ titolo, sotto = '', figura = '', lato = '', bassa = false, lotta = false }) {
     const scritta = titolo.replace(/<[^>]*>/g, ''), lungo = scritta.length > 15, parola = Math.max(6, ...scritta.split(/[\s-]+/).map(p => p.length));
-    return `<header class="testata${figura ? ' con-figura' : ''}${bassa ? ' bassa' : ''}"><div class="testata-in">${figura}<h1${lungo ? ' class="lungo"' : ''} style="--l:${parola}">${titolo.replace(' · ', '<br>')}</h1>${sotto || lato ? `<div class="testata-riga">${sotto ? `<p>${sotto}</p>` : ''}${lato}</div>` : ''}</div></header>`;
+    return `<header class="testata${figura ? ' con-figura' : ''}${bassa ? ' bassa' : ''}${lotta ? ' lotta' : ''}"><div class="testata-in">${figura}<h1${lungo ? ' class="lungo"' : ''} style="--l:${parola};--t:${scritta.length}">${titolo.replace(' · ', '<br>')}</h1>${sotto || lato ? `<div class="testata-riga">${sotto ? `<p>${sotto}</p>` : ''}${lato}</div>` : ''}</div></header>`;
   },
   /* LINGUETTE: una scelta sempre in vista (regioni, team, posizioni di un raid). voci: [{ testo, url, scelta, dato }] */
   linguette(voci, classe = '') {
@@ -25,16 +29,16 @@ const Pezzi = {
   },
   /* RIGA: una voce da toccare. figura: html (ritratto o sprite) · titolo, sotto: html · lato: html a destra (sprite) · dentro: html in più sotto */
   riga({ url, figura = '', titolo, sotto = '', lato = '', dentro = '', scelta = false, classe = '', attr = '', fine = '' }) {
-    return `<a class="voce riga ${scelta ? 'pietra azzurro-1 scelta' : this.ossidiana()} ${classe}" href="${url}"${attr}>${figura}<span class="corpo"><span class="titolo">${titolo}</span>${sotto ? `<span class="det">${sotto}</span>` : ''}${dentro}</span>${lato ? `<span class="lato">${lato}</span>` : ''}${fine}</a>`;
+    return `<a class="voce riga ${scelta ? 'pietra azzurro-1 scelta' : this.ossidiana()} ${classe}" href="${url}"${attr}>${figura}<span class="corpo"><span class="titolo">${titolo}</span>${sotto ? `<span class="det">${sotto}</span>` : ''}${dentro}</span>${lato ? `<span class="lato">${lato}</span>` : ''}${fine}${VAI()}</a>`;
   },
   /* CARTA: voce piccola in griglia, uno sprite e un nome */
-  carta({ url, figura = '', titolo, attr = '', fine = '' }) {
-    return `<a class="voce carta ${this.ossidiana()}" href="${url}"${attr}>${figura}<span class="corpo"><span class="titolo">${titolo}</span></span>${fine}</a>`;
+  carta({ url, figura = '', titolo, attr = '', fine = '', classe = '' }) {
+    return `<a class="voce carta ${this.ossidiana()} ${classe}${/[^\s<>]{10,}/.test(titolo.replace(/<[^>]*>/g, " ")) ? " lungo" : ""}" href="${url}"${attr}>${figura}<span class="corpo"><span class="titolo">${titolo}</span></span>${fine}${VAI()}</a>`;
   },
   /* MOSSA: la lastra nel colore del Pokémon che la usa. sopra: chi · nome: la mossa · dopo: «×2», «su Rotom», «+2 Att. Sp.» */
-  mossa({ pokemon, sopra = '', nome, dopo = '', pietra = '', classe = '' }) {
+  mossa({ pokemon, sopra = '', nome, dopo = '', pietra = '', classe = '', attr = '' }) {
     const lungo = nome.length > 14 ? ' lunghissima' : nome.length > 9 ? ' lunga' : '';
-    return `<span class="lastra pietra ${pietra || pietraDi(pokemon)} ${classe}"><span class="corpo"><small>${esc(L(sopra))}</small><b class="nome${lungo}">${esc(L(nome))}</b>${dopo ? `<i>${esc(dopo)}</i>` : ''}</span>${pokemon ? imgSprite(pokemon, 'pk') : ''}</span>`;
+    return `<span class="lastra pietra ${pietra || pietraDi(pokemon)} ${classe}"${attr}><span class="corpo"><small>${esc(L(sopra))}</small><b class="nome${lungo}">${esc(L(nome))}</b>${dopo ? `<i>${esc(dopo)}</i>` : ''}</span>${pokemon ? imgSprite(pokemon, 'pk') : ''}</span>`;
   },
   /* PULSANTINO */
   pulsante({ url, testo, attr = '' }) { return url ? `<a class="${this.piccola()}" href="${url}"${attr}>${testo}</a>` : `<button type="button" class="${this.piccola()}"${attr}>${testo}</button>`; },

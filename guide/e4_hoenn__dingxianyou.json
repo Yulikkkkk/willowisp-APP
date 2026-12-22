@@ -4,7 +4,6 @@
  "sequentialGroups": true,
  "warning": "⚠️ La guida del Superquattro funziona al 100% solo dalla 5ª volta che sconfiggi lo stesso Superquattro. Prima di allora, i team dell'avversario possono essere diversi (e spesso lo sono) — quindi la guida potrebbe non corrispondere.",
  "revealAll": true,
- "lead": "Scegli il Superquattro e il Pokémon con cui ha iniziato l'avversario. Segui i passaggi.",
  "homePrompt": "Campione → lead dell'avversario",
  "groupPrompt": "Scegli il Superquattro:",
  "groups": [
@@ -1997,11 +1996,6 @@
    "title": null,
    "steps": [
     {
-     "id": "a0",
-     "kind": "action",
-     "text": "Scegli l'opzione qui sotto"
-    },
-    {
      "id": "ln",
      "kind": "setup",
      "text": "L'avversario usa il team 7"
@@ -2095,11 +2089,6 @@
    "id": "n6_mm0ybi5o",
    "title": null,
    "steps": [
-    {
-     "id": "a0",
-     "kind": "action",
-     "text": "Scegli l'opzione qui sotto"
-    },
     {
      "id": "ln",
      "kind": "setup",
@@ -3583,11 +3572,6 @@
    "title": null,
    "steps": [
     {
-     "id": "a0",
-     "kind": "action",
-     "text": "Scegli l'opzione qui sotto"
-    },
-    {
      "id": "ln",
      "kind": "setup",
      "text": "L'avversario usa il team 8"
@@ -3725,13 +3709,7 @@
   "n6_96": {
    "id": "n6_96",
    "title": null,
-   "steps": [
-    {
-     "id": "a0",
-     "kind": "action",
-     "text": "Scegli l'opzione qui sotto"
-    }
-   ],
+   "steps": [],
    "branch": {
     "kind": "choice",
     "prompt": "Cosa ha fatto / mandato in campo l'avversario?",
@@ -3885,13 +3863,7 @@
   "n6_97": {
    "id": "n6_97",
    "title": null,
-   "steps": [
-    {
-     "id": "a0",
-     "kind": "action",
-     "text": "Scegli l'opzione qui sotto"
-    }
-   ],
+   "steps": [],
    "branch": {
     "kind": "choice",
     "prompt": "Cosa ha fatto / mandato in campo l'avversario?",
@@ -7090,13 +7062,7 @@
   "n8_9": {
    "id": "n8_9",
    "title": null,
-   "steps": [
-    {
-     "id": "a0",
-     "kind": "action",
-     "text": "Scegli l'opzione qui sotto"
-    }
-   ],
+   "steps": [],
    "branch": {
     "kind": "choice",
     "prompt": "Cosa ha fatto / mandato in campo l'avversario?",
@@ -8557,13 +8523,7 @@
   "n8_115": {
    "id": "n8_115",
    "title": null,
-   "steps": [
-    {
-     "id": "a0",
-     "kind": "action",
-     "text": "Scegli l'opzione qui sotto"
-    }
-   ],
+   "steps": [],
    "branch": {
     "kind": "choice",
     "prompt": "Cosa ha fatto / mandato in campo l'avversario?",
@@ -9909,11 +9869,6 @@
    "title": null,
    "steps": [
     {
-     "id": "a0",
-     "kind": "action",
-     "text": "Scegli l'opzione qui sotto"
-    },
-    {
      "id": "ln",
      "kind": "setup",
      "text": "L'avversario usa il team 7"
@@ -11228,11 +11183,6 @@
    "title": null,
    "steps": [
     {
-     "id": "a0",
-     "kind": "action",
-     "text": "Scegli l'opzione qui sotto"
-    },
-    {
      "id": "ln",
      "kind": "setup",
      "text": "L'avversario usa il team 7"
@@ -11903,11 +11853,6 @@
    "id": "n9_mm36rmnx",
    "title": null,
    "steps": [
-    {
-     "id": "a0",
-     "kind": "action",
-     "text": "Scegli l'opzione qui sotto"
-    },
     {
      "id": "ln",
      "kind": "setup",
@@ -17799,13 +17744,7 @@
   "n10_mn90xepk": {
    "id": "n10_mn90xepk",
    "title": null,
-   "steps": [
-    {
-     "id": "a0",
-     "kind": "action",
-     "text": "Scegli l'opzione qui sotto"
-    }
-   ],
+   "steps": [],
    "branch": {
     "kind": "choice",
     "prompt": "Cosa ha fatto / mandato in campo l'avversario?",

@@ -39,16 +39,18 @@ main:focus { outline: none; }
 /* ---------- intestazione: sopra la scena non ha fondo, scorrendo diventa piena ---------- */
 .barra { position: fixed; z-index: 100; inset: 0 0 auto; height: 50px; padding: 0 10px 0 16px; display: flex; align-items: center; gap: 9px; user-select: none; }
 .scorsa .barra { background: var(--pece); box-shadow: 0 1px 0 #2c1f31; }
-.logo-cristallo { padding: 0; border: 0; background: none; flex: none; }
+.logo-cristallo { height: 44px; padding: 0; border: 0; background: none; flex: none; }
 .logo-testo { font: 700 25px/1 var(--titoli); margin-right: auto; }
 .in-finestra .barra { cursor: grab; }
-.barra-azioni { display: flex; align-items: center; gap: 2px; }
-.icona { width: 34px; height: 34px; display: grid; place-items: center; padding: 0; border: 0; border-radius: 4px; background: none; color: var(--chiaro); font-size: 17px; font-weight: 600; text-shadow: 0 0 6px var(--pece); }
+.barra-azioni { display: flex; align-items: center; gap: 2px; margin-left: auto; }
+.icona { width: 36px; height: 44px; display: grid; place-items: center; padding: 0; border: 0; border-radius: 4px; background: none; color: var(--chiaro); font-size: 17px; font-weight: 600; text-shadow: 0 0 6px var(--pece); }
 .icona svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; filter: drop-shadow(0 0 3px var(--pece)); }
 .icona:hover { background: #3a2540cc; }
 .icona.attivo { background: var(--chiaro); color: var(--inchiostro); text-shadow: none; }
 .icona.attivo svg { filter: none; }
-.a-casa .torna { display: none; }
+.torna { flex: none; gap: 3px; min-height: 44px !important; padding: 3px 15px 5px 9px !important; border: 0; font-size: 19px; color: var(--chiaro); }
+.torna svg { width: 19px; height: 19px; fill: none; stroke: currentColor; stroke-width: 2.6; stroke-linecap: round; stroke-linejoin: round; }
+.a-casa .barra .torna, body:not(.a-casa) .logo-testo { display: none; }
 .trasparenza { position: relative; }
 .trasp-pannello { position: absolute; right: 0; top: 40px; width: 224px; padding: 10px 14px 12px; display: grid; grid-template-columns: 1fr auto; gap: 6px; background: var(--fossa); border: 1px solid var(--bordo); }
 .trasp-pannello input { grid-column: 1 / -1; width: 100%; accent-color: var(--chiaro); }
@@ -82,6 +84,16 @@ main:focus { outline: none; }
 .testata.bassa { height: 170px; }
 .testata.bassa::before { background-position: 50% -90px, 0 0; }
 
+/* durante la lotta: bassa, titolo su una riga, figura accanto */
+.testata.lotta { height: 136px; }
+.testata.lotta::before { background-position: 50% -104px, 0 0; }
+.lotta .testata-in { min-height: 0; padding-top: 50px; padding-bottom: 8px; gap: 0; }
+.testata.lotta h1, .testata.lotta.con-figura h1:not(.lungo), .testata.lotta h1.lungo { line-height: 1; font-size: clamp(24px, calc((100vw / var(--z) - 48px - var(--fig)) / var(--t, 12) / .47), 38px); }
+.lotta .testata-riga { min-height: 26px; }
+.testata.lotta .eroe, .testata.lotta .eroe.boss { width: 84px; height: 84px; right: 4px; bottom: 4px; }
+.lotta.con-figura h1, .lotta.con-figura .testata-riga { margin-right: 86px; }
+.testata.lotta.con-figura h1 { --fig: 86px; }
+
 .pagina { max-width: var(--largo); margin: 0 auto; padding: 0 var(--lato); position: relative; }
 .pagina.senza-testata { padding-top: 64px; }
 
@@ -111,10 +123,10 @@ kbd { font: inherit; padding: 0 5px; border: 1px solid var(--bordo); }
   .giu a { font-size: 15.5px; }
 }
 @media (max-width: 390px) {
-  /* a 340 (il minimo della finestra) devono starci logo e cinque pulsanti: indietro, trasparenza, penna, lingua, chiudi */
+  /* a 340 (il minimo della finestra) devono starci cristallo, nome (o «Indietro») e quattro pulsanti: trasparenza, penna, lingua, chiudi */
   .barra { padding: 0 4px 0 10px; gap: 6px; }
   .barra-azioni { gap: 0; }
-  .icona { width: 31px; }
+  .testata-riga .pietra { padding: 3px 11px 5px; font-size: 17px; }
   .con-figura .testata-riga { flex-wrap: wrap; } .con-figura .testata-riga p { flex: 1 1 100%; }
   .testata-riga { gap: 4px 10px; }
   .testata h1 { --alta: 54px; }
@@ -124,9 +136,9 @@ kbd { font: inherit; padding: 0 5px; border: 1px solid var(--bordo); }
 }
 /* finestra molto bassa: la testata si accorcia per lasciare posto alle mosse */
 @media (max-height: 560px) {
-  .testata { height: 158px; }
+  .testata { height: auto; }
   .testata::before { background-position: 50% -96px, 0 0; }
-  .testata-in { padding-top: 34px; padding-bottom: 6px; gap: 0; }
+  .testata-in { height: auto; min-height: 158px; padding-top: 47px; padding-bottom: 6px; gap: 0; }
   .testata h1, .testata.con-figura h1:not(.lungo) { --alta: 40px; } .testata h1.lungo { --alta: 32px; }
   .testata-riga { min-height: 36px; }
   .testata .eroe, .testata .eroe.boss { width: 100px; height: 100px; bottom: 6px; }

@@ -1,8 +1,8 @@
 {
  "titolo": "Meloetta — Starfall",
  "boss": "Meloetta",
- "lead": "Strategia Starfall ottimizzata (guida di iPhobos). Creata da AYYA, MOVE, ASUS, iboki e gsboading; versione rivista da RogueMaster (Phoebe) / Nhien. In questo raid i giocatori si chiamano PJ1–PJ4: qui li trovi come P1–P4.",
- "avviso": "Ogni turno ha una condizione di reset: se succede, ricominciate. Gli Slowbro devono avere l'ordine di Velocità giusto (vedi Build).",
+ "lead": "In questo raid i giocatori si chiamano PJ1–PJ4: qui li trovi come P1–P4.",
+ "avviso": "Ogni turno ha una condizione di reset: se succede, ricominciate. Gli Slowbro devono avere l'ordine di Velocità giusto (vedi le schede).",
  "giocatori": {
   "P1": {
    "team": [
@@ -224,7 +224,6 @@
   {
    "titolo": "Build (Pokepaste)",
    "righe": [
-    "Formato IV/EV: PS / Att / Dif / Att. Sp. / Dif. Sp. / Vel · x = non importa",
     "## P1",
     "Raichu @ Baccaroam · Parafulmine (HA) · Calm/Careful · IV 31/x/x/x/31/31 · EV 252/x/x/x/80/98 · Fortuncanto (mossa uovo)",
     "Heracross @ Bendascelta · Jolly/Hasty · IV x/31/x/x/x/31 · EV x/252/x/x/x/196 · Megacorno",

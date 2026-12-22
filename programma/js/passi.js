@@ -1,10 +1,7 @@
 /* La pagina di un combattimento: le mosse come lastre colorate, chi hai davanti, la prossima palestra */
 'use strict';
 
-const TESTI_GIRO = {
-  gym: { prossima: 'Prossima palestra', fine: 'Gym Rerun completata' },
-  trainer: { prossima: 'Prossima tappa', fine: 'Trainer Rerun completata' }
-};
+const AVANTI = '<span class="avanti" aria-hidden="true">›</span>';
 /* indice del gruppo (palestra o membro della Lega) a cui appartiene l'ultimo ingresso del percorso */
 function gruppoCorrente(g, percorso) {
   let ultimo = -1;
@@ -81,14 +78,14 @@ function leggiAzione(grezzo) {
       const i = coda.findIndex(x => x.m === mossa.toUpperCase()); if (i >= 0) coda.splice(i, 1);
       pezzi.push({ mossa, chi, sopra: chi, dopo }); continue;
     }
-    if ((r = p.match(/^s?cambia\s+(?:(.+?)\s+)?con\s+(.+)$/i))) { const [, chi, nota] = r[2].match(/^(.+?)(?:\s+((?:contro|per|e|finché)\s.+))?$/), a = noto(chi), da = r[1] ? noto(r[1]) : ''; if (!a || (r[1] && !da) || (nota && nota.length > 34)) return null; pezzi.push({ cambio: a, sopra: da ? `Al posto di ${da}` : 'Cambia con', dopo: nota || '' }); continue; }
-    if ((r = p.match(/^sacrifica\s+(.+)$/i))) { const a = noto(r[1]); if (!a) return null; pezzi.push({ cambio: a, sopra: 'Sacrifica' }); continue; }
-    if ((r = p.match(/^(?:manda in campo|metti in campo|fai entrare|entra)\s+(.+)$/i))) { const a = noto(r[1]); if (!a) return null; pezzi.push({ cambio: a, sopra: 'Entra' }); continue; }
-    if ((r = p.match(/^(?:usa\s+)?([\p{L}. ]{3,20}\sX)(?:\s+(su\s.+))?$/u)) && !inizia(p)) { pezzi.push({ strumento: r[1], sopra: 'Strumento', dopo: r[2] || '' }); continue; }
+    if ((r = p.match(/^s?cambia\s+(?:(.+?)\s+)?con\s+(.+)$/i))) { const [, chi, nota] = r[2].match(/^(.+?)(?:\s+((?:contro|per|e|finché)\s.+))?$/), a = noto(chi), da = r[1] ? noto(r[1]) : ''; if (!a || (r[1] && !da) || (nota && nota.length > 34)) return null; pezzi.push({ cambio: a, sopra: da ? scritta('mossa.posto', { nome: da }) : scritta('mossa.cambia'), dopo: nota || '' }); continue; }
+    if ((r = p.match(/^sacrifica\s+(.+)$/i))) { const a = noto(r[1]); if (!a) return null; pezzi.push({ cambio: a, sopra: scritta('mossa.sacrifica') }); continue; }
+    if ((r = p.match(/^(?:manda in campo|metti in campo|fai entrare|entra)\s+(.+)$/i))) { const a = noto(r[1]); if (!a) return null; pezzi.push({ cambio: a, sopra: scritta('mossa.entra') }); continue; }
+    if ((r = p.match(/^(?:usa\s+)?([\p{L}. ]{3,20}\sX)(?:\s+(su\s.+))?$/u)) && !inizia(p)) { pezzi.push({ strumento: r[1], sopra: scritta('mossa.strumento'), dopo: r[2] || '' }); continue; }
     p = p.replace(/^usa\s+/i, '');
     let scritto = '', x = inizia(p);
     if (x && col.nomeDa(x)) { scritto = col.nomeDa(x); p = p.slice(x.length).replace(/^\s*:?\s*(?:usa\s+)?/i, ''); x = inizia(p); }
-    if (scritto && !p && t.split(/\s+\+\s+/).length === 1) { pezzi.push({ cambio: scritto, sopra: 'Manda in campo' }); continue; }
+    if (scritto && !p && t.split(/\s+\+\s+/).length === 1) { pezzi.push({ cambio: scritto, sopra: scritta('mossa.manda') }); continue; }
     if (!x || !col.mosse.has(x)) return null;
     const dopo = coda_(p.slice(x.length)); if (dopo == null) return null;
     const i = coda.findIndex(y => y.m === x.toUpperCase()), a = i >= 0 ? coda.splice(i, 1)[0] : chiUsa(x, col, new Set(), null, contestoNodo);
@@ -123,7 +120,8 @@ function renderPassi(passi, c, qui, g, D, P) {
   const letti = passi.map(s => !MOD && s.kind === 'action' && !s.tooltip ? leggiAzione(s.text || '') : null);
   const azioniTue = passi.filter(s => s.kind === 'action' && !/^\s*(→|->|➔|\+)/.test(s.text || '')).length;
   return passi.map((s, i) => {
-    const p = P && [...P, i], azioni = az(D, p, 'su giu tipo del');
+    // nelle guide un passo è un oggetto { kind, text }; nei raid è una frase del documento, e il suo posto è in «via»
+    const p = s.via || (P && [...P, i]), tipoEd = s.via ? 'testo' : 'passo', azioni = !s.via ? az(D, p, 'su giu tipo del') : typeof p[p.length - 1] === 'number' ? az(D, p, 'su giu del') : '';
     if (s.kind === 'conditional' && s.table) {
       const righe = s.table.rows.map(r => `<tr><td>${markup(r.move)}</td><td>${(r.targets || []).map(markup).join(', ')}</td></tr>`).join('');
       return `<li class="passo note"><span class="t"${ed(D, p, 'tabella')}><table class="cond"><caption>${markup(s.table.title || '')}</caption>${righe}</table></span>${azioni}</li>`;
@@ -137,7 +135,7 @@ function renderPassi(passi, c, qui, g, D, P) {
     // «→ entra Mantine» è l'avversario: sta sotto il tuo turno, più discreto, col suo sprite
     if (s.kind === 'action' && /^\s*(→|->|➔)\s*/.test(s.text || '')) {
       const testo = s.text.replace(/^\s*(→|->|➔)\s*/, ''), m = testo.match(/^entra(?:no)?\s+(.+)$/i), poke = m ? pokemonDa(m[1]) : null;
-      return `<li class="passo avversario"><span class="t"${ed(D, p, 'passo')}>${!MOD && poke && poke.alternative.length ? `Entra ${piano(m[1])}` : MOD || s.tooltip ? testoPasso({ ...s, text: testo }) : `L'avversario ${esc(calma(senzaColori(L(testo)))).replace(/^(\p{Lu})(?=\p{Ll})/u, x => x.toLowerCase())}`}</span>${poke ? poke.alternative.flat().slice(0, 4).map(x => imgSprite(x, 'pk')).join('') : ''}${azioni}</li>`;
+      return `<li class="passo avversario"><span class="t"${ed(D, p, tipoEd)}>${!MOD && poke && poke.alternative.length ? `${esc(scritta('mossa.entra'))} ${piano(m[1])}` : MOD || s.tooltip ? testoPasso({ ...s, text: testo }) : `${esc(scritta('mossa.avversario'))} ${esc(calma(senzaColori(L(testo)))).replace(/^(\p{Lu})(?=\p{Ll})/u, x => x.toLowerCase())}`}</span>${poke ? poke.alternative.flat().slice(0, 4).map(x => imgSprite(x, 'pk')).join('') : ''}${azioni}</li>`;
     }
     const seguito = s.kind === 'action' && n > 0 && /^\s*\+\s*/.test(s.text || '');   // «+ Att. Speciale X» continua il turno prima
     const conta = s.kind === 'mio' || (s.kind === 'action' && !seguito), a = letti[i];
@@ -147,8 +145,12 @@ function renderPassi(passi, c, qui, g, D, P) {
       const et = a.etichetta && !/^turno\s+\d+$/i.test(a.etichetta) ? `<span class="quando">${esc(a.etichetta[0].toUpperCase() + a.etichetta.slice(1))}</span>` : '';
       return `<li class="passo mosse${num ? ' numerato' : ''}">${num}<div class="lastre n${a.pezzi.length}">${et}${a.pezzi.map(x => lastraDi(x, a.pezzi.length === 1 ? 'intera' : '')).join('')}</div></li>`;
     }
-    const testo = s.kind === 'setup' && !s.tooltip && !MOD ? popupTeamAvv(testoPasso(s), s.text) : testoPasso(s);
-    return `<li class="passo ${esc(s.kind)}${num ? ' numerato' : ''}">${num}<span class="t"${ed(D, p, 'passo')}>${testo}</span>${azioni}</li>`;
+    let testo = s.kind === 'setup' && !s.tooltip && !MOD ? popupTeamAvv(testoPasso(s), s.text) : testoPasso(s);
+    if (s.ordine) testo = testo.replace(esc(ORDINE), () => (MOD ? '' : esc(scritta('raid.ordine')) + ' '));
+    const intero = testo;
+    if (conta && num && !MOD) testo = testo.replace(/^((?:<b>)?)turno\s+(\d+)\s*:?((?:<\/b>)?)\s*:?\s*(?=\S)/i, (x, a, k, z) => +k === n && !!a === !!z ? '' : x);
+    if (testo !== intero) testo = testo.replace(/^\p{Ll}/u, x => x.toUpperCase());
+    return `<li class="passo ${esc(s.kind)}${num ? ' numerato' : ''}">${num}<span class="t"${ed(D, p, tipoEd)}>${testo}</span>${azioni}</li>`;
   }).join('');
 }
 const normaleFrase = s => String(s || '').replace(/^VOLA A:?\s*(.+)$/, (_, x) => 'Vola a ' + (x === x.toUpperCase() && !/\sE\s/.test(x) ? normale(x) : x.toLowerCase().replace(/\p{L}+/gu, w => /^(e|a|vai)$/.test(w) ? w : w[0].toUpperCase() + w.slice(1))));
@@ -156,17 +158,32 @@ const normaleFrase = s => String(s || '').replace(/^VOLA A:?\s*(.+)$/, (_, x) =>
 function leadCon(leadHint) {
   const nomi = pokemonDa(senzaColori(leadHint).replace(/\s+(e|and)\s+|\s*,\s*/gi, ' + ')).alternative.flat();
   if (!nomi.length) return '';
-  return `<div class="lead-con"><span>Inizi con</span>${nomi.map(p => `<span class="lc-p">${imgSprite(p, 'pk')}<b>${esc(L(normale(p)))}</b></span>`).join('')}</div>`;
+  return `<div class="lead-con"><span>${esc(scritta('iniziCon'))}</span>${nomi.map(p => `<span class="lc-p">${imgSprite(p, 'pk')}<b>${esc(L(normale(p)))}</b></span>`).join('')}</div>`;
 }
 
 /* ---------- le scelte ---------- */
 /* «vs TORKOAL + HOUNDOOM» → una riga con i nomi e i loro sprite; le altre scelte restano una frase su una pietra */
-function rigaScelta(url, o, D, p) {
+const eFrase = letto => !letto || !!(letto.resto && !/^(lv\.?\s*\d.*|\([^)]*\)|\[[^\]]*\]|veloce|lento|contro\s.+)$/i.test(letto.resto));
+function rigaScelta(url, o, D, p, davanti = false) {
+  const qui = o.via ? [...o.via, 'se'] : p && [...p, 'label'];   // via: un caso particolare di un raid
   const letto = MOD ? null : soloPokemon(o.label);
   // «Blastoise è andato KO»: è una situazione, si scrive intera (con lo sprite accanto)
-  const frase = !letto || (letto.resto && !/^(lv\.?\s*\d.*|\([^)]*\)|\[[^\]]*\]|veloce|lento|contro\s.+)$/i.test(letto.resto));
-  if (frase) return Pezzi.riga({ url, classe: 'frase', lato: letto ? letto.alternative.flat().slice(0, 3).map(x => imgSprite(x, 'pk')).join('') : '', figura: o.portrait ? imgRitratto(o.portrait, 'tr') : '', titolo: `<span${ed(D, p && [...p, 'label'])}>${MOD ? piano(o.label) : esc(calma(senzaColori(L(o.label)))).replace(/^⚠️?\s*/, '').replace(/(:|\s*→)$/, '')}</span>`, fine: p ? az(D, p, 'su giu dest del') : '' });
-  return Pezzi.riga({ url, classe: 'contro', titolo: esc(nomiDi(letto)), sotto: letto.resto ? esc(normale(letto.resto).replace(/^Lv\s*/i, 'livello ')) : '', lato: letto.alternative.flat().slice(0, 4).map(x => imgSprite(x, 'pk')).join('') });
+  if (eFrase(letto)) return Pezzi.riga({ url, classe: 'frase', lato: letto ? letto.alternative.flat().slice(0, 3).map(x => imgSprite(x, 'pk')).join('') : '', figura: o.portrait ? imgRitratto(o.portrait, 'tr') : '', titolo: `<span${qui ? ed(D, qui) : ''}>${MOD ? piano(o.label) : esc(calma(senzaColori(L(o.label)))).replace(/^⚠️?\s*/, '').replace(/(:|\s*→)$/, '')}</span>`, fine: o.via ? az(D, o.via, 'su giu del') : p ? az(D, p, 'su giu dest del') : '' });
+  const sprite = letto.alternative.flat().slice(0, 4).map(x => imgSprite(x, 'pk')).join('');
+  return Pezzi.riga({ url, classe: 'contro', titolo: esc(nomiDi(letto)), sotto: letto.resto ? esc(normale(letto.resto).replace(/^Lv\s*/i, 'livello ')) : '', figura: davanti ? `<span class="figure">${sprite}</span>` : '', lato: davanti ? '' : sprite });
+}
+/* tutte le scelte di un bivio, sempre nella stessa schermata: una colonna; due colonne quando sono cinque o più Pokémon.
+   Se ogni scelta ha la sua figura sta davanti, in una colonna larga uguale per tutte (--figure: quante al massimo), così i nomi restano in fila */
+function listaScelte(opzioni, url, D, P) {
+  const letti = MOD ? [] : opzioni.map(o => soloPokemon(o.label)), nomi = !MOD && letti.every(x => !eFrase(x)), quante = nomi ? letti.map(x => x.alternative.flat().length) : [];
+  if (nomi && opzioni.length > 4) return (opzioni.length > 8 ? CERCA() : '') + `<div class="griglia opzioni">${opzioni.map((o, i) => Pezzi.carta({ url: url(o), attr: ` data-cerca="${slug(o.label)}"`, figura: letti[i].alternative.flat().map(x => imgSprite(x, 'pk')).join(''), classe: ['', '', 'coppia'][quante[i]] ?? 'tanti', titolo: esc(nomiDi(letti[i])) + (letti[i].resto ? ` <small>${esc(normale(letti[i].resto).replace(/^Lv\s*/i, 'livello '))}</small>` : '') })).join('')}</div>`;
+  return `<div class="lista opzioni"${nomi ? ` style="--figure:${Math.min(4, Math.max(...quante))}"` : ''}>${opzioni.map((o, i) => rigaScelta(url(o), o, D, P && [...P, i], nomi)).join('')}</div>`;
+}
+
+/* BARRA DEI TURNI: freccia, «Turno 3» sull'azzurro (sei qui), freccia. titolo, sotto: html · prima, dopo: indirizzi, vuoti se non c'è */
+function barraTurno(titolo, sotto, prima, dopo) {
+  const freccia = (url, verso, tasto, nome) => url ? `<a class="${Pezzi.piccola()} tn-b" href="${url}" data-tasto="${tasto}" title="${nome}" aria-label="${nome}">${verso}</a>` : `<span class="${Pezzi.piccola()} tn-b spento">${verso}</span>`;
+  return `<div class="turno">${freccia(prima, '‹', 'ArrowLeft', 'Turno prima')}<div class="${Pezzi.piccola(true)}"><b>${titolo}</b>${sotto ? `<span>${sotto}</span>` : ''}</div>${freccia(dopo, '›', 'ArrowRight', 'Turno dopo')}</div>`;
 }
 
 /* ---------- la pagina ---------- */
@@ -175,7 +192,7 @@ function vistaNodo(id, g, percorso) {
   ricorda(id);
   colAttivo = coloriPer(id);
   const nodoId = percorso[percorso.length - 1];
-  const n = nodoId === '!fine' ? { id: '!fine', title: 'Nessuna di queste situazioni: si prosegue', steps: [], branch: null } : nodi[nodoId];
+  const n = nodoId === '!fine' ? { id: '!fine', title: scritta('nessunaTitolo'), steps: [], branch: null } : nodi[nodoId];
   if (!n) return vistaErrore('Passaggio non trovato: ' + nodoId);
   if (c.sez === 'raid') return vistaTurno(id, g, percorso, n, c);
   // chi agisce in questo passaggio (tenendo conto di chi è entrato nei passaggi prima): decide i colori di mosse e Pokémon
@@ -190,21 +207,29 @@ function vistaNodo(id, g, percorso) {
   avversariNodo = c.sez === 'e4' && grAvv && WISP.avversariE4 ? (WISP.avversariE4[c.regione] || {})[String(grAvv.portrait || '').toLowerCase()] || null : null;
 
   const t = testataGuida(id, g, c, null);
-  const testata = Pezzi.testata({ titolo: gr ? esc(breve(gr.name)) : t.titolo, sotto: sottotitolo(id, g, c), figura: gr && gr.portrait ? imgRitratto(gr.portrait, 'eroe') : t.figura });
-  let h = tappeGuida(id, g, gi, c) + stradaFatta(id, g, percorso, nodi, gr);
+  const testata = Pezzi.testata({ titolo: gr ? mod(D0, ['groups', gi, 'name'], 'riga', esc(breve(gr.name))) : t.titolo, sotto: sottotitolo(id, g, c), figura: gr && gr.portrait ? ritrattoEd(gr.portrait, 'eroe', D0, ['groups', gi, 'portrait']) : t.figura, lotta: true });
+  // un turno per pagina, con un solo modo di andare avanti: si usa la barra dei turni, come nei raid
+  const aTurni = !MOD && c.sez === 'hooh' && /^(.*·\s*)?Turno\s+\d+$/i.test(senzaColori(n.title || ''));
+  const soloAvanti = aTurni && n.branch && n.branch.options && n.branch.options.length === 1;
+  let h = tappeGuida(id, g, gi, c) + (aTurni ? '' : stradaFatta(id, g, percorso, nodi, gr));
+  if (aTurni) {
+    const [turno, ...prima] = senzaColori(n.title).split(/\s*·\s*/).reverse();
+    h += barraTurno(esc(turno), esc(normale(prima.join(' '))), percorso.length > 1 ? href('g', id, percorso.slice(0, -1).join('~')) : '', soloAvanti ? href('g', id, percorso.join('~') + '~' + n.branch.options[0].nodeId) : '');
+  }
 
   h += `<section class="nodo">`;
-  const titolo = n.title && (!gr || slug(n.title) !== slug(gr.name)) ? markup(n.title) : '';
-  if (titolo || (MOD && D)) h += `<h2 class="nodo-titolo"${ed(D, [...P, 'title'])}>${titolo || '<span class="ed-vuoto">＋ titolo del passaggio</span>'}</h2>`;
-  if (n.leadHint) h += (!MOD && leadCon(n.leadHint)) || `<p class="lead-con">Inizi con <span${ed(D, [...P, 'leadHint'])}>${markup(n.leadHint)}</span></p>`;
+  const titolo = !aTurni && n.title && (!gr || slug(n.title) !== slug(gr.name)) ? markup(n.title) : '';
+  if (nodoId === '!fine') h += `<h2 class="nodo-titolo">${scrittaEd('nessunaTitolo')}</h2>`;
+  else if (titolo || (MOD && D)) h += `<h2 class="nodo-titolo"${ed(D, [...P, 'title'])}>${titolo || '<span class="ed-vuoto">＋ titolo del passaggio</span>'}</h2>`;
+  if (n.leadHint) h += (!MOD && leadCon(n.leadHint)) || `<p class="lead-con">${scrittaEd('iniziCon')} <span${ed(D, [...P, 'leadHint'])}>${markup(n.leadHint)}</span></p>`;
   h += `<ol class="passi">${renderPassi(n.steps || [], c, qui, g, D, [...P, 'steps'])}</ol>`;
   h += piu(D, [...P, 'steps'], 'Passo', 'passo');
   if ((n.notesAfter && n.notesAfter.length) || (MOD && D)) h += `<div class="note-dopo">${(n.notesAfter || []).map((s, i) => `<div class="passo note"><span class="t"${ed(D, [...P, 'notesAfter', i, 'text'])}>${testoPasso(s)}</span>${az(D, [...P, 'notesAfter', i], 'su giu del')}</div>`).join('')}${piu(D, [...P, 'notesAfter'], 'Nota finale', 'nota')}</div>`;
-  if (n.foto) h += `<img class="foto-tappa" src="${esc(n.foto)}" alt="" loading="lazy">`;   // Trainer Rerun: dove sono gli allenatori
+  if (n.foto) h += `<img class="foto-tappa" src="${esc(n.foto)}" alt="" loading="lazy"${ed(D, [...P, 'foto'], 'riga')}>`;   // Trainer Rerun: dove sono gli allenatori
   h += `</section>`;
 
   const base = percorso.join('~'), b = n.branch, haVolo = (n.steps || []).some(s => s.kind === 'fly');
-  if (b && b.kind === 'goto' && b.nodeId) h += `<div class="lista opzioni">${Pezzi.riga({ url: href('g', id, base + '~' + b.nodeId), classe: 'frase', titolo: 'Continua', fine: az(D, [...P, 'branch'], 'dest del', { goto: true }) })}</div>`;
+  if (b && b.kind === 'goto' && b.nodeId) h += `<div class="lista opzioni">${Pezzi.riga({ url: href('g', id, base + '~' + b.nodeId), classe: 'frase', titolo: scrittaEd('continua'), lato: AVANTI, fine: az(D, [...P, 'branch'], 'dest del', { goto: true }) })}</div>`;
   else if (b && b.options && b.options.length) {
     // «prosegui» solo se le scelte sono casi che possono anche non capitare:
     // - tutte situazioni («Se … :»), oppure
@@ -216,18 +241,19 @@ function vistaNodo(id, g, percorso) {
     const facoltative = b.options.every(o => situazione(o.label)) || (c.sez === 'gym' && haStrategia && b.options.every(o => variante(o.label)));
     const prosegue = g.groups && !g.noNext && gi >= 0 && facoltative;
     const contro = b.options.every(o => /^vs\b/i.test(pulito(o.label)));
-    const domanda = b.prompt ? markup(b.prompt) : MOD && D ? '＋ domanda (es. «Com\'è andata?»)' : contro ? 'Chi hai davanti?' : '';
+    const domanda = soloAvanti ? '' : b.prompt ? (!MOD && /^cosa ha fatto \/ mandato in campo l'avversario\?$/i.test(b.prompt) ? esc(scritta('eAvversario')) : markup(b.prompt)) : MOD && D ? '＋ domanda (es. «Com\'è andata?»)' : contro ? esc(scritta('davanti')) : '';
     if (domanda) h += `<h2 class="domanda"${ed(D, [...P, 'branch', 'prompt'], 'riga')}>${domanda}</h2>`;
-    h += `<div class="lista opzioni">${b.options.map((o, i) => rigaScelta(href('g', id, base + '~' + o.nodeId), o, D, [...P, 'branch', 'options', i])).join('')}</div>`;
+    if (!soloAvanti) h += listaScelte(b.options, o => href('g', id, base + '~' + o.nodeId), D, [...P, 'branch', 'options']);
     h += piu(D, [...P, 'branch', 'options'], 'Situazione / scelta', 'opzione');
-    if (prosegue && inGiro(c)) h += fineLinea(id, g, c, gi, qui, base, haVolo);
-    else if (prosegue) h += `<div class="lista opzioni">${Pezzi.riga({ url: href('g', id, base + '~!fine'), classe: 'frase', titolo: 'Nessuna di queste, vai avanti' })}</div>`;
+    if (prosegue && inGiro(c)) h += fineLinea(id, g, c, gi, qui, base, haVolo, D0);
+    else if (prosegue) h += `<div class="lista opzioni">${Pezzi.riga({ url: href('g', id, base + '~!fine'), classe: 'frase', titolo: scrittaEd('nessuna'), lato: AVANTI })}</div>`;
   } else {
     if (MOD && D) h += `<div class="ed-riga">${piu(D, [...P, 'branch', 'options'], 'Aggiungi una scelta dopo questo passaggio', 'opzione')}${piu(D, [...P, 'branch'], 'Collega a un passaggio esistente', 'collega')}</div>`;
-    h += fineLinea(id, g, c, gi, qui, base, haVolo);
+    h += fineLinea(id, g, c, gi, qui, base, haVolo, D0);
   }
-  h += `<div class="azioni">${INDIETRO()}${n.restartNodeId ? Pezzi.pulsante({ url: href('g', id, n.restartNodeId), testo: 'Ricomincia' }) : ''}${Pezzi.pulsante({ url: href('g', id), testo: aRegioni(c) ? 'Tutta la regione' : 'Inizio guida' })}</div>`;
+  h += `<div class="azioni">${n.restartNodeId ? Pezzi.pulsante({ url: href('g', id, n.restartNodeId), testo: scrittaMano('ricomincia') }) : ''}${Pezzi.pulsante({ url: href('g', id), testo: scrittaMano('inizioGuida') })}</div>`;
   mostra({ testata, corpo: h + firmaGuida(c), sezione: sezioneDi(c) });
+  segnaQui();
 }
 /* le scelte già fatte dentro questo combattimento, per tornare a una di loro («Iris Lapras › Se resta in campo») */
 function stradaFatta(id, g, percorso, nodi, gr) {
@@ -236,17 +262,28 @@ function stradaFatta(id, g, percorso, nodi, gr) {
   if (percorso.length - da < 2) return '';
   const voci = percorso.slice(da).map((nid, k) => {
     const i = da + k, prec = nodi[percorso[i - 1]], o = k && prec && prec.branch && (prec.branch.options || []).find(o => o.nodeId === nid);
-    const testo = nid === '!fine' ? 'Avanti' : o ? esc(soloPokemon(o.label) ? nomiDi(soloPokemon(o.label)) : calma(senzaColori(L(o.label))).replace(/^vs\.?\s+|:$|^⚠️?\s*/gi, '')) : piano((etichettaIngresso(g, nid) || '').replace(/^.*?:\s*/, ''));
-    return testo && (i < percorso.length - 1 ? `<a href="${href('g', id, percorso.slice(0, i + 1).join('~'))}">${testo}</a>` : `<span>${testo}</span>`);
+    if (!k && gr && gr.entries.length === 1) return '';   // è il titolo della pagina
+    // il posto di questa scritta nella guida, per la penna
+    const via = nid === '!fine' ? null : o ? ['nodes', percorso[i - 1], 'branch', 'options', prec.branch.options.indexOf(o), 'label'] : gr && !k ? ['groups', g.groups.indexOf(gr), 'entries', gr.entries.findIndex(e => e.nodeId === nid), 'label'] : null, D = via && docModificabile(id);
+    const testo = nid === '!fine' ? esc(scritta('avanti')) : o && MOD ? piano(o.label) : o ? esc(soloPokemon(o.label) ? nomiDi(soloPokemon(o.label)) : calma(senzaColori(L(o.label))).replace(/^vs\.?\s+|:$|^⚠️?\s*/gi, '')) : piano((etichettaIngresso(g, nid) || '').replace(/^.*?:\s*/, ''));
+    return testo && (i < percorso.length - 1 ? `<a href="${href('g', id, percorso.slice(0, i + 1).join('~'))}">${testo}${mano(D, via, 'testo')}</a>` : `<span${ed(D, via)}>${testo}</span>`);
   }).filter(Boolean);
   return voci.length ? `<nav class="strada" aria-label="Scelte fatte">${voci.join('<i>›</i>')}</nav>` : '';
 }
 
+/* SEI QUI: un tocco su un turno numerato lo segna in azzurro; resta segnato (anche tornando sulla pagina) finché non se ne tocca un altro */
+const seiQui = new Map();
+function segnaQui() {
+  const passi = [...vista.querySelectorAll('.nodo > .passi > .numerato')].filter(p => p.querySelector('.n').textContent), k = seiQui.get(location.hash);
+  passi.forEach((p, i) => { p.classList.toggle('qui', i === k); p.toggleAttribute('aria-current', i === k); });
+  return passi;
+}
+
 /* fine di una linea: prossima palestra, prossimo membro o prossima regione */
-function fineLinea(id, g, c, gi, qui, base, haVolo = false) {
+function fineLinea(id, g, c, gi, qui, base, haVolo = false, D = null) {
   let h = '';
-  const giro = inGiro(c), T = TESTI_GIRO[c.sez] || TESTI_GIRO.gym;
-  const poi = (gr, etichetta, url) => Pezzi.riga({ url, classe: 'poi', figura: imgRitratto(gr.portrait, 'tr'), titolo: esc(L(gr.name)), sotto: etichetta });
+  const giro = inGiro(c), T = c.sez === 'trainer' ? 'trainer.' : 'gym.';
+  const poi = (gr, etichetta, url) => Pezzi.riga({ url, classe: 'poi', figura: imgRitratto(gr.portrait, 'tr'), titolo: mod(D, ['groups', g.groups.indexOf(gr), 'name'], 'riga', esc(L(gr.name))), sotto: etichetta, lato: AVANTI });
   // la prossima tappa del percorso: le palestre «opzionali» subito dopo non ne fanno parte, si propongono a parte
   let prossimo = null;
   const opzionali = [];
@@ -257,21 +294,21 @@ function fineLinea(id, g, c, gi, qui, base, haVolo = false) {
   // finito il percorso consigliato, le palestre «extra» si propongono a parte (dopo «Prossima regione» o la fine)
   const extra = giro && prossimo && prossimo.extra && !g.groups[gi].extra ? g.groups.slice(gi + 1).filter(gr => gr.extra) : [];
   if (extra.length) prossimo = null;
-  const aParte = (gruppi, det) => `<div class="lista opzioni">${gruppi.map(gr => poi(gr, esc(gr.det || det), href('g', id, gr.entries[0].nodeId))).join('')}</div>`;
+  const aParte = gruppi => `<div class="lista opzioni">${gruppi.map(gr => poi(gr, gr.det ? mod(D, ['groups', g.groups.indexOf(gr), 'det'], 'riga', esc(gr.det)) : scrittaEd('facoltativa'), href('g', id, gr.entries[0].nodeId))).join('')}</div>`;
   if (prossimo && giro) {
     const dove = cittaGruppo(c.regione, prossimo);
     // se il passaggio dice già «Vola a …» (con la sua mappa), qui non lo si ripete
-    if (!haVolo && dove && !(qui && qui.chiave === dove.chiave)) h += `<p class="dove">${popupMappa('Dove volare', mappaSVG(c.regione, [qui, dove], 'volo'), '')}</p>`;
-    h += `<div class="lista opzioni">${prossimo.entries.map(e => poi(prossimo, T.prossima, href('g', id, e.nodeId))).join('')}</div>`;
-    if (opzionali.length) h += aParte(opzionali, 'Facoltativa');
+    if (!haVolo && dove && !(qui && qui.chiave === dove.chiave)) h += `<p class="dove">${popupMappa(scrittaEd('doveVolare'), mappaSVG(c.regione, [qui, dove], 'volo'), '', Pezzi.piccola())}</p>`;
+    h += `<div class="lista opzioni">${prossimo.entries.map(e => poi(prossimo, scrittaEd(T + 'prossima'), href('g', id, e.nodeId))).join('')}</div>`;
+    if (opzionali.length) h += aParte(opzionali);
   } else if (prossimo) {
-    h += `<h2 class="domanda">Poi ${esc(L(prossimo.name))}: con cosa inizia?</h2>` + grigliaIngressi(id, prossimo.entries, null);
+    h += `<h2 class="domanda">${scrittaEd('poi', { nome: L(prossimo.name) })}</h2>` + grigliaIngressi(id, prossimo.entries, null, D, ['groups', g.groups.indexOf(prossimo), 'entries']);
   } else if (giro) {
-    if (opzionali.length) h += aParte(opzionali, 'Facoltativa');
+    if (opzionali.length) h += aParte(opzionali);
     const succ = c.team.guide[c.indice + 1];
-    if (succ) h += `<div class="lista opzioni">${Pezzi.riga({ url: href('g', succ.guida), classe: 'poi', titolo: nomeRegione(succ.regione), sotto: 'Prossima regione', attr: ` data-prossima-regione="${esc(succ.guida)}"` })}</div>`;
-    else h += `<p class="fine">${T.fine}</p>`;
-    if (extra.length) h += `<h2>Se ti avanza tempo</h2>` + aParte(extra, 'Facoltativa');
+    if (succ) h += `<div class="lista opzioni">${Pezzi.riga({ url: href('g', succ.guida), classe: 'poi', titolo: regioneEd(succ.regione), sotto: scrittaEd('prossimaRegione'), lato: AVANTI, attr: ` data-prossima-regione="${esc(succ.guida)}"` })}</div>`;
+    else h += `<p class="fine">${scrittaEd(T + 'fine')}</p>`;
+    if (extra.length) h += `<h2>${scrittaEd('avanzaTempo')}</h2>` + aParte(extra);
   }
   return h;
 }
@@ -280,36 +317,40 @@ function fineLinea(id, g, c, gi, qui, base, haVolo = false) {
 function vistaTurno(id, g, percorso, n, c) {
   const nodi = g.nodes, nodoId = n.id, pos = nodoId.split('_')[0], base = percorso.join('~');
   contestoNodo = analizzaNodo(n, colAttivo, [], []);
-  const boss = imgSprite(c.raid.icona || c.raid.boss, 'eroe boss');
-  const testata = Pezzi.testata({ titolo: esc(c.raid.boss), sotto: sottotitolo(id, g, c), figura: boss });
+  const R = docGuida(id), via = n.via || [], t = testataGuida(id, g, c, null);
+  const testata = Pezzi.testata({ titolo: t.titolo, sotto: sottotitolo(id, g, c), figura: t.figura, lotta: true });
   // la propria posizione si cambia restando nello stesso turno
   const posti = (g.groups || []).map(gr => gr.entries[0] && gr.entries[0].nodeId.split('_')[0]).filter(Boolean);
-  let h = Pezzi.linguette(posti.map(q => ({ testo: q === 'TUTTI' ? 'Tutti' : q, scelta: q === pos, url: href('g', id, q + nodoId.slice(pos.length)) })), 'uguali posti');
-  if (MOD) h += `<button type="button" class="bottone ed-apri ed-grande" data-raid="${esc(id.slice(5))}">✎ Modifica questo raid (turni, giocatori, testi)</button>`;
+  let h = Pezzi.linguette(posti.map(q => ({ testo: scrittaMano(posto(q)), scelta: q === pos, url: href('g', id, q + nodoId.slice(pos.length)) })), 'uguali posti');
+  if (MOD) h += `<button type="button" class="bottone ed-apri ed-grande" data-raid="${esc(id.slice(5))}">✎ Tutto il raid in una pagina (aggiungere, togliere e spostare i turni)</button>`;
   const b = n.branch, avanti = b && (b.options || []).find(o => /^(Turno\s+\d+|Raid completato)/i.test(o.label));
   const caso = /_c\d+$/.test(nodoId), num = +(nodoId.match(/_t(\d+)/) || [])[1];
   const ordine = Object.keys(nodi).filter(x => x.startsWith(pos + '_t') && !/_c\d+$/.test(x)), k = ordine.indexOf(nodoId);
   const prima = caso ? pos + '_t' + num : nodoId.endsWith('_fine') ? ordine[ordine.length - 1] : ordine[k - 1];
   const [tit, ...ps] = String(n.title || '').split(' · ');
-  const freccia = (nid, verso, tasto, nome) => nid ? `<a class="${Pezzi.piccola()} tn-b" href="${href('g', id, nid)}" data-tasto="${tasto}" title="${nome}" aria-label="${nome}">${verso}</a>` : `<span class="${Pezzi.piccola()} tn-b spento">${verso}</span>`;
-  h += `<div class="turno">${freccia(prima, '‹', 'ArrowLeft', 'Turno prima')}<div><b>${esc(tit)}</b>${ps.length ? `<span>${piano(ps.join(', ').replace(/\s*→\s*/g, ' '))}</span>` : ''}</div>${freccia(avanti && avanti.nodeId, '›', 'ArrowRight', 'Turno dopo')}</div>`;
+  const quanti = ordine.filter(x => !x.endsWith('_fine')).length, vai = nid => nid ? href('g', id, nid) : '';
+  const eTurno = /^Turno/.test(tit), dettaglio = ps.length ? piano(ps.join(', ').replace(/\s*→\s*/g, ' ')) : '';
+  h += barraTurno(eTurno ? `${scrittaEd('raid.turno')}${esc(tit.slice(5))}` : scrittaEd('raid.fine'), [eTurno && !caso ? scrittaEd('raid.di', { n: quanti }) : '',
+    eTurno ? mod(R, caso ? [...via, 'se'] : [...via, 'hp'], caso ? 'testo' : 'riga', dettaglio, { vuoto: 'PS del boss' }) : ''].filter(Boolean).join(', '), vai(prima), vai(avanti && avanti.nodeId));
   const mosse = (n.steps || []).filter(s => s.pos), altri = (n.steps || []).filter(s => !s.pos);
-  if (mosse.length) h += `<div class="lastre squadra">${mosse.map(s => lastraRaid(s, pos)).join('')}</div>`;
-  if (altri.length) h += `<ol class="passi">${renderPassi(altri, c, null, g, null, null)}</ol>`;
+  if (mosse.length) h += `<div class="lastre squadra">${mosse.map(s => lastraRaid(s, pos, ed(R, [...via, 'mosse', s.pos]))).join('')}</div>`;
+  if (altri.length) h += `<ol class="passi">${renderPassi(altri, c, null, g, MOD ? R : null, null)}</ol>`;
+  if (MOD && eTurno) h += '<div class="ed-riga">' + (caso ? piu(R, [...via, 'allora'], 'Cosa fare', 'frase')
+    : (altri.some(s => s.ordine) ? '' : `<button type="button" class="ed-piu"${ed(R, [...via, 'ordine'])}>＋ Ordine d'attacco</button>`) + piu(R, [...via, 'note'], 'Nota', 'frase') + piu(R, [...via, 'reset'], 'Attenzione', 'frase') + piu(R, [...via, 'casi'], 'Se qualcosa va storto', 'caso')) + '</div>';
   const casi = b && b.options ? b.options.filter(o => o !== avanti) : [];
-  if (casi.length) h += `<h2 class="domanda">Se qualcosa va storto</h2><div class="lista opzioni">${casi.map(o => rigaScelta(href('g', id, base + '~' + o.nodeId), o)).join('')}</div>`;
-  h += `<div class="azioni">${INDIETRO()}${Pezzi.pulsante({ url: href('g', id), testo: 'Inizio guida' })}</div>`;
+  if (casi.length) h += `<h2 class="domanda">${scrittaEd('raid.storto')}</h2>${listaScelte(casi, o => href('g', id, base + '~' + o.nodeId), MOD ? R : null)}`;
+  h += `<div class="azioni">${Pezzi.pulsante({ url: href('g', id), testo: scrittaMano('inizioGuida') })}</div>`;
   mostra({ testata, corpo: h + firmaGuida(c), sezione: 'raid' });
 }
 /* «Jynx — Fortuncanto»: la lastra di un giocatore. La tua è larga il doppio */
-function lastraRaid(s, pos) {
+function lastraRaid(s, pos, attr = '') {
   const mia = s.pos === pos, testo = L(s.mossa || ''), i = testo.indexOf(' — ');
   const sinistra = i < 0 ? testo : testo.slice(0, i), poke = primoPokemon(sinistra), noto = SPRITE_NOTI.has(fileSprite(poke));
   const nota = noto ? sinistra.slice(poke.length).trim().replace(/^\((.*)\)$/, '$1') : '';
-  const destra = i < 0 ? (noto ? nota || 'Niente' : testo || 'Niente') : testo.slice(i + 3);
+  const destra = i < 0 ? (noto ? nota || scritta('raid.niente') : testo || scritta('raid.niente')) : testo.slice(i + 3);
   const [, nome, dopo] = destra.match(/^([^(:·]{2,40}?)\s*(?:\((.*)\))?$/) || [, '', ''];
   const classe = (mia ? 'intera mia' : '') + (noto ? '' : ' senza');
   // mosse che dipendono dalla situazione («Fuoco: Incanto · Terra: …»): la frase intera, su più righe
-  if (!nome || nome.length > 26) return `<span class="lastra pietra ${noto ? pietraDi(poke) : 'ossidiana-1'} ${classe} frase"><span class="corpo"><small>${esc(s.pos)}${noto ? ' ' + esc(poke) : ''}</small><span class="nome-frase">${esc(destra).replace(/ · /g, '<br>')}</span></span>${noto ? imgSprite(poke, 'pk') : ''}</span>`;
-  return Pezzi.mossa({ pokemon: noto ? poke : '', sopra: s.pos + (noto ? ' ' + poke : ''), nome, dopo: [dopo, i >= 0 ? nota : ''].filter(Boolean).join(', '), pietra: noto ? '' : 'ossidiana-1', classe });
+  if (!nome || nome.length > 26) return `<span class="lastra pietra ${noto ? pietraDi(poke) : 'ossidiana-1'} ${classe} frase"${attr}><span class="corpo"><small>${esc(scritta(posto(s.pos)))}${noto ? ' ' + esc(poke) : ''}</small><span class="nome-frase">${esc(destra).replace(/ · /g, '<br>')}</span></span>${noto ? imgSprite(poke, 'pk') : ''}</span>`;
+  return Pezzi.mossa({ pokemon: noto ? poke : '', sopra: scritta(posto(s.pos)) + (noto ? ' ' + poke : ''), nome, dopo: [dopo, i >= 0 ? nota : ''].filter(Boolean).join(', '), pietra: noto ? '' : 'ossidiana-1', classe, attr });
 }

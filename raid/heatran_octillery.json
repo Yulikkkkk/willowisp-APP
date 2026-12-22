@@ -1,7 +1,7 @@
 {
  "titolo": "Heatran — Strategia Octillery",
  "boss": "Heatran",
- "lead": "Scegli la tua posizione (P1–P4) e segui il turno: la tua mossa è evidenziata, sotto trovi cosa fanno gli altri. RESET PER MAGMORTAR: si parte solo se l'add di destra è Magmortar.",
+ "lead": "RESET PER MAGMORTAR: si parte solo se l'add di destra è Magmortar.",
  "avviso": "Tutti i Pokémon che il turno dice di far andare KO DEVONO andare KO: è così che entrano i Pokémon giusti al turno dopo.",
  "giocatori": {
   "P1": {
@@ -282,7 +282,7 @@
     "## Gliscor — P2",
     "Bijouterra · Naughty · IV 31 Att, 10+ Vel, PS e Dif. Sp. bassi · EV 252 Att, 252 Vel · Battiterra, Terremoto · ruolo: danneggiare Heatran e abbassargli la Velocità per aiutare Pelipper e Octillery",
     "## Octillery — P1, P2",
-    "Ventose · Lentiscelta · Modest/Rash/Mild · IV 31 Att. Sp., 31 Vel · EV 252 Att. Sp., 252 Vel · Idropompa · mossa uovo: Zampillo (usata in altri raid) · ruolo: far scattare il Boato di Heatran, a cui è immune",
+    "Ventose · Lentiscelta · Modest/Rash/Mild · IV 31 Att. Sp., 31 Vel · EV 252 Att. Sp., 252 Vel · Idropompa · mossa uovo: Zampillo · ruolo: far scattare il Boato di Heatran, a cui è immune",
     "## Pelipper — P2, P4",
     "Piovischio · Stolascelta · Rash/Timid/Modest · IV 31 Att. Sp., 31 Vel · EV 252 Att. Sp., 252 Vel · Scacciabruma (P4) · mossa uovo: Docciascudo (P2) · ruolo: P2 mette la pioggia e protegge dal fuoco con Docciascudo, P4 usa Scacciabruma e abbassa l'Elusione di Heatran",
     "## Xatu — P3, P4",
@@ -294,7 +294,7 @@
     "## Politoed — P2, P3, P4",
     "Piovischio (abilità nascosta) · Bijouacqua · Timid · IV 31 Att. Sp., 29+ Vel, 25+ PS e Dif. Sp. · EV 252 Att. Sp., 252 Vel (244 Vel se 31 IV), il resto su PS o Dif. Sp. · Palla Clima, Idropompa · ruolo: pioggia, danno e rompere lo scudo",
     "## Kingdra — P1, P2, P3, P4",
-    "Nuotovelox · Acqua Magica (P1), Corpetto assalto (P2, P3, P4) · Modest · IV 31 Att. Sp., 31 Vel, 25+ PS, Dif. Sp. e Difesa · EV P1: 252 Att. Sp., 64 Dif. Sp., 192 Vel · P2/P3/P4: 252 Att. Sp., 252 Dif. Sp. · Idropompa, Acquadisale (sotto il 50% di Heatran), Pioggiadanza (P1, quando serve) · ruolo: danno e rompere lo scudo",
+    "Nuotovelox · Acqua Magica (P1), Corpetto assalto (P2, P3, P4) · Modest · IV 31 Att. Sp., 31 Vel, 25+ PS, Dif. Sp. e Difesa · Idropompa, Acquadisale (sotto il 50% di Heatran), Pioggiadanza (P1) · ruolo: danno e rompere lo scudo",
     "## Jolteon — P1",
     "Stolascelta · tutto tranne -Vel · IV 0+ Vel · EV 252 Vel · Falselacrime · alternative: Whimsicott o qualsiasi Pokémon molto veloce con Falselacrime · ruolo: abbassare la Dif. Sp. di Heatran per rompere lo scudo",
     "## MN insegnabili",

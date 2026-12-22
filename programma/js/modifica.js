@@ -3,7 +3,7 @@
 'use strict';
 (function () {
   const A = WISP.app;
-  const { Dati, CONFIG, esc, slug, markup, imgSprite, imgRitratto, avviso } = A;
+  const { Dati, CONFIG, esc, slug, markup, imgSprite, imgRitratto, avviso } = A, inglese = () => A.inglese();
   const $ = s => document.querySelector(s);
   const admin = { token: null, utente: null, scrive: false, locale: false };
 
@@ -19,6 +19,25 @@
   }
   const nuovoId = pre => pre + '_' + Date.now().toString(36) + Math.random().toString(36).slice(2, 5);
   const valore = c => prendi(Dati.corrente(c.doc), c.path);
+  /* scrive il valore di un campo. base: da dove partire se nessuno l'ha mai scritto (un elenco di partenza); insieme: un altro valore da scrivere con questo */
+  function scrivi(o, c, v) {
+    const padre = c.path.slice(0, -1);
+    if (c.base && padre.length && prendi(o, padre) == null) metti(o, padre, Array.isArray(c.base) ? [...c.base] : {});
+    metti(o, c.path, v);
+    if (c.insieme) metti(o, ...c.insieme);
+  }
+  const togli = (o, c) => { const p = prendi(o, c.path.slice(0, -1)); if (p) delete p[c.path[c.path.length - 1]]; };
+
+  /* ---------- un passo indietro: come erano le modifiche prima di ogni tocco (vale finché l'app resta aperta) ---------- */
+  const passati = [];
+  async function conMemoria(fa) {
+    const prima = JSON.stringify(Dati.bozza);
+    try { await fa(); } finally { if (JSON.stringify(Dati.bozza) !== prima) { passati.push(prima); if (passati.length > 30) passati.shift(); aggiornaBarra(); } }
+  }
+  async function indietroDiUno() {
+    Dati.bozza = JSON.parse(passati.pop()); Dati.salvaBozza();
+    await A.preparaDati(); A.instrada(true); aggiornaBarra();
+  }
 
   /* dopo ogni modifica: riassunti del catalogo, cache, ridisegno */
   function dopo(doc) {
@@ -134,11 +153,14 @@
     if (v == null && c.base) v = c.base[c.path[c.path.length - 1]];
     if (c.tipo === 'sprite' || c.tipo === 'ritratto') {
       const n = await scegliImmagine(c.tipo, v);
-      if (n != null) cambia(c.doc, o => metti(o, c.path, n));
+      if (n != null) cambia(c.doc, o => scrivi(o, c, n));
       return;
     }
     if (c.tipo === 'squadra') return apriSquadra(c, v || []);
     if (c.tipo === 'paste') return apriPaste(c, v);
+    if (c.tipo === 'set' || (c.tipo === 'setriga' && inglese())) return apriSet(c, v);
+    if (c.tipo === 'setriga') return apriRigaSet(c, v);
+    if (c.tipo === 'scritta') return apriScritta(c);
     if (c.tipo === 'regione') {
       const r = await finestra({ titolo: 'Regione', html: `<select class="ed-campo">${Object.entries(A.REGIONI).map(([k, n]) => `<option value="${k}"${k === v ? ' selected' : ''}>${n}</option>`).join('')}</select>`,
         bottoni: [{ t: 'Annulla', v: null }, { t: 'Salva', primario: true, v: f => f.querySelector('select').value }] });
@@ -152,11 +174,18 @@
       return;
     }
     if (c.tipo === 'righe') {
-      const r = await finestra({ titolo: 'Testo della sezione', larga: true,
+      // tratto: solo una parte delle righe della sezione; base: righe ricavate dal documento, finché nessuno le scrive a mano
+      const tutte = v || [], [da, a] = c.tratto || [0, tutte.length], scritte = valore(c) != null;
+      v = tutte.slice(da, a);
+      const r = await finestra({ titolo: c.titolo || 'Testo della sezione', larga: true,
         html: barraTesto() + `<textarea class="ed-campo ed-testo" rows="10">${esc((v || []).join('\n'))}</textarea>
-          <p class="ed-aiuto">Un paragrafo per riga. Una riga che inizia con «## » diventa un sottotitolo; un link (https://…) diventa un pulsante.</p><div class="ed-anteprima"></div>`,
-        bottoni: [{ t: 'Annulla', v: null }, { t: 'Salva', primario: true, v: f => f.querySelector('textarea').value }], dopoApertura: collegaBarra });
-      if (r != null) cambia(c.doc, o => metti(o, c.path, r.split('\n').map(x => x.trimEnd()).filter(Boolean)));
+          <p class="ed-aiuto">Un paragrafo per riga. Una riga che inizia con «## » diventa un sottotitolo; un link (https://…) diventa un pulsante.${c.base ? ' Lascia vuoto per non mostrare niente.' : ''}</p><div class="ed-anteprima"></div>`,
+        bottoni: [...(c.base && scritte ? [{ t: 'Come all\'inizio', v: ORIGINALE }] : []), { t: 'Annulla', v: null }, { t: 'Salva', primario: true, v: f => f.querySelector('textarea').value }], dopoApertura: collegaBarra });
+      if (r === ORIGINALE) return cambia(c.doc, o => togli(o, c));
+      if (r == null) return;
+      const nuove = r.split('\n').map(x => x.trimEnd()).filter(Boolean);
+      if (nuove.join('\n') === v.join('\n')) return;
+      cambia(c.doc, o => scrivi(o, c, c.tratto ? [...tutte.slice(0, da), ...nuove, ...tutte.slice(a)] : nuove));
       return;
     }
     if (c.tipo === 'tabella') {
@@ -188,9 +217,9 @@
       return;
     }
     // testo semplice ('riga') o con colori ('testo')
-    const lungo = c.tipo === 'testo';
-    const r = await finestra({ titolo: lungo ? 'Modifica il testo' : 'Modifica', larga: lungo,
-      html: lungo ? `${barraTesto()}<textarea class="ed-campo ed-testo" rows="5">${esc(v ?? '')}</textarea>${AIUTO_TESTO}<div class="ed-anteprima"></div>`
+    const lungo = c.tipo === 'testo', turno = c.path[c.path.length - 2] === 'mosse';   // turno: la mossa di un giocatore in un raid
+    let r = await finestra({ titolo: lungo ? 'Modifica il testo' : 'Modifica', larga: lungo,
+      html: lungo ? `${barraTesto()}<textarea class="ed-campo ed-testo" rows="5">${esc(v ?? '')}</textarea>${turno ? '<p class="ed-aiuto">Scrivi così: <b>Kingdra — Surf</b>. Vuoto o «—» = niente da fare.</p>' : ''}${AIUTO_TESTO}<div class="ed-anteprima"></div>`
         : `<input class="ed-campo" value="${esc(v ?? '')}">`,
       bottoni: [{ t: 'Annulla', v: null }, { t: 'Salva', primario: true, v: f => f.querySelector('.ed-campo').value }],
       dopoApertura(f, chiudi) {
@@ -199,10 +228,37 @@
         if (i) { i.select(); i.addEventListener('keydown', e => { if (e.key === 'Enter') chiudi(i.value); }); }
       } });
     if (r == null) return;
-    cambia(c.doc, o => {
-      if (c.base && !prendi(o, c.path.slice(0, -1))) metti(o, c.path.slice(0, -1), [...c.base]);
-      metti(o, c.path, r);
-    });
+    if (r === String(v ?? '')) return;   // non è cambiato niente
+    // un'azione o una nota di un raid lasciata vuota: si toglie
+    if (!r.trim() && c.doc.startsWith('raid/') && Array.isArray(prendi(Dati.corrente(c.doc), c.path.slice(0, -1)))) return cambia(c.doc, o => prendi(o, c.path.slice(0, -1)).splice(c.path[c.path.length - 1], 1));
+    // «Kingdra: Surf» o «Kingdra - Surf» → «Kingdra — Surf», la forma che l'app sa leggere
+    const nome = turno && !r.includes(' — ') && r.match(/^([^:()]+?)( \([^)]*\))?\s*(?::| -)\s+/);
+    if (nome && (WISP.tipi || {})[A.fileSprite(nome[1])]) r = `${nome[1]}${nome[2] || ''} — ${r.slice(nome[0].length)}`;
+    cambia(c.doc, o => scrivi(o, c, typeof v === 'number' && r.trim() !== '' && !isNaN(+r) ? +r : r));
+  }
+
+  /* ---------- le scritte fisse dell'app («Prossima palestra», «Indietro»…): stanno in SCRITTE (catalogo.js), quelle cambiate in «testi» del catalogo ---------- */
+  const ORIGINALE = '\u0000originale';
+  const pezziFissi = t => (String(t).match(/\{\w+\}/g) || []).join(' ');
+  async function apriScritta(c) {
+    const k = c.path[c.path.length - 1], base = A.SCRITTE[k], v = valore(c), fissi = pezziFissi(base);
+    const r = await finestra({ titolo: 'Scritta dell\'app', html: `<input class="ed-campo" value="${esc(v ?? base)}"><p class="ed-aiuto">Cambia in tutte le pagine in cui compare.${fissi ? ` Lascia ${esc(fissi)}: lo riempie l'app.` : ''}</p>`,
+      bottoni: [...(v != null && v !== base ? [{ t: `Torna a «${base}»`, v: ORIGINALE }] : []), { t: 'Annulla', v: null }, { t: 'Salva', primario: true, v: f => f.querySelector('input').value }],
+      dopoApertura(f, chiudi) { const i = f.querySelector('input'); i.select(); i.addEventListener('keydown', e => { if (e.key === 'Enter') chiudi(i.value); }); } });
+    if (r == null || r === (v ?? base)) return;
+    cambia(c.doc, o => r === ORIGINALE || r === base ? togli(o, c) : scrivi(o, c, r.trim()));
+  }
+  /* tutte insieme, con la ricerca: ci sono anche quelle che si vedono solo durante una lotta o col cursore sopra */
+  async function tutteLeScritte() {
+    const voci = Object.entries(A.SCRITTE), CC = 'catalogo.json', testi = () => (Dati.corrente(CC) || {}).testi || {};
+    const r = await finestra({ titolo: 'Tutte le scritte dell\'app', larga: true,
+      html: `<input class="cerca" type="search" placeholder="Cerca una scritta…"><p class="ed-aiuto">Pulsanti, titoli e parole che non stanno dentro una guida. In grigio com'era all'inizio. I pezzi fra graffe li riempie l'app: lasciali.</p>
+        <div class="ed-scritte">${voci.map(([k, b]) => `<label data-s="${slug(b + ' ' + (testi()[k] || ''))}"><span>${esc(b)}</span><input data-k="${k}" value="${esc(testi()[k] ?? b)}"></label>`).join('')}</div>`,
+      bottoni: [{ t: 'Annulla', v: null }, { t: 'Salva', primario: true, v: f => [...f.querySelectorAll('[data-k]')].map(i => [i.dataset.k, i.value.trim()]) }],
+      dopoApertura(f) { const q = f.querySelector('.cerca'); q.addEventListener('input', () => f.querySelectorAll('[data-s]').forEach(l => { l.hidden = !l.dataset.s.includes(slug(q.value)); })); } });
+    if (!r) return;
+    const nuove = Object.fromEntries(r.filter(([k, v]) => v !== A.SCRITTE[k]));
+    if (JSON.stringify(nuove) !== JSON.stringify(testi())) cambia(CC, o => { const altri = Object.entries(o.testi || {}).filter(([k]) => !(k in A.SCRITTE)); o.testi = { ...Object.fromEntries(altri), ...nuove }; });
   }
 
   async function apriSquadra(c, lista) {
@@ -227,6 +283,44 @@
     if (r) cambia(c.doc, o => metti(o, c.path, r));
   }
 
+  /* ---------- un solo Pokémon (o una sola riga) del Pokepaste ----------
+     blocchi: quali pezzi del testo sono (più di uno se la scheda dice «×2»). La versione inglese segue da sola: le righe rimaste uguali tengono la loro */
+  const pezzi = t => String(t || '').split(/\n\s*\n/), righeDi = b => String(b || '').split('\n').map(x => x.trim()).filter(Boolean);
+  function scriviSet(c, nuove, en) {
+    cambia(c.doc, o => {
+      const p = o[c.path[0]], it = pezzi(p.it), ing = p.en ? pezzi(p.en) : null, pari = ing && ing.length === it.length;
+      c.blocchi.forEach(b => {
+        const prima = righeDi(it[b]), sue = pari ? righeDi(ing[b]) : [], ugualiEn = sue.length === prima.length;
+        it[b] = nuove.join('\n');
+        if (pari) ing[b] = (en || nuove.map(x => { const k = ugualiEn ? prima.indexOf(x) : -1; return k >= 0 ? sue[k] : A.inglesePaste(x); })).join('\n');
+      });
+      p.it = it.filter(x => x.trim()).join('\n\n');
+      if (pari) p.en = ing.filter(x => x.trim()).join('\n\n');
+      else if (ing) delete p.en;   // le due versioni non si corrispondono più: l'inglese si traduce da solo
+    });
+  }
+  async function apriRigaSet(c, v) {
+    const righe = righeDi(pezzi(v.it)[c.blocchi[0]]), nome = righe[0].split(' @ ')[0], mossa = righe[c.n].startsWith('-');
+    const r = await finestra({ titolo: nome, html: `<input class="ed-campo" value="${esc(righe[c.n].replace(/^-\s*/, ''))}"><p class="ed-aiuto">Lascia vuoto per togliere la riga. Per aggiungerne una tocca il nome del Pokémon.</p>`,
+      bottoni: [{ t: 'Annulla', v: null }, { t: 'Salva', primario: true, v: f => f.querySelector('input').value }],
+      dopoApertura(f, chiudi) { const i = f.querySelector('input'); i.select(); i.addEventListener('keydown', e => { if (e.key === 'Enter') chiudi(i.value); }); } });
+    if (r == null) return;
+    const nuova = r.trim() && (mossa ? '- ' : '') + r.trim();
+    if (nuova !== righe[c.n]) scriviSet(c, righe.map((x, i) => i === c.n ? nuova : x).filter(Boolean));
+  }
+  async function apriSet(c, v) {
+    const b = c.blocchi[0], it = righeDi(pezzi(v.it)[b]), ing = v.en ? pezzi(v.en) : [], en = ing.length === pezzi(v.it).length ? righeDi(ing[b]) : [];
+    const r = await finestra({ titolo: it[0].split(' @ ')[0], larga: true,
+      html: `<label class="ed-etichetta">Come su pokepast.es: nome @ strumento, poi una riga per ogni cosa; le mosse cominciano con «- »</label><textarea class="ed-campo" rows="${Math.max(9, it.length + 1)}" spellcheck="false">${esc(it.join('\n'))}</textarea>
+        ${en.length ? `<details class="ed-inglese"><summary>Versione inglese (se non la tocchi si aggiorna da sola)</summary><textarea class="ed-campo ed-en" rows="9" spellcheck="false">${esc(en.join('\n'))}</textarea></details>` : ''}
+        <p class="ed-aiuto">Vuoto = il Pokémon viene tolto.</p>`,
+      bottoni: [{ t: 'Annulla', v: null }, { t: 'Salva', primario: true, v: f => [f.querySelector('textarea').value, f.querySelector('.ed-en') ? f.querySelector('.ed-en').value : ''].map(righeDi) }] });
+    if (!r) return;
+    const [nuove, nuoveEn] = r, enCambiato = en.length && nuoveEn.join('\n') !== en.join('\n');
+    if (!nuove.length && !await conferma('Togliere questo Pokémon?', 'Finché non pubblichi puoi sempre tornare indietro.', 'Togli')) return;
+    if (nuove.join('\n') !== it.join('\n') || enCambiato) scriviSet(c, nuove, nuove.length && enCambiato ? nuoveEn : null);
+  }
+
   async function apriPaste(c, v) {
     v = v || {};
     const r = await finestra({ titolo: 'Pokepaste', larga: true,
@@ -234,7 +328,7 @@
         <label class="ed-etichetta">Versione inglese (facoltativa: se vuota viene tradotta da sola)</label><textarea class="ed-campo ed-en" rows="5" spellcheck="false">${esc(v.en || '')}</textarea>`,
       bottoni: [{ t: 'Annulla', v: null }, { t: 'Salva', primario: true, v: f => ({ it: f.querySelector('textarea').value.trim(), en: f.querySelector('.ed-en').value.trim() }) }] });
     if (!r) return;
-    cambia(c.doc, o => { if (r.it) { o[c.path[0]] = r.en ? r : { it: r.it }; } else delete o[c.path[0]]; });
+    cambia(c.doc, o => { if (r.it) { const { note } = o[c.path[0]] || {}; o[c.path[0]] = { it: r.it, ...(r.en ? { en: r.en } : {}), ...(note ? { note } : {}) }; } else delete o[c.path[0]]; });
   }
 
   /* ---------- scelta di un passaggio della guida (per collegare una scelta) ---------- */
@@ -305,6 +399,8 @@
     const p = c.path, m = c.modello;
     const push = (o, v) => { let a = prendi(o, p); if (!Array.isArray(a)) { metti(o, p, []); a = prendi(o, p); } a.push(v); return a.length - 1; };
     if (m === 'passo') { let i; cambia(c.doc, o => { i = push(o, { kind: 'action', text: 'Nuovo passo' }); }); return apri({ doc: c.doc, path: [...p, i], tipo: 'passo' }); }
+    if (m === 'frase') return apri({ doc: c.doc, path: [...p, (prendi(Dati.corrente(c.doc), p) || []).length], tipo: 'testo' });   // nei raid note e azioni sono frasi: si scrive e poi si aggiunge
+    if (m === 'caso') { let i; cambia(c.doc, o => { i = push(o, { se: 'Se succede…', allora: ['Cosa fare'] }); }); return apri({ doc: c.doc, path: [...p, i, 'se'], tipo: 'testo' }); }
     if (m === 'nota') { let i; cambia(c.doc, o => { i = push(o, { kind: 'note', text: 'Nota' }); }); return apri({ doc: c.doc, path: [...p, i, 'text'], tipo: 'testo' }); }
     if (m === 'info') return cambia(c.doc, o => push(o, { titolo: 'Nuova sezione', righe: ['Scrivi qui'] }));
     if (m === 'legenda') return cambia(c.doc, o => push(o, { term: 'Termine', meaning: 'Significato' }));
@@ -434,10 +530,10 @@
     const b = e.target.closest('[data-c], [data-ed], [data-raid]');
     if (!b) return;
     e.preventDefault(); e.stopPropagation();
-    if (b.dataset.raid) return editorRaid(b.dataset.raid);
+    if (b.dataset.raid) return conMemoria(() => editorRaid(b.dataset.raid));
     const c = A.campi[+(b.dataset.c ?? b.dataset.ed)];
     if (!c) return;
-    if (b.dataset.c != null) azione(c); else apri(c);
+    conMemoria(() => b.dataset.c != null ? azione(c) : apri(c));
   }, true);
 
   /* ---------- pennetta e barra delle modifiche ---------- */
@@ -457,14 +553,18 @@
     if (!b) { b = document.createElement('div'); b.id = 'ed-barra'; document.body.appendChild(b); }
     const primaVolta = admin.scrive && !Dati.remoto();
     b.innerHTML = `<span class="ed-stato" title="Modifiche salvate su questo PC, non ancora pubblicate">✎ ${n ? `<b>${n}</b> da pubblicare` : 'nessuna modifica'}</span>
-      ${n ? '<button type="button" class="bottone" data-b="annulla" title="Annulla tutte le modifiche non pubblicate">Annulla</button>' : ''}
+      ${A.MOD ? '<button type="button" class="ed-b" data-b="scritte" title="Tutte le scritte dell\'app: pulsanti, titoli, parole fisse">Aa</button>' : ''}
+      ${passati.length ? '<button type="button" class="ed-b" data-b="undo" title="Torna indietro di una modifica">↶</button>' : ''}
+      ${n ? '<button type="button" class="bottone" data-b="annulla" title="Annulla tutte le modifiche non pubblicate">Annulla tutto</button>' : ''}
       ${admin.scrive && (n || primaVolta) ? `<button type="button" class="bottone primario" data-b="pubblica">${primaVolta ? 'Pubblica tutte le guide' : 'Pubblica'}</button>` : ''}
       ${!admin.scrive && n ? '<span class="ed-aiuto" title="Per pubblicare serve l\'accesso admin">solo su questo PC</span>' : ''}
       ${admin.appNuova ? `<button type="button" class="bottone" data-b="app" title="Pubblica la grafica e il codice di questo PC per tutti">⬆ App ${esc(admin.appLocale)}</button>` : ''}
       ${admin.scrive ? `<button type="button" class="ed-b" data-b="esci" title="Esci da admin (${esc(admin.utente)})">⏏</button>` : ''}`;
     b.onclick = async e => {
       const k = e.target.closest('[data-b]') && e.target.closest('[data-b]').dataset.b;
-      if (k === 'annulla' && await conferma('Annullare tutte le modifiche?', 'Torneranno le guide come sono adesso per tutti.', 'Annulla tutto')) { Dati.annulla(); await A.preparaDati(); A.instrada(true); aggiornaBarra(); }
+      if (k === 'annulla' && await conferma('Annullare tutte le modifiche?', 'Torneranno le guide come sono adesso per tutti.', 'Annulla tutto')) { passati.length = 0; Dati.annulla(); await A.preparaDati(); A.instrada(true); aggiornaBarra(); }
+      if (k === 'scritte') conMemoria(tutteLeScritte);
+      if (k === 'undo') indietroDiUno();
       if (k === 'pubblica') pubblicaBozza();
       if (k === 'app') pubblicaApp();
       if (k === 'esci') { if (A.ospite) A.ospite.postMessage(JSON.stringify({ t: 'logout' })); esciAdmin(); }
