@@ -2,13 +2,13 @@
 
 Le guide per PokeMMO della gilda willØwisp, in italiano, in una finestra che resta sopra al gioco.
 
-## [⬇ Scarica l'app per Windows](https://github.com/Yulikkkkk/willowisp-APP/releases/latest/download/willowisp-app.zip)
+**L'app per Windows si scarica dal Discord della gilda.** Qui ci sono le guide e gli aggiornamenti, che l'app prende da sola.
 
 ![Tre schermate dell'app: elenco delle palestre, team Starry Dance, turni di una palestra](immagini/anteprima.png)
 
 ## Come si installa
 
-1. **Scarica** lo zip dal link qui sopra.
+1. **Chiedi lo zip** sul Discord della gilda willØwisp e scaricalo.
 2. Tasto destro sullo zip, poi **Estrai tutto**.
 3. Apri la cartella estratta e fai doppio clic su **willowisp app.exe**. La prima volta crea l'icona sul desktop.
 
