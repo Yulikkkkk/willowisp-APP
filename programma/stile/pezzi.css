@@ -1,0 +1,242 @@
+/* I pezzi di grafica pronti (vedi js/pezzi.js e officina/catalogo.html): righe, carte, lastre delle mosse, linguette, tappe, pannelli */
+a.pietra, button.pietra, summary.pietra { position: relative; cursor: pointer; }
+a.pietra:hover, button.pietra:hover, summary.pietra:hover { filter: brightness(1.22); }
+a.pietra:active, button.pietra:active { transform: translateY(2px); filter: brightness(.88); }
+.scelta { color: var(--inchiostro); }
+a.scelta:hover { filter: brightness(1.05); }
+.pk, .tr { image-rendering: pixelated; flex: none; }
+.pk { width: 96px; height: 96px; }
+button.pietra { border: 0; }
+.pietra.piccola { display: inline-flex; align-items: center; justify-content: center; min-height: 40px; padding: 3px 16px 5px; font-weight: 600; line-height: 1.1; text-align: center; }
+
+h2 { margin: 18px 0 5px; padding: 0 5px; font: 600 21px/1.2 var(--testo); color: var(--cenere); }
+
+/* linguette e tappe */
+.linguette, .tappe { display: flex; flex-wrap: wrap; gap: 2px; margin: 0 0 8px; }
+.linguette a { flex: 1 1 auto; }
+.linguette.uguali a { flex: 1 1 0; padding: 3px 6px 5px; }
+.tappe { flex-wrap: nowrap; }
+.tappe a { flex: 1 1 0; min-width: 0; height: 58px; overflow: hidden; padding: 0; }
+.tappe .faccia { position: absolute; left: 50%; margin-left: -40px; width: 80px; height: 80px; image-rendering: pixelated; }
+
+/* righe */
+.lista { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(430px, 100%), 1fr)); gap: 3px; }   /* due colonne quando la finestra è larga */
+/* le figure stanno sempre dentro la lastra: 5 punti di bordo sopra e sotto */
+.riga { display: flex; align-items: center; min-height: 88px; padding: 0 16px 0 14px; }
+.riga .tr { width: 74px; height: 74px; margin: 0 10px 0 0; object-fit: contain; }
+.riga > .corpo { flex: 1; min-width: 0; padding: 8px 0; }
+.riga > .corpo:has(+ .lato) { padding-right: 10px; }
+.riga > .corpo:first-child { padding-left: 12px; }
+.riga .titolo { display: block; font-size: 27px; font-weight: 600; line-height: 1.05; }
+.riga .det { display: block; margin-top: 2px; font-size: 18px; line-height: 1.15; color: var(--cenere); }
+.riga.scelta .det { color: #27425c; }
+.riga .lato { display: flex; gap: 0; flex: none; align-items: center; }
+.riga .lato .pk { width: 78px; height: 78px; margin: 0 -6px; }
+.riga .lato small { margin-right: 12px; font-size: 18px; color: var(--cenere); }
+.riga > .pk.grande { width: 78px; height: 78px; margin: 0 8px 0 -4px; }
+.riga.riga-team { padding: 6px 20px 8px 20px; }
+.riga.riga-team > .corpo:first-child { padding-left: 4px; }
+.sprites-team { display: flex; flex-wrap: wrap; }
+.sprites-team .pk { width: 56px; height: 56px; margin: -2px -4px -2px -4px; }
+.riga.contro { min-height: 78px; }
+.contro .lato .pk, .frase .lato .pk, .poi .lato .pk { width: 66px; height: 66px; margin: 0 -5px; }
+.contro .titolo { font-size: 23px; }
+.riga.frase { min-height: 72px; }
+.frase .titolo { font-size: 20px; line-height: 1.15; }
+.riga.poi { min-height: 80px; } .riga.poi .tr { width: 66px; height: 66px; }
+.poi .corpo { display: flex; flex-direction: column-reverse; }
+.poi .det { font-size: 18px; margin: 0; }
+.poi .titolo { font-size: 26px; }
+.lista + .lista { margin-top: 3px; }
+.riga-titolo { font-weight: 700; font-size: 20px; margin: 12px 0 4px; }
+
+/* carte (con cosa inizia l'avversario) */
+.griglia { display: grid; grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)); gap: 3px; }
+.carta { display: flex; align-items: center; min-height: 76px; padding: 3px 16px 3px 8px; }
+.carta .pk { width: 66px; height: 66px; margin: 0 4px 0 -2px; }
+.carta .tr { width: 64px; height: 64px; margin-right: 6px; object-fit: contain; }
+.carta .corpo { position: relative; z-index: 1; flex: 1; min-width: 0; text-shadow: 0 0 4px var(--lastra), 0 0 4px var(--lastra), 0 0 2px var(--lastra); }
+.carta .corpo:first-child { padding-left: 12px; }
+.carta .titolo { font-size: 20px; font-weight: 600; line-height: 1.08; overflow-wrap: break-word; }
+.cerca { width: 100%; height: 44px; margin: 4px 0 8px; padding: 0 14px 2px; background: var(--fossa); border: 1px solid var(--bordo); color: var(--chiaro); font-size: 19px; }
+.cerca::placeholder { color: #937f98; }
+
+/* ---------- la pagina di un combattimento ---------- */
+.strada { display: flex; flex-wrap: wrap; gap: 0 8px; padding: 2px 5px 0; color: var(--cenere); }
+.strada a:hover { color: var(--chiaro); text-decoration: underline; }
+.strada i { font-style: normal; }
+.strada span { color: var(--chiaro); }
+.nodo-titolo { color: var(--chiaro); font-size: 23px; margin: 12px 0 6px; }
+.lead-con { display: flex; flex-wrap: wrap; align-items: center; gap: 0 4px; margin: 4px 0 2px; padding: 0 5px; color: var(--cenere); font-size: 20px; }
+.lc-p { display: inline-flex; align-items: center; color: var(--chiaro); font-size: 21px; margin-right: 10px; }
+.lc-p .pk { width: 64px; height: 64px; margin: -12px 1px -8px -4px; }
+.passi { list-style: none; margin: 6px 0 0; padding: 0; display: grid; grid-template-columns: minmax(0, 1fr); gap: 4px; }
+.passo { position: relative; padding: 5px 5px; font-size: 20px; line-height: 1.3; }
+.passo.numerato { display: grid; grid-template-columns: 24px minmax(0, 1fr); gap: 4px; align-items: center; }
+.passo .n { font-size: 24px; font-weight: 700; color: var(--cenere); text-align: center; line-height: 1; }
+.passo .t { max-width: 58ch; }
+.passo.mosse { padding: 0; }
+.passo.numerato:not(.mosse) .t { padding: 4px 6px; }
+.passo.setup .t, .passo.note .t, .note-dopo .t { color: var(--cenere); }
+.passo.warning { margin: 2px 5px; padding: 6px 14px; border-left: 3px solid var(--candela); color: var(--candela); }
+.passo.avversario { display: flex; align-items: center; padding: 0 5px 0 34px; min-height: 40px; color: var(--cenere); font-size: 19px; }
+.passo.avversario .pk { width: 64px; height: 64px; margin: -10px -4px -8px 0; }
+.note-dopo { margin-top: 8px; }
+.quando { grid-column: 1 / -1; padding: 6px 5px 0; color: var(--cenere); font-size: 19px; }
+
+/* la lastra di una mossa */
+.lastre { display: grid; grid-template-columns: minmax(0, 1fr); gap: 3px; }
+.lastre.n2, .lastre.n3, .lastre.squadra { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.lastre.n3 .lastra:last-child { grid-column: 1 / -1; }
+.lastra { position: relative; display: flex; align-items: center; min-height: 104px; min-width: 0; padding: 4px 72px 8px 19px; }
+.lastra .corpo { position: relative; z-index: 1; min-width: 0; }
+.lastra small, .lastra .nome, .lastra i { text-shadow: 0 0 5px #0006, 0 1px 1px #0005; }
+.lastra small { display: block; font-size: 18px; font-weight: 600; line-height: 1.1; }
+.lastra .nome { display: block; font-size: 27px; font-weight: 700; line-height: 1.02; margin-top: 1px; }
+.lastra .nome.lunga { font-size: 24px; }
+.lastra .nome.lunghissima { font-size: 21px; }
+.lastra i { display: block; font-style: normal; font-size: 18px; line-height: 1.1; margin-top: 2px; }
+.lastra .pk { position: absolute; width: 88px; height: 88px; right: 6px; top: 50%; margin-top: -45px; }
+.lastra.intera, .lastre.squadra .mia, .lastra.frase { grid-column: 1 / -1; }
+.lastra.intera { min-height: 76px; padding-right: 92px; }
+.lastra.intera .nome, .lastra.intera i { display: inline-block; vertical-align: baseline; }
+.lastra.intera .nome { font-size: 27px; margin-right: 8px; }
+.lastra.intera i { font-size: 20px; }
+.lastra.intera .pk { width: 66px; height: 66px; right: 12px; margin-top: -34px; }
+.lastra:not(:has(.pk)) { padding-right: 16px; }
+.squadra .lastra { min-height: 96px; }
+.squadra .mia { min-height: 104px; }
+.squadra:has(.mia) .lastra:last-child { grid-column: 1 / -1; min-height: 76px; }
+.squadra .mia .nome { font-size: 33px; }
+.nome-frase { display: block; font-size: 21px; font-weight: 600; line-height: 1.2; }
+
+/* turni dei raid */
+.turno { display: grid; grid-template-columns: 66px 1fr 66px; align-items: center; margin: 4px 0 8px; text-align: center; }
+.turno b { display: block; font-size: 30px; line-height: 1; }
+.turno span:not(.pietra) { color: var(--cenere); font-size: 19px; }
+.tn-b { height: 50px; font-size: 32px; padding: 0 0 6px !important; }
+.spento { opacity: .35; }
+
+.domanda { margin-top: 20px; }
+.dove { margin: 14px 5px 6px; }
+.fine { margin: 20px 5px; font: 700 34px/1 var(--titoli); }
+.vuoto { padding: 24px 5px; color: var(--cenere); font-size: 20px; }
+.azioni { display: flex; flex-wrap: wrap; gap: 3px; margin: 20px 0 0; }
+.firma-guida { margin: 18px 5px 0; color: #937f98; font-size: 17px; }
+.lead, .avviso, .passo { overflow-wrap: anywhere; }   /* un indirizzo lungo va a capo invece di uscire dal bordo */
+.lead { margin: 10px 5px 12px; font-size: 20px; line-height: 1.3; max-width: 58ch; }
+.avviso { margin: 10px 5px; padding: 6px 14px; border-left: 3px solid var(--candela); color: var(--candela); font-size: 19px; line-height: 1.3; }
+.foto-tappa { width: 100%; height: auto; margin: 12px 0; border: 1px solid var(--bordo); }
+
+/* ---------- pannelli a scomparsa ---------- */
+.consulta { margin-top: 24px; display: grid; grid-template-columns: minmax(0, 1fr); gap: 3px; }
+.consulta h2 { margin-top: 0; }
+.info > summary.piccola { display: flex; justify-content: flex-start; min-height: 52px; padding: 4px 38px 6px 18px; font-size: 21px; text-align: left; list-style: none; }
+details.info > summary::-webkit-details-marker { display: none; }
+details.info > summary::after { content: ""; position: absolute; right: 20px; top: 50%; width: 9px; height: 9px; margin-top: -7px; border: solid var(--cenere); border-width: 0 2px 2px 0; transform: rotate(45deg); }
+details.info[open] > summary::after { transform: rotate(-135deg); margin-top: -2px; }
+.squadra-titolo { display: flex; align-items: center; gap: 12px; flex: 1; min-width: 0; }
+.squadra-titolo .sprites-team { flex-wrap: nowrap; }
+.squadra-titolo .pk { width: 42px; height: 42px; margin: 0 -2px; }
+.contenuto { padding: 6px 8px 16px; font-size: 19px; line-height: 1.32; }
+.contenuto p { margin: 7px 0; max-width: 62ch; }
+.contenuto .blocco-titolo, .contenuto h3, .contenuto h4 { margin: 14px 0 4px; font: 700 20px/1.2 var(--testo); }
+.chip { display: inline-block; padding: 0 2px 1px; color: var(--cenere); text-decoration: underline; text-underline-offset: 3px; text-decoration-color: var(--bordo); }
+a.chip:hover { color: var(--chiaro); text-decoration-color: currentColor; }
+details.tip summary { cursor: pointer; }
+details.tip div { padding: 4px 0 4px 14px; color: var(--cenere); }
+
+.paste { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(190px, 100%), 1fr)); gap: 16px 14px; }
+.set { font-size: 18px; line-height: 1.25; }
+.set-testa { display: flex; align-items: center; margin-bottom: 2px; }
+.set-testa .pk { width: 80px; height: 80px; margin: -10px 2px -4px -14px; }
+.set-testa b { display: block; font-size: 23px; line-height: 1; }
+.set-testa .str, .riga-set { color: var(--cenere); }
+.riga-set span { color: var(--chiaro); }
+.set ul { margin: 4px 0 0; padding: 0; list-style: none; font-size: 19px; }
+.paste-azioni { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; margin-top: 14px; }
+
+table { border-collapse: collapse; }
+table.cond, .tabella-turni { width: 100%; font-size: 19px; line-height: 1.2; }
+table.cond caption { text-align: left; color: var(--cenere); padding-bottom: 4px; }
+table.cond td, .tabella-turni td, .tabella-turni th { border-top: 1px solid #38283d; padding: 6px 8px 6px 0; text-align: left; vertical-align: top; }
+.tabella-turni th { color: var(--cenere); font-weight: 600; border-top: 0; }
+.scroll-x { overflow-x: auto; }
+.scroll-x.trascina { cursor: grabbing; user-select: none; }
+.tabella-mosse { min-width: 640px; font-size: 18px; line-height: 1.15; }
+.tabella-mosse th { padding: 4px 6px; text-align: left; color: var(--cenere); font-weight: 600; }
+.tabella-mosse td { padding: 3px 8px 3px 0; border-top: 1px solid #38283d; }
+.tabella-mosse tbody th { border-top: 1px solid #38283d; }
+.tabella-mosse small { display: block; color: var(--cenere); font-size: 16px; }
+.tt-sprite { width: 48px; height: 48px; margin: -4px -6px; image-rendering: pixelated; }
+.tt-ps { white-space: nowrap; }
+.tt-ps .tt-sprite { display: inline-block; vertical-align: middle; }
+
+/* ---------- mappe e squadre avversarie: compaiono solo col cursore sopra ---------- */
+.vola { position: relative; display: inline-block; }
+.vola > .grilletto { cursor: help; text-decoration: underline; text-decoration-style: dotted; text-decoration-color: #8d7393; text-underline-offset: 4px; }
+.vola > .popup { position: fixed; z-index: 120; left: 0; top: 0; padding: 6px; background: var(--fossa); border: 1px solid var(--bordo); box-shadow: 0 10px 30px #000a; opacity: 0; visibility: hidden; pointer-events: none; color: var(--chiaro); text-align: left; font-weight: 500; }
+.vola > .grilletto:hover + .popup { opacity: 1; visibility: visible; transition: opacity .1s; }
+.mappa-svg { display: block; width: 100%; height: auto; }
+.mappa-svg image { image-rendering: pixelated; }
+.mappa-svg .rotta-traccia { fill: none; stroke: #120c16; stroke-width: calc(6px * var(--k)); stroke-linejoin: round; stroke-linecap: round; opacity: .85; }
+.mappa-svg .rotta { fill: none; stroke: #e4eef9; stroke-width: calc(2.6px * var(--k)); stroke-linejoin: round; }
+.mappa-svg .punta { fill: #e4eef9; }
+.mappa-svg .anello { display: none; }
+.mappa-svg .tappa, .mappa-svg .meta { fill: #e4eef9; stroke: #120c16; stroke-width: calc(2.4px * var(--k)); }
+.mappa-svg .qui { fill: #b58fc4; stroke: #120c16; stroke-width: calc(2.4px * var(--k)); }
+.mappa-svg .tappa-n { fill: #0b1826; font-family: var(--testo); font-weight: 700; text-anchor: middle; dominant-baseline: central; }
+.mappa-svg .etichetta rect { fill: #120c16; stroke: #4a3650; }
+.mappa-svg .etichetta text { fill: #e4eef9; font-family: var(--testo); font-weight: 600; dominant-baseline: central; }
+.legenda-mappa { display: block; padding: 6px 4px 0; color: var(--cenere); font-size: 17px; line-height: 1.2; }
+.popup-team { display: grid; gap: 4px; }
+.pt-riga { display: block; }
+.pt-num { display: block; color: var(--cenere); font-size: 17px; padding: 0 4px; }
+.pt-membri { display: grid; grid-template-columns: repeat(6, 1fr); }
+.pa { position: relative; display: block; text-align: center; font-size: 13px; line-height: 1; color: var(--cenere); min-width: 0; }
+.pa .pk { width: 56px; height: 56px; margin: -4px auto -4px; }
+.pa-strum { position: absolute; right: 2px; top: 30px; width: 22px; height: 22px; image-rendering: pixelated; }
+.pa-nome { display: block; }
+
+@media (max-width: 480px) {
+  .riga { padding-right: 12px; }
+  .riga .titolo { font-size: 23px; }
+  .riga .tr { margin-right: 6px; }
+  .riga .lato .pk { width: 70px; height: 70px; margin: 0 -7px; }
+  .contro .titolo { font-size: 21px; }
+  .frase .titolo { font-size: 19px; }
+  .linguette.uguali a { font-size: 16.5px; padding: 3px 2px 5px; }
+  .lastra { padding: 4px 48px 8px 15px; }
+  .lastra:not(.intera) .nome { font-size: 24px; } .lastra:not(.intera) .nome.lunga { font-size: 20px; } .lastra:not(.intera) .nome.lunghissima { font-size: 18px; }
+  .lastra:not(.intera) .pk { width: 72px; height: 72px; right: 3px; margin-top: -38px; }
+  .lastra:not(.intera) small { max-width: 104px; }
+  .lastra small, .lastra i { font-size: 17px; }
+  .griglia { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .carta { padding-right: 8px; } .carta .titolo { font-size: 18.5px; }
+  .carta .pk { width: 58px; height: 58px; margin: 0 2px 0 -4px; }
+}
+@media (max-width: 390px) {
+  .squadra-titolo .pk { width: 36px; height: 36px; }
+  .riga .lato .pk:nth-child(n+3) { display: none; }
+  /* finestra al minimo (340): figure più piccole, così il nome resta tutto scoperto */
+  .riga { padding: 0 12px 0 8px; }
+  .riga .tr { width: 66px; height: 66px; }
+  .riga .lato .pk { width: 62px; height: 62px; margin: 0 -8px; }
+  .riga > .corpo:has(+ .lato) { padding-right: 10px; }
+  .riga .det { font-size: 17px; }
+  .riga .lato small { margin-right: 4px; font-size: 16.5px; }
+  .lastra:not(.intera) { padding: 4px 40px 8px 12px; }
+  .lastra:not(.intera) .pk { width: 60px; height: 60px; right: 2px; margin-top: -32px; }
+  .lastra:not(.intera) .nome { font-size: 21px; } .lastra:not(.intera) .nome.lunga { font-size: 17px; } .lastra:not(.intera) .nome.lunghissima { font-size: 15.5px; }
+}
+/* tabella dei turni dei raid: dove non ci sta di lato diventa una scheda per turno, con le quattro posizioni una sotto l'altra */
+@media (max-width: 760px) {
+  .tabella-mosse, .tabella-mosse tbody { display: block; min-width: 0; width: 100%; }
+  .tabella-mosse thead { display: none; }
+  .tabella-mosse tr { display: grid; grid-template-columns: 26px 44px minmax(0, 1fr); align-items: center; padding: 8px 0; border-top: 1px solid #38283d; }
+  .tabella-mosse tbody th { grid-column: 1 / 3; grid-row: 1; padding: 0; border: 0; font-size: 21px; color: var(--chiaro); }
+  .tabella-mosse td { padding: 1px 0; border: 0; }
+  .tabella-mosse .tt-ps { grid-column: 3; grid-row: 1; justify-self: end; color: var(--cenere); }
+  .tabella-mosse .tt-poke { display: grid; grid-template-columns: 26px 44px; grid-column: 1 / 3; align-items: center; min-height: 40px; }
+  .tabella-mosse .tt-poke::before { content: attr(data-pos); color: var(--cenere); font-weight: 600; }
+}

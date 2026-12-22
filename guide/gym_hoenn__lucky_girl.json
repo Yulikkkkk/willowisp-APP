@@ -66,11 +66,6 @@
    "leadHint": "Meloetta e Blastoise",
    "steps": [
     {
-     "id": "s1",
-     "kind": "setup",
-     "text": "Meloetta inizia il percorso con Stolascelta"
-    },
-    {
      "id": "s2",
      "kind": "action",
      "text": "ALTRUISMO + ZAMPILLO"
@@ -232,9 +227,14 @@
    },
    "notesAfter": [
     {
+     "id": "n0",
+     "kind": "warning",
+     "text": "Dopo Hoenn, dai a Meloetta le Lentiscelta e non cambiarle più"
+    },
+    {
      "id": "n1",
      "kind": "note",
-     "text": "CURATI e vai a KANTO"
+     "text": "CURATI e vai a SINNOH"
     }
    ]
   },
@@ -248,9 +248,14 @@
      "text": "Precisione X + BORA"
     },
     {
-     "id": "s2",
+     "id": "w9",
+     "kind": "warning",
+     "text": "Dopo Hoenn, dai a Meloetta le Lentiscelta e non cambiarle più"
+    },
+    {
+     "id": "n9",
      "kind": "note",
-     "text": "CURATI e vai a KANTO"
+     "text": "CURATI e vai a SINNOH"
     }
    ],
    "branch": null
@@ -275,9 +280,14 @@
      "text": "Turno 3: FRANA + Precisione X su Aerodactyl"
     },
     {
-     "id": "s4",
+     "id": "w9",
+     "kind": "warning",
+     "text": "Dopo Hoenn, dai a Meloetta le Lentiscelta e non cambiarle più"
+    },
+    {
+     "id": "n9",
      "kind": "note",
-     "text": "CURATI e vai a KANTO"
+     "text": "CURATI e vai a SINNOH"
     }
    ],
    "branch": null
@@ -297,9 +307,14 @@
      "text": "Turno 2: Precisione X + BORA"
     },
     {
-     "id": "s3",
+     "id": "w9",
+     "kind": "warning",
+     "text": "Dopo Hoenn, dai a Meloetta le Lentiscelta e non cambiarle più"
+    },
+    {
+     "id": "n9",
      "kind": "note",
-     "text": "CURATI e vai a KANTO"
+     "text": "CURATI e vai a SINNOH"
     }
    ],
    "branch": null

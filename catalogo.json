@@ -1,4 +1,136 @@
 {
+ "raid": [
+  {
+   "id": "heatran",
+   "boss": "Heatran",
+   "icona": "heatran",
+   "stelle": 6,
+   "luogo": "Sinnoh — Monte Ostile",
+   "strategie": [
+    {
+     "id": "heatran_octillery",
+     "nome": "Strategia Octillery",
+     "det": "JinxedBoon · 7 turni",
+     "icona": "octillery",
+     "autori": "JinxedBoon (traduzione e adattamento di Masongod)",
+     "fonti": [
+      "https://docs.google.com/document/d/1iZ0YhbEQntdbdRrBzSGR3PLiYkZSc0P962_3N_dnc_E",
+      "https://www.youtube.com/watch?v=UfnGHucechw",
+      "https://docs.google.com/document/d/1yVEjkQpBCzHQDoTTINUm9fZ1gfFKjNoRWtVYUTPPkDQ"
+     ],
+     "traduzione": "Masongod"
+    },
+    {
+     "id": "heatran_cloud_five",
+     "nome": "Cloud Five",
+     "det": "The Council · 11 turni",
+     "icona": "kingdra",
+     "autori": "Cadoiz (The Council)",
+     "fonti": [
+      "https://docs.google.com/document/d/1FCZxveUusrDXNs1IoU7bOykB8Qy3cAE52h0jT5lwOkw"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "cresselia",
+   "boss": "Cresselia",
+   "icona": "cresselia",
+   "stelle": 6,
+   "luogo": "Sinnoh — Isola Lunapiena",
+   "strategie": [
+    {
+     "id": "cresselia_three_musketeers",
+     "nome": "The Three Musketeers",
+     "det": "The Council · 11 turni",
+     "icona": "bisharp",
+     "autori": "Cadoiz (The Council)",
+     "fonti": [
+      "https://docs.google.com/document/d/1l8tvdnHcUmxoba-HcSqEGGRS3cKntAVs7sKlSXpJ2Zg"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "meloetta",
+   "boss": "Meloetta",
+   "icona": "meloetta",
+   "stelle": 6,
+   "luogo": "Raid leggendario",
+   "strategie": [
+    {
+     "id": "meloetta_starfall",
+     "nome": "Starfall",
+     "det": "iPhobos · 11 turni",
+     "icona": "slowbro",
+     "autori": "AYYA, MOVE, ASUS, iboki, gsboading · rivista da RogueMaster (Phoebe)",
+     "fonti": [
+      "https://drive.google.com/file/d/1Z0EYmFpaU-v12VNT249Fe1uW5NG8uin2/view"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "cobalion",
+   "boss": "Cobalion",
+   "icona": "cobalion",
+   "stelle": 6,
+   "luogo": "Unima — Guidance Chamber",
+   "strategie": [
+    {
+     "id": "cobalion_goat",
+     "nome": "GOAT of All Time",
+     "det": "The Council · 9 turni",
+     "icona": "ampharos",
+     "autori": "Jejgunz (The Council)",
+     "fonti": [
+      "https://docs.google.com/document/d/1_7yp0ggdwed19wfiPGT6ZTathfqTlBnRqgCKNGkzyUU"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "terrakion",
+   "boss": "Terrakion",
+   "icona": "terrakion",
+   "stelle": 6,
+   "luogo": "Unima — Via Vittoria",
+   "strategie": [
+    {
+     "id": "terrakion_lucid_clay",
+     "nome": "Lucid Clay",
+     "det": "The Council · 14 turni",
+     "icona": "claydol",
+     "autori": "Jejgunz, Chaz, Veldmuus, Rainer (The Council)",
+     "fonti": [
+      "https://docs.google.com/document/d/1igAP4U_x9Bkq-Mdi7CACFfW3UG6tZPgC7nPNPw27JFQ"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "virizion",
+   "boss": "Virizion",
+   "icona": "virizion",
+   "stelle": 6,
+   "luogo": "Unima — Rumination Field",
+   "strategie": [
+    {
+     "id": "virizion_bird_up",
+     "nome": "Bird Up 3.0",
+     "det": "The Council · 15 turni",
+     "icona": "staraptor",
+     "autori": "Jejgunz (The Council)",
+     "fonti": [
+      "https://docs.google.com/document/d/1qhd2Pye53d5CVbBzw4BETMieT84Cc8Pq5cpLsLLjA1Y"
+     ]
+    }
+   ]
+  }
+ ],
+ "avvisi": {
+  "elite4": "Attualmente queste guide non workano, attendiamo aggiornamenti."
+ },
  "elite4": [
   {
    "id": "dingxianyou",
@@ -333,6 +465,10 @@
        "ritratto": "blaine"
       },
       {
+       "nome": "Plumbeopoli (opzionale)",
+       "ritratto": "brock"
+      },
+      {
        "nome": "Azzurropoli",
        "ritratto": "erika"
       },
@@ -653,6 +789,36 @@
    ],
    "guide": [
     {
+     "regione": "kanto",
+     "guida": "gym_kanto__lucky_girl",
+     "gruppi": [
+      {
+       "nome": "Isola Cannella",
+       "ritratto": "blaine"
+      },
+      {
+       "nome": "Plumbeopoli",
+       "ritratto": "brock"
+      },
+      {
+       "nome": "Zafferanopoli",
+       "ritratto": "sabrina"
+      },
+      {
+       "nome": "Azzurropoli",
+       "ritratto": "erika"
+      },
+      {
+       "nome": "Fucsiapoli",
+       "ritratto": "koga"
+      },
+      {
+       "nome": "Aranciopoli",
+       "ritratto": "ltsurge"
+      }
+     ]
+    },
+    {
      "regione": "hoenn",
      "guida": "gym_hoenn__lucky_girl",
      "gruppi": [
@@ -675,36 +841,6 @@
       {
        "nome": "Forestopoli",
        "ritratto": "winona"
-      }
-     ]
-    },
-    {
-     "regione": "kanto",
-     "guida": "gym_kanto__lucky_girl",
-     "gruppi": [
-      {
-       "nome": "Aranciopoli",
-       "ritratto": "ltsurge"
-      },
-      {
-       "nome": "Isola Cannella",
-       "ritratto": "blaine"
-      },
-      {
-       "nome": "Plumbeopoli",
-       "ritratto": "brock"
-      },
-      {
-       "nome": "Zafferanopoli",
-       "ritratto": "sabrina"
-      },
-      {
-       "nome": "Azzurropoli",
-       "ritratto": "erika"
-      },
-      {
-       "nome": "Fucsiapoli",
-       "ritratto": "koga"
       }
      ]
     },
@@ -763,10 +899,6 @@
        "ritratto": "brycen"
       },
       {
-       "nome": "Ponentopoli",
-       "ritratto": "skyla"
-      },
-      {
        "nome": "Sciroccopoli",
        "ritratto": "elesa"
       }
@@ -785,16 +917,24 @@
        "ritratto": "bugsy"
       },
       {
-       "nome": "Violapoli",
-       "ritratto": "falkner"
-      },
-      {
        "nome": "Mogania",
        "ritratto": "pryce"
       },
       {
+       "nome": "Violapoli",
+       "ritratto": "falkner"
+      },
+      {
        "nome": "Fiorlisopoli",
        "ritratto": "chuck"
+      },
+      {
+       "nome": "Ebanopoli",
+       "ritratto": "clair"
+      },
+      {
+       "nome": "Olivinopoli (extra)",
+       "ritratto": "jasmine"
       }
      ]
     }
@@ -1216,7 +1356,7 @@
  "hooh": [
   {
    "id": "hooh_wisp",
-   "nome": "Team Rerun Ho-Oh",
+   "nome": "Caav- Ho-Oh strat",
    "icona": "chandelure",
    "pokemon": [
     "Chandelure",
@@ -1228,7 +1368,8 @@
     "https://docs.google.com/document/d/1KJ-TMeVl6Az85e4zTgfrT9z3aDWs5o0TovrhYGKV-Vk"
    ],
    "guida": "hooh__wisp",
-   "gilda": true
+   "gilda": true,
+   "traduzione": "Willoz"
   },
   {
    "id": "allen_yatsura",
@@ -1247,136 +1388,159 @@
    "guida": "hooh__allen_yatsura"
   }
  ],
- "raid": [
-  {
-   "id": "heatran",
-   "boss": "Heatran",
-   "icona": "heatran",
-   "stelle": 6,
-   "luogo": "Sinnoh — Monte Ostile",
-   "strategie": [
-    {
-     "id": "heatran_octillery",
-     "nome": "Strategia Octillery",
-     "det": "Masongod · 7 turni",
-     "icona": "octillery",
-     "autori": "Traduzione e adattamento di Masongod",
-     "fonti": [
-      "https://docs.google.com/document/d/1yVEjkQpBCzHQDoTTINUm9fZ1gfFKjNoRWtVYUTPPkDQ"
-     ]
-    },
-    {
-     "id": "heatran_cloud_five",
-     "nome": "Cloud Five",
-     "det": "The Council · 11 turni",
-     "icona": "kingdra",
-     "autori": "Cadoiz (The Council)",
-     "fonti": [
-      "https://docs.google.com/document/d/1FCZxveUusrDXNs1IoU7bOykB8Qy3cAE52h0jT5lwOkw"
-     ]
-    }
-   ]
-  },
-  {
-   "id": "cresselia",
-   "boss": "Cresselia",
-   "icona": "cresselia",
-   "stelle": 6,
-   "luogo": "Sinnoh — Isola Lunapiena",
-   "strategie": [
-    {
-     "id": "cresselia_three_musketeers",
-     "nome": "The Three Musketeers",
-     "det": "The Council · 11 turni",
-     "icona": "bisharp",
-     "autori": "Cadoiz (The Council)",
-     "fonti": [
-      "https://docs.google.com/document/d/1l8tvdnHcUmxoba-HcSqEGGRS3cKntAVs7sKlSXpJ2Zg"
-     ]
-    }
-   ]
-  },
-  {
-   "id": "meloetta",
-   "boss": "Meloetta",
-   "icona": "meloetta",
-   "stelle": 6,
-   "luogo": "Raid leggendario",
-   "strategie": [
-    {
-     "id": "meloetta_starfall",
-     "nome": "Starfall",
-     "det": "iPhobos · 11 turni",
-     "icona": "slowbro",
-     "autori": "AYYA, MOVE, ASUS, iboki, gsboading · rivista da RogueMaster (Phoebe)",
-     "fonti": [
-      "https://drive.google.com/file/d/1Z0EYmFpaU-v12VNT249Fe1uW5NG8uin2/view"
-     ]
-    }
-   ]
-  },
-  {
-   "id": "cobalion",
-   "boss": "Cobalion",
-   "icona": "cobalion",
-   "stelle": 6,
-   "luogo": "Unima — Guidance Chamber",
-   "strategie": [
-    {
-     "id": "cobalion_goat",
-     "nome": "GOAT of All Time",
-     "det": "The Council · 9 turni",
-     "icona": "ampharos",
-     "autori": "Jejgunz (The Council)",
-     "fonti": [
-      "https://docs.google.com/document/d/1_7yp0ggdwed19wfiPGT6ZTathfqTlBnRqgCKNGkzyUU"
-     ]
-    }
-   ]
-  },
-  {
-   "id": "terrakion",
-   "boss": "Terrakion",
-   "icona": "terrakion",
-   "stelle": 6,
-   "luogo": "Unima — Via Vittoria",
-   "strategie": [
-    {
-     "id": "terrakion_lucid_clay",
-     "nome": "Lucid Clay",
-     "det": "The Council · 14 turni",
-     "icona": "claydol",
-     "autori": "Jejgunz, Chaz, Veldmuus, Rainer (The Council)",
-     "fonti": [
-      "https://docs.google.com/document/d/1igAP4U_x9Bkq-Mdi7CACFfW3UG6tZPgC7nPNPw27JFQ"
-     ]
-    }
-   ]
-  },
-  {
-   "id": "virizion",
-   "boss": "Virizion",
-   "icona": "virizion",
-   "stelle": 6,
-   "luogo": "Unima — Rumination Field",
-   "strategie": [
-    {
-     "id": "virizion_bird_up",
-     "nome": "Bird Up 3.0",
-     "det": "The Council · 15 turni",
-     "icona": "staraptor",
-     "autori": "Jejgunz (The Council)",
-     "fonti": [
-      "https://docs.google.com/document/d/1qhd2Pye53d5CVbBzw4BETMieT84Cc8Pq5cpLsLLjA1Y"
-     ]
-    }
-   ]
-  }
- ],
  "titoli": {
   "e4": [
    "Superquattro",
    "Scegli la regione per vedere i passaggi"
   ]
- }
+ },
+ "trainer": [
+  {
+   "id": "trainer_holybroccoli",
+   "nome": "Trainer Rerun in 1 ora",
+   "variante": "Guida di HolyBroccoli",
+   "icona": "cloyster",
+   "pokemon": [
+    "Cloyster",
+    "Swampert"
+   ],
+   "pokepaste": "",
+   "fonti": [
+    "https://forums.pokemmo.com/index.php?/topic/148798-1-hour-trainer-rerun-guide/"
+   ],
+   "guide": [
+    {
+     "regione": "unova",
+     "guida": "trainer_unova",
+     "gruppi": [
+      {
+       "nome": "Percorso 9 · Centro Commerciale",
+       "ritratto": null
+      },
+      {
+       "nome": "Percorso 10",
+       "ritratto": null
+      },
+      {
+       "nome": "Percorso 13",
+       "ritratto": null
+      }
+     ]
+    },
+    {
+     "regione": "sinnoh",
+     "guida": "trainer_sinnoh",
+     "gruppi": [
+      {
+       "nome": "Percorso 214",
+       "ritratto": null
+      },
+      {
+       "nome": "Percorso 215",
+       "ritratto": null
+      },
+      {
+       "nome": "Percorso 212",
+       "ritratto": null
+      },
+      {
+       "nome": "Percorso 222",
+       "ritratto": null
+      },
+      {
+       "nome": "Percorso 226",
+       "ritratto": null
+      },
+      {
+       "nome": "Percorso 225",
+       "ritratto": null
+      },
+      {
+       "nome": "Percorso 210 · Memoride",
+       "ritratto": null
+      },
+      {
+       "nome": "Percorso 210 · Flemminia",
+       "ritratto": null
+      },
+      {
+       "nome": "Percorso 229",
+       "ritratto": null
+      },
+      {
+       "nome": "Percorso 228",
+       "ritratto": null
+      },
+      {
+       "nome": "Percorso 227",
+       "ritratto": null
+      },
+      {
+       "nome": "Palestra di Nevepoli",
+       "ritratto": null
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "morimoto": [
+  {
+   "id": "morimoto_willoz",
+   "nome": "Metagross e Swellow",
+   "variante": "Guida di Willoz",
+   "det": "Guida e video di Willoz · 2 Pokémon, meno di 3 minuti",
+   "icona": "swellow",
+   "pokemon": [
+    "Metagross",
+    "Swellow"
+   ],
+   "pokepaste": "",
+   "fonti": [
+    "https://www.youtube.com/watch?v=0UEL2U_hC1U"
+   ],
+   "guida": "morimoto__willoz",
+   "guidaDi": "Willoz"
+  },
+  {
+   "id": "morimoto_dragonite",
+   "nome": "Metagross e Dragonite",
+   "variante": "Strategia di golfer e JinxedBoon",
+   "det": "Strategia di golfer e JinxedBoon · tutti i 5 team",
+   "icona": "dragonite",
+   "pokemon": [
+    "Metagross",
+    "Metagross",
+    "Blissey",
+    "Dragonite"
+   ],
+   "pokepaste": "",
+   "fonti": [
+    "https://forums.pokemmo.com/index.php?/topic/186192-morimoto-and-cynthia-re-battles-guide/",
+    "https://www.youtube.com/watch?v=sTgP_I-vImE"
+   ],
+   "guida": "morimoto__dragonite"
+  }
+ ],
+ "camilla": [
+  {
+   "id": "camilla_dragonite",
+   "nome": "Metagross e Dragonite",
+   "variante": "Strategia di golfer e JinxedBoon",
+   "det": "Strategia di golfer e JinxedBoon · tutti i 5 team",
+   "icona": "dragonite",
+   "pokemon": [
+    "Metagross",
+    "Metagross",
+    "Blissey",
+    "Dragonite"
+   ],
+   "pokepaste": "",
+   "fonti": [
+    "https://www.youtube.com/watch?v=sTgP_I-vImE",
+    "https://forums.pokemmo.com/index.php?/topic/186192-morimoto-and-cynthia-re-battles-guide/"
+   ],
+   "guida": "camilla__dragonite"
+  }
+ ]
 }

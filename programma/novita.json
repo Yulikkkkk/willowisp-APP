@@ -1,4 +1,19 @@
 {
+  "1.6.0": [
+    "Grafica tutta nuova: cristalli d'ossidiana, sigillo di rune e scelta in azzurro",
+    "Lega, Gym, Trainers, Ho-Oh e Raid sempre in basso: un tocco e sei già sull'elenco",
+    "Ogni passaggio mostra subito chi usa cosa: le mosse hanno il colore del Pokémon che le fa",
+    "Le facce dei capipalestra in cima: salti da una palestra all'altra senza tornare indietro",
+    "Si adatta alla finestra: tutto resta dentro il riquadro, e quando la allarghi si ingrandisce e va su due colonne",
+    "Nella Lega c'è un avviso quando le guide non sono aggiornate"
+  ],
+  "1.5.0": [
+    "Molto più leggera sul PC: luccichii, cristalli e mappe si muovono a 30 fotogrammi al secondo invece che alla velocità del monitor, e si fermano quando non usi l'app",
+    "Nuovo avvio: willowisp app.exe apre direttamente la finestra, senza passare da PowerShell",
+    "Chiusa nel cristallo, la pagina si mette a riposo e usa molta meno memoria",
+    "Sempre in primo piano senza rimescolare le finestre ogni secondo: torna in cima solo se qualcosa la copre",
+    "Aggiornamenti verificati: ogni file scaricato deve avere esattamente l'impronta dichiarata"
+  ],
   "1.4.0": [
     "Nuova icona dell'app e il nome willØwisp con la Ø rossa",
     "Gym Rerun come BattGuide: «Lead con» con i tuoi Pokémon, schede VS con gli avversari e «Prossima palestra»",

@@ -1,0 +1,123 @@
+{
+ "id": "camilla__dragonite",
+ "title": "Camilla — Metagross e Dragonite",
+ "lead": "Vale per tutti e 5 i team di Camilla nelle sfide ripetute. Stessa idea di Morimoto: **Metagross** usa Raggiro (passa la Stolascelta all'avversario) e Levitoroccia, poi **Dragonite** con l'Anonimanto si potenzia con Dragodanza e spazza. Circa $16.560 senza amuleti.",
+ "warning": "Camilla è nella sua casa a Spiraria solo in **primavera** e in **estate**: la stagione cambia ogni mese reale, quindi in autunno e inverno bisogna aspettare (anche due mesi).",
+ "info": [
+  {
+   "titolo": "Il team",
+   "righe": [
+    "## Metagross ×2",
+    "Va bene quello del Superquattro, ma anche uno economico: servono solo Levitoroccia e Raggiro, con la Stolascelta. Meglio difensivo: natura Scaltra, 20-25+ IV in PS, Difesa e Difesa Speciale. Le guide non danno gli EV: consigliati 252 PS / 128 Dif / 128 DiSp. Il secondo Metagross è uguale al primo.",
+    "## Blissey",
+    "Quello del Superquattro, con Raggiro: si usa solo quando serve (mosse Ghiaccio bloccate, avversario che continua a cambiare). Le guide non danno il set: consigliati natura Sicura, 25+ IV in PS, Difesa e Difesa Speciale, EV 252 PS / 252 Dif / 6 DiSp.",
+    "## Dragonite",
+    "Abilità nascosta Multisquame · natura Decisa · 31 IV in Attacco, idealmente 25+ in PS, Difesa e Difesa Speciale e 29+ in Velocità · EV 252 Attacco e 252 PS · strumento: Anonimanto (lo protegge dagli effetti secondari, come paralisi e scottature) · mosse: Dragodanza, Dragartigli, Extrarapido, Terremoto.",
+    "## Riserva (facoltativa)",
+    "JinxedBoon usa un Gengar con Focalnastro, velocità al massimo e Congiura."
+   ]
+  },
+  {
+   "titolo": "Crediti",
+   "righe": [
+    "Strategia di golfer, testata e sviluppata insieme a JinxedBoon (video «Beat Morimoto and Cynthia QUICK and EASY!»). Si basa su «The Cynthia (Undella Town) Battle Guide» di Bestfriend, MightyBoxer e ShiroHebbi, e sul lavoro di TeamPure.",
+    "Video di JinxedBoon: https://www.youtube.com/watch?v=sTgP_I-vImE",
+    "Guida di golfer: https://forums.pokemmo.com/index.php?/topic/186192-morimoto-and-cynthia-re-battles-guide/"
+   ]
+  }
+ ],
+ "homePrompt": "Con chi inizia Camilla?",
+ "entryPoints": [
+  {
+   "label": "Qualsiasi altro Pokémon",
+   "nodeId": "normale"
+  },
+  {
+   "label": "Lucario",
+   "nodeId": "lucario"
+  }
+ ],
+ "nodes": {
+  "normale": {
+   "id": "normale",
+   "title": "Metagross blocca, Dragonite spazza",
+   "leadHint": "Metagross",
+   "steps": [
+    {
+     "id": "s1",
+     "kind": "action",
+     "text": "Turno 1: {@Metagross:RAGGIRO}"
+    },
+    {
+     "id": "s2",
+     "kind": "action",
+     "text": "Turno 2: {@Metagross:LEVITOROCCIA}"
+    },
+    {
+     "id": "s3",
+     "kind": "note",
+     "text": "Se il primo Metagross va KO prima, entra il secondo e fa lo stesso"
+    },
+    {
+     "id": "s4",
+     "kind": "setup",
+     "text": "Spesso l'avversario resta bloccato su una mossa che Dragonite regge (come Lanciafiamme): cambia con Dragonite. Altrimenti lascia andare KO Metagross e poi fai entrare Dragonite"
+    },
+    {
+     "id": "s5",
+     "kind": "action",
+     "text": "{@Dragonite:DRAGODANZA} tre volte, se puoi (non scendere sotto il 40% circa)"
+    },
+    {
+     "id": "s6",
+     "kind": "action",
+     "text": "Poi {@Dragonite:DRAGARTIGLI} su quasi tutti"
+    },
+    {
+     "id": "s7",
+     "kind": "warning",
+     "text": "**Eelektross** ha Levitazione: NON usare Terremoto, anche se sembra superefficace"
+    },
+    {
+     "id": "s8",
+     "kind": "warning",
+     "text": "Ogni team di Camilla ha un **Garchomp** con Cartavetro: tieni un po' di PS in più per sopravvivere ai danni da contatto"
+    },
+    {
+     "id": "s9",
+     "kind": "note",
+     "text": "{@Dragonite:TERREMOTO} è utile contro Lucario. L'unico che chiede davvero +3 è **Lickilicky**; altrimenti anche +2 basta"
+    }
+   ],
+   "branch": null
+  },
+  "lucario": {
+   "id": "lucario",
+   "title": "Lucario in testa",
+   "leadHint": "Metagross",
+   "steps": [
+    {
+     "id": "s1",
+     "kind": "action",
+     "text": "Turno 1: {@Metagross:RAGGIRO}"
+    },
+    {
+     "id": "s2",
+     "kind": "action",
+     "text": "Turno 2: {@Metagross:LEVITOROCCIA}"
+    },
+    {
+     "id": "s3",
+     "kind": "setup",
+     "text": "Se Lucario usa Zuffa (troppi danni) lascia andare KO Metagross; se usa Forzasfera segui la strategia normale"
+    },
+    {
+     "id": "s4",
+     "kind": "action",
+     "text": "Entra Dragonite: {@Dragonite:DRAGODANZA} e poi spazza come sempre"
+    }
+   ],
+   "branch": null
+  }
+ }
+}

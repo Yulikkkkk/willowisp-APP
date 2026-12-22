@@ -26,17 +26,6 @@
    ]
   },
   {
-   "name": "Violapoli",
-   "portrait": "falkner",
-   "entries": [
-    {
-     "label": "Violapoli",
-     "nodeId": "violet",
-     "portrait": "falkner"
-    }
-   ]
-  },
-  {
    "name": "Mogania",
    "portrait": "pryce",
    "entries": [
@@ -48,6 +37,17 @@
    ]
   },
   {
+   "name": "Violapoli",
+   "portrait": "falkner",
+   "entries": [
+    {
+     "label": "Violapoli",
+     "nodeId": "violet",
+     "portrait": "falkner"
+    }
+   ]
+  },
+  {
    "name": "Fiorlisopoli",
    "portrait": "chuck",
    "entries": [
@@ -55,6 +55,30 @@
      "label": "Fiorlisopoli",
      "nodeId": "cianwood",
      "portrait": "chuck"
+    }
+   ]
+  },
+  {
+   "name": "Ebanopoli",
+   "portrait": "clair",
+   "entries": [
+    {
+     "label": "Ebanopoli",
+     "nodeId": "blackthorn",
+     "portrait": "clair"
+    }
+   ]
+  },
+  {
+   "name": "Olivinopoli",
+   "portrait": "jasmine",
+   "extra": true,
+   "det": "Extra: in caso di tempo avanzato",
+   "entries": [
+    {
+     "label": "Olivinopoli",
+     "nodeId": "olivine",
+     "portrait": "jasmine"
     }
    ]
   }
@@ -247,6 +271,52 @@
      "id": "s2",
      "kind": "action",
      "text": "Turno 2: GRANVOCE + ERUZIONE"
+    }
+   ],
+   "branch": null
+  },
+  "blackthorn": {
+   "id": "blackthorn",
+   "title": "",
+   "leadHint": "Aerodactyl e Meloetta",
+   "steps": [
+    {
+     "id": "s1",
+     "kind": "action",
+     "text": "Att. Speciale X su Meloetta + GRANVOCE"
+    },
+    {
+     "id": "s2",
+     "kind": "note",
+     "text": "Aerodactyl va quasi sempre KO: quando succede fai entrare Vanilluxe"
+    },
+    {
+     "id": "s3",
+     "kind": "action",
+     "text": "Poi: {@Vanilluxe:BORA} + GRANVOCE"
+    }
+   ],
+   "branch": null
+  },
+  "olivine": {
+   "id": "olivine",
+   "title": "",
+   "leadHint": "Typhlosion e Blastoise",
+   "steps": [
+    {
+     "id": "s1",
+     "kind": "action",
+     "text": "ERUZIONE + ZAMPILLO"
+    },
+    {
+     "id": "s2",
+     "kind": "note",
+     "text": "Se Mantine sopravvive, continua ad attaccare"
+    },
+    {
+     "id": "s3",
+     "kind": "action",
+     "text": "Se Typhlosion va KO: fai entrare Meloetta e usa {@Meloetta:GRANVOCE}"
     }
    ],
    "branch": null

@@ -1,0 +1,137 @@
+/* Colori, caratteri e cornice dell'app: intestazione, testata con l'arco, barra delle sezioni in basso.
+   Le pietre stanno in pietre.css, i pezzi (righe, lastre, pannelli…) in pezzi.css. */
+/* caratteri dentro l'app (cartella caratteri/): Almendra per i titoli, Grenze per tutto il resto, dal peso 500 al 700 */
+@font-face { font-family: Almendra; font-weight: 700; font-display: block; src: url(caratteri/almendra-700.woff2) format("woff2"); }
+@font-face { font-family: Grenze; font-weight: 500 700; font-display: block; src: url(caratteri/grenze.woff2) format("woff2"); }
+:root {
+  --pece: #120c16;        /* fondo */
+  --fossa: #0b070e;       /* più scuro del fondo: barra in basso, campi */
+  --lastra: #221726;      /* il colore piatto dell'ossidiana */
+  --bordo: #4a3650;       /* filetti e contorni */
+  --chiaro: #e4eef9;      /* testo, e avvisi che compaiono */
+  --scelta: #92c2e6;      /* azzurro: la voce scelta */
+  --cenere: #c0aec4;      /* testo secondario */
+  --inchiostro: #0b1826;  /* testo sopra l'azzurro */
+  --candela: #f4bd5c;     /* avvisi */
+  --testo: Grenze, Constantia, Georgia, serif;
+  --titoli: "Almendra", Constantia, Georgia, serif;
+  --lato: 13px;           /* margine ai lati della pagina */
+  --largo: 1080px;        /* larghezza massima del contenuto */
+  --z: 1;                 /* ingrandimento quando la finestra è grande (lo scrive pagina.js) */
+}
+* { box-sizing: border-box; }
+html { background: var(--pece); }
+/* niente barre di scorrimento in vista: si scorre con la rotella, col dito, con le frecce e con Pag */
+* { scrollbar-width: none; }
+::-webkit-scrollbar { display: none; }
+.barra, #vista, .crediti, .giu, #ed-barra, #avviso, .finestrella { zoom: var(--z); }
+body { margin: 0; min-height: 100vh; background: var(--pece); color: var(--chiaro); font: 500 18px/1.25 var(--testo); font-variant-numeric: lining-nums; padding-bottom: calc(86px * var(--z)); overflow-x: hidden; }
+a { color: inherit; text-decoration: none; }
+button, input, textarea, select { font: inherit; color: inherit; }
+button { cursor: pointer; }
+img { display: block; }
+b { font-weight: 700; }
+[hidden] { display: none !important; }
+:focus-visible { outline: 2px solid var(--chiaro); outline-offset: 2px; }
+main:focus { outline: none; }
+::selection { background: #6b4a78; color: var(--chiaro); }
+
+/* ---------- intestazione: sopra la scena non ha fondo, scorrendo diventa piena ---------- */
+.barra { position: fixed; z-index: 100; inset: 0 0 auto; height: 50px; padding: 0 10px 0 16px; display: flex; align-items: center; gap: 9px; user-select: none; }
+.scorsa .barra { background: var(--pece); box-shadow: 0 1px 0 #2c1f31; }
+.logo-cristallo { padding: 0; border: 0; background: none; flex: none; }
+.logo-testo { font: 700 25px/1 var(--titoli); margin-right: auto; }
+.in-finestra .barra { cursor: grab; }
+.barra-azioni { display: flex; align-items: center; gap: 2px; }
+.icona { width: 34px; height: 34px; display: grid; place-items: center; padding: 0; border: 0; border-radius: 4px; background: none; color: var(--chiaro); font-size: 17px; font-weight: 600; text-shadow: 0 0 6px var(--pece); }
+.icona svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; filter: drop-shadow(0 0 3px var(--pece)); }
+.icona:hover { background: #3a2540cc; }
+.icona.attivo { background: var(--chiaro); color: var(--inchiostro); text-shadow: none; }
+.icona.attivo svg { filter: none; }
+.a-casa .torna { display: none; }
+.trasparenza { position: relative; }
+.trasp-pannello { position: absolute; right: 0; top: 40px; width: 224px; padding: 10px 14px 12px; display: grid; grid-template-columns: 1fr auto; gap: 6px; background: var(--fossa); border: 1px solid var(--bordo); }
+.trasp-pannello input { grid-column: 1 / -1; width: 100%; accent-color: var(--chiaro); }
+.trasp-perc { color: var(--cenere); }
+
+/* bordi invisibili con cui si ridimensiona la finestra */
+.bordo { position: fixed; z-index: 9999; }
+.b10, .b11 { top: 10px; bottom: 10px; width: 5px; } .b10 { left: 0; cursor: ew-resize; } .b11 { right: 0; cursor: ew-resize; }
+.b12, .b15 { left: 10px; right: 10px; height: 5px; } .b12 { top: 0; cursor: ns-resize; } .b15 { bottom: 0; cursor: ns-resize; }
+.b13, .b14, .b16, .b17 { width: 12px; height: 12px; }
+.b13 { top: 0; left: 0; cursor: nwse-resize; } .b17 { bottom: 0; right: 0; cursor: nwse-resize; }
+.b14 { top: 0; right: 0; cursor: nesw-resize; } .b16 { bottom: 0; left: 0; cursor: nesw-resize; }
+
+/* ---------- testata: il sigillo col fuoco fatuo, il titolo, la figura ----------
+   titolo: --alta è la misura piena; se la parola più lunga (--l lettere, la scrive pezzi.js) non ci sta accanto alla figura, si rimpicciolisce invece di spezzarsi */
+.testata { height: 226px; position: relative; overflow-x: clip; }
+.testata::before { content: ""; position: absolute; inset: 0; background: url(../grafiche/scena-920-330-8.webp) 50% -46px / 920px 330px no-repeat, var(--pece); -webkit-mask: linear-gradient(#000 74%, transparent); mask: linear-gradient(#000 74%, transparent), linear-gradient(90deg, transparent calc(50% - 460px), #000 calc(50% - 320px), #000 calc(50% + 320px), transparent calc(50% + 460px)); mask-composite: intersect; }
+.testata-in { position: relative; height: 100%; max-width: var(--largo); margin: 0 auto; padding: 50px 16px 14px; display: flex; flex-direction: column; justify-content: flex-end; gap: 4px; }
+.testata h1 { --alta: 60px; --fig: 0px; position: relative; margin: 0; font: 700 60px/.92 var(--titoli); font-size: min(var(--alta), calc((100vw / var(--z) - 54px - var(--fig)) / var(--l, 8) / .49)); text-shadow: 0 2px 0 var(--pece), 0 0 14px var(--pece), 0 0 5px var(--pece); overflow-wrap: anywhere; }
+.testata h1.lungo { --alta: 46px; }
+.testata-riga { position: relative; display: flex; align-items: center; gap: 4px 14px; min-height: 40px; padding-left: 2px; font-size: 19px; line-height: 1.1; text-shadow: 0 1px 3px var(--pece), 0 0 8px var(--pece), 0 0 3px var(--pece); }
+.testata-riga p { flex: 1 1 0; min-width: 0; margin: 0; text-wrap: balance; }   /* un nome lungo va a capo, i pulsanti restano dentro */
+.testata-riga .vola { flex: none; white-space: nowrap; }
+.testata-riga a:hover { text-decoration: underline; text-underline-offset: 3px; }
+.testata-riga .pietra { flex: none; text-shadow: none; text-decoration: none !important; }
+.con-figura h1, .con-figura .testata-riga { margin-right: 146px; }
+.testata.con-figura h1 { --fig: 146px; }
+.con-figura .testata-riga p { margin-right: 0; }
+.testata .eroe { position: absolute; right: 8px; bottom: 12px; width: 160px; height: 160px; object-fit: contain; image-rendering: pixelated; }
+.testata .eroe.boss { width: 176px; height: 176px; right: 4px; bottom: -4px; }
+.testata.bassa { height: 170px; }
+.testata.bassa::before { background-position: 50% -90px, 0 0; }
+
+.pagina { max-width: var(--largo); margin: 0 auto; padding: 0 var(--lato); position: relative; }
+.pagina.senza-testata { padding-top: 64px; }
+
+/* ---------- le cinque sezioni, sempre in basso ---------- */
+.giu { position: fixed; z-index: 90; inset: auto 0 0; height: 74px; padding: 4px max(10px, calc(50% - 440px)) 0; display: grid; grid-template-columns: repeat(5, 1fr); background: var(--fossa); user-select: none; }
+.giu a { position: relative; height: 66px; padding-top: 4px; text-align: center; font-size: 17px; font-weight: 600; line-height: 1.1; color: var(--cenere); }
+.giu img { width: 36px; height: 36px; margin: 0 auto -1px; }
+.giu .on, .giu .qui img:not(.on) { display: none; }
+.giu .qui .on { display: block; }
+.giu a:hover { color: var(--chiaro); }
+.giu .qui, .giu .qui:hover { color: var(--inchiostro); border-image: url(../grafiche/pietre/piccola-azzurro-1.webp) 28 36 fill / 14px 18px / 0 round stretch; background: linear-gradient(#92c2e6, #92c2e6) center / calc(100% - 16px) calc(100% - 16px) no-repeat; }
+
+.crediti { max-width: var(--largo); margin: 34px auto 0; padding: 0 18px 14px; color: #937f98; font-size: 16px; }
+.crediti p { margin: 2px 0; }
+.crediti .tasti { display: none; }
+.marchio { white-space: nowrap; }
+kbd { font: inherit; padding: 0 5px; border: 1px solid var(--bordo); }
+@media (hover: hover) and (min-width: 700px) { .crediti .tasti { display: block; } }
+
+@media (max-width: 480px) {
+  .testata.con-figura h1:not(.lungo) { --alta: 50px; }
+  .con-figura h1, .con-figura .testata-riga { margin-right: 122px; }
+  .testata.con-figura h1 { --fig: 122px; }
+  .testata .eroe { right: 0; }
+  .con-figura .testata-riga { flex-wrap: wrap; } .con-figura .testata-riga p { flex: 0 1 auto; }
+  .testata .eroe.boss { width: 150px; height: 150px; right: 2px; bottom: 4px; }
+  .giu a { font-size: 15.5px; }
+}
+@media (max-width: 390px) {
+  /* a 340 (il minimo della finestra) devono starci logo e cinque pulsanti: indietro, trasparenza, penna, lingua, chiudi */
+  .barra { padding: 0 4px 0 10px; gap: 6px; }
+  .barra-azioni { gap: 0; }
+  .icona { width: 31px; }
+  .con-figura .testata-riga { flex-wrap: wrap; } .con-figura .testata-riga p { flex: 1 1 100%; }
+  .testata-riga { gap: 4px 10px; }
+  .testata h1 { --alta: 54px; }
+  .testata.con-figura h1:not(.lungo) { --alta: 44px; }
+  .testata h1.lungo { --alta: 38px; }
+  .giu { padding: 4px 4px 0; }
+}
+/* finestra molto bassa: la testata si accorcia per lasciare posto alle mosse */
+@media (max-height: 560px) {
+  .testata { height: 158px; }
+  .testata::before { background-position: 50% -96px, 0 0; }
+  .testata-in { padding-top: 34px; padding-bottom: 6px; gap: 0; }
+  .testata h1, .testata.con-figura h1:not(.lungo) { --alta: 40px; } .testata h1.lungo { --alta: 32px; }
+  .testata-riga { min-height: 36px; }
+  .testata .eroe, .testata .eroe.boss { width: 100px; height: 100px; bottom: 6px; }
+  .con-figura h1, .con-figura .testata-riga { margin-right: 104px; } .testata.con-figura h1 { --fig: 104px; }
+  .con-figura .testata-riga { gap: 0 10px; }
+  .giu { height: 58px; } .giu a { height: 52px; padding-top: 2px; font-size: 15px; } .giu img { width: 28px; height: 28px; }
+  body { padding-bottom: calc(68px * var(--z)); }
+}

@@ -1,0 +1,154 @@
+{
+ "id": "morimoto__dragonite",
+ "title": "Morimoto — Metagross e Dragonite",
+ "lead": "Vale per tutti e 5 i team di Morimoto nelle sfide ripetute (non per la prima, che ha un team unico). **Metagross** usa Raggiro (passa la Stolascelta all'avversario, che resta bloccato su una mossa) e Levitoroccia (rompe i Focalnastro); poi **Dragonite** con l'Anonimanto si potenzia con Dragodanza e spazza. Circa $15.660 senza amuleti, in 3-4 minuti e mezzo.",
+ "info": [
+  {
+   "titolo": "Il team",
+   "righe": [
+    "## Metagross ×2",
+    "Va bene quello del Superquattro, ma anche uno economico: servono solo Levitoroccia e Raggiro, con la Stolascelta. Meglio difensivo: natura Scaltra, 20-25+ IV in PS, Difesa e Difesa Speciale. Le guide non danno gli EV: consigliati 252 PS / 128 Dif / 128 DiSp. Il secondo Metagross è uguale al primo.",
+    "## Blissey",
+    "Quello del Superquattro, con Raggiro: si usa solo quando serve (Liepard in testa, mosse Ghiaccio bloccate, avversario che continua a cambiare). Le guide non danno il set: consigliati natura Sicura, 25+ IV in PS, Difesa e Difesa Speciale, EV 252 PS / 252 Dif / 6 DiSp.",
+    "## Dragonite",
+    "Abilità nascosta Multisquame · natura Decisa · 31 IV in Attacco, idealmente 25+ in PS, Difesa e Difesa Speciale e 29+ in Velocità · EV 252 Attacco e 252 PS · strumento: Anonimanto (lo protegge dagli effetti secondari, come paralisi e scottature) · mosse: Dragodanza, Dragartigli, Extrarapido, Terremoto.",
+    "## Riserva (facoltativa)",
+    "C'è posto per un altro Pokémon da far crescere o per 2 riserve. JinxedBoon usa un Gengar con Focalnastro, velocità al massimo e Congiura."
+   ]
+  },
+  {
+   "titolo": "Crediti",
+   "righe": [
+    "Strategia di golfer, testata e sviluppata insieme a JinxedBoon. Si basa su «The Morimoto Battle Guide» e «The Cynthia (Undella Town) Battle Guide» di Bestfriend, MightyBoxer e ShiroHebbi, e sul lavoro di TeamPure.",
+    "Guida di golfer: https://forums.pokemmo.com/index.php?/topic/186192-morimoto-and-cynthia-re-battles-guide/",
+    "Video di JinxedBoon: https://www.youtube.com/watch?v=sTgP_I-vImE"
+   ]
+  }
+ ],
+ "homePrompt": "Con chi inizia Morimoto?",
+ "entryPoints": [
+  {
+   "label": "Qualsiasi altro Pokémon",
+   "nodeId": "normale"
+  },
+  {
+   "label": "Liepard",
+   "nodeId": "liepard"
+  },
+  {
+   "label": "Team con Exeggutor",
+   "nodeId": "exeggutor"
+  }
+ ],
+ "nodes": {
+  "normale": {
+   "id": "normale",
+   "title": "Metagross blocca, Dragonite spazza",
+   "leadHint": "Metagross",
+   "steps": [
+    {
+     "id": "s1",
+     "kind": "action",
+     "text": "Turno 1: {@Metagross:RAGGIRO}"
+    },
+    {
+     "id": "s2",
+     "kind": "action",
+     "text": "Turno 2: {@Metagross:LEVITOROCCIA}"
+    },
+    {
+     "id": "s3",
+     "kind": "note",
+     "text": "Se il primo Metagross va KO prima, entra il secondo e fa lo stesso"
+    },
+    {
+     "id": "s4",
+     "kind": "setup",
+     "text": "Se la mossa bloccata non fa male a Dragonite (Fuoco, Acqua, Terra, Lotta…) cambia subito con Dragonite; altrimenti lascia andare KO Metagross e poi fai entrare Dragonite"
+    },
+    {
+     "id": "s5",
+     "kind": "action",
+     "text": "{@Dragonite:DRAGODANZA} tre volte, se puoi farlo senza rischi"
+    },
+    {
+     "id": "s6",
+     "kind": "action",
+     "text": "Poi {@Dragonite:DRAGARTIGLI} su quasi tutti"
+    },
+    {
+     "id": "s7",
+     "kind": "warning",
+     "text": "**Mamoswine** ha Geloscheggia (priorità): usa {@Dragonite:EXTRARAPIDO}"
+    },
+    {
+     "id": "s8",
+     "kind": "warning",
+     "text": "**Gengar** ha Corpofunesto: usa {@Dragonite:TERREMOTO}"
+    },
+    {
+     "id": "s9",
+     "kind": "note",
+     "text": "Se Dragonite scende sotto il 45% circa, usa Extrarapido anche su Machamp, Dugtrio, Flareon, Kangaskhan e Dragonite; e su Jolteon se gli hai passato la Stolascelta (resta più veloce di Dragonite a +3)"
+    },
+    {
+     "id": "s10",
+     "kind": "note",
+     "text": "Anche con solo due Dragodanza si vince quasi sempre, ma qualche colpo diventa a rischio: meglio arrivare a +3"
+    }
+   ],
+   "branch": null
+  },
+  "liepard": {
+   "id": "liepard",
+   "title": "Liepard in testa",
+   "leadHint": "Metagross",
+   "steps": [
+    {
+     "id": "s1",
+     "kind": "action",
+     "text": "Turno 1: {@Metagross:LEVITOROCCIA} (Liepard ha Ripicca: niente Raggiro col primo)"
+    },
+    {
+     "id": "s2",
+     "kind": "action",
+     "text": "Cambia con Blissey e usa {@Blissey:RAGGIRO} mentre entra Machamp: resta bloccato su una mossa Lotta"
+    },
+    {
+     "id": "s3",
+     "kind": "action",
+     "text": "Cambia con Dragonite: {@Dragonite:DRAGODANZA} e poi spazza come sempre"
+    }
+   ],
+   "branch": null
+  },
+  "exeggutor": {
+   "id": "exeggutor",
+   "title": "Il team con Exeggutor (cambia spesso Pokémon)",
+   "leadHint": "Metagross",
+   "steps": [
+    {
+     "id": "s1",
+     "kind": "action",
+     "text": "Turno 1: {@Metagross:RAGGIRO}"
+    },
+    {
+     "id": "s2",
+     "kind": "action",
+     "text": "Turno 2: {@Metagross:LEVITOROCCIA}"
+    },
+    {
+     "id": "s3",
+     "kind": "action",
+     "text": "Cambia con Dragonite, poi di nuovo con Metagross, poi ancora con Dragonite"
+    },
+    {
+     "id": "s4",
+     "kind": "action",
+     "text": "Ora Dragonite si potenzia con {@Dragonite:DRAGODANZA} anche su Simipour, Machamp ed Exeggutor non bloccati, e spazza"
+    }
+   ],
+   "branch": null
+  }
+ }
+}

@@ -1,0 +1,451 @@
+{
+ "id": "trainer_sinnoh",
+ "title": "Trainer Rerun — Sinnoh",
+ "groupPrompt": "Scegli la tappa:",
+ "lead": "Totale a Sinnoh: $185.472 · 32 allenatori (2 lotte in doppio) · il tempo che resta. In quasi tutte le lotte basta Cloyster con **Gelolancia**; se un allenatore ti dà problemi puoi saltarlo.",
+ "info": [
+  {
+   "titolo": "Crediti",
+   "righe": [
+    "Guida di HolyBroccoli (forum di PokeMMO, aggiornata il 17/08/2022). Grazie a Poufilou per le informazioni sui percorsi aggiunti.",
+    "In tutto, in un'ora con la Monetamuleto: $232.716 · 40 allenatori (Unima $47.244 · Sinnoh $185.472).",
+    "Guida originale: https://forums.pokemmo.com/index.php?/topic/148798-1-hour-trainer-rerun-guide/"
+   ]
+  }
+ ],
+ "groups": [
+  {
+   "name": "Percorso 214",
+   "det": "1 allenatore · $9.000",
+   "entries": [
+    {
+     "label": "Percorso 214",
+     "nodeId": "s_percorso214"
+    }
+   ]
+  },
+  {
+   "name": "Percorso 215",
+   "det": "2 allenatori · $9.408",
+   "entries": [
+    {
+     "label": "Percorso 215",
+     "nodeId": "s_percorso215"
+    }
+   ]
+  },
+  {
+   "name": "Percorso 212",
+   "det": "4 allenatori · $23.880",
+   "entries": [
+    {
+     "label": "Percorso 212",
+     "nodeId": "s_percorso212"
+    }
+   ]
+  },
+  {
+   "name": "Percorso 222",
+   "det": "1 allenatore · $6.360",
+   "entries": [
+    {
+     "label": "Percorso 222",
+     "nodeId": "s_percorso222"
+    }
+   ]
+  },
+  {
+   "name": "Percorso 226",
+   "det": "1 allenatore · $5.568",
+   "entries": [
+    {
+     "label": "Percorso 226",
+     "nodeId": "s_percorso226"
+    }
+   ]
+  },
+  {
+   "name": "Percorso 225",
+   "det": "3 allenatori · $16.164",
+   "entries": [
+    {
+     "label": "Percorso 225",
+     "nodeId": "s_percorso225"
+    }
+   ]
+  },
+  {
+   "name": "Percorso 210 · Memoride",
+   "det": "4 allenatori (1 in doppio) · $21.936",
+   "entries": [
+    {
+     "label": "Percorso 210",
+     "nodeId": "s_percorso210"
+    }
+   ]
+  },
+  {
+   "name": "Percorso 210 · Flemminia",
+   "det": "1 lotta in doppio · $7.896",
+   "entries": [
+    {
+     "label": "Percorso 210",
+     "nodeId": "s_percorso210_doppia"
+    }
+   ]
+  },
+  {
+   "name": "Percorso 229",
+   "det": "2 allenatori · $10.944",
+   "entries": [
+    {
+     "label": "Percorso 229",
+     "nodeId": "s_percorso229"
+    }
+   ]
+  },
+  {
+   "name": "Percorso 228",
+   "det": "5 allenatori · $27.420",
+   "entries": [
+    {
+     "label": "Percorso 228",
+     "nodeId": "s_percorso228"
+    }
+   ]
+  },
+  {
+   "name": "Percorso 227",
+   "det": "2 allenatori · $11.256",
+   "entries": [
+    {
+     "label": "Percorso 227",
+     "nodeId": "s_percorso227"
+    }
+   ]
+  },
+  {
+   "name": "Palestra di Nevepoli",
+   "det": "6 allenatori · $35.640",
+   "entries": [
+    {
+     "label": "Palestra di Nevepoli",
+     "nodeId": "s_nevepoli"
+    }
+   ]
+  }
+ ],
+ "nodes": {
+  "s_percorso214": {
+   "id": "s_percorso214",
+   "title": "Percorso 214",
+   "steps": [
+    {
+     "id": "s1",
+     "kind": "setup",
+     "text": "Vola a Rupepoli, vai sempre a sud fino al Percorso 214 e continua a sud: incontri l'allenatore"
+    },
+    {
+     "id": "s2",
+     "kind": "setup",
+     "text": "Allenatore: PI Carlos ($9.000)"
+    },
+    {
+     "id": "s3",
+     "kind": "action",
+     "text": "{@Cloyster:GELOLANCIA}"
+    }
+   ],
+   "foto": "img/trainer-rerun/s-percorso214.jpg",
+   "branch": null
+  },
+  "s_percorso215": {
+   "id": "s_percorso215",
+   "title": "Percorso 215",
+   "steps": [
+    {
+     "id": "s1",
+     "kind": "warning",
+     "text": "Torna in volo a Rupepoli e CURATI al Centro Pokémon"
+    },
+    {
+     "id": "s2",
+     "kind": "setup",
+     "text": "Vai sempre a ovest fino al percorso e continua a ovest: incontri i 2 allenatori"
+    },
+    {
+     "id": "s3",
+     "kind": "setup",
+     "text": "Allenatori: Ace Trainer Dennis ($4.704) › Ace Trainer Maya ($4.704)"
+    },
+    {
+     "id": "s4",
+     "kind": "action",
+     "text": "{@Cloyster:GELOLANCIA} su tutti"
+    }
+   ],
+   "foto": "img/trainer-rerun/s-percorso215.jpg",
+   "branch": null
+  },
+  "s_percorso212": {
+   "id": "s_percorso212",
+   "title": "Percorso 212",
+   "steps": [
+    {
+     "id": "s1",
+     "kind": "setup",
+     "text": "Vola a Cuoripoli, vai sempre a sud fino al Percorso 212: a sud incontri 2 allenatori, poi a nord-est altri 2"
+    },
+    {
+     "id": "s2",
+     "kind": "setup",
+     "text": "Allenatori: Gentleman Jeremy ($5.880) › Socialite Reina ($6.000) › Rich Boy Jason ($6.000) › Lady Melissa ($6.000)"
+    },
+    {
+     "id": "s3",
+     "kind": "action",
+     "text": "{@Cloyster:GELOLANCIA} su tutti"
+    }
+   ],
+   "foto": "img/trainer-rerun/s-percorso212.jpg",
+   "branch": null
+  },
+  "s_percorso222": {
+   "id": "s_percorso222",
+   "title": "Percorso 222",
+   "steps": [
+    {
+     "id": "s1",
+     "kind": "setup",
+     "text": "Vola ad Arenipoli, vai sempre a ovest fino al Percorso 222 e continua a ovest fino all'allenatore"
+    },
+    {
+     "id": "s2",
+     "kind": "setup",
+     "text": "Allenatore: Rich Boy Trey ($6.360)"
+    },
+    {
+     "id": "s3",
+     "kind": "action",
+     "text": "{@Cloyster:GELOLANCIA}"
+    }
+   ],
+   "foto": "img/trainer-rerun/s-percorso222.jpg",
+   "branch": null
+  },
+  "s_percorso226": {
+   "id": "s_percorso226",
+   "title": "Percorso 226",
+   "steps": [
+    {
+     "id": "s1",
+     "kind": "setup",
+     "text": "Vola all'Area Provviste (Survival Area), usa un Superrepellente e vai sempre a est; sali con Scalaroccia e affronta l'allenatore"
+    },
+    {
+     "id": "s2",
+     "kind": "setup",
+     "text": "Allenatore: Ace Trainer Graham ($5.568)"
+    },
+    {
+     "id": "s3",
+     "kind": "action",
+     "text": "{@Cloyster:GELOLANCIA}"
+    },
+    {
+     "id": "s4",
+     "kind": "warning",
+     "text": "Torna in volo all'Area Provviste e CURATI al Centro Pokémon"
+    }
+   ],
+   "foto": "img/trainer-rerun/s-percorso226.jpg",
+   "branch": null
+  },
+  "s_percorso225": {
+   "id": "s_percorso225",
+   "title": "Percorso 225",
+   "steps": [
+    {
+     "id": "s1",
+     "kind": "setup",
+     "text": "Una volta curato vai a ovest, poi sempre a sud: incontri i 3 allenatori"
+    },
+    {
+     "id": "s2",
+     "kind": "setup",
+     "text": "Allenatori: Ace Trainer Quinn ($5.472) › Ace Trainer Rodolfo ($5.472) › Ranger Dwayne ($5.220)"
+    },
+    {
+     "id": "s3",
+     "kind": "action",
+     "text": "{@Cloyster:GELOLANCIA} su tutti"
+    }
+   ],
+   "foto": "img/trainer-rerun/s-percorso225.jpg",
+   "branch": null
+  },
+  "s_percorso210": {
+   "id": "s_percorso210",
+   "title": "Percorso 210 (da Memoride)",
+   "steps": [
+    {
+     "id": "s1",
+     "kind": "setup",
+     "text": "Vola a Memoride (Celestic Town) e vai a est fino al Percorso 210"
+    },
+    {
+     "id": "s2",
+     "kind": "warning",
+     "text": "Usa **Scacciabruma** prima di sfidare il Veteran"
+    },
+    {
+     "id": "s3",
+     "kind": "setup",
+     "text": "Continua a est e affronta gli altri 3: il terzo è una lotta in doppio"
+    },
+    {
+     "id": "s4",
+     "kind": "setup",
+     "text": "Allenatori: Veteran Brian ($6.240) › Ace Trainer Ernest ($4.896) › Double Team Zac & Jen ($6.000, in doppio) › Ace Trainer Alyssa ($4.800)"
+    },
+    {
+     "id": "s5",
+     "kind": "action",
+     "text": "{@Cloyster:GELOLANCIA} su tutti"
+    }
+   ],
+   "foto": "img/trainer-rerun/s-percorso210.jpg",
+   "branch": null
+  },
+  "s_percorso210_doppia": {
+   "id": "s_percorso210_doppia",
+   "title": "Percorso 210 (da Flemminia)",
+   "steps": [
+    {
+     "id": "s1",
+     "kind": "setup",
+     "text": "Vola a Flemminia (Solaceon Town) e vai sempre a nord fino alla lotta in doppio"
+    },
+    {
+     "id": "s2",
+     "kind": "warning",
+     "text": "3 dei loro 6 Pokémon hanno Fuocardore"
+    },
+    {
+     "id": "s3",
+     "kind": "setup",
+     "text": "Allenatori: Belle & Pa Ava & Matt ($7.896, in doppio)"
+    }
+   ],
+   "foto": "img/trainer-rerun/s-percorso210-doppia.jpg",
+   "branch": null
+  },
+  "s_percorso229": {
+   "id": "s_percorso229",
+   "title": "Percorso 229",
+   "steps": [
+    {
+     "id": "s1",
+     "kind": "warning",
+     "text": "Vola all'Area Relax (Resort Area) e CURATI al Centro Pokémon"
+    },
+    {
+     "id": "s2",
+     "kind": "setup",
+     "text": "Vai a nord e incontri i 2 allenatori, poi prosegui a nord-ovest"
+    },
+    {
+     "id": "s3",
+     "kind": "setup",
+     "text": "Allenatori: Ace Trainer Felix ($5.472) › Ace Trainer Dana ($5.472)"
+    },
+    {
+     "id": "s4",
+     "kind": "action",
+     "text": "{@Cloyster:GELOLANCIA} su tutti"
+    }
+   ],
+   "foto": "img/trainer-rerun/s-percorso229.jpg",
+   "branch": null
+  },
+  "s_percorso228": {
+   "id": "s_percorso228",
+   "title": "Percorso 228",
+   "steps": [
+    {
+     "id": "s1",
+     "kind": "setup",
+     "text": "Vai a nord: 1 allenatore, ancora a nord altri 2, poi a nord-ovest uno e ancora più su l'ultimo. Dopo l'ultimo vai a ovest"
+    },
+    {
+     "id": "s2",
+     "kind": "setup",
+     "text": "Allenatori: Ace Trainer Meagan ($5.664) › Ranger Kyler ($5.310) › Ranger Krista ($5.310) › Ace Trainer Moira ($5.568) › Ace Trainer Jose ($5.568)"
+    },
+    {
+     "id": "s3",
+     "kind": "action",
+     "text": "{@Cloyster:GELOLANCIA} su tutti"
+    },
+    {
+     "id": "s4",
+     "kind": "note",
+     "text": "Qui c'è la tempesta di sabbia: se serve, la riserva (Swampert) li manda KO in un colpo"
+    }
+   ],
+   "foto": "img/trainer-rerun/s-percorso228.jpg",
+   "branch": null
+  },
+  "s_percorso227": {
+   "id": "s_percorso227",
+   "title": "Percorso 227",
+   "steps": [
+    {
+     "id": "s1",
+     "kind": "setup",
+     "text": "Vai a ovest fino al Percorso 227, usa un Superrepellente, continua a nord-est poi salta a ovest sulla piattaforma fino ai 2 allenatori"
+    },
+    {
+     "id": "s2",
+     "kind": "setup",
+     "text": "Allenatori: Ace Trainer Saul ($5.856) › Ranger Felicia ($5.400)"
+    },
+    {
+     "id": "s3",
+     "kind": "action",
+     "text": "{@Cloyster:GELOLANCIA} su tutti"
+    }
+   ],
+   "foto": "img/trainer-rerun/s-percorso227.jpg",
+   "branch": null
+  },
+  "s_nevepoli": {
+   "id": "s_nevepoli",
+   "title": "Palestra di Nevepoli",
+   "steps": [
+    {
+     "id": "s1",
+     "kind": "warning",
+     "text": "Vola a Nevepoli (Snowpoint City) e CURATI al Centro Pokémon"
+    },
+    {
+     "id": "s2",
+     "kind": "setup",
+     "text": "Vai a nord ed entra nella Palestra: 6 allenatori"
+    },
+    {
+     "id": "s3",
+     "kind": "setup",
+     "text": "Allenatori: Ace Trainer Alicia › Anton › Savannah › Isaiah › Sergio › Brenna ($5.940 ciascuno)"
+    },
+    {
+     "id": "s4",
+     "kind": "action",
+     "text": "{@Cloyster:GELOLANCIA} su tutti"
+    }
+   ],
+   "foto": "img/trainer-rerun/s-palestra-nevepoli.jpg",
+   "branch": null
+  }
+ }
+}

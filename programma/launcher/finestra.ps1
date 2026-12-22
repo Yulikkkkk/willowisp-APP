@@ -18,7 +18,6 @@ $registro = Join-Path $cartellaDati 'avvia.log'
 $filePos = Join-Path $cartellaDati 'cristallo.txt'
 $fileFinestra = Join-Path $cartellaDati 'finestra.txt'
 $fileIco = Join-Path $cartellaApp 'img\icona-app.ico'
-if (-not (Test-Path $fileIco)) { $fileIco = Join-Path $cartellaApp 'img\cristallo.ico' }
 $url = 'https://willowisp.local/index.html?app=1'
 function Scrivi-Registro($m) { try { Add-Content -Path $registro -Value ('{0:yyyy-MM-dd HH:mm:ss} {1}' -f (Get-Date), $m) } catch {} }
 # l'app parte nascosta: se qualcosa va storto non deve restare invisibile senza dire niente
@@ -80,6 +79,33 @@ namespace Wisp {
       v = unchecked((int)0xFFFFFFFE); DwmSetWindowAttribute(h, 34, ref v, 4);   // DWMWA_BORDER_COLOR = nessuno
     }
     public static void InCima(IntPtr h) { SetWindowPos(h, new IntPtr(-1), 0, 0, 0, 0, 0x0013); }
+    // sempre in primo piano, ma senza rimescolare l'ordine delle finestre a ogni secondo (come il launcher compilato):
+    // si torna in cima solo se il «sempre in primo piano» si è perso o se una finestra visibile di un altro programma
+    // le sta sopra e la copre. Le finestre dei programmi in «miei» (questo PowerShell, WebView2) non contano.
+    [DllImport("dwmapi.dll")] static extern int DwmGetWindowAttribute(IntPtr h, int a, out int v, int s);
+    [DllImport("user32.dll")] static extern IntPtr GetWindow(IntPtr h, uint cmd);
+    [DllImport("user32.dll")] static extern bool IsWindowVisible(IntPtr h);
+    [DllImport("user32.dll")] static extern int GetWindowLong(IntPtr h, int i);
+    [DllImport("user32.dll")] static extern uint GetWindowThreadProcessId(IntPtr h, out uint pid);
+    [StructLayout(LayoutKind.Sequential)] struct RECT { public int L, T, R, B; }
+    [DllImport("user32.dll")] static extern bool GetWindowRect(IntPtr h, out RECT r);
+    public static bool InCimaSeServe(IntPtr h, System.Collections.Generic.ICollection<uint> miei) {
+      if ((GetWindowLong(h, -20) & 0x8) == 0 || Coperta(h, miei)) { InCima(h); return true; }
+      return false;
+    }
+    static bool Coperta(IntPtr h, System.Collections.Generic.ICollection<uint> miei) {
+      RECT r; if (!GetWindowRect(h, out r)) return false;
+      for (IntPtr w = GetWindow(h, 3); w != IntPtr.Zero; w = GetWindow(w, 3)) {
+        if (!IsWindowVisible(w)) continue;
+        if ((GetWindowLong(w, -20) & 0x20) != 0) continue;   // WS_EX_TRANSPARENT: sovrapposizioni che lasciano passare i clic
+        uint pid; GetWindowThreadProcessId(w, out pid);
+        if (miei.Contains(pid)) continue;
+        int nascosta; if (DwmGetWindowAttribute(w, 14, out nascosta, 4) == 0 && nascosta != 0) continue;   // DWMWA_CLOAKED
+        RECT o; if (!GetWindowRect(w, out o)) continue;
+        if (o.L < r.R && o.R > r.L && o.T < r.B && o.B > r.T && o.R > o.L && o.B > o.T) return true;
+      }
+      return false;
+    }
     // un'identità tutta sua sulla barra di Windows: senza, l'app finisce nel gruppo di PowerShell e ne prende l'icona
     [DllImport("shell32.dll")] static extern int SetCurrentProcessExplicitAppUserModelID([MarshalAs(UnmanagedType.LPWStr)] string id);
     public static void IdApp(string id) { SetCurrentProcessExplicitAppUserModelID(id); }
@@ -236,11 +262,16 @@ try {
 $segnoCollegamento = Join-Path $cartellaDati 'collegamento.txt'
 $fattoPer = if (Test-Path $segnoCollegamento) { "$(Get-Content $segnoCollegamento -Raw -Encoding UTF8)".Trim() } else { '' }
 $segnoAttuale = "$radice|$((Get-FileHash $iconaFissa -ErrorAction SilentlyContinue).Hash)"
+# dalla 1.4.0 il pacchetto si apre con willowisp app.exe (i pacchetti vecchi hanno solo il .vbs)
+$avviatore = Join-Path $radice 'willowisp app.exe'
+# l'exe ha l'icona dentro: Windows la mostra di sicuro (con l'.ico in ToolWisp a volte disegnava un foglio bianco)
+$iconaLnk = "$avviatore,0"
+if (Test-Path $avviatore) { $segnoAttuale += '|exe' } else { $avviatore = Join-Path $radice 'willowisp app.vbs'; $iconaLnk = "$iconaFissa,0" }
 if ($fattoPer -ne $segnoAttuale) {
   try {
     $sh = New-Object -ComObject WScript.Shell
     $l = $sh.CreateShortcut((Join-Path ([Environment]::GetFolderPath('Desktop')) 'willowisp app.lnk'))
-    $l.TargetPath = Join-Path $radice 'willowisp app.vbs'; $l.WorkingDirectory = $radice; $l.IconLocation = "$iconaFissa,0"; $l.Description = 'Guide della gilda willØwisp'
+    $l.TargetPath = $avviatore; $l.WorkingDirectory = $radice; $l.IconLocation = $iconaLnk; $l.Description = 'Guide della gilda willØwisp'
     $l.Save()
     Scrivi-Registro "collegamento sul desktop per $radice"
   } catch { Scrivi-Registro "collegamento: $_" }
@@ -589,12 +620,15 @@ $vAgg.Add_Click({ $stato.chiesto = $true; $controlloApp.Stop(); $controlloApp.In
 $vAdmin.Add_Click({ & $avviaLogin })
 $vEsci.Add_Click({ & $esci })
 
-# sempre sopra a tutto (anche sopra i giochi a schermo intero in finestra)
+# sempre sopra a tutto (anche sopra i giochi a schermo intero in finestra), ma solo quando serve
+$miei = New-Object 'System.Collections.Generic.HashSet[uint32]'; [void]$miei.Add([uint32]$PID)
+$manoCristallo = New-Object Windows.Interop.WindowInteropHelper $icona
 $timer = New-Object Windows.Threading.DispatcherTimer
 $timer.Interval = [TimeSpan]::FromMilliseconds(1000)
 $timer.Add_Tick({ try {
-  if ($stato.visibile) { [Wisp.Win]::InCima($form.Handle) }
-  if ($icona.IsVisible) { $icona.Topmost = $false; $icona.Topmost = $true }
+  if ($miei.Count -lt 2 -and $web.CoreWebView2) { [void]$miei.Add([uint32]$web.CoreWebView2.BrowserProcessId) }
+  if ($stato.visibile) { [void][Wisp.Win]::InCimaSeServe($form.Handle, $miei) }
+  if ($icona.IsVisible -and $manoCristallo.Handle -ne [IntPtr]::Zero) { [void][Wisp.Win]::InCimaSeServe($manoCristallo.Handle, $miei) }
   # qualcuno ha riaperto l'app (doppio clic sull'icona) mentre era già aperta: la si fa vedere
   if ($richiamo.WaitOne(0)) {
     if ($stato.visibile) { [Wisp.Win]::InCima($form.Handle); [void][Wisp.Win]::SetForegroundWindow($form.Handle) }

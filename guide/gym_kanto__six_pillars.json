@@ -26,6 +26,19 @@
    ]
   },
   {
+   "name": "Plumbeopoli",
+   "portrait": "brock",
+   "opzionale": true,
+   "det": "Opzionale",
+   "entries": [
+    {
+     "label": "Plumbeopoli",
+     "nodeId": "pewter",
+     "portrait": "brock"
+    }
+   ]
+  },
+  {
    "name": "Azzurropoli",
    "portrait": "erika",
    "entries": [
@@ -245,6 +258,95 @@
      "id": "nt",
      "kind": "note",
      "text": "CURATI A ARANCIOPOLI E VAI A HOENN!"
+    }
+   ],
+   "branch": null
+  },
+  "pewter": {
+   "id": "pewter",
+   "title": "",
+   "leadHint": "Blastoise e Weezing",
+   "steps": [],
+   "branch": {
+    "kind": "choice",
+    "options": [
+     {
+      "label": "vs GOLEM/TOXICROAK:",
+      "nodeId": "pewter_golem"
+     },
+     {
+      "label": "vs LUDICOLO/AERODACTYL:",
+      "nodeId": "pewter_ludicolo"
+     },
+     {
+      "label": "vs SWAMPERT:",
+      "nodeId": "pewter_swampert"
+     }
+    ]
+   }
+  },
+  "pewter_golem": {
+   "id": "pewter_golem",
+   "title": "",
+   "steps": [
+    {
+     "id": "s1",
+     "kind": "action",
+     "text": "ZAMPILLO + GARANZIA"
+    }
+   ],
+   "branch": null
+  },
+  "pewter_ludicolo": {
+   "id": "pewter_ludicolo",
+   "title": "",
+   "steps": [
+    {
+     "id": "s1",
+     "kind": "action",
+     "text": "Turno 1: ZAMPILLO + ESPLOSIONE"
+    },
+    {
+     "id": "s2",
+     "kind": "setup",
+     "text": "Entrano Togekiss + Garchomp"
+    },
+    {
+     "id": "s3",
+     "kind": "action",
+     "text": "Turno 2: GRANVOCE + TERREMOTO"
+    },
+    {
+     "id": "s4",
+     "kind": "warning",
+     "text": "CURATI dopo la palestra"
+    }
+   ],
+   "branch": null
+  },
+  "pewter_swampert": {
+   "id": "pewter_swampert",
+   "title": "",
+   "steps": [
+    {
+     "id": "s1",
+     "kind": "action",
+     "text": "Turno 1: ZAMPILLO + ESPLOSIONE"
+    },
+    {
+     "id": "s2",
+     "kind": "setup",
+     "text": "Entrano Typhlosion + Togekiss"
+    },
+    {
+     "id": "s3",
+     "kind": "action",
+     "text": "Turno 2: ERUZIONE + GRANVOCE"
+    },
+    {
+     "id": "s4",
+     "kind": "warning",
+     "text": "CURATI dopo la palestra"
     }
    ],
    "branch": null

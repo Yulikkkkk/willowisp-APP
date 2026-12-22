@@ -1,0 +1,66 @@
+/* SCRITTO DA SOLO da officina/cuoci.mjs: non modificarlo a mano.
+   Le pietre pronte all'uso. Si usano con due classi: <div class="pietra ossidiana-1">, <a class="pietra piccola piccola-azzurro-1">.
+   Una pietra veste riquadri di qualsiasi larghezza e altezza (minimo 68 px di altezza la grande, 34 la piccola). */
+.pietra { border-image: var(--p) 48 80 fill / 24px 40px / 0 round; background: linear-gradient(var(--f), var(--f)) center / calc(100% - 24px) calc(100% - 24px) no-repeat; }
+.pietra.piccola { border-image: var(--p) 28 36 fill / 14px 18px / 0 round stretch; background-size: calc(100% - 16px) calc(100% - 16px); }
+.ametista-1 { --p: url(../grafiche/pietre/ametista-1.webp); --f: #37234c; }
+.azzurro-1 { --p: url(../grafiche/pietre/azzurro-1.webp); --f: #92c2e6; }
+.ossidiana-1 { --p: url(../grafiche/pietre/ossidiana-1.webp); --f: #1e142a; }
+.ossidiana-2 { --p: url(../grafiche/pietre/ossidiana-2.webp); --f: #1e142a; }
+.ossidiana-3 { --p: url(../grafiche/pietre/ossidiana-3.webp); --f: #1e142a; }
+.piccola-ametista-1 { --p: url(../grafiche/pietre/piccola-ametista-1.webp); --f: #37234c; }
+.piccola-azzurro-1 { --p: url(../grafiche/pietre/piccola-azzurro-1.webp); --f: #92c2e6; }
+.piccola-ossidiana-1 { --p: url(../grafiche/pietre/piccola-ossidiana-1.webp); --f: #1e142a; }
+.piccola-ossidiana-2 { --p: url(../grafiche/pietre/piccola-ossidiana-2.webp); --f: #1e142a; }
+.piccola-ossidiana-3 { --p: url(../grafiche/pietre/piccola-ossidiana-3.webp); --f: #1e142a; }
+.mossa-bug-1 { --p: url(../grafiche/mosse/bug-1.webp); --f: #383f06; }
+.mossa-bug-2 { --p: url(../grafiche/mosse/bug-2.webp); --f: #2d3205; }
+.mossa-bug-3 { --p: url(../grafiche/mosse/bug-3.webp); --f: #474d27; }
+.mossa-dark-1 { --p: url(../grafiche/mosse/dark-1.webp); --f: #4a3631; }
+.mossa-dark-2 { --p: url(../grafiche/mosse/dark-2.webp); --f: #3a2825; }
+.mossa-dark-3 { --p: url(../grafiche/mosse/dark-3.webp); --f: #584441; }
+.mossa-dragon-1 { --p: url(../grafiche/mosse/dragon-1.webp); --f: #31366b; }
+.mossa-dragon-2 { --p: url(../grafiche/mosse/dragon-2.webp); --f: #242857; }
+.mossa-dragon-3 { --p: url(../grafiche/mosse/dragon-3.webp); --f: #434675; }
+.mossa-electric-1 { --p: url(../grafiche/mosse/electric-1.webp); --f: #493905; }
+.mossa-electric-2 { --p: url(../grafiche/mosse/electric-2.webp); --f: #3b2a05; }
+.mossa-electric-3 { --p: url(../grafiche/mosse/electric-3.webp); --f: #574822; }
+.mossa-fighting-1 { --p: url(../grafiche/mosse/fighting-1.webp); --f: #5e291e; }
+.mossa-fighting-2 { --p: url(../grafiche/mosse/fighting-2.webp); --f: #4b1d14; }
+.mossa-fighting-3 { --p: url(../grafiche/mosse/fighting-3.webp); --f: #693d37; }
+.mossa-fire-1 { --p: url(../grafiche/mosse/fire-1.webp); --f: #5d2d12; }
+.mossa-fire-2 { --p: url(../grafiche/mosse/fire-2.webp); --f: #4b2006; }
+.mossa-fire-3 { --p: url(../grafiche/mosse/fire-3.webp); --f: #673e2e; }
+.mossa-flying-1 { --p: url(../grafiche/mosse/flying-1.webp); --f: #313861; }
+.mossa-flying-2 { --p: url(../grafiche/mosse/flying-2.webp); --f: #242951; }
+.mossa-flying-3 { --p: url(../grafiche/mosse/flying-3.webp); --f: #404672; }
+.mossa-ghost-1 { --p: url(../grafiche/mosse/ghost-1.webp); --f: #3f3168; }
+.mossa-ghost-2 { --p: url(../grafiche/mosse/ghost-2.webp); --f: #312454; }
+.mossa-ghost-3 { --p: url(../grafiche/mosse/ghost-3.webp); --f: #4e4171; }
+.mossa-grass-1 { --p: url(../grafiche/mosse/grass-1.webp); --f: #1f4423; }
+.mossa-grass-2 { --p: url(../grafiche/mosse/grass-2.webp); --f: #133517; }
+.mossa-grass-3 { --p: url(../grafiche/mosse/grass-3.webp); --f: #345238; }
+.mossa-ground-1 { --p: url(../grafiche/mosse/ground-1.webp); --f: #4e3605; }
+.mossa-ground-2 { --p: url(../grafiche/mosse/ground-2.webp); --f: #402805; }
+.mossa-ground-3 { --p: url(../grafiche/mosse/ground-3.webp); --f: #5d4522; }
+.mossa-ice-1 { --p: url(../grafiche/mosse/ice-1.webp); --f: #10424f; }
+.mossa-ice-2 { --p: url(../grafiche/mosse/ice-2.webp); --f: #03343f; }
+.mossa-ice-3 { --p: url(../grafiche/mosse/ice-3.webp); --f: #20525f; }
+.mossa-normal-1 { --p: url(../grafiche/mosse/normal-1.webp); --f: #3d3945; }
+.mossa-normal-2 { --p: url(../grafiche/mosse/normal-2.webp); --f: #2f2b35; }
+.mossa-normal-3 { --p: url(../grafiche/mosse/normal-3.webp); --f: #4b4955; }
+.mossa-poison-1 { --p: url(../grafiche/mosse/poison-1.webp); --f: #502b5a; }
+.mossa-poison-2 { --p: url(../grafiche/mosse/poison-2.webp); --f: #3f1f48; }
+.mossa-poison-3 { --p: url(../grafiche/mosse/poison-3.webp); --f: #5a3d65; }
+.mossa-psychic-1 { --p: url(../grafiche/mosse/psychic-1.webp); --f: #5c2842; }
+.mossa-psychic-2 { --p: url(../grafiche/mosse/psychic-2.webp); --f: #491a33; }
+.mossa-psychic-3 { --p: url(../grafiche/mosse/psychic-3.webp); --f: #663951; }
+.mossa-rock-1 { --p: url(../grafiche/mosse/rock-1.webp); --f: #4a381a; }
+.mossa-rock-2 { --p: url(../grafiche/mosse/rock-2.webp); --f: #3c2a0c; }
+.mossa-rock-3 { --p: url(../grafiche/mosse/rock-3.webp); --f: #5a4628; }
+.mossa-steel-1 { --p: url(../grafiche/mosse/steel-1.webp); --f: #353c49; }
+.mossa-steel-2 { --p: url(../grafiche/mosse/steel-2.webp); --f: #272e3a; }
+.mossa-steel-3 { --p: url(../grafiche/mosse/steel-3.webp); --f: #434959; }
+.mossa-water-1 { --p: url(../grafiche/mosse/water-1.webp); --f: #183d65; }
+.mossa-water-2 { --p: url(../grafiche/mosse/water-2.webp); --f: #092e56; }
+.mossa-water-3 { --p: url(../grafiche/mosse/water-3.webp); --f: #2e4c71; }

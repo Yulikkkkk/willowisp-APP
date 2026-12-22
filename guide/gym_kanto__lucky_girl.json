@@ -4,17 +4,6 @@
  "groupPrompt": "Scegli la palestra:",
  "groups": [
   {
-   "name": "Aranciopoli",
-   "portrait": "ltsurge",
-   "entries": [
-    {
-     "label": "Aranciopoli",
-     "nodeId": "vermillion",
-     "portrait": "ltsurge"
-    }
-   ]
-  },
-  {
    "name": "Isola Cannella",
    "portrait": "blaine",
    "entries": [
@@ -68,6 +57,17 @@
      "portrait": "koga"
     }
    ]
+  },
+  {
+   "name": "Aranciopoli",
+   "portrait": "ltsurge",
+   "entries": [
+    {
+     "label": "Aranciopoli",
+     "nodeId": "vermillion",
+     "portrait": "ltsurge"
+    }
+   ]
   }
  ],
  "nodes": {
@@ -96,6 +96,11 @@
      "id": "n1",
      "kind": "note",
      "text": "Se c'è la pioggia: GRANVOCE + X Sp. Atk"
+    },
+    {
+     "id": "n2",
+     "kind": "note",
+     "text": "CURATI e vai a HOENN"
     }
    ]
   },
@@ -107,6 +112,11 @@
      "id": "s1",
      "kind": "action",
      "text": "GRANVOCE + Att. Speciale X"
+    },
+    {
+     "id": "s2",
+     "kind": "note",
+     "text": "CURATI e vai a HOENN"
     }
    ],
    "branch": null
@@ -116,6 +126,11 @@
    "title": "",
    "leadHint": "Aerodactyl e Blastoise",
    "steps": [
+    {
+     "id": "s0",
+     "kind": "setup",
+     "text": "Meloetta inizia il percorso con Stolascelta"
+    },
     {
      "id": "s1",
      "kind": "action",
@@ -252,19 +267,7 @@
       "nodeId": "fuchsia_meloetta"
      }
     ]
-   },
-   "notesAfter": [
-    {
-     "id": "n1",
-     "kind": "warning",
-     "text": "Dopo Kanto, dai a Meloetta le Lentiscelta e non cambiarle più"
-    },
-    {
-     "id": "n2",
-     "kind": "note",
-     "text": "CURATI e vai a SINNOH"
-    }
-   ]
+   }
   },
   "fuchsia_meloetta": {
    "id": "fuchsia_meloetta",
@@ -274,16 +277,6 @@
      "id": "s1",
      "kind": "action",
      "text": "Con **Gengar** in campo: PALLA OMBRA o PSICHICO su **Gengar** + ERUZIONE"
-    },
-    {
-     "id": "s2",
-     "kind": "warning",
-     "text": "Dopo Kanto, dai a Meloetta le Lentiscelta e non cambiarle più"
-    },
-    {
-     "id": "s3",
-     "kind": "note",
-     "text": "CURATI e vai a SINNOH"
     }
    ],
    "branch": null

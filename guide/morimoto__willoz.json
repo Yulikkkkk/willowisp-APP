@@ -1,0 +1,77 @@
+{
+ "id": "morimoto__willoz",
+ "title": "Morimoto — team di Willoz",
+ "lead": "Morimoto, l'allenatore Elite di Austropoli: circa $18.000 in meno di 3 minuti, con due soli Pokémon. **Metagross** mette le rocce e fa sprecare i Focalnastro agli avversari, poi esplode; **Swellow** con la Fiammosfera spazza tutto il team, qualunque Pokémon abbia.",
+ "info": [
+  {
+   "titolo": "Video di Willoz",
+   "righe": [
+    "La guida di Willoz in video (PokéMMO ITA, circa 4 minuti), con la dimostrazione della lotta.",
+    "Guarda il video: https://www.youtube.com/watch?v=0UEL2U_hC1U"
+   ]
+  },
+  {
+   "titolo": "Il team",
+   "righe": [
+    "## Metagross",
+    "IV oltre 20 in PS, Attacco e Difesa · natura Scaltra (più Difesa) · EV: tutti in PS, il resto diviso fra Attacco e Difesa · strumento: Sciarpa Seta (+20% alle mosse Normale, quindi a Esplosione) · mosse: Levitoroccia, Esplosione.",
+    "## Swellow",
+    "Abilità Dentistretti · IV 31 in Attacco e Velocità · EV 252 Attacco, 252 Velocità · natura Decisa (per risparmiare va bene anche Birbona o Schiva) · strumento: Fiammosfera · mosse: Protezione, Facciata, Baldeali."
+   ]
+  },
+  {
+   "titolo": "Ogni quanto si può rifare",
+   "righe": [
+    "Morimoto si può riaffrontare dopo 18 ore reali.",
+    "Dall'ultimo aggiornamento bisogna sfidare anche altri allenatori non Elite sparsi per le regioni: conviene farlo dentro una Gym Rerun o una Trainer Rerun, così si azzera la sua attesa e si guadagna di più."
+   ]
+  }
+ ],
+ "homePrompt": "Inizia la lotta",
+ "entryPoints": [
+  {
+   "label": "Inizia la lotta",
+   "nodeId": "lotta"
+  }
+ ],
+ "nodes": {
+  "lotta": {
+   "id": "lotta",
+   "title": "Metagross apre, Swellow chiude",
+   "leadHint": "Metagross",
+   "steps": [
+    {
+     "id": "s1",
+     "kind": "action",
+     "text": "{@Metagross:LEVITOROCCIA}"
+    },
+    {
+     "id": "s2",
+     "kind": "action",
+     "text": "{@Metagross:ESPLOSIONE}"
+    },
+    {
+     "id": "s3",
+     "kind": "setup",
+     "text": "Entra Swellow: la Fiammosfera lo scotta e Dentistretti gli alza l'Attacco"
+    },
+    {
+     "id": "s4",
+     "kind": "action",
+     "text": "Primo turno in campo: {@Swellow:PROTEZIONE} (intanto si scotta)"
+    },
+    {
+     "id": "s5",
+     "kind": "action",
+     "text": "Poi {@Swellow:FACCIATA} su quasi tutti: con lo stato alterato raddoppia la potenza"
+    },
+    {
+     "id": "s6",
+     "kind": "warning",
+     "text": "Contro i Pokémon su cui Facciata non ha effetto (Spettro, come **Gengar**) usa {@Swellow:BALDEALI}"
+    }
+   ],
+   "branch": null
+  }
+ }
+}

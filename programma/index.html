@@ -11,55 +11,42 @@
   });
 </script>
 <link rel="icon" href="img/icona-app.png" sizes="256x256" type="image/png">
-<link rel="stylesheet" href="stile.css">
-<link rel="stylesheet" href="ossidiana.css">
+<link rel="stylesheet" href="stile/base.css">
+<link rel="stylesheet" href="stile/pietre.css">
+<link rel="stylesheet" href="stile/pezzi.css">
+<link rel="stylesheet" href="stile/modifica.css">
 </head>
-<body class="ossidiana">
-<div class="sfondo" aria-hidden="true">
-  <!-- luccichii sulle punte dei cristalli dell'illustrazione: --x/--y in pixel dell'immagine (920×1680), dx = metà destra -->
-  <span class="luccichio" style="--x:75;--y:842;--rit:.3s"></span><span class="luccichio" style="--x:160;--y:1076;--rit:2.4s;--dur:6.2s"></span>
-  <span class="luccichio" style="--x:240;--y:1190;--rit:4.1s;--dur:5.6s"></span><span class="luccichio" style="--x:60;--y:592;--rit:1.2s;--dur:7s"></span>
-  <span class="luccichio dx" style="--x:895;--y:818;--rit:1.7s"></span><span class="luccichio dx" style="--x:805;--y:1096;--rit:3.4s;--dur:6.6s"></span>
-  <span class="luccichio dx" style="--x:776;--y:572;--rit:.8s;--dur:6.8s"></span><span class="luccichio dx" style="--x:690;--y:1010;--rit:5s;--dur:5.8s"></span>
-  <!-- più piccoli: stalattiti, cristalli minori e riflessi sull'acqua -->
-  <span class="luccichio p" style="--x:40;--y:400;--rit:2.9s;--dur:6.4s"></span><span class="luccichio p" style="--x:95;--y:260;--rit:4.6s;--dur:7.2s"></span>
-  <span class="luccichio p" style="--x:30;--y:1150;--rit:.6s;--dur:5.4s"></span><span class="luccichio p" style="--x:205;--y:1240;--rit:3.8s;--dur:6s"></span>
-  <span class="luccichio p" style="--x:250;--y:1505;--rit:1.9s;--dur:7.4s"></span>
-  <span class="luccichio dx p" style="--x:880;--y:405;--rit:4.4s;--dur:6.2s"></span>  <span class="luccichio dx p" style="--x:860;--y:1065;--rit:5.6s;--dur:5.6s"></span><span class="luccichio dx p" style="--x:770;--y:1335;--rit:1s;--dur:6.6s"></span>
-  <span class="luccichio dx p" style="--x:760;--y:1430;--rit:3.2s;--dur:7.6s"></span><span class="luccichio dx p" style="--x:705;--y:130;--rit:6.2s;--dur:6.8s"></span>
-</div>
+<body>
 <header class="barra">
-  <div class="logo">
-    <button class="logo-cristallo" id="btn-cristallo" title="Home" aria-label="Home"><img id="logo-img" src="img/cristallo.png" alt="" width="30" height="30"></button>
-    <a class="logo-testo" href="#/" title="Home"><span class="marchio">will<span class="o">Ø</span>wisp</span> <b>app</b></a>
-  </div>
+  <button class="logo-cristallo" id="btn-cristallo" title="Home" aria-label="Home"><img id="logo-img" src="img/cristallo-icona.png" alt="" width="30" height="33"></button>
+  <a class="logo-testo" href="#/" title="Home"><span class="marchio">will<span class="o">Ø</span>wisp</span></a>
   <div class="barra-azioni">
+    <button class="icona torna" type="button" data-indietro title="Indietro (Backspace)" aria-label="Indietro"><svg viewBox="0 0 24 24"><path d="M15 4l-8 8 8 8"/></svg></button>
     <div class="trasparenza" id="trasparenza" hidden>
-      <button class="icona logo-trasp" id="btn-trasparenza" title="Trasparenza della finestra" aria-label="Trasparenza della finestra"><img src="img/icona-trasparenza.png" alt=""></button>
+      <button class="icona" id="btn-trasparenza" title="Trasparenza della finestra" aria-label="Trasparenza della finestra"><svg viewBox="0 0 24 24"><path d="M12 3c4 5 6 8 6 11a6 6 0 0 1-12 0c0-3 2-6 6-11z"/><path d="M12 4v16" class="mezzo"/></svg></button>
       <div class="trasp-pannello" id="trasp-pannello" hidden>
         <span class="trasp-et">Trasparenza</span>
         <input type="range" id="trasp-valore" min="30" max="100" step="1" value="100" aria-label="Opacità della finestra">
         <span class="trasp-perc" id="trasp-perc">100%</span>
       </div>
     </div>
-    <button class="icona pennetta" id="btn-modifica" title="Modalità modifica (solo admin)" aria-label="Modalità modifica" hidden>
-      <svg viewBox="0 0 24 24"><path d="M4 20l4.2-1 10.6-10.6a2.2 2.2 0 0 0-3.2-3.2L5 15.8 4 20z"/><path d="M14.2 6.6l3.2 3.2"/></svg>
-    </button>
-    <button class="interruttore" id="btn-lingua" title="Nomi di mosse, strumenti, Pokémon e allenatori">IT</button>
-    <button class="icona chiudi" id="btn-chiudi" title="Chiudi willowisp app" aria-label="Chiudi willowisp app" hidden>
-      <svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg>
-    </button>
+    <button class="icona pennetta" id="btn-modifica" title="Modalità modifica (solo admin)" aria-label="Modalità modifica" hidden><svg viewBox="0 0 24 24"><path d="M4 20l4.2-1 10.6-10.6a2.2 2.2 0 0 0-3.2-3.2L5 15.8 4 20z"/><path d="M14.2 6.6l3.2 3.2"/></svg></button>
+    <button class="icona lingua" id="btn-lingua" title="Nomi di mosse, strumenti, Pokémon e allenatori in italiano o in inglese">IT</button>
+    <button class="icona chiudi" id="btn-chiudi" title="Chiudi willowisp app" aria-label="Chiudi willowisp app" hidden><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
   </div>
 </header>
-<nav class="briciole" id="briciole"></nav>
 <main id="vista" tabindex="-1"></main>
 <footer class="crediti">
-  <p><span class="cr-et">crediti</span> · <span class="cr-et">app</span> <span class="cr-nome neon">Yulikk</span> &amp; <span class="cr-nome"><span class="marchio">will<span class="o">Ø</span>wisp</span> team</span>
-    · <span class="cr-et">icona</span> <span class="cr-nome neon">dietranch</span> · <span class="cr-et" id="versione-app"></span></p>
-  <p class="tasti"><kbd>1–9</kbd> scelte · <kbd>← →</kbd> turni · <kbd>Esc</kbd> cristallo · <kbd>⌫</kbd> indietro</p>
+  <p><span id="crediti-app"></span> <span id="versione-app"></span></p>
+  <p class="tasti"><kbd>1</kbd>–<kbd>9</kbd> scegli, <kbd>←</kbd> <kbd>→</kbd> turni, <kbd>⌫</kbd> indietro, <kbd>Esc</kbd> cristallo</p>
 </footer>
-<nav class="navi" id="navi">
-  <a class="navi-b" id="btn-home" href="#/" title="Home" aria-label="Home"><svg viewBox="0 0 24 24"><path d="M4 11l8-7 8 7M6 9.5V20h4.5v-6h3v6H18V9.5"/></svg></a>
+<!-- le cinque sezioni, sempre a un tocco -->
+<nav class="giu" id="giu" aria-label="Sezioni">
+  <a href="#/c/e4" data-sez="e4"><img src="grafiche/icone/lega-ametista.webp" alt=""><img class="on" src="grafiche/icone/lega-azzurro.webp" alt="">Lega</a>
+  <a href="#/c/gym" data-sez="gym"><img src="grafiche/icone/gym-ametista.webp" alt=""><img class="on" src="grafiche/icone/gym-azzurro.webp" alt="">Gym</a>
+  <a href="#/c/red" data-sez="red"><img src="grafiche/icone/trainers-ametista.webp" alt=""><img class="on" src="grafiche/icone/trainers-azzurro.webp" alt="">Trainers</a>
+  <a href="#/c/hooh" data-sez="hooh"><img src="grafiche/icone/hooh-ametista.webp" alt=""><img class="on" src="grafiche/icone/hooh-azzurro.webp" alt="">Ho-Oh</a>
+  <a href="#/c/raid" data-sez="raid"><img src="grafiche/icone/raid-ametista.webp" alt=""><img class="on" src="grafiche/icone/raid-azzurro.webp" alt="">Raid</a>
 </nav>
 
 <script>window.WISP = {};</script>
@@ -70,8 +57,22 @@
 <script src="dati/nomi-en.js"></script>
 <script src="dati/tipi.js"></script>
 <script src="dati/elenco-img.js"></script>
-<script src="app.js"></script>
-<script src="modifica.js"></script>
+<script src="dati/avversari-e4.js"></script>
+<!-- i pezzi del programma, in quest'ordine: ognuno usa quelli prima -->
+<script src="js/colori.js"></script>
+<script src="js/dati.js"></script>
+<script src="js/finestra.js"></script>
+<script src="js/testo.js"></script>
+<script src="js/catalogo.js"></script>
+<script src="js/mappe.js"></script>
+<script src="js/pezzi.js"></script>
+<script src="js/pagina.js"></script>
+<script src="js/schede.js"></script>
+<script src="js/viste.js"></script>
+<script src="js/passi.js"></script>
+<script src="js/bozze.js"></script>
+<script src="js/avvio.js"></script>
+<script src="js/modifica.js"></script>
 <script>
   // rete di sicurezza: se la pagina non riesce a disegnarsi (è successo subito dopo un aggiornamento, col launcher vecchio)
   // la si riapre da capo, una volta sola

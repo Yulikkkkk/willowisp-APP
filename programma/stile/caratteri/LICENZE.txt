@@ -1,0 +1,3 @@
+Caratteri usati dall'app, scaricati da Google Fonts il 22/12/2026. Gratuiti, licenza SIL Open Font License 1.1: https://openfontlicense.org
+almendra-700.woff2   Almendra (Bold)     https://fonts.google.com/specimen/Almendra
+grenze.woff2         Grenze (500-700)    https://fonts.google.com/specimen/Grenze

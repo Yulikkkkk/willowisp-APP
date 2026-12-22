@@ -1,0 +1,138 @@
+{
+ "id": "trainer_unova",
+ "title": "Trainer Rerun — Unima",
+ "groupPrompt": "Scegli la tappa:",
+ "lead": "Totale a Unima: $47.244 · 8 allenatori · 11-12 minuti. In quasi tutte le lotte basta Cloyster con **Gelolancia**.",
+ "info": [
+  {
+   "titolo": "Cosa serve",
+   "righe": [
+    "1. **Cloyster** con Gelolancia al massimo dei PP (PP Max) e abilità **Abillegame** (si può usare la Capsula Abilità). Il set dell'autore: natura Decisa, EV 252 Att / 6 DiSp / 252 Vel, Bendascelta, Gelolancia · Gettaguscio · Geloraggio · Sub.",
+    "img/trainer-rerun/occorrente.jpg",
+    "2. Un Pokémon di riserva con **Scalaroccia** e qualche Pokémon per le lotte in doppio. L'autore usa **Swampert** (EV, IV e natura non contano): impara Scalaroccia e due mosse che mandano KO in un colpo tutti i Pokémon del Percorso 228, e la tempesta di sabbia non lo danneggia.",
+    "img/trainer-rerun/swampert.jpg",
+    "3. 3 Superrepellenti, 2 Antidoti e 1 Antiscottatura (a volte si viene avvelenati o scottati).",
+    "4. Un Pokémon con **Scacciabruma** (o l'Ocarina Scacciabruma).",
+    "5. **Monetamuleto**: attivala subito prima di sfidare il Rich Boy.",
+    "⚠️ Gli allenatori tornano disponibili dopo 6 ore. Questo giro non comprende Morimoto (l'autore lo tiene per i giri del Superquattro)."
+   ]
+  },
+  {
+   "titolo": "Crediti",
+   "righe": [
+    "Guida di HolyBroccoli (forum di PokeMMO, aggiornata il 17/08/2022). Grazie a Poufilou per le informazioni sui percorsi aggiunti.",
+    "Guida originale: https://forums.pokemmo.com/index.php?/topic/148798-1-hour-trainer-rerun-guide/"
+   ]
+  }
+ ],
+ "groups": [
+  {
+   "name": "Percorso 9 · Centro Commerciale",
+   "det": "2 allenatori · $12.240",
+   "entries": [
+    {
+     "label": "Percorso 9",
+     "nodeId": "u_percorso9"
+    }
+   ]
+  },
+  {
+   "name": "Percorso 10",
+   "det": "4 allenatori · $18.804",
+   "entries": [
+    {
+     "label": "Percorso 10",
+     "nodeId": "u_percorso10"
+    }
+   ]
+  },
+  {
+   "name": "Percorso 13",
+   "det": "2 allenatori · $16.200",
+   "entries": [
+    {
+     "label": "Percorso 13",
+     "nodeId": "u_percorso13"
+    }
+   ]
+  }
+ ],
+ "nodes": {
+  "u_percorso9": {
+   "id": "u_percorso9",
+   "title": "Centro Commerciale del Percorso 9",
+   "steps": [
+    {
+     "id": "s1",
+     "kind": "warning",
+     "text": "Attiva la **Monetamuleto** subito prima di sfidare il Rich Boy"
+    },
+    {
+     "id": "s2",
+     "kind": "setup",
+     "text": "Allenatori: Rich Boy ($6.120) › Lady Isabel ($6.120)"
+    },
+    {
+     "id": "s3",
+     "kind": "action",
+     "text": "{@Cloyster:GELOLANCIA} su tutti"
+    }
+   ],
+   "foto": "img/trainer-rerun/u-percorso9.jpg",
+   "branch": null
+  },
+  "u_percorso10": {
+   "id": "u_percorso10",
+   "title": "Percorso 10",
+   "steps": [
+    {
+     "id": "s1",
+     "kind": "setup",
+     "text": "Vola a Boreduopoli, vai sempre a nord fino al Percorso 10, poi a est: incontri i 4 allenatori"
+    },
+    {
+     "id": "s2",
+     "kind": "setup",
+     "text": "Allenatori: Ace Trainer Johan ($4.452) › Veteran Karla ($4.950) › Ace Trainer Cheyenne ($4.452) › Veteran Chester ($4.950)"
+    },
+    {
+     "id": "s3",
+     "kind": "action",
+     "text": "{@Cloyster:GELOLANCIA} su tutti"
+    }
+   ],
+   "foto": "img/trainer-rerun/u-percorso10.jpg",
+   "branch": null
+  },
+  "u_percorso13": {
+   "id": "u_percorso13",
+   "title": "Percorso 13",
+   "steps": [
+    {
+     "id": "s1",
+     "kind": "setup",
+     "text": "Vola a Spiraria, vai sempre a nord fino al Percorso 13, poi ancora a nord: incontri i 2 allenatori"
+    },
+    {
+     "id": "s2",
+     "kind": "setup",
+     "text": "Allenatori: Socialite Marian ($8.100) › Gentleman Yan ($8.100)"
+    },
+    {
+     "id": "s3",
+     "kind": "action",
+     "text": "{@Cloyster:GELOLANCIA} su tutti"
+    }
+   ],
+   "notesAfter": [
+    {
+     "id": "n1",
+     "kind": "note",
+     "text": "Vola ad Austropoli e passa a SINNOH"
+    }
+   ],
+   "foto": "img/trainer-rerun/u-percorso13.jpg",
+   "branch": null
+  }
+ }
+}

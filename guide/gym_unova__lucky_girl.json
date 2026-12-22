@@ -73,17 +73,6 @@
    ]
   },
   {
-   "name": "Ponentopoli",
-   "portrait": "skyla",
-   "entries": [
-    {
-     "label": "Ponentopoli",
-     "nodeId": "mistralton",
-     "portrait": "skyla"
-    }
-   ]
-  },
-  {
    "name": "Sciroccopoli",
    "portrait": "elesa",
    "entries": [
@@ -199,44 +188,6 @@
    ],
    "branch": null
   },
-  "mistralton": {
-   "id": "mistralton",
-   "title": "",
-   "leadHint": "Blastoise e Vanilluxe",
-   "steps": [
-    {
-     "id": "s1",
-     "kind": "action",
-     "text": "{@Blastoise:BORA} + VENTOGELATO"
-    },
-    {
-     "id": "s2",
-     "kind": "note",
-     "text": "Usa doppio BORA appena puoi, o ricarica i PP con le Baccamela per chiudere sicuro in 3 turni"
-    }
-   ],
-   "branch": {
-    "kind": "choice",
-    "options": [
-     {
-      "label": "Nessun WHIMSICOTT o SKARMORY nel lead:",
-      "nodeId": "mistralton_nowhimsi"
-     }
-    ]
-   }
-  },
-  "mistralton_nowhimsi": {
-   "id": "mistralton_nowhimsi",
-   "title": "",
-   "steps": [
-    {
-     "id": "s1",
-     "kind": "action",
-     "text": "{@Blastoise:BORA} + Att. Speciale X"
-    }
-   ],
-   "branch": null
-  },
   "nimbasa": {
    "id": "nimbasa",
    "title": "",
@@ -246,6 +197,11 @@
      "id": "s1",
      "kind": "action",
      "text": "GRANVOCE + BRUCIATUTTO (ERUZIONE se possibile)"
+    },
+    {
+     "id": "s2",
+     "kind": "action",
+     "text": "Se gli ultimi due sono **Ninetales** e **Delcatty**: in quel turno Att. Speciale X su Meloetta"
     }
    ],
    "branch": {
